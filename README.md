@@ -146,58 +146,28 @@ La plataforma web tendrá como propósito centralizar la información corporativ
 
 ## 💻 Tecnologías del proyecto
 
-La interfaz del sitio es estática; el proceso de actualización de noticias usa Python.
+La selección tecnológica y las versiones utilizadas deberán documentarse de acuerdo con la implementación real del repositorio.
 
 | Componente | Tecnología |
 |---|---|
-| Frontend | HTML, CSS y JavaScript estáticos |
-| Backend | No implementado; la web se publica como sitio estático |
-| Base de datos | No requerida por el sitio estático actual |
-| Infraestructura | GitHub Pages y GitHub Actions |
+| Frontend | Por definir |
+| Backend | Por definir |
+| Base de datos | Por definir |
+| Infraestructura | Por definir |
 | Control de versiones | Git y GitHub |
 | Dominio | infinitysystems.tech |
 
+> Los componentes anteriores son campos pendientes de confirmar. No representan tecnologías ya implementadas.
 
 ---
 
 ## ⚙️ Instalación y ejecución
 
-No se requiere instalar dependencias para visualizar las páginas. Python 3.11 o superior se necesita únicamente para actualizar la caché de noticias manualmente.
-
-### Publicación en GitHub Pages y dominio
-
-El workflow de GitHub Actions publica el sitio estático en GitHub Pages al recibir cambios en `main` y actualiza las noticias diariamente desde los feeds RSS oficiales de Microsoft Security, Google Cloud, Cisco Security, AWS Security y CISA. También se puede ejecutar manualmente desde la pestaña **Actions** de GitHub. La página consume el archivo estático `public/data/noticias.json`.
-
-Para activar la publicación, selecciona **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio.
-
-El dominio configurado es `www.infinitysystems.tech`. En el proveedor DNS del dominio, configura:
-
-- `CNAME` para `www` con destino `Yoryis6.github.io`.
-- Registros `A` para `@` con destinos `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`.
-
-Elimina únicamente registros `A` o `CNAME` que entren en conflicto con esos nombres; conserva los registros `MX` y `TXT` del correo. Cuando GitHub verifique el dominio, activa **Enforce HTTPS** en los ajustes de Pages.
-
-Los formularios de contacto y soporte preparan un correo dirigido a `diomedesjpp@hotmail.com`; el visitante debe revisar y enviar el mensaje desde su aplicación de correo. No hay un endpoint de formularios configurado. La suscripción al boletín permanece desactivada hasta configurar un servicio de backend.
-
-Para actualizar el archivo desde un equipo con acceso a esos feeds:
-
-```powershell
-python scripts/update_news.py
-```
-
-Para previsualizar el sitio localmente, sirve el proyecto por HTTP (abrir el HTML directamente con `file://` impide que el navegador cargue el JSON de noticias):
-
-```powershell
-python -m http.server 8000
-```
-
-Luego abre `http://localhost:8000/index.html` o `http://localhost:8000/noticias.html`.
-
-La portada usa el video local `public/assets/fondo.mp4`. El archivo `public/assets/fondo2.mp4` tiene contenedor Matroska pese a su extensión y no se carga como video de fondo; las páginas internas usan un fondo CSS liviano hasta que se disponga de una versión en un formato compatible con navegador.
+Las instrucciones de instalación se actualizarán una vez esté definida y documentada la arquitectura técnica del proyecto.
 
 ### Requisitos previos
 
-Requisitos: un navegador web para visualizar el sitio y Python 3.11 o superior para ejecutar el actualizador de noticias.
+Los requisitos dependerán de las tecnologías seleccionadas para el desarrollo.
 
 ### Clonar el repositorio
 
@@ -211,15 +181,29 @@ cd NOMBRE_DEL_REPOSITORIO
 
 ### Instalación
 
-No hay dependencias de frontend que instalar.
+Consultar las instrucciones específicas del entorno de desarrollo una vez se incorporen los archivos de configuración y dependencias correspondientes.
 
 ---
 
 ## 📈 Estado del proyecto
 
-**Estado: sitio estático en preparación para publicación.**
+**Estado: En desarrollo.**
 
-Las páginas corporativas, el portafolio, el lector de noticias y los formularios de contacto están implementados. Queda activar GitHub Pages y los registros DNS del dominio; también está pendiente convertir `fondo2.mp4` a un contenedor compatible y configurar un servicio si se desea habilitar el boletín.
+El proyecto contempla las siguientes etapas de trabajo:
+
+- [ ] Definición de identidad corporativa.
+- [ ] Planificación de arquitectura web.
+- [ ] Definición de tecnologías y herramientas.
+- [ ] Diseño de interfaz y experiencia de usuario.
+- [ ] Desarrollo de la página principal.
+- [ ] Implementación de las secciones corporativas.
+- [ ] Integración del portafolio de servicios.
+- [ ] Implementación de canales de contacto.
+- [ ] Pruebas funcionales y de rendimiento.
+- [ ] Optimización y publicación.
+- [ ] Mantenimiento y evolución continua.
+
+El estado de cada actividad se actualizará conforme se complete y verifique su implementación.
 
 ---
 
@@ -262,7 +246,7 @@ Hasta que se establezca una licencia, todos los derechos sobre el contenido y lo
 Tecnología en buenas manos.
 
 - Sitio web: https://www.infinitysystems.tech
-- Correo electrónico: diomedesjpp@hotmail.com.
+- Correo electrónico: Pendiente de definir.
 - Ubicación: Colombia.
 - Cobertura: Nacional.
 
