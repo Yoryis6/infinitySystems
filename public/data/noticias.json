@@ -1,0 +1,11 @@
+{
+  "updatedAt": null,
+  "sourceStatus": [
+    { "name": "Microsoft Security Blog", "ok": null, "itemCount": 0 },
+    { "name": "Google Cloud Blog", "ok": null, "itemCount": 0 },
+    { "name": "Cisco Security", "ok": null, "itemCount": 0 },
+    { "name": "AWS Security Blog", "ok": null, "itemCount": 0 },
+    { "name": "CISA Advisories", "ok": null, "itemCount": 0 }
+  ],
+  "articles": []
+}

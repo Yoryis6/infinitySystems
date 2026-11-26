@@ -1,321 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INFINITY SYSTEMS | Tecnología en buenas manos</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Infinity Systems: soporte técnico, infraestructura, software y ciberseguridad para personas y organizaciones.">
+  <title>Infinity Systems | Tecnología en buenas manos</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-  <!-- 1. BARRA DE NAVEGACIÓN TIPO CÁPSULA DESPLEGABLE -->
-  <header class="navbar" id="navbar">
-    <div class="logo">INFINITY<span>SYSTEMS</span></div>
-
-    <div class="nav-right-group">
-      <!-- Cápsula gris que se despliega de derecha a izquierda -->
-      <nav class="nav-pill">
-        <div class="nav-pill-links">
-          <a href="#soluciones" class="nav-word w-1">Soluciones</a>
-          <a href="#vision" class="nav-word w-2">Visión</a>
-          <a href="#cifras" class="nav-word w-3">Nosotros</a>
-        </div>
-        <a href="#contacto" class="nav-pill-cta">Empezar</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="Infinity Systems, inicio"><span class="site-brand-mark" aria-hidden="true">∞</span><span>INFINITY<small>SYSTEMS</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menú</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="Nosotros.html">Nosotros</a>
+        <a href="Soluciones.html">Soluciones</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="politicas.html">Privacidad</a>
+        <a class="nav-contact" href="Contacto.html">Contacto</a>
       </nav>
-
-      <!-- Botón Iniciar sesión con ícono naranja -->
-      <a href="#" class="login-btn">
-        <span class="user-avatar-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
-          </svg>
-        </span>
-        <span>Iniciar sesión</span>
-      </a>
     </div>
   </header>
 
-  <!-- 2. HERO CON PARALLAX CONTINUO Y VIDEO -->
-  <section class="hero" id="hero">
-    <video autoplay muted loop playsinline class="bg-video" id="hero-video">
-      <source src="public/assets/fondo.mp4" type="video/mp4">
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content" id="hero-content">
-      <div class="hero-badge">INNOVACIÓN & SOPORTE TI</div>
-      <h1 class="reveal-line">Tecnología en buenas manos</h1>
-      <p class="reveal-line delay-1">Tu aliado estratégico en soluciones tecnológicas integrales para personas, profesionales y empresas en crecimiento.</p>
-      <div class="reveal-line delay-2">
-        <a href="#soluciones" class="btn-primary">Más información</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SECCIÓN CON COLUMNA STICKY + TARJETAS ROTATORIAS BIDIRECCIONALES -->
-  <section id="soluciones" class="section-grid">
-    <div class="soluciones-layout">
-      <div class="section-header sticky-col reveal-on-scroll">
-        <h2>Deja que la tecnología lleve tu negocio al siguiente nivel</h2>
-        <p>Soluciones diseñadas para garantizar continuidad, seguridad y rendimiento en cada proyecto.</p>
-      </div>
-
-      <div class="cards-container" id="tilt-cards">
-        <div class="card tilt-card spotlight-card" data-angle="-9" data-offset="30">
-          <div class="card-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-              <path d="M12 13v6m0 0-2-2m2 2 2-2"/>
-            </svg>
-          </div>
-          <h3>Soporte Técnico Especializado</h3>
-          <p>Diagnóstico, mantenimiento preventivo y correctivo para mantener tus equipos e infraestructura siempre operativos.</p>
-        </div>
-
-        <div class="card tilt-card spotlight-card" data-angle="10" data-offset="75">
-          <div class="card-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="m7 15 4-4 3 3 4-5"/>
-            </svg>
-          </div>
-          <h3>Desarrollo Web y Software</h3>
-          <p>Plataformas modernas, rápidas y escalables construidas a la medida de las necesidades de tu negocio.</p>
-        </div>
-
-        <div class="card tilt-card spotlight-card" data-angle="-8" data-offset="45">
-          <div class="card-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="2" y="4" width="20" height="6" rx="1"/>
-              <rect x="2" y="14" width="20" height="6" rx="1"/>
-              <circle cx="6" cy="7" r="1"/><circle cx="6" cy="17" r="1"/>
-            </svg>
-          </div>
-          <h3>Infraestructura y Nube</h3>
-          <p>Implementación de redes, servidores y servicios cloud con alta disponibilidad y respaldo seguro de datos.</p>
-        </div>
-
-        <div class="card tilt-card spotlight-card" data-angle="9" data-offset="90">
-          <div class="card-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <h3>Consultoría Estratégica TI</h3>
-          <p>Acompañamiento experto para digitalizar procesos, optimizar costos tecnológicos y proteger tu información.</p>
+  <main class="site-main">
+    <section class="hero-static">
+      <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="public/assets/fondo.mp4" type="video/mp4">
+      </video>
+      <div class="site-container hero-static-content reveal-on-scroll">
+        <p class="eyebrow">Tecnología en buenas manos</p>
+        <h1>Tu aliado estratégico en soluciones tecnológicas</h1>
+        <p>Usa los datos para obtener una vista de 360 grados de tu negocio. Te acompañamos con soluciones tecnológicas confiables, seguras y adaptadas a tus necesidades.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="Soluciones.html">Explorar servicios</a>
+          <a class="button-secondary" href="Contacto.html">Hablemos de tu proyecto</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. SECCIÓN DIVIDIDA CON PARALLAX VISUAL -->
-  <section id="vision" class="section-split">
-    <div class="split-text reveal-on-scroll">
-      <h2>Velocidad sin precedentes. Máxima fiabilidad.</h2>
-      <p>Combinamos atención cercana con herramientas tecnológicas de vanguardia para resolver incidentes antes de que afecten tu productividad.</p>
-      <a href="#contacto" class="btn-primary">Más información</a>
-    </div>
-    <div class="split-visual parallax-box" id="parallax-visual">
-      <div class="tech-box spotlight-card">
-        <div class="scan-line"></div>
-        <div class="pulse-circle"></div>
-        <span>MONITOREO Y SOPORTE ACTIVO 24/7</span>
-        <div class="tech-metrics">
-          <div><strong>99.9%</strong><small>UPTIME</small></div>
-          <div><strong>&lt;15m</strong><small>RESPUESTA</small></div>
-          <div><strong>256-bit</strong><small>SEGURIDAD</small></div>
+    <section class="site-section">
+      <div class="site-container">
+        <div class="section-heading reveal-on-scroll">
+          <p class="eyebrow">Infinity Systems</p>
+          <h2>Tecnología en buenas manos.</h2>
+          <p>Conectamos innovación, conocimiento y soluciones para ayudarte a resolver problemas, optimizar procesos y avanzar con confianza.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal-on-scroll">
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <h3>Seguridad y confianza</h3>
+            <p>Protegemos tus recursos tecnológicos mediante buenas prácticas, soluciones confiables y un enfoque orientado a la seguridad de tu información.</p>
+          </article>
+          <article class="feature-card reveal-on-scroll">
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <h3>Soluciones innovadoras</h3>
+            <p>Integramos conocimiento y tecnología para desarrollar soluciones prácticas que respondan a los desafíos de cada cliente.</p>
+          </article>
+          <article class="feature-card reveal-on-scroll">
+            <span class="feature-icon" aria-hidden="true">03</span>
+            <h3>Enfoque personalizado</h3>
+            <p>Entendemos las necesidades de cada persona y organización para ofrecer alternativas tecnológicas adaptadas a sus objetivos.</p>
+          </article>
+          <article class="feature-card reveal-on-scroll">
+            <span class="feature-icon" aria-hidden="true">04</span>
+            <h3>Compromiso y soporte</h3>
+            <p>Acompañamos a nuestros clientes con orientación técnica y atención enfocada en resolver sus necesidades tecnológicas.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5. CIFRAS ANIMADAS + CARRUSEL INFINITO DE TECNOLOGÍAS -->
-  <section id="cifras" class="section-stats">
-    <h2 class="reveal-on-scroll">Respaldo y resultados comprobados</h2>
-    <div class="stats-grid">
-      <div class="stat-item spotlight-card reveal-on-scroll">
-        <span class="counter" data-target="10" data-prefix="+">0</span>
-        <p>Años de experiencia</p>
-      </div>
-      <div class="stat-item spotlight-card reveal-on-scroll">
-        <span class="counter" data-target="150" data-prefix="+">0</span>
-        <p>Proyectos entregados</p>
-      </div>
-      <div class="stat-item spotlight-card reveal-on-scroll">
-        <span class="counter" data-target="99" data-suffix="%">0</span>
-        <p>Disponibilidad</p>
-      </div>
-      <div class="stat-item spotlight-card reveal-on-scroll">
-        <span class="counter" data-target="500" data-prefix="+">0</span>
-        <p>Clientes atendidos</p>
-      </div>
-      <div class="stat-item spotlight-card reveal-on-scroll">
-        <span class="counter" data-target="24" data-suffix="/7">0</span>
-        <p>Soporte continuo</p>
-      </div>
-    </div>
-
-    <div class="partners reveal-on-scroll">
-      <p class="partners-title">Ecosistema y tecnologías con las que trabajamos</p>
-      <div class="marquee">
-        <div class="marquee-track">
-          <span>AWS CLOUD</span>
-          <span>MICROSOFT AZURE</span>
-          <span>LINUX SERVER</span>
-          <span>DOCKER</span>
-          <span>SUPABASE</span>
-          <span>NEXT.JS</span>
-          <span>VMWARE</span>
-          <span>CISCO</span>
-          <!-- Duplicado para bucle infinito sin cortes -->
-          <span>AWS CLOUD</span>
-          <span>MICROSOFT AZURE</span>
-          <span>LINUX SERVER</span>
-          <span>DOCKER</span>
-          <span>SUPABASE</span>
-          <span>NEXT.JS</span>
-          <span>VMWARE</span>
-          <span>CISCO</span>
+    <section class="site-section surface">
+      <div class="site-container">
+        <div class="section-heading reveal-on-scroll">
+          <p class="eyebrow">Lo que hacemos</p>
+          <h2>Impulsamos tu mundo a través de la tecnología.</h2>
+          <p>Desde soporte técnico e infraestructura TI hasta desarrollo de software y ciberseguridad, estamos preparados para acompañarte en cada desafío tecnológico.</p>
         </div>
+        <div class="stats-grid">
+          <div class="stat-card reveal-on-scroll"><strong>5</strong><span>líneas de servicio</span></div>
+          <div class="stat-card reveal-on-scroll"><strong>360°</strong><span>visión de tus necesidades</span></div>
+          <div class="stat-card reveal-on-scroll"><strong>TI</strong><span>soporte e infraestructura</span></div>
+          <div class="stat-card reveal-on-scroll"><strong>+</strong><span>acompañamiento cercano</span></div>
+        </div>
+        <p class="partners-title">Soluciones para personas y organizaciones</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 6. LLAMADO A LA ACCIÓN (CTA) -->
-  <section class="section-cta reveal-on-scroll">
-    <h2>¿Listo para impulsar tu proyecto?</h2>
-    <p>Conversemos sobre lo que necesitas y diseñemos la solución tecnológica ideal para ti o tu empresa.</p>
-    <a href="#contacto" class="btn-primary">Solicitar asesoría</a>
-  </section>
+    <section class="site-cta">
+      <div class="site-container reveal-on-scroll">
+        <h2>¿Quieres impulsar tu negocio?</h2>
+        <p>Cuéntanos qué necesitas y conversemos sobre una solución tecnológica diseñada para tus objetivos.</p>
+        <a class="btn-primary" href="Contacto.html">Contáctanos</a>
+      </div>
+    </section>
+  </main>
 
-  <!-- 7. FOOTER Y BOLETÍN -->
-  <footer id="contacto" class="footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="logo">INFINITY<span>SYSTEMS</span></div>
-        <p>Tecnología en buenas manos. Recibe novedades, consejos de seguridad y actualizaciones directamente en tu correo.</p>
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="site-brand" href="index.html"><span class="site-brand-mark" aria-hidden="true">∞</span><span>INFINITY<small>SYSTEMS</small></span></a>
+          <p>Tu aliado estratégico en soporte técnico, infraestructura, desarrollo de software y ciberseguridad.</p>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="Nosotros.html">Nosotros</a><a href="Soluciones.html">Soluciones</a><a href="noticias.html">Noticias</a><a href="soporte.html">Soporte</a><a href="politicas.html">Privacidad</a><a href="Contacto.html">Contacto</a>
+        </nav>
       </div>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte a Infinity Systems!');">
-        <input type="email" placeholder="Tu correo electrónico *" required>
-        <button type="submit" class="btn-primary">Suscribirme</button>
-      </form>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 Infinity Systems. Todos los derechos reservados.</p>
-      <div class="footer-contact">
-        <span>contacto@infinitysystems.tech</span>
-      </div>
+      <div class="footer-bottom"><span>© Infinity Systems</span><a href="mailto:diomedesjpp@hotmail.com">diomedesjpp@hotmail.com</a></div>
     </div>
   </footer>
-
-  <!-- MOTOR DE ANIMACIONES ORIGINALES WIX + PARALLAX + TILT BIDIRECCIONAL -->
-  <script>
-    const navbar = document.getElementById('navbar');
-    const heroVideo = document.getElementById('hero-video');
-    const heroContent = document.getElementById('hero-content');
-    const tiltCards = document.querySelectorAll('.tilt-card');
-    const solucionesSection = document.getElementById('soluciones');
-    const parallaxVisual = document.getElementById('parallax-visual');
-
-    function handleScrollEffects() {
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-
-      if (scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-
-      if (scrollY < windowHeight) {
-        heroVideo.style.transform = `translateY(${scrollY * 0.35}px) scale(1.05)`;
-        heroContent.style.transform = `translateY(${scrollY * 0.22}px)`;
-        heroContent.style.opacity = Math.max(0, 1 - scrollY / (windowHeight * 0.75));
-      }
-
-      const rect = solucionesSection.getBoundingClientRect();
-      const start = windowHeight * 0.92;
-      const end = windowHeight * 0.22;
-      let progress = (start - rect.top) / (start - end);
-      progress = Math.max(0, Math.min(1, progress));
-      const ease = 1 - Math.pow(1 - progress, 3);
-
-      tiltCards.forEach((card) => {
-        const initialAngle = parseFloat(card.getAttribute('data-angle')) || 8;
-        const initialOffset = parseFloat(card.getAttribute('data-offset')) || 0;
-
-        const currentAngle = initialAngle * (1 - ease);
-        const currentY = (55 + initialOffset) * (1 - ease);
-
-        card.style.transform = `translateY(${currentY}px) rotate(${currentAngle}deg)`;
-      });
-
-      if (parallaxVisual) {
-        const vRect = parallaxVisual.getBoundingClientRect();
-        const centerOffset = (vRect.top - windowHeight / 2) * 0.08;
-        parallaxVisual.style.transform = `translateY(${centerOffset}px)`;
-      }
-    }
-
-    window.addEventListener('scroll', handleScrollEffects, { passive: true });
-    window.addEventListener('resize', handleScrollEffects);
-    handleScrollEffects();
-
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        } else {
-          if (entry.boundingClientRect.top > 0) {
-            entry.target.classList.remove('is-visible');
-          }
-        }
-      });
-    }, { threshold: 0.15 });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
-
-    const counters = document.querySelectorAll('.counter');
-    const speed = 65;
-
-    const animateCounters = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const counter = entry.target;
-          const target = +counter.getAttribute('data-target');
-          const prefix = counter.getAttribute('data-prefix') || '';
-          const suffix = counter.getAttribute('data-suffix') || '';
-
-          const updateCount = () => {
-            const current = +counter.getAttribute('data-current') || 0;
-            const inc = Math.max(1, Math.ceil(target / speed));
-            if (current < target) {
-              const next = Math.min(target, current + inc);
-              counter.setAttribute('data-current', next);
-              counter.innerText = `${prefix}${next}${suffix}`;
-              setTimeout(updateCount, 22);
-            } else {
-              counter.innerText = `${prefix}${target}${suffix}`;
-            }
-          };
-          updateCount();
-          observer.unobserve(counter);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => animateCounters.observe(c));
-  </script>
 </body>
 </html>
