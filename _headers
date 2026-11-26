@@ -1,0 +1,39 @@
+# Cabeceras para Cloudflare Pages (Netlify usa el mismo formato).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Archivos con hash en el nombre o que no cambian: caché de un año.
+/public/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/public/css/wix-*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Librerías de animación. El módulo .mjs debe servirse como JavaScript.
+/public/vendor/*
+  Cache-Control: public, max-age=2592000
+
+/public/vendor/wix-interact/interact/dist/*
+  Content-Type: text/javascript; charset=utf-8
+
+# Imágenes y videos: un mes.
+/public/img/*
+  Cache-Control: public, max-age=2592000
+
+/public/assets/*
+  Cache-Control: public, max-age=2592000
+
+# Archivos propios que pueden cambiar sin cambiar de nombre: una hora.
+/public/js/*
+  Cache-Control: public, max-age=3600
+
+/public/css/site-overrides.css
+  Cache-Control: public, max-age=3600
+
+# Noticias: se actualizan a diario.
+/public/data/*
+  Cache-Control: public, max-age=600

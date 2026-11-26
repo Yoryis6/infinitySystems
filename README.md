@@ -146,42 +146,61 @@ La plataforma web tendrá como propósito centralizar la información corporativ
 
 ## 💻 Tecnologías del proyecto
 
-La selección tecnológica y las versiones utilizadas deberán documentarse de acuerdo con la implementación real del repositorio.
-
 | Componente | Tecnología |
 |---|---|
-| Frontend | Por definir |
-| Backend | Por definir |
-| Base de datos | Por definir |
-| Infraestructura | Por definir |
+| Frontend | Páginas estáticas (HTML y CSS) exportadas del diseño de Wix Studio, más JavaScript propio |
+| Animaciones | @wix/interact y @wix/motion-presets (licencia MIT), alojadas en el propio sitio |
+| Formularios | FormSubmit (los mensajes llegan por correo) |
+| Noticias | Script en Python + GitHub Actions que actualiza `public/data/noticias.json` a diario |
+| Infraestructura | Cloudflare Pages |
 | Control de versiones | Git y GitHub |
-| Dominio | infinitysystems.tech |
-
-> Los componentes anteriores son campos pendientes de confirmar. No representan tecnologías ya implementadas.
+| Dominio | infinitysystems.tech (DNS en Porkbun) |
 
 ---
 
-## ⚙️ Instalación y ejecución
+## ⚙️ Desarrollo y publicación
 
-Las instrucciones de instalación se actualizarán una vez esté definida y documentada la arquitectura técnica del proyecto.
+El sitio ya no depende de los servidores de Wix: estilos, fuentes, imágenes, videos y animaciones se sirven desde este repositorio.
 
-### Requisitos previos
+| Archivo o carpeta | Contenido |
+|---|---|
+| `index.html`, `nosotros.html`, `soluciones.html`, `noticias.html`, `soporte.html`, `politicas.html` | Páginas generadas por `scripts/wix_export.py`. **No editarlas a mano**: la próxima exportación las sobrescribe. |
+| `public/css/` | Estilos exportados de Wix (`wix-*.css`) y ajustes propios (`site-overrides.css`). |
+| `public/fonts/` | Fuentes con licencia libre (SIL OFL): IBM Plex Mono, Wix Madefor Text, Inter y JetBrains Mono. |
+| `public/img/`, `public/assets/` | Imágenes y videos de fondo (MP4 H.264, versiones 1080p y 720p). |
+| `public/js/` | `infinity.js` (videos, menú móvil y formularios) e `interactions.js` (animaciones). |
+| `public/vendor/` | Librerías de animación con su licencia MIT. |
+| `404.html`, `_headers`, `robots.txt`, `sitemap.xml` | Página de error y configuración para Cloudflare Pages. |
 
-Los requisitos dependerán de las tecnologías seleccionadas para el desarrollo.
-
-### Clonar el repositorio
+### Ver el sitio en local
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+python -m http.server 8000
 ```
+
+Luego abre http://localhost:8000. Abrir los `.html` con doble clic no basta, porque las animaciones usan módulos de JavaScript que el navegador solo carga desde un servidor.
+
+### Actualizar el sitio después de cambiar el diseño en Wix
 
 ```bash
-cd NOMBRE_DEL_REPOSITORIO
+pip install pillow          # opcional: optimiza las imágenes a WebP
+python scripts/wix_export.py
 ```
 
-### Instalación
+El script descarga las páginas publicadas en Wix y regenera los archivos anteriores. Al final muestra avisos si encuentra algo nuevo que revisar (por ejemplo, una fuente que no está en la lista de licencias libres o un enlace a Wix sin página equivalente).
 
-Consultar las instrucciones específicas del entorno de desarrollo una vez se incorporen los archivos de configuración y dependencias correspondientes.
+Si cambias un video de fondo, conviértelo a MP4 H.264 antes de subirlo, por ejemplo:
+
+```bash
+ffmpeg -i entrada.mp4 -an -vf "fps=60,scale=1920:1080" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart public/assets/fondo2.mp4
+```
+
+### Publicación
+
+Cloudflare Pages publica automáticamente cada commit en `main` (también los del bot de noticias).
+
+- Comando de build: `bash scripts/build-site.sh`
+- Carpeta de salida: `dist`
 
 ---
 
@@ -246,7 +265,7 @@ Hasta que se establezca una licencia, todos los derechos sobre el contenido y lo
 Tecnología en buenas manos.
 
 - Sitio web: https://www.infinitysystems.tech
-- Correo electrónico: Pendiente de definir.
+- Correo electrónico: diomedesjpp@hotmail.com
 - Ubicación: Colombia.
 - Cobertura: Nacional.
 

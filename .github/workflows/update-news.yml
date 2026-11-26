@@ -1,5 +1,8 @@
 name: Update official news feed
 
+# Actualiza public/data/noticias.json desde los RSS oficiales y hace commit si cambió.
+# La publicación la hace Cloudflare Pages automáticamente con cada commit en main.
+
 on:
   push:
     branches:
@@ -10,15 +13,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: update-news
   cancel-in-progress: true
 
 jobs:
-  build:
+  update-news:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -43,22 +44,3 @@ jobs:
           fi
           git commit -m "chore: update official news cache"
           git push
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

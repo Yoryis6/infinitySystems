@@ -1,0 +1,227 @@
+/* =====================================================================
+   Página "Nosotros": contenido mantenido a mano.
+   El header y el footer son los mismos del resto del sitio (exportados de Wix);
+   este archivo solo da estilo al contenido de <main>.
+
+   Medidas: igual que en el diseño de Wix, todo es proporcional a --W
+   (el ancho de la sección). En escritorio --W es el ancho completo; desde
+   1023 px hacia abajo se limita a 700 px, como hace el tema de Wix en móvil.
+   ===================================================================== */
+
+/* La rejilla de la página ya no reserva filas fijas: cada sección nueva
+   que se agregue aparece en orden y el footer siempre queda al final. */
+#main_MF .x3dax-container {
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+}
+
+#main_MF .x3dax-container > footer {
+  grid-area: auto;
+}
+
+/* ---------------------------------------------------------------- sección */
+.nos-seccion {
+  --color-texto: #efffeb;
+  --color-acento: #ff6044;
+  position: relative;
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: auto;
+  color: var(--color-texto);
+  font-family: ibm-plex-mono, "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+}
+
+/* Fondo de video (el mismo de las demás páginas). */
+.nos-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #000000;
+}
+
+.nos-fondo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nos-contenido {
+  --W: calc(100cqw - var(--scrollbar-width, 0px));
+  position: relative;
+  z-index: 1;
+}
+
+:where(.nos-seccion) h2,
+:where(.nos-seccion) p {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---------------------------------------------------------------- bloque de dos columnas
+   Título a la izquierda; barra naranja y texto a la derecha (Misión, Visión). */
+.nos-bloque {
+  display: grid;
+  grid-template-columns: 14.7036% 44.36% 1.5688% 32.81% 1fr;
+  align-items: start;
+}
+
+.nos-bloque:first-child {
+  padding-top: calc(var(--W) * 0.1896616);
+}
+
+.nos-titulo {
+  grid-column: 2;
+  margin-bottom: calc(var(--W) * 0.2936018);
+  font-size: calc(var(--W) * 0.0411067);
+  line-height: 1.1;
+}
+
+.nos-barra {
+  grid-column: 3;
+  width: 3px;
+  height: calc(var(--W) * 0.0474435);
+  background: var(--color-acento);
+}
+
+.nos-texto {
+  grid-column: 4;
+  margin-bottom: calc(var(--W) * 0.1747406);
+  font-size: calc(var(--W) * 0.0109375);
+  line-height: 1.25;
+}
+
+/* Entre párrafos queda una línea en blanco, como en el diseño original. */
+.nos-texto p + p {
+  margin-top: 1.25em;
+}
+
+.nos-bloque:last-child .nos-titulo {
+  margin-bottom: calc(var(--W) * 0.2778162);
+}
+
+.nos-bloque:last-child .nos-texto {
+  margin-bottom: calc(var(--W) * 0.1726285);
+}
+
+/* ---------------------------------------------------------------- bloque centrado
+   Subtítulo y texto centrados (¿Quiénes somos?). */
+.nos-centrado {
+  padding-top: calc(var(--W) * 0.1136364);
+  padding-bottom: calc(var(--W) * 0.147369);
+}
+
+.nos-subtitulo {
+  width: 54.38%;
+  margin: 0 auto calc(var(--W) * 0.0973444);
+  font-size: calc(var(--W) * 0.0189723);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.nos-centrado .nos-texto {
+  width: 54.38%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- tablet y móvil */
+@media screen and (max-width: 1023px) {
+  .nos-contenido {
+    --W: min(100cqw - var(--scrollbar-width, 0px), 700px);
+  }
+
+  .nos-bloque {
+    grid-template-columns: 1fr;
+    padding: 0 calc(var(--W) * 0.0615385);
+  }
+
+  /* El header queda fijo arriba: el contenido empieza debajo de él. */
+  .nos-bloque:first-child {
+    padding-top: calc(var(--altura-header, 0px) + var(--W) * 0.1025641);
+  }
+
+  .nos-barra {
+    display: none;
+  }
+
+  .nos-titulo,
+  .nos-bloque:last-child .nos-titulo {
+    grid-column: 1;
+    margin-bottom: calc(var(--W) * 0.0615385);
+    font-size: calc(var(--W) * 0.0717949);
+  }
+
+  .nos-texto,
+  .nos-bloque:last-child .nos-texto {
+    grid-column: 1;
+    margin-bottom: calc(var(--W) * 0.1025641);
+    font-size: calc(var(--W) * 0.0358974);
+  }
+
+  .nos-centrado {
+    padding: calc(var(--W) * 0.1025641) calc(var(--W) * 0.0615385) calc(var(--W) * 0.1538462);
+  }
+
+  .nos-subtitulo,
+  .nos-centrado .nos-texto {
+    width: auto;
+  }
+
+  .nos-subtitulo {
+    margin-bottom: calc(var(--W) * 0.0615385);
+    font-size: calc(var(--W) * 0.0512821);
+  }
+}
+
+/* ---------------------------------------------------------------- animaciones
+   data-animacion="desenfoque" | "revelar" | "parpadeo"
+   infinity.js añade .is-visible cuando el elemento entra en pantalla.
+   Sin JavaScript (o con movimiento reducido) todo se ve sin animar. */
+@media (prefers-reduced-motion: no-preference) {
+  html.anim [data-animacion="desenfoque"]:not(.is-visible) {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  html.anim [data-animacion="desenfoque"].is-visible {
+    animation:
+      nos-desenfoque 2s linear both,
+      nos-aparecer 1.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+  }
+
+  html.anim [data-animacion="revelar"]:not(.is-visible) {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  html.anim [data-animacion="revelar"].is-visible {
+    animation: nos-revelar 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  html.anim [data-animacion="parpadeo"].is-visible {
+    animation: nos-parpadeo 1s ease-in-out infinite;
+  }
+}
+
+@keyframes nos-desenfoque {
+  from { filter: blur(6px); }
+  to { filter: blur(0); }
+}
+
+@keyframes nos-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nos-revelar {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes nos-parpadeo {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}

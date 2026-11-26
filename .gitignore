@@ -1,0 +1,17 @@
+# Copias de seguridad y comprimidos (no se publican)
+*.zip
+
+# Caché del exportador de Wix y salida del build
+.cache/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editores y sistema
+.vscode/
+.DS_Store
+Thumbs.db

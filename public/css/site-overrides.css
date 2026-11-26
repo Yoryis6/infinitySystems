@@ -1,0 +1,59 @@
+/* Ajustes propios sobre el CSS exportado de Wix (lo genera scripts/wix_export.py). */
+
+/* Sin el banner "Creado con Wix": el sitio ya no reserva sus 34 px arriba. */
+:root {
+  --wix-ads-height: 0px !important;
+  --wix-ads-top-height: 0px !important;
+  --sticky-offset: 0px !important;
+}
+
+#WIX_ADS {
+  display: none !important;
+}
+
+/* Videos de fondo: Wix los mantiene invisibles hasta que empiezan a reproducirse
+   y entonces oculta la imagen de portada. infinity.js marca data-playing. */
+wow-video video {
+  transition: opacity 0.4s ease;
+}
+
+wow-video[data-playing] video {
+  opacity: 1;
+}
+
+wow-video wow-image[data-poster] img {
+  transition: opacity 0.4s ease;
+}
+
+wow-video[data-playing] wow-image[data-poster] img {
+  opacity: 0;
+}
+
+/* Mensaje de estado de los formularios (enviando, enviado o error). */
+.form-status {
+  margin-top: 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.form-status[data-state="error"] {
+  color: #ff8a73;
+}
+
+.form-status[data-state="ok"] {
+  color: #9be7a1;
+}
+
+form[data-sending] button[type="submit"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  wow-video video,
+  wow-video wow-image[data-poster] img {
+    transition: none;
+  }
+}
