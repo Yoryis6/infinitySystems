@@ -67,3 +67,22 @@ form[data-sending] button[type="submit"] {
 [data-interact-enter] {
   animation: none !important;
 }
+
+/* Portada: el título "Tu aliado estratégico en soluciones tecnológicas" debe verse
+   completo en la primera pantalla. Wix lo separaba del encabezado con un margen
+   proporcional al ANCHO de la ventana (22,7 %), así que en pantallas anchas y bajas
+   quedaba cortado abajo. Aquí el margen se calcula con la ALTURA disponible para
+   centrarlo (100svh − encabezado − alto del título ≈ 4 líneas de 5,06vw), sin pasar
+   nunca del margen original ni bajar de 24px. Solo escritorio: en móvil Wix ya
+   tenía su propio diseño. */
+@media screen and (min-width: 1024px) {
+  #main_MF #comp-ml9ev00g {
+    margin-top: max(
+      24px,
+      min(
+        calc(0.227248 * (var(--scaling-factor) - var(--scrollbar-width))),
+        calc((100svh - 120px - 20.3vw) / 2)
+      )
+    );
+  }
+}
