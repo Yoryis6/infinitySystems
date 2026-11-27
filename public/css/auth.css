@@ -277,6 +277,131 @@
   color: #9BA699;
 }
 
+/* ------------------------------------------------------------ respuestas del equipo */
+.request-reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid #FF6044;
+  background: #181A18;
+  border-radius: 0 8px 8px 0;
+}
+.request-reply-head {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: #9BA699;
+}
+.request-reply-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ Administrador */
+/* Ventana casi a pantalla completa para trabajar con muchas solicitudes. */
+.auth-box--admin {
+  width: 1100px;
+  max-height: calc(100vh - 32px);
+}
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.admin-filter {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #484D47;
+  background: transparent;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.admin-filter:hover {
+  border-color: #1E9BFF;
+}
+.admin-filter.is-active {
+  background: #FF6044;
+  border-color: #FF6044;
+  color: #000000;
+}
+.admin-search,
+.admin-reply-input,
+.admin-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #484D47;
+  background: #000000;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 14px;
+}
+.admin-search:focus,
+.admin-reply-input:focus,
+.admin-select:focus {
+  outline: none;
+  border-color: #1E9BFF;
+}
+.admin-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  align-items: start;
+}
+.admin-client {
+  margin: 10px 0 2px;
+  font-size: 16px;
+  color: #EFFFEB;
+}
+.admin-contact {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: #9BA699;
+  overflow-wrap: anywhere;
+}
+.admin-contact a {
+  color: #C5E8FF;
+}
+.admin-contact a:hover {
+  color: #1E9BFF;
+}
+.admin-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #484D47;
+}
+.admin-reply-input {
+  resize: vertical;
+  min-height: 70px;
+}
+.admin-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.admin-label {
+  font-size: 13px;
+  color: #9BA699;
+}
+.admin-select {
+  width: auto;
+  flex: 1 1 140px;
+}
+.admin-actions .admin-save {
+  width: auto;
+  flex: 1 1 180px;
+  margin: 0;
+}
+.admin-actions .auth-status {
+  margin: 8px 0 0;
+}
+
 /* Aviso dentro del formulario de soporte cuando hay sesión iniciada. */
 .support-account-note {
   margin: 12px 0 0;

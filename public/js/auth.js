@@ -8,7 +8,8 @@
      guarda en Supabase y el cliente puede ver sus solicitudes y su estado.
    Solo usa la clave PÚBLICA de Supabase (publishable). La seguridad la dan las
    reglas por filas (RLS) de la tabla support_requests: cada cliente solo ve y crea
-   las suyas. */
+   las suyas. Los administradores (tabla admins) tienen además el apartado
+   «Administrador»: ven todas las solicitudes, responden y cambian el estado. */
 (function () {
   "use strict";
 
@@ -42,6 +43,7 @@
   var headerLabel = null;
   var dialog = null;
   var accountMenu = null;
+  var isAdmin = false;
 
   /* ------------------------------------------------------------ utilidades */
   function el(tag, attrs, children) {
@@ -372,8 +374,9 @@
     );
     client
       .from("support_requests")
-      .select("id, message, city, status, created_at, updated_at")
+      .select("id, message, city, status, created_at, updated_at, support_replies (message, created_at)")
       .order("created_at", { ascending: false })
+      .order("created_at", { referencedTable: "support_replies", ascending: true })
       .then(function (result) {
         list.innerHTML = "";
         if (result.error) {
@@ -395,10 +398,247 @@
               ]),
               el("p", { class: "request-message", text: item.message }),
               el("p", { class: "request-meta", text: item.city ? "Ciudad: " + item.city : "" })
-            ])
+            ].concat(
+              (item.support_replies || []).map(function (answer) {
+                return el("div", { class: "request-reply" }, [
+                  el("p", { class: "request-reply-head", text: "Respuesta de Infinity Systems · " + formatDate(answer.created_at) }),
+                  el("p", { class: "request-reply-text", text: answer.message })
+                ]);
+              })
+            ))
           );
         });
       });
+  }
+
+  /* ------------------------------------------------------------ Administrador */
+  // Solo lo ven las cuentas de la tabla admins. Aunque alguien forzara la vista,
+  // la base de datos (RLS) no le entregaría solicitudes ajenas ni le dejaría responder.
+  var adminState = { filter: "recibida", search: "", rows: [] };
+
+  function checkAdmin() {
+    if (!currentUser) {
+      isAdmin = false;
+      return Promise.resolve(false);
+    }
+    return client
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle()
+      .then(function (result) {
+        isAdmin = !!(result.data && !result.error);
+        if (accountMenu) accountMenu.querySelector(".account-menu-admin").hidden = !isAdmin;
+        return isAdmin;
+      });
+  }
+
+  function contactLinks(item) {
+    var links = [el("a", { href: "mailto:" + item.email, text: item.email })];
+    if (item.phone) {
+      var digits = item.phone.replace(/\D/g, "");
+      links.push(el("span", { text: " · " }));
+      links.push(el("a", { href: "tel:+" + digits, text: item.phone }));
+      links.push(el("span", { text: " · " }));
+      links.push(el("a", { href: "https://wa.me/" + digits, target: "_blank", rel: "noopener", text: "WhatsApp" }));
+    }
+    return el("p", { class: "admin-contact" }, links);
+  }
+
+  function statusSelect(current) {
+    var select = el("select", { class: "admin-select", "aria-label": "Estado de la solicitud" });
+    Object.keys(STATUS_LABELS).forEach(function (key) {
+      var option = el("option", { value: key, text: STATUS_LABELS[key] });
+      if (key === current) option.selected = true;
+      select.appendChild(option);
+    });
+    return select;
+  }
+
+  function adminCard(item, refresh) {
+    var place = [item.city, item.neighborhood, item.address].filter(Boolean).join(" · ");
+    var replies = (item.support_replies || []).map(function (answer) {
+      return el("div", { class: "request-reply" }, [
+        el("p", {
+          class: "request-reply-head",
+          text: "Respuesta · " + formatDate(answer.created_at) + (answer.email_sent ? " · correo enviado" : " · correo no enviado")
+        }),
+        el("p", { class: "request-reply-text", text: answer.message })
+      ]);
+    });
+
+    var textarea = el("textarea", { class: "admin-reply-input", rows: "3", placeholder: "Escribe la respuesta para el cliente (opcional)…", "aria-label": "Respuesta para el cliente" });
+    // Al responder una solicitud nueva, se propone pasarla a «En proceso».
+    var select = statusSelect(item.status === "recibida" ? "en_proceso" : item.status);
+    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar estado" });
+    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
+    textarea.addEventListener("input", function () {
+      button.textContent = textarea.value.trim() ? "Enviar respuesta" : "Guardar estado";
+    });
+
+    var form = el("form", { class: "admin-actions" }, [
+      textarea,
+      el("div", { class: "admin-actions-row" }, [el("label", { class: "admin-label", text: "Estado:" }), select, button]),
+      status
+    ]);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var text = textarea.value.trim();
+      var newStatus = select.value;
+      if (!text && newStatus === item.status) {
+        status.className = "auth-status is-error";
+        status.textContent = "No hay cambios: escribe una respuesta o elige otro estado.";
+        return;
+      }
+      button.disabled = true;
+      status.className = "auth-status";
+      status.textContent = "Guardando…";
+
+      var steps = Promise.resolve(null);
+      if (newStatus !== item.status) {
+        steps = steps.then(function () {
+          return client.from("support_requests").update({ status: newStatus }).eq("id", item.id).then(function (result) {
+            if (result.error) throw result.error;
+          });
+        });
+      }
+      if (text) {
+        steps = steps.then(function () {
+          return client
+            .from("support_replies")
+            .insert({ request_id: item.id, message: text })
+            .select("id")
+            .single()
+            .then(function (result) {
+              if (result.error) throw result.error;
+              return client.functions.invoke("notify-client", { body: { reply_id: result.data.id } }).then(function (sent) {
+                return sent.data && sent.data.sent ? "sent" : "not_sent";
+              });
+            });
+        });
+      }
+      steps
+        .then(function (mail) {
+          refresh(
+            mail === "not_sent"
+              ? "Respuesta guardada. El cliente la verá en «Mis solicitudes», pero el correo de aviso no se pudo enviar."
+              : mail === "sent"
+              ? "Respuesta enviada al cliente por correo y guardada."
+              : "Estado actualizado."
+          );
+        })
+        .catch(function (error) {
+          button.disabled = false;
+          status.className = "auth-status is-error";
+          status.textContent = translateError(error);
+        });
+    });
+
+    return el("article", { class: "request-card admin-card" }, [
+      el("div", { class: "request-head" }, [
+        el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
+        el("time", { datetime: item.created_at, text: formatDate(item.created_at) })
+      ]),
+      el("p", { class: "admin-client", text: (item.first_name + " " + item.last_name).trim() }),
+      contactLinks(item),
+      place ? el("p", { class: "request-meta", text: place }) : null,
+      el("p", { class: "request-message", text: item.message })
+    ].concat(replies, [form]));
+  }
+
+  function renderAdmin(box) {
+    box.classList.add("auth-box--admin");
+    box.appendChild(el("h2", { id: "auth-title", text: "Administrador" }));
+    box.appendChild(el("p", { class: "auth-lead", text: "Todas las solicitudes de soporte de clientes con cuenta. Responde, cambia el estado y el cliente lo verá en «Mis solicitudes»." }));
+
+    var filters = el("div", { class: "admin-filters", role: "group", "aria-label": "Filtrar por estado" });
+    var search = el("input", { type: "search", class: "admin-search", placeholder: "Buscar por nombre, correo, ciudad o mensaje…", "aria-label": "Buscar solicitudes", value: adminState.search });
+    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
+    var list = el("div", { class: "requests-list admin-list", "aria-live": "polite" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
+    box.appendChild(filters);
+    box.appendChild(search);
+    box.appendChild(notice);
+    box.appendChild(list);
+
+    function paintFilters() {
+      filters.innerHTML = "";
+      var counts = { todas: adminState.rows.length };
+      adminState.rows.forEach(function (row) {
+        counts[row.status] = (counts[row.status] || 0) + 1;
+      });
+      [["todas", "Todas"]].concat(Object.keys(STATUS_LABELS).map(function (key) { return [key, STATUS_LABELS[key]]; })).forEach(function (pair) {
+        filters.appendChild(
+          el("button", {
+            type: "button",
+            class: "admin-filter" + (adminState.filter === pair[0] ? " is-active" : ""),
+            "aria-pressed": adminState.filter === pair[0] ? "true" : "false",
+            text: pair[1] + " (" + (counts[pair[0]] || 0) + ")",
+            onclick: function () {
+              adminState.filter = pair[0];
+              paint();
+            }
+          })
+        );
+      });
+    }
+
+    function paintList() {
+      list.innerHTML = "";
+      var term = adminState.search.toLowerCase();
+      var rows = adminState.rows.filter(function (row) {
+        if (adminState.filter !== "todas" && row.status !== adminState.filter) return false;
+        if (!term) return true;
+        return [row.first_name, row.last_name, row.email, row.phone, row.city, row.neighborhood, row.message]
+          .join(" ")
+          .toLowerCase()
+          .indexOf(term) !== -1;
+      });
+      if (!rows.length) {
+        list.appendChild(el("p", { class: "auth-lead", text: "No hay solicitudes con este filtro." }));
+        return;
+      }
+      rows.forEach(function (row) {
+        list.appendChild(adminCard(row, load));
+      });
+    }
+
+    function paint() {
+      paintFilters();
+      paintList();
+    }
+
+    function load(message) {
+      notice.textContent = message || "";
+      return client
+        .from("support_requests")
+        .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, created_at, support_replies (id, message, created_at, email_sent)")
+        .order("created_at", { ascending: false })
+        .order("created_at", { referencedTable: "support_replies", ascending: true })
+        .limit(500)
+        .then(function (result) {
+          if (result.error) {
+            list.innerHTML = "";
+            list.appendChild(el("p", { class: "auth-status is-error", text: translateError(result.error) }));
+            return;
+          }
+          adminState.rows = result.data;
+          // Si no hay solicitudes nuevas, mostrar todas.
+          if (!message && adminState.filter === "recibida" && !result.data.some(function (r) { return r.status === "recibida"; })) adminState.filter = "todas";
+          paint();
+        });
+    }
+
+    search.addEventListener("input", function () {
+      adminState.search = search.value;
+      paintList();
+    });
+    load();
+  }
+
+  function openAdmin() {
+    if (!isAdmin) return;
+    openDialog(renderAdmin);
   }
 
   /* ------------------------------------------------------------ encabezado */
@@ -406,6 +646,7 @@
     accountMenu = el("div", { class: "account-menu", role: "menu", hidden: "" }, [
       el("p", { class: "account-menu-name" }),
       el("button", { type: "button", role: "menuitem", text: "Mis solicitudes", onclick: function () { closeMenu(); openDialog(renderRequests); } }),
+      el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Administrador", onclick: function () { closeMenu(); openAdmin(); } }),
       el("a", { role: "menuitem", href: "soporte.html", text: "Nueva solicitud de soporte" }),
       el("button", {
         type: "button",
@@ -429,6 +670,7 @@
   function openMenu() {
     if (!accountMenu) buildAccountMenu();
     var rect = headerButton.getBoundingClientRect();
+    accountMenu.querySelector(".account-menu-admin").hidden = !isAdmin;
     accountMenu.querySelector(".account-menu-name").textContent = displayName(currentUser) + (currentUser.email ? " · " + currentUser.email : "");
     accountMenu.style.top = rect.bottom + 8 + "px";
     accountMenu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
@@ -554,9 +796,11 @@
     initHeaderButton();
 
     client.auth.onAuthStateChange(function (event, session) {
+      var previous = currentUser && currentUser.id;
       currentUser = session ? session.user : null;
       updateHeader();
       if (currentUser) fillSupportForm();
+      if ((currentUser && currentUser.id) !== previous) checkAdmin();
       if (event === "PASSWORD_RECOVERY") openDialog(renderNewPassword);
     });
     // getSession espera a que Supabase lea el enlace (si se volvió de Google,
@@ -566,6 +810,10 @@
       updateHeader();
       fillSupportForm();
       handleReturnFromEmail();
+      // Enlace directo: www.infinitysystems.tech/#administrador
+      checkAdmin().then(function (admin) {
+        if (admin && location.hash === "#administrador") openAdmin();
+      });
     });
   }
 
