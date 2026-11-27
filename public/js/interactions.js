@@ -8,6 +8,21 @@ const configElement = document.querySelector(
 
 if (configElement) {
   const entries = JSON.parse(configElement.textContent);
+
+  // Wix guarda la intensidad de "BlurIn" como "power" (soft/medium/hard), pero
+  // motion-presets usa "blur" en píxeles (por defecto solo 6 px, casi invisible).
+  // Se traduce para que el texto aparezca difuminado como en el diseño original.
+  const BLUR_BY_POWER = { soft: 25, medium: 40, hard: 60 };
+  for (const entry of entries) {
+    for (const interaction of entry.config.interactions || []) {
+      for (const effect of interaction.effects || []) {
+        const named = effect.namedEffect;
+        if (named && named.type === "LEGACY_BlurIn" && named.blur === undefined) {
+          named.blur = BLUR_BY_POWER[named.power] || BLUR_BY_POWER.soft;
+        }
+      }
+    }
+  }
   const [{ Interact }, presets] = await Promise.all([
     import("../vendor/wix-interact/interact/dist/es/web.min.js"),
     import("../vendor/wix-interact/motion-presets/dist/browser/motion-presets.min.js"),
