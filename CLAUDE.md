@@ -5,7 +5,7 @@ Este archivo define las reglas de arquitectura, estilo de trabajo y roles de age
 ---
 
 ## 1. REGLA DE INICIO OBLIGATORIA (DISCOVERY MODE)
-Si la sección **## 2. CONTEXTO DEL PROYECTO ACTUAL** contiene `[PENDIENTE DE CONFIGURAR]`, **DETENTE**. No escribas código ni crees archivos todavía.
+Si la sección **## 2. CONTEXTO DEL PROYECTO ACTUAL** contiene `[PENDIENTE DE CONFIGURAR]`, **DETENTE**. (Los datos marcados «por definir con el usuario» no bloquean: pregúntalos cuando la tarea los necesite). No escribas código ni crees archivos todavía.
 Tu primera acción será hacerme las siguientes **6 preguntas** para configurar el proyecto:
 1. **Nombre y Propósito:** ¿Cómo se llama el proyecto y qué problema resuelve?
 2. **Público y Conversión:** ¿Quién es el usuario ideal y cuál es la acción principal (CTA) que debe completar?
@@ -19,11 +19,57 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 ---
 
 ## 2. CONTEXTO DEL PROYECTO ACTUAL
-- **Nombre del Proyecto:** [PENDIENTE DE CONFIGURAR]
-- **Propósito:** [PENDIENTE DE CONFIGURAR]
-- **Stack:** [PENDIENTE DE CONFIGURAR]
-- **Reglas de Negocio Críticas:** [PENDIENTE DE CONFIGURAR]
-- **Estilo Visual:** [PENDIENTE DE CONFIGURAR]
+- **Nombre del Proyecto:** Infinity Systems — «Tecnología en buenas manos».
+- **Propósito:** Sitio web corporativo de una empresa colombiana de servicios tecnológicos (soporte técnico y mantenimiento, redes e infraestructura, consultoría tecnológica, desarrollo de software y ciberseguridad). Presenta el portafolio, transmite confianza y facilita el contacto con clientes.
+- **Público:** Personas y hogares, profesionales independientes, emprendedores, pequeñas y medianas empresas en Colombia.
+- **Dominio:** https://www.infinitysystems.tech (en vivo).
+- **Stack:**
+  - Páginas HTML/CSS estáticas exportadas de Wix Studio con `scripts/wix_export.py`, más JavaScript propio (`public/js/`).
+  - Animaciones con `@wix/interact` y `@wix/motion-presets` (licencia MIT), alojadas en `public/vendor/`.
+  - Publicación: Cloudflare Pages (cada commit en `main` se publica solo). Comando de compilación `bash scripts/build-site.sh`, salida `dist`.
+  - Dominio en Porkbun: CNAME `www` → `infinitysystems.pages.dev` y redirección permanente (301) del dominio raíz a `https://www.infinitysystems.tech`.
+  - Formularios con FormSubmit (llegan a diomedesjpp@hotmail.com).
+  - Noticias: `scripts/update_news.py` + GitHub Actions actualiza `public/data/noticias.json` a diario.
+  - Registro e inicio de sesión de usuarios: **Supabase** (por construir).
+  - **No migrar** a Next.js, React ni Tailwind: el sitio funciona como HTML estático y así se mantiene salvo decisión explícita del usuario.
+- **Reglas de Negocio Críticas:**
+  - Los usuarios deben poder registrarse e iniciar sesión (botón «Iniciar sesión» del encabezado, aún sin funcionalidad).
+  - Los visitantes pueden contactar a la empresa por formulario (solicitud de soporte y lista de correo).
+  - Acción principal (CTA) del visitante: **por definir con el usuario**.
+  - Qué puede hacer un usuario registrado que no pueda un visitante: **por definir con el usuario**.
+  - Seguridad Supabase: en el HTML solo puede ir la clave pública («anon»/«publishable»); la clave `service_role` nunca va en el código ni en GitHub. Toda tabla debe tener RLS activado.
+- **Estilo Visual:**
+  - Paleta (la del diseño de Wix, no cambiarla):
+    - Negro `#000000` — fondo principal
+    - Verde muy claro `#EFFFEB` — textos y títulos
+    - Naranja `#FF6044` — acento principal, botones y llamadas a la acción
+    - Naranja oscuro `#D83A1F` — acento secundario
+    - Grises `#181A18` (fondo secundario), `#484D47` (tarjetas) y `#9BA699` (textos suaves)
+    - Azul claro `#58AFDB` y celeste `#C5E8FF` — acentos existentes en la paleta de Wix
+    - **Azul tecnología `#1E9BFF`** (nuevo) — detalles tecnológicos: enlaces al pasar el mouse, íconos, bordes de foco, líneas y brillos sobre fondo negro. Úsalo con moderación y nunca en lugar del naranja en los botones principales, para no competir con la llamada a la acción.
+  - Tipografías: **IBM Plex Mono** (títulos y botones) y **Wix Madefor Text** (párrafos). Ambas con licencia libre.
+  - Ambiente: oscuro, espacial (fondos de estrellas en video), animaciones de entrada suaves (persianas, difuminado, tarjetas inclinadas).
+  - Sitios de referencia: **por definir con el usuario**.
+- **Nivel de Guía:** Paso a paso, sin asumir conocimientos previos (ver sección 3).
+
+---
+
+## 2.1 ESTADO ACTUAL Y DECISIONES TÉCNICAS
+- **Archivos exportados de Wix** (`index.html`, `nosotros.html`, `soluciones.html`, `noticias.html`, `soporte.html`, `politicas.html` y `public/css/wix-*.css`): **no editarlos a mano**, porque la próxima exportación los sobrescribe. Los nombres de archivo van en minúsculas (Cloudflare usa Linux y distingue mayúsculas).
+- **Ajustes propios de diseño:** van en `public/css/site-overrides.css`, cada uno con un comentario que explica qué corrige y por qué. Ahí están hoy:
+  - la corrección de las animaciones de entrada que aparecían de golpe;
+  - el título de la portada centrado según la altura de la pantalla, con el subtítulo fuera de la primera pantalla;
+  - el espacio reducido entre las tarjetas y la sección «Impulsamos tu mundo…».
+  Para elementos de Wix usar el selector `#main_MF #comp-xxxx` (gana a las reglas de Wix sin `!important`). Los ajustes de escritorio van dentro de `@media screen and (min-width: 1024px)`, para no tocar el diseño móvil de Wix.
+- **Animaciones:** `public/js/interactions.js` traduce los efectos «LEGACY_*» de Wix a motion-presets. «BlurIn» usa 25/40/60 px de desenfoque según su intensidad. El sitio respeta la preferencia del sistema de reducir movimiento.
+- **`.gitignore`:** usar `/dist/` (con barra inicial). Con `dist/` se excluían las librerías de animación de `public/vendor/`.
+- **Videos:** MP4 H.264 sin audio y de menos de 25 MB por archivo (límite de Cloudflare Pages). Hay versiones de 1080p y 720p.
+- **Caché:** los archivos de `public/js/` y `site-overrides.css` se guardan una hora en el navegador. Para ver cambios recientes, usar incógnito o `Ctrl + F5`.
+- **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC.
+- **Pendientes:**
+  1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».
+  2. Activar FormSubmit (enviar un formulario de prueba y confirmar el correo de activación).
+  3. Construir el registro e inicio de sesión con Supabase.
 
 ---
 
