@@ -414,7 +414,20 @@
   /* ------------------------------------------------------------ Administrador */
   // Solo lo ven las cuentas de la tabla admins. Aunque alguien forzara la vista,
   // la base de datos (RLS) no le entregaría solicitudes ajenas ni le dejaría responder.
-  var adminState = { filter: "recibida", search: "", rows: [] };
+  // Tiene dos pestañas: «Solicitudes» (responder, cambiar estado y prioridad, con
+  // relojes en vivo) y «Tablero» (monitoreo en vivo, resultados del mes y tiempos objetivo).
+  var PRIORITY_LABELS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
+  var PRIORITY_ORDER = ["critica", "alta", "media", "baja"];
+  var OPEN_STATUSES = ["recibida", "en_proceso"];
+  var DONE_STATUSES = ["resuelta", "cerrada"];
+  var RISK_RATIO = 0.75; // desde el 75 % del tiempo objetivo se marca «En riesgo»
+  var SLA_LEVELS = {
+    ok: { icon: "●", label: "A tiempo" },
+    risk: { icon: "▲", label: "En riesgo" },
+    late: { icon: "✕", label: "Vencido" }
+  };
+  var adminState = { tab: "solicitudes", filter: "abiertas", search: "", rows: [], policies: {}, month: null };
+  var clockTimer = null;
 
   function checkAdmin() {
     if (!currentUser) {
@@ -433,6 +446,180 @@
       });
   }
 
+  /* ---- tiempos */
+  function ms(value) {
+    return new Date(value).getTime();
+  }
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  // Reloj: 05:12:33 o «2 d 05:12:33».
+  function clockText(milliseconds) {
+    var total = Math.floor(Math.abs(milliseconds) / 1000);
+    var days = Math.floor(total / 86400);
+    var hours = Math.floor((total % 86400) / 3600);
+    var minutes = Math.floor((total % 3600) / 60);
+    var seconds = total % 60;
+    return (days ? days + " d " : "") + pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+  }
+
+  // Duración legible: «3 h 12 min», «2 d 4 h», «45 min».
+  function durationText(milliseconds) {
+    if (milliseconds == null || isNaN(milliseconds)) return "—";
+    var minutes = Math.round(milliseconds / 60000);
+    if (minutes < 1) return "menos de 1 min";
+    if (minutes < 60) return minutes + " min";
+    var hours = Math.floor(minutes / 60);
+    if (hours < 24) return hours + " h" + (minutes % 60 ? " " + (minutes % 60) + " min" : "");
+    var days = Math.floor(hours / 24);
+    return days + " d" + (hours % 24 ? " " + (hours % 24) + " h" : "");
+  }
+
+  function hoursText(minutes) {
+    return minutes % 60 === 0 ? minutes / 60 + " h" : durationText(minutes * 60000);
+  }
+
+  // Calcula los tiempos de una solicitud con su historial y su prioridad.
+  function ticketTimes(row) {
+    var policy = adminState.policies[row.priority] || adminState.policies.media || { response_minutes: 480, resolution_minutes: 4320 };
+    var created = ms(row.created_at);
+    var history = (row.support_status_history || []).slice().sort(function (a, b) { return ms(a.changed_at) - ms(b.changed_at); });
+    var firstResponse = null;
+    history.forEach(function (h) {
+      if (h.to_status !== "recibida" && firstResponse === null) firstResponse = ms(h.changed_at);
+    });
+    (row.support_replies || []).forEach(function (r) {
+      var t = ms(r.created_at);
+      if (firstResponse === null || t < firstResponse) firstResponse = t;
+    });
+    var resolved = null;
+    if (DONE_STATUSES.indexOf(row.status) !== -1) {
+      for (var i = history.length - 1; i >= 0; i--) {
+        if (DONE_STATUSES.indexOf(history[i].to_status) === -1) break;
+        resolved = ms(history[i].changed_at);
+      }
+      if (resolved === null) resolved = ms(row.updated_at || row.created_at);
+    }
+    var last = history[history.length - 1];
+    return {
+      policy: policy,
+      created: created,
+      history: history,
+      firstResponse: firstResponse,
+      resolved: resolved,
+      statusSince: last ? ms(last.changed_at) : created,
+      responseDue: created + policy.response_minutes * 60000,
+      resolutionDue: created + policy.resolution_minutes * 60000,
+      responseMet: firstResponse === null ? null : firstResponse <= created + policy.response_minutes * 60000,
+      resolutionMet: resolved === null ? null : resolved <= created + policy.resolution_minutes * 60000
+    };
+  }
+
+  // ¿Qué reloj manda ahora? Recibida → tiempo para atender; en proceso → para resolver.
+  function activeTarget(row, times) {
+    if (row.status === "recibida") return { kind: "Atender", start: times.created, due: times.responseDue };
+    if (row.status === "en_proceso") return { kind: "Resolver", start: times.created, due: times.resolutionDue };
+    return null;
+  }
+
+  function slaLevel(target, now) {
+    var ratio = (now - target.start) / (target.due - target.start);
+    if (ratio >= 1) return "late";
+    if (ratio >= RISK_RATIO) return "risk";
+    return "ok";
+  }
+
+  // Elemento de reloj que se actualiza cada segundo (ver tickClocks).
+  function clockNode(row, times, compact) {
+    var target = activeTarget(row, times);
+    if (!target) {
+      var met = times.resolutionMet;
+      return el("div", { class: "sla-clock is-done" + (met ? " is-ok" : " is-late") }, [
+        el("span", { class: "sla-badge", text: (met ? "✓ Dentro del tiempo" : "✕ Fuera de tiempo") }),
+        el("span", { class: "sla-time", text: "Solucionada en " + durationText(times.resolved - times.created) })
+      ]);
+    }
+    var node = el("div", {
+      class: "sla-clock" + (compact ? " is-compact" : ""),
+      "data-start": String(target.start),
+      "data-due": String(target.due),
+      "data-since": String(times.statusSince),
+      "data-kind": target.kind
+    }, [
+      el("span", { class: "sla-badge" }),
+      el("span", { class: "sla-label" }),
+      el("span", { class: "sla-time" }),
+      el("span", { class: "sla-bar", "aria-hidden": "true" }, [el("span", { class: "sla-bar-fill" })]),
+      compact ? null : el("span", { class: "sla-since" })
+    ]);
+    paintClock(node, Date.now());
+    return node;
+  }
+
+  function paintClock(node, now) {
+    var start = +node.getAttribute("data-start");
+    var due = +node.getAttribute("data-due");
+    var since = +node.getAttribute("data-since");
+    var level = slaLevel({ start: start, due: due }, now);
+    var left = due - now;
+    node.classList.remove("is-ok", "is-risk", "is-late");
+    node.classList.add("is-" + level);
+    node.querySelector(".sla-badge").textContent = SLA_LEVELS[level].icon + " " + SLA_LEVELS[level].label;
+    node.querySelector(".sla-label").textContent = left >= 0 ? node.getAttribute("data-kind") + " en" : "Vencido hace";
+    node.querySelector(".sla-time").textContent = clockText(left);
+    node.querySelector(".sla-bar-fill").style.width = Math.min(100, Math.max(0, ((now - start) / (due - start)) * 100)) + "%";
+    var sinceNode = node.querySelector(".sla-since");
+    if (sinceNode) sinceNode.textContent = "En este estado: " + durationText(now - since);
+  }
+
+  function tickClocks() {
+    if (!dialog || !dialog.open) {
+      stopClocks();
+      return;
+    }
+    var now = Date.now();
+    Array.prototype.forEach.call(dialog.querySelectorAll(".sla-clock[data-due]"), function (node) {
+      paintClock(node, now);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll("[data-live-count]"), function (node) {
+      node.textContent = String(liveCounts(now)[node.getAttribute("data-live-count")]);
+    });
+  }
+
+  function startClocks() {
+    stopClocks();
+    clockTimer = setInterval(tickClocks, 1000);
+  }
+
+  function stopClocks() {
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = null;
+  }
+
+  function liveCounts(now) {
+    var counts = { abiertas: 0, ok: 0, risk: 0, late: 0 };
+    adminState.rows.forEach(function (row) {
+      var target = activeTarget(row, ticketTimes(row));
+      if (!target) return;
+      counts.abiertas++;
+      counts[slaLevel(target, now)]++;
+    });
+    return counts;
+  }
+
+  // Las abiertas más urgentes primero; luego las cerradas, de la más reciente a la más antigua.
+  function urgencySort(a, b) {
+    var ta = activeTarget(a, ticketTimes(a));
+    var tb = activeTarget(b, ticketTimes(b));
+    if (ta && tb) return ta.due - tb.due;
+    if (ta) return -1;
+    if (tb) return 1;
+    return ms(b.created_at) - ms(a.created_at);
+  }
+
+  /* ---- pestaña Solicitudes */
   function contactLinks(item) {
     var links = [el("a", { href: "mailto:" + item.email, text: item.email })];
     if (item.phone) {
@@ -445,10 +632,10 @@
     return el("p", { class: "admin-contact" }, links);
   }
 
-  function statusSelect(current) {
-    var select = el("select", { class: "admin-select", "aria-label": "Estado de la solicitud" });
-    Object.keys(STATUS_LABELS).forEach(function (key) {
-      var option = el("option", { value: key, text: STATUS_LABELS[key] });
+  function optionsSelect(labels, order, current, ariaLabel) {
+    var select = el("select", { class: "admin-select", "aria-label": ariaLabel });
+    order.forEach(function (key) {
+      var option = el("option", { value: key, text: labels[key] });
       if (key === current) option.selected = true;
       select.appendChild(option);
     });
@@ -456,6 +643,7 @@
   }
 
   function adminCard(item, refresh) {
+    var times = ticketTimes(item);
     var place = [item.city, item.neighborhood, item.address].filter(Boolean).join(" · ");
     var replies = (item.support_replies || []).map(function (answer) {
       return el("div", { class: "request-reply" }, [
@@ -469,26 +657,35 @@
 
     var textarea = el("textarea", { class: "admin-reply-input", rows: "3", placeholder: "Escribe la respuesta para el cliente (opcional)…", "aria-label": "Respuesta para el cliente" });
     // Al responder una solicitud nueva, se propone pasarla a «En proceso».
-    var select = statusSelect(item.status === "recibida" ? "en_proceso" : item.status);
-    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar estado" });
+    var select = optionsSelect(STATUS_LABELS, Object.keys(STATUS_LABELS), item.status === "recibida" ? "en_proceso" : item.status, "Estado de la solicitud");
+    var prioritySelect = optionsSelect(PRIORITY_LABELS, PRIORITY_ORDER, item.priority, "Prioridad");
+    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar cambios" });
     var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
     textarea.addEventListener("input", function () {
-      button.textContent = textarea.value.trim() ? "Enviar respuesta" : "Guardar estado";
+      button.textContent = textarea.value.trim() ? "Enviar respuesta" : "Guardar cambios";
     });
 
     var form = el("form", { class: "admin-actions" }, [
       textarea,
-      el("div", { class: "admin-actions-row" }, [el("label", { class: "admin-label", text: "Estado:" }), select, button]),
+      el("div", { class: "admin-actions-row" }, [
+        el("label", { class: "admin-label", text: "Prioridad:" }),
+        prioritySelect,
+        el("label", { class: "admin-label", text: "Estado:" }),
+        select
+      ]),
+      button,
       status
     ]);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var text = textarea.value.trim();
-      var newStatus = select.value;
-      if (!text && newStatus === item.status) {
+      var changes = {};
+      if (select.value !== item.status) changes.status = select.value;
+      if (prioritySelect.value !== item.priority) changes.priority = prioritySelect.value;
+      if (!text && !Object.keys(changes).length) {
         status.className = "auth-status is-error";
-        status.textContent = "No hay cambios: escribe una respuesta o elige otro estado.";
+        status.textContent = "No hay cambios: escribe una respuesta o cambia el estado o la prioridad.";
         return;
       }
       button.disabled = true;
@@ -496,9 +693,9 @@
       status.textContent = "Guardando…";
 
       var steps = Promise.resolve(null);
-      if (newStatus !== item.status) {
+      if (Object.keys(changes).length) {
         steps = steps.then(function () {
-          return client.from("support_requests").update({ status: newStatus }).eq("id", item.id).then(function (result) {
+          return client.from("support_requests").update(changes).eq("id", item.id).then(function (result) {
             if (result.error) throw result.error;
           });
         });
@@ -525,7 +722,7 @@
               ? "Respuesta guardada. El cliente la verá en «Mis solicitudes», pero el correo de aviso no se pudo enviar."
               : mail === "sent"
               ? "Respuesta enviada al cliente por correo y guardada."
-              : "Estado actualizado."
+              : "Cambios guardados."
           );
         })
         .catch(function (error) {
@@ -538,8 +735,10 @@
     return el("article", { class: "request-card admin-card" }, [
       el("div", { class: "request-head" }, [
         el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
+        el("span", { class: "priority-tag is-" + item.priority, text: "Prioridad " + (PRIORITY_LABELS[item.priority] || item.priority) }),
         el("time", { datetime: item.created_at, text: formatDate(item.created_at) })
       ]),
+      clockNode(item, times, false),
       el("p", { class: "admin-client", text: (item.first_name + " " + item.last_name).trim() }),
       contactLinks(item),
       place ? el("p", { class: "request-meta", text: place }) : null,
@@ -547,53 +746,55 @@
     ].concat(replies, [form]));
   }
 
-  function renderAdmin(box) {
-    box.classList.add("auth-box--admin");
-    box.appendChild(el("h2", { id: "auth-title", text: "Administrador" }));
-    box.appendChild(el("p", { class: "auth-lead", text: "Todas las solicitudes de soporte de clientes con cuenta. Responde, cambia el estado y el cliente lo verá en «Mis solicitudes»." }));
-
+  function renderRequestsTab(container, load) {
     var filters = el("div", { class: "admin-filters", role: "group", "aria-label": "Filtrar por estado" });
     var search = el("input", { type: "search", class: "admin-search", placeholder: "Buscar por nombre, correo, ciudad o mensaje…", "aria-label": "Buscar solicitudes", value: adminState.search });
-    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
-    var list = el("div", { class: "requests-list admin-list", "aria-live": "polite" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
-    box.appendChild(filters);
-    box.appendChild(search);
-    box.appendChild(notice);
-    box.appendChild(list);
+    var list = el("div", { class: "requests-list admin-list", "aria-live": "polite" });
+    container.appendChild(filters);
+    container.appendChild(search);
+    container.appendChild(list);
+
+    function matches(row, key) {
+      if (key === "todas") return true;
+      if (key === "abiertas") return OPEN_STATUSES.indexOf(row.status) !== -1;
+      return row.status === key;
+    }
 
     function paintFilters() {
       filters.innerHTML = "";
-      var counts = { todas: adminState.rows.length };
-      adminState.rows.forEach(function (row) {
-        counts[row.status] = (counts[row.status] || 0) + 1;
-      });
-      [["todas", "Todas"]].concat(Object.keys(STATUS_LABELS).map(function (key) { return [key, STATUS_LABELS[key]]; })).forEach(function (pair) {
-        filters.appendChild(
-          el("button", {
-            type: "button",
-            class: "admin-filter" + (adminState.filter === pair[0] ? " is-active" : ""),
-            "aria-pressed": adminState.filter === pair[0] ? "true" : "false",
-            text: pair[1] + " (" + (counts[pair[0]] || 0) + ")",
-            onclick: function () {
-              adminState.filter = pair[0];
-              paint();
-            }
-          })
-        );
-      });
+      [["abiertas", "Abiertas"], ["todas", "Todas"]]
+        .concat(Object.keys(STATUS_LABELS).map(function (key) { return [key, STATUS_LABELS[key]]; }))
+        .forEach(function (pair) {
+          var count = adminState.rows.filter(function (row) { return matches(row, pair[0]); }).length;
+          filters.appendChild(
+            el("button", {
+              type: "button",
+              class: "admin-filter" + (adminState.filter === pair[0] ? " is-active" : ""),
+              "aria-pressed": adminState.filter === pair[0] ? "true" : "false",
+              text: pair[1] + " (" + count + ")",
+              onclick: function () {
+                adminState.filter = pair[0];
+                paintFilters();
+                paintList();
+              }
+            })
+          );
+        });
     }
 
     function paintList() {
       list.innerHTML = "";
       var term = adminState.search.toLowerCase();
-      var rows = adminState.rows.filter(function (row) {
-        if (adminState.filter !== "todas" && row.status !== adminState.filter) return false;
-        if (!term) return true;
-        return [row.first_name, row.last_name, row.email, row.phone, row.city, row.neighborhood, row.message]
-          .join(" ")
-          .toLowerCase()
-          .indexOf(term) !== -1;
-      });
+      var rows = adminState.rows
+        .filter(function (row) {
+          if (!matches(row, adminState.filter)) return false;
+          if (!term) return true;
+          return [row.first_name, row.last_name, row.email, row.phone, row.city, row.neighborhood, row.message]
+            .join(" ")
+            .toLowerCase()
+            .indexOf(term) !== -1;
+        })
+        .sort(urgencySort);
       if (!rows.length) {
         list.appendChild(el("p", { class: "auth-lead", text: "No hay solicitudes con este filtro." }));
         return;
@@ -603,37 +804,384 @@
       });
     }
 
-    function paint() {
-      paintFilters();
-      paintList();
-    }
-
-    function load(message) {
-      notice.textContent = message || "";
-      return client
-        .from("support_requests")
-        .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, created_at, support_replies (id, message, created_at, email_sent)")
-        .order("created_at", { ascending: false })
-        .order("created_at", { referencedTable: "support_replies", ascending: true })
-        .limit(500)
-        .then(function (result) {
-          if (result.error) {
-            list.innerHTML = "";
-            list.appendChild(el("p", { class: "auth-status is-error", text: translateError(result.error) }));
-            return;
-          }
-          adminState.rows = result.data;
-          // Si no hay solicitudes nuevas, mostrar todas.
-          if (!message && adminState.filter === "recibida" && !result.data.some(function (r) { return r.status === "recibida"; })) adminState.filter = "todas";
-          paint();
-        });
-    }
-
     search.addEventListener("input", function () {
       adminState.search = search.value;
       paintList();
     });
-    load();
+    paintFilters();
+    paintList();
+  }
+
+  /* ---- pestaña Tablero */
+  function monthKey(date) {
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1);
+  }
+
+  function monthRange(key) {
+    var parts = key.split("-");
+    var start = new Date(+parts[0], +parts[1] - 1, 1);
+    var end = new Date(+parts[0], +parts[1], 1);
+    return { start: start.getTime(), end: end.getTime(), days: Math.round((end - start) / 86400000) };
+  }
+
+  function previousMonth(key) {
+    var parts = key.split("-");
+    return monthKey(new Date(+parts[0], +parts[1] - 2, 1));
+  }
+
+  function monthName(key) {
+    var parts = key.split("-");
+    return new Date(+parts[0], +parts[1] - 1, 1).toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+  }
+
+  function average(values) {
+    if (!values.length) return null;
+    return values.reduce(function (a, b) { return a + b; }, 0) / values.length;
+  }
+
+  function percent(part, total) {
+    return total ? Math.round((part / total) * 100) : null;
+  }
+
+  // Resultados de un mes (solicitudes que llegaron ese mes).
+  function monthStats(key) {
+    var range = monthRange(key);
+    var now = Date.now();
+    var rows = adminState.rows.filter(function (row) {
+      var t = ms(row.created_at);
+      return t >= range.start && t < range.end;
+    });
+    var stats = {
+      rows: rows,
+      total: rows.length,
+      byStatus: {},
+      byPriority: {},
+      byDay: [],
+      responseTimes: [],
+      resolutionTimes: [],
+      responseMet: 0,
+      responseMeasured: 0,
+      resolutionMet: 0,
+      resolutionMeasured: 0,
+      timeInStatus: {}
+    };
+    for (var d = 0; d < range.days; d++) stats.byDay.push(0);
+    Object.keys(STATUS_LABELS).forEach(function (k) { stats.byStatus[k] = 0; stats.timeInStatus[k] = []; });
+    PRIORITY_ORDER.forEach(function (k) { stats.byPriority[k] = 0; });
+
+    rows.forEach(function (row) {
+      var times = ticketTimes(row);
+      stats.byStatus[row.status] = (stats.byStatus[row.status] || 0) + 1;
+      stats.byPriority[row.priority] = (stats.byPriority[row.priority] || 0) + 1;
+      stats.byDay[new Date(times.created).getDate() - 1]++;
+      // Atención: cuenta si ya se atendió o si ya venció sin atenderse.
+      if (times.firstResponse !== null) {
+        stats.responseTimes.push(times.firstResponse - times.created);
+        stats.responseMeasured++;
+        if (times.responseMet) stats.responseMet++;
+      } else if (now > times.responseDue) {
+        stats.responseMeasured++;
+      }
+      if (times.resolved !== null) {
+        stats.resolutionTimes.push(times.resolved - times.created);
+        stats.resolutionMeasured++;
+        if (times.resolutionMet) stats.resolutionMet++;
+      } else if (now > times.resolutionDue) {
+        stats.resolutionMeasured++;
+      }
+      // Tiempo en cada estado (del historial).
+      times.history.forEach(function (h, i) {
+        var next = times.history[i + 1];
+        if (DONE_STATUSES.indexOf(h.to_status) !== -1) return; // los estados finales no «corren»
+        var end = next ? ms(next.changed_at) : now;
+        if (stats.timeInStatus[h.to_status]) stats.timeInStatus[h.to_status].push(end - ms(h.changed_at));
+      });
+    });
+    stats.resolvedCount = stats.byStatus.resuelta + stats.byStatus.cerrada;
+    stats.avgResponse = average(stats.responseTimes);
+    stats.avgResolution = average(stats.resolutionTimes);
+    stats.responsePct = percent(stats.responseMet, stats.responseMeasured);
+    stats.resolutionPct = percent(stats.resolutionMet, stats.resolutionMeasured);
+    return stats;
+  }
+
+  function statTile(label, value, detail, extra) {
+    return el("div", Object.assign({ class: "stat-tile" }, extra || {}), [
+      el("p", { class: "stat-label", text: label }),
+      el("p", { class: "stat-value", text: value }),
+      detail ? el("p", { class: "stat-detail", text: detail }) : null
+    ]);
+  }
+
+  function liveTile(label, key, level, now) {
+    var tile = statTile(label, String(liveCounts(now)[key]), null, { class: "stat-tile" + (level ? " is-" + level : "") });
+    tile.querySelector(".stat-value").setAttribute("data-live-count", key);
+    if (level) tile.querySelector(".stat-label").textContent = SLA_LEVELS[level].icon + " " + label;
+    return tile;
+  }
+
+  // Comparación con el mes anterior: «▲ 3 vs. octubre».
+  // neutral: solo dice si subió o bajó (por ejemplo, la cantidad de solicitudes).
+  function deltaText(current, previous, prevKey, suffix, neutral) {
+    if (current == null || previous == null) return "Sin datos del mes anterior";
+    var diff = current - previous;
+    if (Math.abs(diff) < 0.5) return "Igual que " + monthName(prevKey).split(" ")[0];
+    var verdict = neutral ? "" : diff > 0 ? " (mejor)" : " (peor)";
+    return (diff > 0 ? "▲ " : "▼ ") + Math.abs(Math.round(diff)) + (suffix || "") + " vs. " + monthName(prevKey).split(" ")[0] + verdict;
+  }
+
+  // Barras horizontales con etiqueta y valor a la vista (sin depender del color).
+  function barList(title, items, formatter) {
+    var max = Math.max.apply(null, items.map(function (i) { return i.value; }).concat([1]));
+    return el("section", { class: "chart-card" }, [
+      el("h3", { class: "chart-title", text: title }),
+      el("div", { class: "bar-list" }, items.map(function (item) {
+        var shown = formatter ? formatter(item.value) : String(item.value);
+        return el("div", { class: "bar-row", title: item.label + ": " + shown }, [
+          el("span", { class: "bar-name", text: item.label }),
+          el("span", { class: "bar-track" }, [
+            el("span", { class: "bar-fill", style: "width:" + (item.value / max) * 100 + "%;background:" + item.color })
+          ]),
+          el("span", { class: "bar-value", text: shown })
+        ]);
+      }))
+    ]);
+  }
+
+  // Columnas por día del mes, un solo color; el valor sale al pasar el mouse.
+  function dayColumns(title, counts, key) {
+    var max = Math.max.apply(null, counts.concat([1]));
+    var parts = key.split("-");
+    return el("section", { class: "chart-card chart-card--wide" }, [
+      el("h3", { class: "chart-title", text: title }),
+      el("div", { class: "day-columns", role: "img", "aria-label": title + ": " + counts.reduce(function (a, b) { return a + b; }, 0) + " en total" },
+        counts.map(function (count, i) {
+          var label = new Date(+parts[0], +parts[1] - 1, i + 1).toLocaleDateString("es-CO", { weekday: "short", day: "numeric" });
+          return el("span", { class: "day-col", title: label + ": " + count + (count === 1 ? " solicitud" : " solicitudes") }, [
+            el("span", { class: "day-col-fill", style: "height:" + (count ? Math.max(4, (count / max) * 100) : 0) + "%" })
+          ]);
+        })
+      ),
+      el("div", { class: "day-axis" }, [el("span", { text: "1" }), el("span", { text: String(Math.ceil(counts.length / 2)) }), el("span", { text: String(counts.length) })])
+    ]);
+  }
+
+  function downloadMonthCsv(key) {
+    var stats = monthStats(key);
+    var header = ["Fecha", "Cliente", "Correo", "Ciudad", "Prioridad", "Estado", "Primera atención", "Atención a tiempo", "Tiempo de solución", "Solución a tiempo"];
+    var lines = [header].concat(
+      stats.rows.map(function (row) {
+        var t = ticketTimes(row);
+        return [
+          formatDate(row.created_at),
+          (row.first_name + " " + row.last_name).trim(),
+          row.email,
+          row.city,
+          PRIORITY_LABELS[row.priority],
+          STATUS_LABELS[row.status],
+          t.firstResponse === null ? "Pendiente" : durationText(t.firstResponse - t.created),
+          t.responseMet === null ? "—" : t.responseMet ? "Sí" : "No",
+          t.resolved === null ? "Pendiente" : durationText(t.resolved - t.created),
+          t.resolutionMet === null ? "—" : t.resolutionMet ? "Sí" : "No"
+        ];
+      })
+    );
+    var csv = "﻿" + lines.map(function (line) {
+      return line.map(function (cell) { return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\r\n");
+    var link = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: "informe-soporte-" + key + ".csv" });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  function slaSettings(load) {
+    var rows = PRIORITY_ORDER.map(function (key) {
+      var policy = adminState.policies[key] || { response_minutes: 60, resolution_minutes: 240 };
+      return {
+        key: key,
+        response: el("input", { type: "number", min: "0.25", step: "0.25", class: "admin-select sla-input", value: String(policy.response_minutes / 60), "aria-label": "Horas para atender, prioridad " + PRIORITY_LABELS[key] }),
+        resolution: el("input", { type: "number", min: "0.25", step: "0.25", class: "admin-select sla-input", value: String(policy.resolution_minutes / 60), "aria-label": "Horas para resolver, prioridad " + PRIORITY_LABELS[key] })
+      };
+    });
+    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
+    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar tiempos" });
+    var form = el("form", { class: "chart-card chart-card--wide sla-settings" }, [
+      el("h3", { class: "chart-title", text: "Tiempos objetivo por prioridad (en horas)" }),
+      el("p", { class: "stat-detail", text: "Se cuentan desde que llega la solicitud. «Atender» termina al responder o pasarla a En proceso; «Resolver», al marcarla Resuelta o Cerrada." }),
+      el("table", { class: "sla-table" }, [
+        el("thead", {}, [el("tr", {}, [el("th", { text: "Prioridad" }), el("th", { text: "Atender en" }), el("th", { text: "Resolver en" })])]),
+        el("tbody", {}, rows.map(function (r) {
+          return el("tr", {}, [
+            el("td", {}, [el("span", { class: "priority-tag is-" + r.key, text: PRIORITY_LABELS[r.key] })]),
+            el("td", {}, [r.response]),
+            el("td", {}, [r.resolution])
+          ]);
+        }))
+      ]),
+      button,
+      status
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var invalid = rows.some(function (r) {
+        return !(+r.response.value > 0) || !(+r.resolution.value > 0) || +r.resolution.value < +r.response.value;
+      });
+      if (invalid) {
+        status.className = "auth-status is-error";
+        status.textContent = "Revisa los valores: deben ser mayores que cero y «Resolver» no puede ser menor que «Atender».";
+        return;
+      }
+      button.disabled = true;
+      status.className = "auth-status";
+      status.textContent = "Guardando…";
+      Promise.all(rows.map(function (r) {
+        return client.from("support_sla_policies").update({
+          response_minutes: Math.round(+r.response.value * 60),
+          resolution_minutes: Math.round(+r.resolution.value * 60)
+        }).eq("priority", r.key).then(function (result) {
+          if (result.error) throw result.error;
+        });
+      }))
+        .then(function () { load("Tiempos objetivo actualizados."); })
+        .catch(function (error) {
+          button.disabled = false;
+          status.className = "auth-status is-error";
+          status.textContent = translateError(error);
+        });
+    });
+    return form;
+  }
+
+  function renderDashboardTab(container, load) {
+    var now = Date.now();
+    if (!adminState.month) adminState.month = monthKey(new Date());
+    var key = adminState.month;
+    var prevKey = previousMonth(key);
+    var stats = monthStats(key);
+    var prev = monthStats(prevKey);
+
+    // 1. Monitoreo en vivo.
+    container.appendChild(el("h3", { class: "dash-heading", text: "En vivo" }));
+    container.appendChild(el("div", { class: "stat-grid" }, [
+      liveTile("Abiertas", "abiertas", null, now),
+      liveTile("A tiempo", "ok", "ok", now),
+      liveTile("En riesgo", "risk", "risk", now),
+      liveTile("Vencidas", "late", "late", now)
+    ]));
+    var urgent = adminState.rows.filter(function (row) { return OPEN_STATUSES.indexOf(row.status) !== -1; }).sort(urgencySort).slice(0, 8);
+    container.appendChild(el("section", { class: "chart-card chart-card--wide" }, [
+      el("h3", { class: "chart-title", text: "Próximas a vencer" }),
+      urgent.length
+        ? el("div", { class: "monitor-list" }, urgent.map(function (row) {
+            return el("div", { class: "monitor-row" }, [
+              el("span", { class: "priority-tag is-" + row.priority, text: PRIORITY_LABELS[row.priority] }),
+              el("span", { class: "monitor-name", text: (row.first_name + " " + row.last_name).trim() + " · " + row.city }),
+              el("span", { class: "request-status is-" + row.status, text: STATUS_LABELS[row.status] }),
+              clockNode(row, ticketTimes(row), true)
+            ]);
+          }))
+        : el("p", { class: "stat-detail", text: "No hay solicitudes abiertas. 🎉" })
+    ]));
+
+    // 2. Resultados del mes.
+    var monthInput = el("input", { type: "month", class: "admin-select month-input", value: key, max: monthKey(new Date()), "aria-label": "Mes del informe" });
+    monthInput.addEventListener("change", function () {
+      if (!monthInput.value) return;
+      adminState.month = monthInput.value;
+      load();
+    });
+    container.appendChild(el("div", { class: "dash-month-bar" }, [
+      el("h3", { class: "dash-heading", text: "Resultados de " + monthName(key) }),
+      monthInput,
+      el("button", { type: "button", class: "admin-filter", text: "Descargar informe (Excel/CSV)", onclick: function () { downloadMonthCsv(key); } })
+    ]));
+    container.appendChild(el("div", { class: "stat-grid" }, [
+      statTile("Solicitudes recibidas", String(stats.total), deltaText(stats.total, prev.total, prevKey, "", true)),
+      statTile("Solucionadas", String(stats.resolvedCount), stats.total ? percent(stats.resolvedCount, stats.total) + " % del mes" : "—"),
+      statTile("Atendidas a tiempo", stats.responsePct == null ? "—" : stats.responsePct + " %", deltaText(stats.responsePct, prev.responsePct, prevKey, " pts", false)),
+      statTile("Solucionadas a tiempo", stats.resolutionPct == null ? "—" : stats.resolutionPct + " %", deltaText(stats.resolutionPct, prev.resolutionPct, prevKey, " pts", false)),
+      statTile("Promedio para atender", durationText(stats.avgResponse), stats.avgResponse == null || prev.avgResponse == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(prev.avgResponse)),
+      statTile("Promedio para solucionar", durationText(stats.avgResolution), stats.avgResolution == null || prev.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(prev.avgResolution))
+    ]));
+
+    container.appendChild(el("div", { class: "chart-grid" }, [
+      dayColumns("Solicitudes por día", stats.byDay, key),
+      barList("Por estado", Object.keys(STATUS_LABELS).map(function (k) {
+        return { label: STATUS_LABELS[k], value: stats.byStatus[k] || 0, color: { recibida: "#C5E8FF", en_proceso: "#1E9BFF", resuelta: "#8BDB8B", cerrada: "#9BA699" }[k] };
+      })),
+      barList("Por prioridad", PRIORITY_ORDER.map(function (k) {
+        return { label: PRIORITY_LABELS[k], value: stats.byPriority[k] || 0, color: "#FF6044" };
+      })),
+      barList("Tiempo promedio en cada estado", OPEN_STATUSES.map(function (k) {
+        return { label: STATUS_LABELS[k], value: average(stats.timeInStatus[k]) || 0, color: "#58AFDB" };
+      }), function (v) { return v ? durationText(v) : "—"; })
+    ]));
+
+    // 3. Configuración de tiempos.
+    container.appendChild(slaSettings(load));
+  }
+
+  function renderAdmin(box) {
+    box.classList.add("auth-box--admin");
+    box.appendChild(el("h2", { id: "auth-title", text: "Administrador" }));
+    var tabs = el("div", { class: "admin-tabs", role: "tablist" });
+    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
+    var body = el("div", { class: "admin-body" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
+    box.appendChild(tabs);
+    box.appendChild(notice);
+    box.appendChild(body);
+
+    function paintTabs() {
+      tabs.innerHTML = "";
+      [["solicitudes", "Solicitudes"], ["tablero", "Tablero"]].forEach(function (pair) {
+        tabs.appendChild(el("button", {
+          type: "button",
+          role: "tab",
+          class: "admin-tab" + (adminState.tab === pair[0] ? " is-active" : ""),
+          "aria-selected": adminState.tab === pair[0] ? "true" : "false",
+          text: pair[1],
+          onclick: function () {
+            adminState.tab = pair[0];
+            notice.textContent = "";
+            paint();
+          }
+        }));
+      });
+    }
+
+    function paint() {
+      paintTabs();
+      body.innerHTML = "";
+      if (adminState.tab === "tablero") renderDashboardTab(body, load);
+      else renderRequestsTab(body, load);
+    }
+
+    function load(message) {
+      notice.textContent = message || "";
+      return Promise.all([
+        client
+          .from("support_requests")
+          .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, created_at, updated_at, support_replies (id, message, created_at, email_sent), support_status_history (to_status, changed_at)")
+          .order("created_at", { ascending: false })
+          .order("created_at", { referencedTable: "support_replies", ascending: true })
+          .limit(1000),
+        client.from("support_sla_policies").select("priority, response_minutes, resolution_minutes")
+      ]).then(function (results) {
+        var error = results[0].error || results[1].error;
+        if (error) {
+          body.innerHTML = "";
+          body.appendChild(el("p", { class: "auth-status is-error", text: translateError(error) }));
+          return;
+        }
+        adminState.rows = results[0].data;
+        adminState.policies = {};
+        results[1].data.forEach(function (p) { adminState.policies[p.priority] = p; });
+        paint();
+      });
+    }
+
+    load().then(startClocks);
   }
 
   function openAdmin() {
