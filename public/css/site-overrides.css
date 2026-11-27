@@ -288,7 +288,16 @@ header::after {
   /* Fila "Misión" (título, línea y párrafo) */
   #main_MF #comp-ml9wwgko3 { margin-bottom: max(0.5px, 0.2336 * (var(--scaling-factor) - var(--scrollbar-width))); }
   #main_MF #comp-ml9wwgkx5 { margin-bottom: max(0.5px, 0.2314 * (var(--scaling-factor) - var(--scrollbar-width))); }
-  #main_MF #comp-ml9wwgks13 { margin-bottom: max(0.5px, 0.1147 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  /* El párrafo de Misión define dónde empieza la fila de Visión. Su margen nunca
+     es menor que lo necesario para que Visión (título, línea naranja y texto)
+     empiece al menos 60px por debajo de la primera pantalla: 100svh + 60px −
+     (margen superior ≈19vw + alto del párrafo ≈16,4vw). */
+  #main_MF #comp-ml9wwgks13 {
+    margin-bottom: max(
+      calc(0.1147 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc(100svh + 60px - 35.36vw)
+    );
+  }
   /* Fila "Visión" */
   #main_MF #comp-ml9wz1l1 { margin-bottom: max(0.5px, 0.1478 * (var(--scaling-factor) - var(--scrollbar-width))); }
   #main_MF #comp-ml9wz1k8 { margin-bottom: max(0.5px, 0.1464 * (var(--scaling-factor) - var(--scrollbar-width))); }
