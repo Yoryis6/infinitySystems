@@ -58,7 +58,7 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 - **Archivos exportados de Wix** (`index.html`, `nosotros.html`, `soluciones.html`, `noticias.html`, `soporte.html`, `politicas.html` y `public/css/wix-*.css`): **no editarlos a mano**, porque la próxima exportación los sobrescribe. Los nombres de archivo van en minúsculas (Cloudflare usa Linux y distingue mayúsculas).
 - **Ajustes propios de diseño:** van en `public/css/site-overrides.css`, cada uno con un comentario que explica qué corrige y por qué. Ahí están hoy:
   - la corrección de las animaciones de entrada que aparecían de golpe;
-  - el título de la portada centrado según la altura de la pantalla, con el subtítulo fuera de la primera pantalla;
+  - el título de la portada abajo a la izquierda, a ~1 cm (40px) del borde inferior de la ventana, calculado con la altura de la pantalla, y el subtítulo fuera de la primera pantalla;
   - el espacio reducido entre las tarjetas y la sección «Impulsamos tu mundo…»;
   - el fondo continuo: los bordes de cada fondo de sección se difuminan hacia el negro (en la portada solo el borde inferior, para conservar el resplandor azulado), el fondo de la página es negro y se quitó la línea blanca del pie de página.
   Para elementos de Wix usar el selector `#main_MF #comp-xxxx` (gana a las reglas de Wix sin `!important`). Los ajustes de escritorio van dentro de `@media screen and (min-width: 1024px)`, para no tocar el diseño móvil de Wix.
