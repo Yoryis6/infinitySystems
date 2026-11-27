@@ -128,8 +128,11 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent 100%);
 }
 
-/* Línea blanca horizontal en la parte superior del pie de página. */
-#comp-kbgakxmn_r_comp-mldjv306 {
+/* Línea blanca horizontal en la parte superior del pie de página.
+   El pie se repite en todas las páginas y Wix le antepone a sus elementos un
+   prefijo distinto en cada una (comp-kbgakxmn_r_…, comp-ml9wwgl11_r_…), por eso
+   se busca por el final del identificador. */
+[id$="_r_comp-mldjv306"] {
   display: none !important;
 }
 
