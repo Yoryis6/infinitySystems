@@ -234,6 +234,95 @@
     });
   }
 
+  /* Campos de ubicación del formulario de soporte (Ciudad, Barrio y Dirección).
+     El formulario viene de Wix y no los tenía. Se agregan desde aquí, y no en el
+     HTML, para que no se pierdan cuando se vuelva a exportar el sitio: se copia
+     una fila existente (Nombre | Apellido) para conservar exactamente el mismo
+     diseño, y se cambian sus textos. Ciudad es obligatoria; Barrio y Dirección
+     son opcionales. La ciudad sugiere las principales del país mientras se escribe. */
+  var COLOMBIAN_CITIES = [
+    "Bogotá D.C.", "Medellín", "Cali", "Barranquilla", "Cartagena", "Cúcuta", "Bucaramanga",
+    "Pereira", "Santa Marta", "Ibagué", "Manizales", "Villavicencio", "Pasto", "Montería",
+    "Neiva", "Armenia", "Valledupar", "Sincelejo", "Popayán", "Tunja", "Riohacha", "Florencia",
+    "Quibdó", "Yopal", "Arauca", "San Andrés", "Leticia", "Mocoa", "San José del Guaviare",
+    "Inírida", "Mitú", "Puerto Carreño", "Soacha", "Bello", "Itagüí", "Envigado", "Soledad",
+    "Palmira", "Buenaventura", "Floridablanca", "Dosquebradas", "Tuluá", "Girardot",
+    "Zipaquirá", "Chía", "Facatativá", "Fusagasugá", "Rionegro", "Sogamoso", "Duitama"
+  ];
+
+  // templateRow es una cuadrícula de Wix con 4 hijos: [etiqueta 1, campo 1, etiqueta 2, campo 2].
+  function buildExtraField(templateRow, fields) {
+    var row = templateRow.cloneNode(true);
+    row.setAttribute("data-extra-field", "");
+    var kids = Array.prototype.slice.call(row.children);
+    for (var i = 0; i < 2; i++) {
+      var labelCell = kids[i * 2];
+      var fieldCell = kids[i * 2 + 1];
+      var spec = fields[i];
+      if (!spec) {
+        // Celda sobrante: se elimina y la primera ocupa todo el ancho (12 columnas).
+        row.removeChild(labelCell);
+        row.removeChild(fieldCell);
+        kids[0].style.gridColumn = "1 / span 12";
+        kids[1].style.gridColumn = "1 / span 12";
+        continue;
+      }
+      var id = "form-field-input-" + spec.key;
+      var input = fieldCell.querySelector("input");
+      input.id = id;
+      input.name = spec.key;
+      input.value = "";
+      input.required = !!spec.required;
+      input.removeAttribute("aria-describedby");
+      input.setAttribute("autocomplete", spec.autocomplete || "off");
+      input.setAttribute("data-empty-state", "true");
+      if (spec.list) input.setAttribute("list", spec.list);
+      fieldCell.setAttribute("data-hook", "form-field-" + spec.key);
+      var label = labelCell.querySelector("label");
+      if (label) {
+        label.setAttribute("for", id);
+        // Se cambia solo el texto de la etiqueta; el asterisco de Wix se deja si es obligatorio.
+        var walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        var texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+        texts.forEach(function (node, index) {
+          if (index === 0) node.textContent = spec.label;
+          else if (!spec.required) node.textContent = "";
+        });
+      }
+    }
+    return row;
+  }
+
+  function initSupportExtraFields() {
+    var form = document.querySelector('form[aria-label="Solicitud de soporte de TI"]');
+    if (!form || form.querySelector("[data-extra-field]")) return;
+    var lastName = form.querySelector('[data-hook^="form-field-last_name"]');
+    var message = form.querySelector('[data-hook^="form-field-long_answer"]');
+    if (!lastName || !message) return;
+    var templateRow = lastName.parentElement; // la cuadrícula de la fila Nombre | Apellido
+    var messageRow = message.parentElement;
+
+    var list = document.createElement("datalist");
+    list.id = "colombian-cities";
+    COLOMBIAN_CITIES.forEach(function (city) {
+      var option = document.createElement("option");
+      option.value = city;
+      list.appendChild(option);
+    });
+    form.appendChild(list);
+
+    var rowA = buildExtraField(templateRow, [
+      { key: "ciudad", label: "Ciudad", required: true, autocomplete: "address-level2", list: "colombian-cities" },
+      { key: "barrio", label: "Barrio", required: false, autocomplete: "off" }
+    ]);
+    var rowB = buildExtraField(templateRow, [
+      { key: "direccion", label: "Dirección", required: false, autocomplete: "street-address" }
+    ]);
+    messageRow.parentElement.insertBefore(rowA, messageRow);
+    messageRow.parentElement.insertBefore(rowB, messageRow);
+  }
+
   function syncFieldState(field) {
     var empty = field.type === "checkbox" ? !field.checked : !field.value;
     field.setAttribute("data-empty-state", empty ? "true" : "false");
@@ -346,6 +435,7 @@
     initVideos();
     initAnimaciones();
     initPhoneCountry();
+    initSupportExtraFields();
     initForms();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
