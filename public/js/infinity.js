@@ -216,6 +216,24 @@
     return match ? match[0] + " " : "";
   }
 
+  /* El selector de país del teléfono era un componente de Wix que ya no funciona
+     (el botón no abría nada y no se enviaba ningún indicativo). Como los clientes
+     son de Colombia, se fija el indicativo +57 y el botón pasa a ser solo una
+     etiqueta. Quien tenga un número de otro país puede escribirlo con su "+". */
+  function initPhoneCountry() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hook="country-selector-trigger"]'), function (trigger) {
+      trigger.textContent = "+57";
+      trigger.setAttribute("aria-label", "Indicativo de Colombia, +57");
+      trigger.removeAttribute("aria-haspopup");
+      trigger.removeAttribute("aria-expanded");
+      trigger.setAttribute("tabindex", "-1");
+      trigger.style.pointerEvents = "none";
+      trigger.style.font = "inherit";
+      trigger.style.color = "inherit";
+      trigger.style.paddingRight = "8px";
+    });
+  }
+
   function syncFieldState(field) {
     var empty = field.type === "checkbox" ? !field.checked : !field.value;
     field.setAttribute("data-empty-state", empty ? "true" : "false");
@@ -276,7 +294,7 @@
             if (field.checked) payload[key] = field.value;
           } else if (field.value.trim()) {
             var value = field.value.trim();
-            if (field.getAttribute("autocomplete") === "tel" || field.type === "tel") {
+            if ((field.getAttribute("autocomplete") === "tel" || field.type === "tel" || /tel[eé]fono/i.test(key)) && value.charAt(0) !== "+") {
               value = phonePrefix(field) + value;
             }
             payload[key] = value;
@@ -327,6 +345,7 @@
     initFocusOutline();
     initVideos();
     initAnimaciones();
+    initPhoneCountry();
     initForms();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
