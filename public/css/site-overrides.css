@@ -330,3 +330,34 @@ form :has(> textarea):hover,
 form :has(> textarea):focus-within {
   border-bottom-color: #1E9BFF !important;
 }
+
+/* Bordes difuminados de la ventana (initEdgeFades en public/js/infinity.js):
+   funden con el negro lo que queda cortado arriba y abajo, para que no se lean
+   restos de la sección anterior o la siguiente. Quedan por debajo de la barra
+   superior y del botón "Volver arriba", y no bloquean clics. */
+.edge-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  height: min(14vh, 130px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+.edge-fade.is-on {
+  opacity: 1;
+}
+.edge-fade--top {
+  top: 0;
+  background: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+}
+.edge-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-fade {
+    transition: none;
+  }
+}

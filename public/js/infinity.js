@@ -600,6 +600,50 @@
     });
   }
 
+  /* Bordes difuminados de la ventana: dos franjas fijas (arriba y abajo) que funden
+     con el negro el contenido que queda cortado en las orillas, para que solo se
+     lea la sección que se está viendo y no los restos de la anterior o la
+     siguiente. La de arriba empieza bajo la barra cuando la barra está visible.
+     La de abajo se apaga al estar al inicio (el título de la portada va pegado
+     al borde inferior) y al llegar al final de la página (para leer el pie). */
+  function initEdgeFades() {
+    var top = document.createElement("div");
+    var bottom = document.createElement("div");
+    top.className = "edge-fade edge-fade--top";
+    bottom.className = "edge-fade edge-fade--bottom";
+    top.setAttribute("aria-hidden", "true");
+    bottom.setAttribute("aria-hidden", "true");
+    document.body.appendChild(top);
+    document.body.appendChild(bottom);
+
+    var header = document.querySelector("header");
+    var layer = document.querySelector(".is-autohide");
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var headerVisible = header && !(layer && layer.classList.contains("is-hidden"));
+      var headerBottom = headerVisible ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      top.style.transform = "translateY(" + headerBottom + "px)";
+      var y = window.scrollY;
+      var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      top.classList.toggle("is-on", y > 20);
+      bottom.classList.toggle("is-on", y > 80 && !atEnd);
+    }
+
+    function request() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    // La barra se oculta con una transición: se vuelve a medir al terminar.
+    if (layer) layer.addEventListener("transitionend", request);
+    update();
+  }
+
   /* ------------------------------------------------------------ pie de página */
   /* Enlaces del pie: Wix los dejó con otro nombre y otro orden que el menú
      ("Visión" llevaba a Nosotros y faltaba Inicio). Se rehacen con el mismo orden
@@ -655,6 +699,7 @@
     initAutoHideHeader();
     initBackToTop();
     initFooterLinks();
+    initEdgeFades();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }
