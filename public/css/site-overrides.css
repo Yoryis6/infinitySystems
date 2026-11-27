@@ -303,7 +303,15 @@ header::after {
   #main_MF #comp-ml9wz1k8 { margin-bottom: max(0.5px, 0.1464 * (var(--scaling-factor) - var(--scrollbar-width))); }
   #main_MF #comp-ml9wz1jm { margin-bottom: max(0.5px, 0.0426 * (var(--scaling-factor) - var(--scrollbar-width))); }
   /* Último bloque antes del pie de página */
-  #main_MF #comp-ml9wwgii3 { margin-bottom: max(0.5px, 0.0874 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  /* "¿Quiénes somos?" (último bloque antes del pie): su sección mide al menos una
+     pantalla + 60px, para que al encuadrarla no se vea el comienzo del pie de
+     página. 100svh + 60px − (inicio del párrafo ≈23,5vw + su alto ≈15vw). */
+  #main_MF #comp-ml9wwgii3 {
+    margin-bottom: max(
+      calc(0.0874 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc(100svh + 60px - 38.5vw)
+    );
+  }
 }
 
 /* Botón de pausa/reproducción de los videos de fondo (de Wix). Aparecía al pasar
