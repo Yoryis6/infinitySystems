@@ -734,3 +734,138 @@
 .sla-input:disabled {
   opacity: 0.7;
 }
+
+/* ------------------------------------------------------------ Trabaja con nosotros */
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+@media (max-width: 560px) {
+  .auth-row { grid-template-columns: 1fr; }
+}
+.auth-field select,
+.auth-field textarea {
+  padding: 10px 2px;
+  border: none;
+  border-bottom: 1px solid #9BA699;
+  background: transparent;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.auth-field select option {
+  background: #181A18;
+}
+.auth-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.auth-field select:focus,
+.auth-field textarea:focus {
+  border-bottom-color: #1E9BFF;
+}
+.auth-field input[type="file"] {
+  border-bottom: none;
+  font-size: 13px;
+  color: #9BA699;
+}
+.auth-field input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 1px solid #1E9BFF;
+  border-radius: 6px;
+  background: transparent;
+  color: #EFFFEB;
+  font: inherit;
+  cursor: pointer;
+}
+.auth-phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-phone-prefix {
+  color: #9BA699;
+  font-size: 15px;
+}
+.auth-phone input {
+  flex: 1;
+  min-width: 0;
+}
+.auth-choices {
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.auth-choices legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+}
+.auth-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid #484D47;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.auth-choice:has(input:checked) {
+  border-color: #FF6044;
+}
+.auth-choice input {
+  accent-color: #FF6044;
+  margin: 0;
+}
+.auth-choice--single {
+  display: flex;
+  align-items: flex-start;
+  border: none;
+  padding: 0;
+  margin: 0 0 14px;
+  border-radius: 0;
+  line-height: 1.5;
+  color: #9BA699;
+  font-size: 12px;
+}
+.auth-choice--single input {
+  margin-top: 3px;
+  flex: 0 0 auto;
+}
+.auth-choice--single a {
+  color: #C5E8FF;
+}
+.job-status {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(30, 155, 255, 0.35);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+a.admin-filter {
+  text-decoration: none;
+  display: inline-block;
+}
+.admin-filter:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.admin-actions .admin-hire {
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 8px 16px;
+  font-size: 13px;
+}

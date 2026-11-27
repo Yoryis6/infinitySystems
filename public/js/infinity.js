@@ -249,6 +249,8 @@
     "Palmira", "Buenaventura", "Floridablanca", "Dosquebradas", "Tuluá", "Girardot",
     "Zipaquirá", "Chía", "Facatativá", "Fusagasugá", "Rionegro", "Sogamoso", "Duitama"
   ];
+  // auth.js también usa la lista (formulario «Trabaja con nosotros»).
+  window.InfinityCities = COLOMBIAN_CITIES;
 
   // templateRow es una cuadrícula de Wix con 4 hijos: [etiqueta 1, campo 1, etiqueta 2, campo 2].
   function buildExtraField(templateRow, fields) {
@@ -741,6 +743,7 @@
     ["Soluciones", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
+    ["Trabaja con nosotros", "#trabaja-con-nosotros"],
     ["Política de Privacidad", "politicas.html"]
   ];
 

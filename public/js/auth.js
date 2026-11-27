@@ -1246,7 +1246,7 @@
     function paintTabs() {
       tabs.innerHTML = "";
       var list = [["solicitudes", "Solicitudes"], ["tablero", "Tablero"]];
-      if (staffRole === "admin") list.push(["equipo", "Equipo"]);
+      if (staffRole === "admin") list.push(["candidatos", "Candidatos"], ["equipo", "Equipo"]);
       list.forEach(function (pair) {
         tabs.appendChild(el("button", {
           type: "button",
@@ -1266,9 +1266,10 @@
     function paint() {
       paintTabs();
       body.innerHTML = "";
-      if (adminState.tab === "equipo" && staffRole !== "admin") adminState.tab = "solicitudes";
+      if ((adminState.tab === "equipo" || adminState.tab === "candidatos") && staffRole !== "admin") adminState.tab = "solicitudes";
       if (adminState.tab === "tablero") renderDashboardTab(body, load);
       else if (adminState.tab === "equipo") renderTeamTab(body, load);
+      else if (adminState.tab === "candidatos") renderCandidatesTab(body);
       else renderRequestsTab(body, load);
     }
 
@@ -1304,6 +1305,471 @@
   function openAdmin() {
     if (!isAdmin) return;
     openDialog(renderAdmin);
+  }
+
+  /* ------------------------------------------------------------ Trabaja con nosotros */
+  // Postulación de técnicos aliados (independientes). Requiere cuenta: así se frena el
+  // correo basura y, si se contrata, la cuenta pasa directo al equipo como técnico.
+  // La hoja de vida (PDF, máx. 5 MB) va a un almacenamiento privado de Supabase.
+  var JOBS_HASH = "#trabaja-con-nosotros";
+  var JOBS_PENDING_KEY = "infinity-jobs-pending";
+  var CV_BUCKET = "hojas-de-vida";
+  var CV_MAX_BYTES = 5 * 1024 * 1024;
+  var NOTIFY_ENDPOINT = "https://formsubmit.co/ajax/diomedesjpp@hotmail.com";
+  var SPECIALTIES = [
+    "Soporte técnico y mantenimiento",
+    "Redes e infraestructura",
+    "Cámaras y seguridad electrónica",
+    "Impresoras y periféricos",
+    "Cableado y puntos eléctricos",
+    "Desarrollo de software",
+    "Ciberseguridad"
+  ];
+  var AVAILABILITY = ["Entre semana", "Fines de semana", "Noches", "Urgencias"];
+  var EXPERIENCE_LABELS = { menos_1: "Menos de 1 año", "1_3": "1 a 3 años", "3_5": "3 a 5 años", mas_5: "Más de 5 años" };
+  var TRANSPORT_LABELS = { moto: "Moto", carro: "Carro", bicicleta: "Bicicleta", publico: "Transporte público", ninguno: "No tengo" };
+  var APPLICATION_LABELS = { nuevo: "Nueva", revision: "En revisión", entrevista: "Entrevista", contratado: "Contratado", descartado: "Descartado" };
+
+  function setPendingJobs(on) {
+    try {
+      if (on) sessionStorage.setItem(JOBS_PENDING_KEY, "1");
+      else sessionStorage.removeItem(JOBS_PENDING_KEY);
+    } catch (e) {}
+  }
+
+  function hasPendingJobs() {
+    try {
+      return sessionStorage.getItem(JOBS_PENDING_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function choiceGroup(name, legend, options, selected) {
+    return el("fieldset", { class: "auth-choices" }, [el("legend", { text: legend })].concat(
+      options.map(function (option, i) {
+        var id = name + "-" + i;
+        var input = el("input", { type: "checkbox", id: id, name: name, value: option });
+        if ((selected || []).indexOf(option) !== -1) input.checked = true;
+        return el("label", { class: "auth-choice", for: id }, [input, el("span", { text: option })]);
+      })
+    ));
+  }
+
+  function selectField(id, label, labels, current) {
+    var select = el("select", { id: id, name: id, required: "" });
+    select.appendChild(el("option", { value: "", text: "Elige una opción" }));
+    Object.keys(labels).forEach(function (key) {
+      var option = el("option", { value: key, text: labels[key] });
+      if (key === current) option.selected = true;
+      select.appendChild(option);
+    });
+    return el("div", { class: "auth-field" }, [el("label", { for: id, text: label }), select]);
+  }
+
+  function jobsIntro(box) {
+    box.appendChild(el("h2", { id: "auth-title", text: "Trabaja con nosotros" }));
+    box.appendChild(el("p", { class: "auth-lead", text: "Buscamos técnicos aliados en toda Colombia. Trabajas como independiente en tu ciudad: eliges qué servicios aceptas, manejas tu tiempo y recibes un porcentaje por cada servicio realizado." }));
+  }
+
+  function renderJobs(box) {
+    box.classList.add("auth-box--wide");
+    jobsIntro(box);
+    if (!currentUser) {
+      setPendingJobs(true);
+      box.appendChild(el("p", { class: "auth-lead", text: "Para postularte necesitas una cuenta. Créala (o inicia sesión) y el formulario se abrirá enseguida." }));
+      box.appendChild(el("button", { type: "button", class: "auth-submit", text: "Crear una cuenta", onclick: function () { openDialog(renderSignUp); } }));
+      box.appendChild(
+        el("div", { class: "auth-links" }, [
+          el("button", { type: "button", class: "auth-link", text: "Ya tengo cuenta: iniciar sesión", onclick: function () { openDialog(renderSignIn); } })
+        ])
+      );
+      return;
+    }
+    setPendingJobs(false);
+    var holder = el("div", {}, [el("p", { class: "auth-lead", text: "Cargando…" })]);
+    box.appendChild(holder);
+    client
+      .from("job_applications")
+      .select("*")
+      .eq("user_id", currentUser.id)
+      .maybeSingle()
+      .then(function (result) {
+        holder.innerHTML = "";
+        jobsForm(holder, result.data || null);
+      });
+  }
+
+  function jobsForm(holder, existing) {
+    var meta = currentUser.user_metadata || {};
+    var parts = displayName(currentUser).split(" ");
+    var data = existing || {
+      first_name: meta.given_name || parts[0] || "",
+      last_name: meta.family_name || parts.slice(1).join(" ") || "",
+      email: currentUser.email || ""
+    };
+
+    if (existing) {
+      holder.appendChild(
+        el("p", { class: "support-account-note job-status" }, [
+          el("span", { text: "Tu postulación: " }),
+          el("strong", { text: APPLICATION_LABELS[existing.status] || existing.status }),
+          el("span", { text: " · enviada el " + formatDate(existing.created_at) + ". Puedes actualizar tus datos o tu hoja de vida cuando quieras." })
+        ])
+      );
+    }
+
+    var cities = el("datalist", { id: "job-cities" }, (window.InfinityCities || []).map(function (city) {
+      return el("option", { value: city });
+    }));
+    var phoneInput = el("input", { id: "job-phone", name: "job-phone", type: "tel", required: "", autocomplete: "tel", inputmode: "tel", placeholder: "300 123 4567", value: (data.phone || "").replace(/^\+57\s?/, "") });
+    var cvInput = el("input", { id: "job-cv", name: "job-cv", type: "file", accept: "application/pdf,.pdf" });
+    if (!existing || !existing.cv_path) cvInput.required = true;
+    var about = el("textarea", { id: "job-about", name: "job-about", rows: "4", maxlength: "3000", placeholder: "Cuéntanos tu experiencia, certificaciones y el tipo de trabajos que haces." });
+    about.value = data.about || "";
+    var tools = el("input", { type: "checkbox", id: "job-tools", name: "job-tools" });
+    if (data.own_tools) tools.checked = true;
+    var dataConsent = el("input", { type: "checkbox", id: "job-data", name: "job-data", required: "" });
+    var termsConsent = el("input", { type: "checkbox", id: "job-terms", name: "job-terms", required: "" });
+    if (existing) {
+      dataConsent.checked = true;
+      termsConsent.checked = true;
+    }
+
+    var form = el("form", { class: "auth-form job-form", novalidate: "" }, [
+      cities,
+      el("div", { class: "auth-row" }, [
+        field("job-first", "Nombres", "text", { autocomplete: "given-name", value: data.first_name || "" }),
+        field("job-last", "Apellidos", "text", { autocomplete: "family-name", value: data.last_name || "" })
+      ]),
+      el("div", { class: "auth-row" }, [
+        el("div", { class: "auth-field" }, [
+          el("label", { for: "job-phone", text: "Celular con WhatsApp" }),
+          el("div", { class: "auth-phone" }, [el("span", { class: "auth-phone-prefix", text: "+57" }), phoneInput])
+        ]),
+        field("job-email", "Correo", "email", { autocomplete: "email", value: data.email || "" })
+      ]),
+      el("div", { class: "auth-row" }, [
+        field("job-city", "Ciudad donde vives", "text", { list: "job-cities", autocomplete: "address-level2", value: data.city || "" }),
+        field("job-zones", "Barrios o zonas que cubres (opcional)", "text", { value: data.zones || "" })
+      ]),
+      choiceGroup("job-specialties", "¿En qué eres bueno? (marca al menos una)", SPECIALTIES, data.specialties),
+      el("div", { class: "auth-row" }, [
+        selectField("job-experience", "Experiencia", EXPERIENCE_LABELS, data.experience),
+        selectField("job-transport", "Transporte propio", TRANSPORT_LABELS, data.transport)
+      ]),
+      choiceGroup("job-availability", "Disponibilidad (marca al menos una)", AVAILABILITY, data.availability),
+      el("label", { class: "auth-choice auth-choice--single", for: "job-tools" }, [tools, el("span", { text: "Tengo mis propias herramientas de trabajo" })]),
+      el("div", { class: "auth-field" }, [el("label", { for: "job-about", text: "Sobre ti (opcional)" }), about]),
+      el("div", { class: "auth-field" }, [
+        el("label", { for: "job-cv", text: existing && existing.cv_path ? "Hoja de vida en PDF (déjalo vacío para conservar la que enviaste)" : "Hoja de vida en PDF (máximo 5 MB)" }),
+        cvInput
+      ]),
+      el("label", { class: "auth-choice auth-choice--single", for: "job-terms" }, [
+        termsConsent,
+        el("span", { text: "Entiendo que me vinculo como aliado técnico independiente (prestación de servicios): elijo qué servicios acepto, uso mis propias herramientas, cotizo mi propia seguridad social y recibo un porcentaje por cada servicio realizado." })
+      ]),
+      el("label", { class: "auth-choice auth-choice--single", for: "job-data" }, [
+        dataConsent,
+        el("span", {}, [
+          el("span", { text: "Autorizo a Infinity Systems a tratar mis datos personales y mi hoja de vida para el proceso de selección, según la " }),
+          el("a", { href: "politicas.html", target: "_blank", rel: "noopener", text: "Política de Privacidad" }),
+          el("span", { text: " (Ley 1581 de 2012)." })
+        ])
+      ]),
+      el("button", { type: "submit", class: "auth-submit", text: existing ? "Actualizar postulación" : "Enviar postulación" })
+    ]);
+    holder.appendChild(form);
+    form.querySelector("#job-zones").removeAttribute("required");
+    var say = statusLine(form);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = function (id) { return (form.querySelector("#" + id).value || "").trim(); };
+      var checked = function (name) {
+        return Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      };
+      var phoneDigits = value("job-phone").replace(/\D/g, "");
+      var specialties = checked("job-specialties");
+      var availability = checked("job-availability");
+      var file = cvInput.files && cvInput.files[0];
+
+      var problem = null;
+      if (!value("job-first") || !value("job-last")) problem = "Escribe tus nombres y apellidos.";
+      else if (phoneDigits.length !== 10 || phoneDigits.charAt(0) !== "3") problem = "Escribe un celular de 10 dígitos que empiece por 3 (ej. 300 123 4567).";
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value("job-email"))) problem = "Escribe un correo válido.";
+      else if (!value("job-city")) problem = "Escribe la ciudad donde vives.";
+      else if (!specialties.length) problem = "Marca al menos una especialidad.";
+      else if (!value("job-experience")) problem = "Elige tu experiencia.";
+      else if (!value("job-transport")) problem = "Elige tu transporte.";
+      else if (!availability.length) problem = "Marca al menos una disponibilidad.";
+      else if (!file && !(existing && existing.cv_path)) problem = "Adjunta tu hoja de vida en PDF.";
+      else if (file && !/\.pdf$/i.test(file.name) && file.type !== "application/pdf") problem = "La hoja de vida debe ser un archivo PDF.";
+      else if (file && file.size > CV_MAX_BYTES) problem = "La hoja de vida pesa más de 5 MB. Guárdala en un PDF más liviano.";
+      else if (!termsConsent.checked) problem = "Debes aceptar las condiciones de vinculación como independiente.";
+      else if (!dataConsent.checked) problem = "Debes autorizar el tratamiento de tus datos para postularte.";
+      if (problem) {
+        say("error", problem);
+        return;
+      }
+
+      var button = form.querySelector(".auth-submit");
+      button.disabled = true;
+      say("", file ? "Subiendo tu hoja de vida…" : "Guardando…");
+
+      var path = currentUser.id + "/hoja-de-vida.pdf";
+      var upload = file
+        ? client.storage.from(CV_BUCKET).upload(path, file, { upsert: true, contentType: "application/pdf" }).then(function (result) {
+            if (result.error) throw result.error;
+            return path;
+          })
+        : Promise.resolve(existing.cv_path);
+
+      upload
+        .then(function (cvPath) {
+          say("", "Guardando tu postulación…");
+          var now = new Date().toISOString();
+          var record = {
+            first_name: value("job-first"),
+            last_name: value("job-last"),
+            email: value("job-email"),
+            phone: "+57" + phoneDigits,
+            city: value("job-city"),
+            zones: value("job-zones") || null,
+            specialties: specialties,
+            experience: value("job-experience"),
+            availability: availability,
+            transport: value("job-transport"),
+            own_tools: tools.checked,
+            about: about.value.trim() || null,
+            cv_path: cvPath,
+            data_consent_at: existing ? existing.data_consent_at : now,
+            terms_consent_at: existing ? existing.terms_consent_at : now
+          };
+          var save = existing
+            ? client.from("job_applications").update(record).eq("user_id", currentUser.id)
+            : client.from("job_applications").insert(record);
+          return save.then(function (result) {
+            if (result.error) throw result.error;
+            return record;
+          });
+        })
+        .then(function (record) {
+          // Aviso al correo de la empresa (si falla, la postulación ya quedó guardada).
+          fetch(NOTIFY_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: (existing ? "Postulación actualizada" : "Nueva postulación") + " - Trabaja con nosotros",
+              _template: "table",
+              _captcha: "false",
+              _replyto: record.email,
+              Nombre: record.first_name + " " + record.last_name,
+              Celular: record.phone,
+              Correo: record.email,
+              Ciudad: record.city,
+              Especialidades: record.specialties.join(", "),
+              Experiencia: EXPERIENCE_LABELS[record.experience],
+              Disponibilidad: record.availability.join(", "),
+              Transporte: TRANSPORT_LABELS[record.transport],
+              "Hoja de vida": "Se ve en el panel: Administrador → Candidatos"
+            })
+          }).catch(function () {});
+          openDialog(
+            renderMessage(
+              existing ? "¡Postulación actualizada!" : "¡Postulación enviada!",
+              "Gracias, " + record.first_name + ". Revisaremos tu perfil y te contactaremos por WhatsApp o correo. Puedes ver el estado de tu postulación en «Trabaja con nosotros»."
+            )
+          );
+        })
+        .catch(function (error) {
+          button.disabled = false;
+          say("error", /mime|type/i.test((error && error.message) || "") ? "La hoja de vida debe ser un archivo PDF." : /size|large/i.test((error && error.message) || "") ? "La hoja de vida pesa más de 5 MB." : translateError(error));
+        });
+    });
+  }
+
+  function openJobs() {
+    if (client) openDialog(renderJobs);
+  }
+
+  function initJobsLinks() {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href$="' + JOBS_HASH + '"]');
+      if (!link) return;
+      event.preventDefault();
+      openJobs();
+    });
+    window.addEventListener("hashchange", function () {
+      if (location.hash === JOBS_HASH) openJobs();
+    });
+  }
+
+  /* ---- pestaña Candidatos (solo administradores) */
+  function renderCandidatesTab(container) {
+    var state = adminState.candidates || (adminState.candidates = { filter: "abiertas", search: "" });
+    var filters = el("div", { class: "admin-filters", role: "group", "aria-label": "Filtrar candidatos" });
+    var search = el("input", { type: "search", class: "admin-search", placeholder: "Buscar por nombre, ciudad, especialidad o correo…", "aria-label": "Buscar candidatos", value: state.search });
+    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
+    var list = el("div", { class: "requests-list admin-list" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
+    container.appendChild(el("p", { class: "auth-lead", text: "Personas que se postularon en «Trabaja con nosotros». Revisa su hoja de vida, escríbeles por WhatsApp y, si te convence, contrátalas como técnico." }));
+    container.appendChild(filters);
+    container.appendChild(search);
+    container.appendChild(notice);
+    container.appendChild(list);
+    var rows = [];
+
+    function matches(row, key) {
+      if (key === "todas") return true;
+      if (key === "abiertas") return ["nuevo", "revision", "entrevista"].indexOf(row.status) !== -1;
+      return row.status === key;
+    }
+
+    function paint() {
+      filters.innerHTML = "";
+      [["abiertas", "Por revisar"], ["todas", "Todos"]].concat(Object.keys(APPLICATION_LABELS).map(function (k) { return [k, APPLICATION_LABELS[k]]; })).forEach(function (pair) {
+        filters.appendChild(el("button", {
+          type: "button",
+          class: "admin-filter" + (state.filter === pair[0] ? " is-active" : ""),
+          "aria-pressed": state.filter === pair[0] ? "true" : "false",
+          text: pair[1] + " (" + rows.filter(function (r) { return matches(r, pair[0]); }).length + ")",
+          onclick: function () { state.filter = pair[0]; paint(); }
+        }));
+      });
+      list.innerHTML = "";
+      var term = state.search.toLowerCase();
+      var shown = rows.filter(function (r) {
+        if (!matches(r, state.filter)) return false;
+        if (!term) return true;
+        return [r.first_name, r.last_name, r.email, r.city, r.zones, (r.specialties || []).join(" ")].join(" ").toLowerCase().indexOf(term) !== -1;
+      });
+      if (!shown.length) {
+        list.appendChild(el("p", { class: "auth-lead", text: "No hay candidatos con este filtro." }));
+        return;
+      }
+      shown.forEach(function (row) { list.appendChild(candidateCard(row)); });
+    }
+
+    function candidateCard(row) {
+      var digits = row.phone.replace(/\D/g, "");
+      var isStaff = adminState.staff.some(function (m) { return m.user_id === row.user_id; });
+      var statusSelect = optionsSelect(APPLICATION_LABELS, Object.keys(APPLICATION_LABELS), row.status, "Estado de la postulación");
+      var notes = el("textarea", { class: "admin-reply-input", rows: "2", placeholder: "Notas internas (solo las ve el administrador)…", "aria-label": "Notas internas" });
+      notes.value = row.admin_notes || "";
+      var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
+
+      function save(changes, message) {
+        status.className = "auth-status";
+        status.textContent = "Guardando…";
+        return client.from("job_applications").update(changes).eq("id", row.id).then(function (result) {
+          if (result.error) {
+            status.className = "auth-status is-error";
+            status.textContent = translateError(result.error);
+            return false;
+          }
+          load(message);
+          return true;
+        });
+      }
+
+      var actions = el("div", { class: "admin-actions" }, [
+        notes,
+        el("div", { class: "admin-actions-row" }, [
+          el("label", { class: "admin-label", text: "Estado:" }),
+          statusSelect,
+          el("button", {
+            type: "button",
+            class: "admin-filter",
+            text: "Guardar",
+            onclick: function () { save({ status: statusSelect.value, admin_notes: notes.value.trim() || null }, "Candidato actualizado."); }
+          })
+        ]),
+        el("div", { class: "admin-actions-row" }, [
+          el("button", {
+            type: "button",
+            class: "admin-filter",
+            text: "📄 Ver hoja de vida",
+            onclick: function () {
+              // Se abre la ventana antes para que el navegador no la bloquee.
+              var win = window.open("", "_blank");
+              client.storage.from(CV_BUCKET).createSignedUrl(row.cv_path, 300).then(function (result) {
+                if (result.error || !result.data) {
+                  if (win) win.close();
+                  status.className = "auth-status is-error";
+                  status.textContent = "No se pudo abrir la hoja de vida.";
+                  return;
+                }
+                if (win) win.location = result.data.signedUrl;
+                else location.href = result.data.signedUrl;
+              });
+            }
+          }),
+          el("a", { class: "admin-filter", href: "https://wa.me/" + digits, target: "_blank", rel: "noopener", text: "WhatsApp" }),
+          isStaff
+            ? el("span", { class: "stat-detail", text: "✓ Ya es parte del equipo" })
+            : el("button", {
+                type: "button",
+                class: "auth-submit admin-hire",
+                text: "Contratar como técnico",
+                onclick: function () {
+                  if (!window.confirm("¿Agregar a " + row.first_name + " " + row.last_name + " al equipo como técnico? Podrá entrar al Panel técnico.")) return;
+                  client.rpc("staff_upsert", { p_email: row.email, p_role: "tecnico" }).then(function (result) {
+                    if (result.error) {
+                      status.className = "auth-status is-error";
+                      status.textContent = result.error.message + ".";
+                      return;
+                    }
+                    save({ status: "contratado" }, row.first_name + " ya es técnico del equipo.");
+                  });
+                }
+              })
+        ]),
+        status
+      ]);
+      if (!row.cv_path) actions.querySelector(".admin-actions-row:nth-child(3) button").disabled = true;
+
+      return el("article", { class: "request-card admin-card" }, [
+        el("div", { class: "request-head" }, [
+          el("span", { class: "request-status is-" + (row.status === "contratado" ? "resuelta" : row.status === "descartado" ? "cerrada" : row.status === "nuevo" ? "recibida" : "en_proceso"), text: APPLICATION_LABELS[row.status] }),
+          el("time", { datetime: row.created_at, text: formatDate(row.created_at) })
+        ]),
+        el("p", { class: "admin-client", text: row.first_name + " " + row.last_name }),
+        el("p", { class: "admin-contact" }, [
+          el("a", { href: "mailto:" + row.email, text: row.email }),
+          el("span", { text: " · " }),
+          el("a", { href: "tel:+" + digits, text: row.phone })
+        ]),
+        el("p", { class: "request-meta", text: "📍 " + row.city + (row.zones ? " · " + row.zones : "") }),
+        el("div", { class: "tag-list" }, (row.specialties || []).map(function (s) { return el("span", { class: "priority-tag", text: s }); })),
+        el("p", { class: "request-meta", text: "Experiencia: " + (EXPERIENCE_LABELS[row.experience] || row.experience) + " · Transporte: " + (TRANSPORT_LABELS[row.transport] || row.transport) + " · Herramientas propias: " + (row.own_tools ? "sí" : "no") }),
+        el("p", { class: "request-meta", text: "Disponibilidad: " + (row.availability || []).join(", ") }),
+        row.about ? el("p", { class: "request-message", text: row.about }) : null,
+        actions
+      ]);
+    }
+
+    function load(message) {
+      notice.textContent = message || "";
+      return Promise.all([
+        client.from("job_applications").select("*").order("created_at", { ascending: false }),
+        client.from("staff").select("user_id, role, display_name, email").order("display_name")
+      ]).then(function (results) {
+        if (results[0].error) {
+          list.innerHTML = "";
+          list.appendChild(el("p", { class: "auth-status is-error", text: translateError(results[0].error) }));
+          return;
+        }
+        rows = results[0].data;
+        if (!results[1].error) adminState.staff = results[1].data;
+        paint();
+      });
+    }
+
+    search.addEventListener("input", function () {
+      state.search = search.value;
+      paint();
+    });
+    load();
   }
 
   /* ------------------------------------------------------------ encabezado */
@@ -1459,6 +1925,7 @@
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" }
     });
     initHeaderButton();
+    initJobsLinks();
 
     client.auth.onAuthStateChange(function (event, session) {
       var previous = currentUser && currentUser.id;
@@ -1466,6 +1933,8 @@
       updateHeader();
       if (currentUser) fillSupportForm();
       if ((currentUser && currentUser.id) !== previous) checkAdmin();
+      // Venía de «Trabaja con nosotros» sin sesión: al entrar, se abre el formulario.
+      if (event === "SIGNED_IN" && currentUser && hasPendingJobs()) openJobs();
       if (event === "PASSWORD_RECOVERY") openDialog(renderNewPassword);
     });
     // getSession espera a que Supabase lea el enlace (si se volvió de Google,
@@ -1479,6 +1948,7 @@
       checkAdmin().then(function (admin) {
         if (admin && location.hash === "#administrador") openAdmin();
       });
+      if (location.hash === JOBS_HASH || (currentUser && hasPendingJobs())) openJobs();
     });
   }
 
@@ -1486,7 +1956,8 @@
     saveSupportRequest: saveSupportRequest,
     openSignIn: function () {
       if (client) openDialog(renderSignIn);
-    }
+    },
+    openJobs: openJobs
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
