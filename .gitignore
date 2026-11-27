@@ -3,7 +3,7 @@
 
 # Caché del exportador de Wix y salida del build
 .cache/
-dist/
+/dist/
 
 # Python
 __pycache__/
