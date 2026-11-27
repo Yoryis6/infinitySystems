@@ -226,3 +226,73 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
     height: 44px;
   }
 }
+
+/* Soluciones y Noticias: al entrar, de las tarjetas de servicios solo deben asomar
+   los íconos, y el resto aparece al bajar. Se agranda el espacio bajo el título
+   "Infinity Systems contempla cinco líneas…" según la ALTURA visible:
+   100svh − (fin del título ≈31,6vw + franja de íconos ≈6,6vw − inclinación de las
+   tarjetas ≈3,3vw). Nunca menor que el margen original de Wix (≈10,3 % del ancho). */
+@media screen and (min-width: 1024px) {
+  #main_MF #comp-ml9whh6r,
+  #main_MF #comp-mwxu1rta2 {
+    margin-bottom: max(
+      calc(0.1035 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc(100svh - 34.9vw)
+    );
+  }
+}
+
+/* Franja suave bajo la barra superior: funde el borde inferior de la barra con el
+   fondo, para que no se vean cortes ni restos de estrellas o textos justo debajo
+   de ella. Viaja con la barra cuando se oculta al bajar. */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 40px;
+  background: linear-gradient(to bottom, #000000, rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Soluciones y Noticias: espacio alrededor de "Nuestro compromiso…" y su texto.
+   Wix dejaba ~19 % del ancho arriba y ~23 % abajo (≈360px y ≈450px en 1920px), lo
+   que formaba huecos negros grandes antes y después de esa sección. Se reducen a
+   ≈6 % arriba y ≈9 % abajo, conservando la pequeña diferencia entre el título y
+   el párrafo para que sigan alineados como en el diseño. */
+@media screen and (min-width: 1024px) {
+  #main_MF #comp-mwxmwhif,
+  #main_MF #comp-mwxu1rvf {
+    margin-top: max(0.5px, 0.0647 * (var(--scaling-factor) - var(--scrollbar-width)));
+    margin-bottom: max(0.5px, 0.0907 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+  #main_MF #comp-ml9wu61d,
+  #main_MF #comp-mwxu1rvh12 {
+    margin-top: max(0.5px, 0.0588 * (var(--scaling-factor) - var(--scrollbar-width)));
+    margin-bottom: max(0.5px, 0.0848 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+  /* La línea naranja vertical junto al párrafo: era la que más alargaba la sección. */
+  #main_MF #comp-ml9wu620,
+  #main_MF #comp-mwxu1rvm {
+    margin-top: max(0.5px, 0.0647 * (var(--scaling-factor) - var(--scrollbar-width)));
+    margin-bottom: max(0.5px, 0.119 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+}
+
+/* Nosotros: espacios entre Misión, Visión, la sección siguiente y el pie de página.
+   Wix dejaba márgenes inferiores de hasta ~29 % del ancho (≈560px en 1920px). Se
+   recortan en bloque (≈6 puntos tras Misión, ≈13 tras Visión y ≈6 antes del pie)
+   para que cada bloque conserve su alineación con los demás de su fila. */
+@media screen and (min-width: 1024px) {
+  /* Fila "Misión" (título, línea y párrafo) */
+  #main_MF #comp-ml9wwgko3 { margin-bottom: max(0.5px, 0.2336 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  #main_MF #comp-ml9wwgkx5 { margin-bottom: max(0.5px, 0.2314 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  #main_MF #comp-ml9wwgks13 { margin-bottom: max(0.5px, 0.1147 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  /* Fila "Visión" */
+  #main_MF #comp-ml9wz1l1 { margin-bottom: max(0.5px, 0.1478 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  #main_MF #comp-ml9wz1k8 { margin-bottom: max(0.5px, 0.1464 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  #main_MF #comp-ml9wz1jm { margin-bottom: max(0.5px, 0.0426 * (var(--scaling-factor) - var(--scrollbar-width))); }
+  /* Último bloque antes del pie de página */
+  #main_MF #comp-ml9wwgii3 { margin-bottom: max(0.5px, 0.0874 * (var(--scaling-factor) - var(--scrollbar-width))); }
+}
