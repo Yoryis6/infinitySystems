@@ -465,6 +465,91 @@
     });
   }
 
+  /* ------------------------------------------------------------ navegación */
+  /* Barra superior que se oculta al bajar y reaparece al subir, para dejar más
+     espacio al contenido y evitar que al final se vean dos logos (el de la barra y
+     el del pie de página). En Inicio la barra de Wix es "sticky"; en las demás
+     páginas lo fijo es una capa interna (…-pinned-layer). Se oculta la que exista. */
+  /* Según la página, Wix deja la barra fija de tres formas: el <header> es
+     "sticky" (Inicio), está dentro de una capa fija "…-pinned-layer" (Nosotros,
+     Soluciones, Noticias) o no es fija (Soporte, Políticas). En este último caso
+     se vuelve "sticky", para que todas las páginas se comporten igual. */
+  function stickyHeaderLayer() {
+    var header = document.querySelector("header");
+    if (!header) return null;
+    var position = window.getComputedStyle(header).position;
+    var pinnedParent = header.parentElement && /-pinned-layer$/.test(header.parentElement.id);
+    if (position !== "sticky" && position !== "fixed" && !pinnedParent) {
+      header.style.position = "sticky";
+      header.style.top = "0";
+      header.style.zIndex = "51";
+    }
+    return header;
+  }
+
+  function initAutoHideHeader() {
+    var layer = stickyHeaderLayer();
+    if (!layer) return;
+    var header = document.querySelector("header");
+    layer.classList.add("is-autohide");
+    var lastY = window.scrollY;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      var headerHeight = header.getBoundingClientRect().height || 100;
+      var menuOpen = !!header.querySelector('[aria-expanded="true"]');
+      var focusInside = header.contains(document.activeElement) && document.activeElement !== document.body;
+      if (y <= headerHeight || menuOpen || focusInside) {
+        layer.classList.remove("is-hidden");
+      } else if (y > lastY + 4) {
+        layer.classList.add("is-hidden");
+      } else if (y < lastY - 4) {
+        layer.classList.remove("is-hidden");
+      }
+      lastY = y;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    // Si se navega con Tab hasta el menú estando oculto, vuelve a aparecer.
+    header.addEventListener("focusin", function () {
+      layer.classList.remove("is-hidden");
+    });
+  }
+
+  /* Botón circular para volver arriba: aparece después de bajar una pantalla. */
+  function initBackToTop() {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "back-to-top";
+    button.setAttribute("aria-label", "Volver arriba");
+    button.title = "Volver arriba";
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+      '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(button);
+
+    function toggle() {
+      button.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+    }
+    window.addEventListener("scroll", toggle, { passive: true });
+    toggle();
+
+    button.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -476,6 +561,8 @@
     initSupportExtraFields();
     initForms();
     initAutoGrowTextareas();
+    initAutoHideHeader();
+    initBackToTop();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }
