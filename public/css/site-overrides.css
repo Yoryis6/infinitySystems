@@ -135,31 +135,22 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
 
 /* Casillas de verificación de los formularios (boletín, soporte).
    En Wix la palomita la dibujaba su JavaScript, que ya no existe: la casilla sí se
-   marcaba, pero no se veía ningún cambio. Aquí se dibuja con CSS: fondo naranja
-   y una palomita negra cuando está marcada, y un borde azul tecnología al
-   recibir el foco con el teclado. */
+   marcaba, pero no se veía ningún cambio. Aquí se dibuja con CSS: al marcarla
+   aparece una palomita naranja centrada dentro de la casilla (sin relleno, sobre
+   el fondo negro), y al recibir el foco con el teclado, un borde azul tecnología. */
 [data-hook="checkbox-core"] input[type="checkbox"] + span {
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-[data-hook="checkbox-core"] input[type="checkbox"]:checked + span {
-  background-color: #FF6044 !important;
-  border-color: #FF6044 !important;
-}
-[data-hook="checkbox-core"] input[type="checkbox"] + span [data-hook="icon-wrapper"] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
+  position: relative;
 }
 [data-hook="checkbox-core"] input[type="checkbox"]:checked + span [data-hook="icon-wrapper"]::after {
   content: "";
-  width: 30%;
-  height: 60%;
-  margin-top: -12%;
-  border: solid #000000;
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 28%;
+  height: 52%;
+  border: solid #FF6044;
   border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 [data-hook="checkbox-core"] input[type="checkbox"]:focus-visible + span {
   outline: 2px solid #1E9BFF;
