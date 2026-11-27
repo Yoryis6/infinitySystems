@@ -644,6 +644,87 @@
     update();
   }
 
+  /* Ajuste automático a las secciones ("snap" suave). Cuando el usuario deja de
+     desplazarse cerca del comienzo de una sección (a menos de ~30 % de la altura
+     de la pantalla), la página se acomoda sola para encuadrarla. Si está a mitad
+     de una sección larga, no hace nada, para no interrumpir la lectura.
+     - No se aplica en la página de Políticas (texto largo para leer de corrido).
+     - Solo en escritorio (en el celular el desplazamiento táctil ya es natural).
+     - Se desactiva si el sistema pide reducir el movimiento.
+     - Si la barra superior está visible, deja el comienzo de la sección justo
+       debajo de ella. */
+  var SNAP_THRESHOLD = 0.3;
+  var SNAP_IDLE_MS = 180;
+
+  function initSectionSnap() {
+    if (/politicas/i.test(location.pathname)) return;
+    if (reducedMotion.matches) return;
+    var desktop = window.matchMedia("(min-width: 1024px)");
+
+    var header = document.querySelector("header");
+    var layer = document.querySelector(".is-autohide");
+    var timer = null;
+    var snapping = false;
+    var lastY = window.scrollY;
+    var direction = 1;
+
+    function pageTop(element) {
+      return element.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function targets() {
+      var list = [0];
+      Array.prototype.forEach.call(document.querySelectorAll("main section, footer"), function (element) {
+        if (element.closest("header")) return;
+        // Solo las secciones de primer nivel de la página.
+        var parentSection = element.parentElement && element.parentElement.closest("main section");
+        if (parentSection) return;
+        list.push(Math.round(pageTop(element)));
+      });
+      return list;
+    }
+
+    function snap() {
+      if (!desktop.matches || snapping) return;
+      var active = document.activeElement;
+      if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
+      var y = window.scrollY;
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (y <= 0 || y >= maxY - 2) return;
+      var headerOffset = header && layer && !layer.classList.contains("is-hidden") ? header.getBoundingClientRect().height : 0;
+      // Solo se acomoda hacia donde el usuario se estaba moviendo (nunca lo
+      // devuelve hacia atrás), con un pequeño margen de tolerancia.
+      var best = null;
+      targets().forEach(function (top) {
+        var goal = Math.min(maxY, Math.max(0, top - (top === 0 ? 0 : headerOffset)));
+        var ahead = direction > 0 ? goal >= y - 24 : goal <= y + 24;
+        if (!ahead) return;
+        var distance = Math.abs(goal - y);
+        if (best === null || distance < best.distance) best = { goal: goal, distance: distance };
+      });
+      if (!best || best.distance < 3 || best.distance > window.innerHeight * SNAP_THRESHOLD) return;
+      snapping = true;
+      window.scrollTo({ top: best.goal, behavior: "smooth" });
+      window.setTimeout(function () {
+        snapping = false;
+        lastY = window.scrollY;
+      }, 700);
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (snapping) return;
+        var y = window.scrollY;
+        if (y !== lastY) direction = y > lastY ? 1 : -1;
+        lastY = y;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(snap, SNAP_IDLE_MS);
+      },
+      { passive: true }
+    );
+  }
+
   /* ------------------------------------------------------------ pie de página */
   /* Enlaces del pie: Wix los dejó con otro nombre y otro orden que el menú
      ("Visión" llevaba a Nosotros y faltaba Inicio). Se rehacen con el mismo orden
@@ -700,6 +781,7 @@
     initBackToTop();
     initFooterLinks();
     initEdgeFades();
+    initSectionSnap();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }
