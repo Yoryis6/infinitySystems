@@ -256,27 +256,38 @@ header::after {
   pointer-events: none;
 }
 
-/* Soluciones y Noticias: espacio alrededor de "Nuestro compromiso…" y su texto.
-   Wix dejaba ~19 % del ancho arriba y ~23 % abajo (≈360px y ≈450px en 1920px), lo
-   que formaba huecos negros grandes antes y después de esa sección. Se reducen a
-   ≈6 % arriba y ≈9 % abajo, conservando la pequeña diferencia entre el título y
-   el párrafo para que sigan alineados como en el diseño. */
+/* Soluciones y Noticias: sección "Nuestro compromiso…" (título, párrafo y línea
+   naranja vertical). Ocupa al menos una pantalla completa + 60px, con el contenido
+   centrado verticalmente, para que al encuadrarla no se vean ni el final de las
+   tarjetas de arriba ni el comienzo del pie de página.
+   - Espacio superior: (100svh − alto del párrafo ≈12,3vw) / 2. El título y la línea
+     van 0,6vw más abajo que el párrafo, como en el diseño original de Wix.
+   - Espacio inferior: el mismo + 60px.
+   Nunca es menor que el margen reducido que ya tenía (≈6 % arriba, ≈9 % abajo). */
 @media screen and (min-width: 1024px) {
-  #main_MF #comp-mwxmwhif,
-  #main_MF #comp-mwxu1rvf {
-    margin-top: max(0.5px, 0.0647 * (var(--scaling-factor) - var(--scrollbar-width)));
-    margin-bottom: max(0.5px, 0.0907 * (var(--scaling-factor) - var(--scrollbar-width)));
-  }
   #main_MF #comp-ml9wu61d,
   #main_MF #comp-mwxu1rvh12 {
-    margin-top: max(0.5px, 0.0588 * (var(--scaling-factor) - var(--scrollbar-width)));
-    margin-bottom: max(0.5px, 0.0848 * (var(--scaling-factor) - var(--scrollbar-width)));
+    margin-top: max(
+      calc(0.0588 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc((100svh - 12.3vw) / 2)
+    );
+    margin-bottom: max(
+      calc(0.0848 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc((100svh - 12.3vw) / 2 + 60px)
+    );
   }
-  /* La línea naranja vertical junto al párrafo: era la que más alargaba la sección. */
+  #main_MF #comp-mwxmwhif,
+  #main_MF #comp-mwxu1rvf,
   #main_MF #comp-ml9wu620,
   #main_MF #comp-mwxu1rvm {
-    margin-top: max(0.5px, 0.0647 * (var(--scaling-factor) - var(--scrollbar-width)));
-    margin-bottom: max(0.5px, 0.119 * (var(--scaling-factor) - var(--scrollbar-width)));
+    margin-top: max(
+      calc(0.0647 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc((100svh - 12.3vw) / 2 + 0.6vw)
+    );
+    margin-bottom: max(
+      calc(0.0848 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc((100svh - 12.3vw) / 2 + 60px)
+    );
   }
 }
 
