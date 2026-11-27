@@ -600,6 +600,47 @@
     });
   }
 
+  /* ------------------------------------------------------------ pie de página */
+  /* Enlaces del pie: Wix los dejó con otro nombre y otro orden que el menú
+     ("Visión" llevaba a Nosotros y faltaba Inicio). Se rehacen con el mismo orden
+     del menú, copiando un párrafo existente para conservar el estilo. Además, el
+     enlace "www.infinitysystems.tech" abría el correo; ahora lleva al inicio. */
+  var FOOTER_LINKS = [
+    ["Inicio", "index.html"],
+    ["Nosotros", "nosotros.html"],
+    ["Soluciones", "soluciones.html"],
+    ["Noticias", "noticias.html"],
+    ["Soporte", "soporte.html"],
+    ["Política de Privacidad", "politicas.html"]
+  ];
+
+  function initFooterLinks() {
+    var footer = document.querySelector("footer");
+    if (!footer) return;
+
+    var list = footer.querySelector('[id$="_r_comp-ml9vl83p"]');
+    var template = list && list.querySelector("p");
+    if (list && template) {
+      var current = location.pathname.split("/").pop() || "index.html";
+      var paragraphs = FOOTER_LINKS.map(function (item) {
+        var paragraph = template.cloneNode(true);
+        var link = paragraph.querySelector("a");
+        link.textContent = item[0];
+        link.setAttribute("href", item[1]);
+        if (current === item[1] || current + ".html" === item[1]) link.setAttribute("aria-current", "page");
+        return paragraph;
+      });
+      while (list.firstChild) list.removeChild(list.firstChild);
+      paragraphs.forEach(function (paragraph) {
+        list.appendChild(paragraph);
+      });
+    }
+
+    Array.prototype.forEach.call(footer.querySelectorAll('a[href^="mailto:"]'), function (link) {
+      if (/infinitysystems\.tech/i.test(link.textContent)) link.setAttribute("href", "index.html");
+    });
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -613,6 +654,7 @@
     initAutoGrowTextareas();
     initAutoHideHeader();
     initBackToTop();
+    initFooterLinks();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }

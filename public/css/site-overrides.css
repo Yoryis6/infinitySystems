@@ -296,3 +296,37 @@ header::after {
   /* Último bloque antes del pie de página */
   #main_MF #comp-ml9wwgii3 { margin-bottom: max(0.5px, 0.0874 * (var(--scaling-factor) - var(--scrollbar-width))); }
 }
+
+/* Botón de pausa/reproducción de los videos de fondo (de Wix). Aparecía al pasar
+   el mouse por la esquina inferior derecha, pegado al botón "Volver arriba". Se
+   mantiene para quien navega con teclado (aparece al recibir el foco con Tab),
+   pero ya no se muestra ni se activa con el mouse. */
+.background-video-play-pause-button:not(:focus-visible) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Formularios: los textos que escribe el usuario, los textos de ayuda y la casilla
+   de aceptación usaban otra tipografía (la de Wix). Se unifican con la del sitio. */
+form input,
+form textarea,
+form input::placeholder,
+form textarea::placeholder,
+form [data-hook="checkbox-core"],
+form [data-hook="checkbox-core"] * {
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace !important;
+}
+
+/* Campos de texto: Wix los rellenaba de gris al pasar el mouse. Ahora el fondo
+   no cambia y la línea inferior se pinta de azul tecnología al pasar el mouse o
+   al escribir, como señal sutil. */
+form :has(> input:not([type="checkbox"])):hover,
+form :has(> input:not([type="checkbox"])):focus-within {
+  background-color: transparent !important;
+}
+form :has(> input:not([type="checkbox"])):hover,
+form :has(> input:not([type="checkbox"])):focus-within,
+form :has(> textarea):hover,
+form :has(> textarea):focus-within {
+  border-bottom-color: #1E9BFF !important;
+}
