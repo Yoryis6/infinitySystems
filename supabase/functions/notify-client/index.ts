@@ -1,6 +1,6 @@
 // Función «notify-client»: envía al cliente un correo con la respuesta del equipo.
 // La llama el apartado Administrador justo después de guardar una respuesta.
-// - Comprueba que quien la llama sea administrador (tabla public.admins).
+// - Comprueba que quien la llama sea del equipo (tabla public.staff: admin o técnico).
 // - Envía el correo con la API de Brevo. La clave va en el secreto BREVO_API_KEY
 //   (Supabase → Edge Functions → Secrets), nunca en el código.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -68,10 +68,10 @@ Deno.serve(async (req) => {
       auth: { persistSession: false },
     });
 
-    // 1. ¿Quién llama? ¿Es administrador?
+    // 1. ¿Quién llama? ¿Es del equipo?
     const { data: userData, error: userError } = await service.auth.getUser(token);
     if (userError || !userData.user) return reply({ error: "no_session" }, 401);
-    const { data: admin } = await service.from("admins").select("user_id").eq("user_id", userData.user.id).maybeSingle();
+    const { data: admin } = await service.from("staff").select("user_id").eq("user_id", userData.user.id).maybeSingle();
     if (!admin) return reply({ error: "forbidden" }, 403);
 
     // 2. La respuesta y su solicitud.

@@ -43,7 +43,8 @@
   var headerLabel = null;
   var dialog = null;
   var accountMenu = null;
-  var isAdmin = false;
+  var isAdmin = false; // true si la cuenta es del equipo (admin o técnico)
+  var staffRole = null; // "admin", "tecnico" o null
 
   /* ------------------------------------------------------------ utilidades */
   function el(tag, attrs, children) {
@@ -426,24 +427,42 @@
     risk: { icon: "▲", label: "En riesgo" },
     late: { icon: "✕", label: "Vencido" }
   };
-  var adminState = { tab: "solicitudes", filter: "abiertas", search: "", rows: [], policies: {}, month: null };
+  var adminState = { tab: "solicitudes", filter: "abiertas", search: "", rows: [], policies: {}, staff: [], month: null };
   var clockTimer = null;
 
+  // ¿La cuenta es del equipo? Lee su fila en la tabla staff (admin o técnico).
   function checkAdmin() {
     if (!currentUser) {
       isAdmin = false;
+      staffRole = null;
       return Promise.resolve(false);
     }
     return client
-      .from("admins")
-      .select("user_id")
+      .from("staff")
+      .select("role")
       .eq("user_id", currentUser.id)
       .maybeSingle()
       .then(function (result) {
-        isAdmin = !!(result.data && !result.error);
-        if (accountMenu) accountMenu.querySelector(".account-menu-admin").hidden = !isAdmin;
+        staffRole = result.data && !result.error ? result.data.role : null;
+        isAdmin = !!staffRole;
+        if (accountMenu) paintAdminMenuItem();
         return isAdmin;
       });
+  }
+
+  function panelTitle() {
+    return staffRole === "admin" ? "Administrador" : "Panel técnico";
+  }
+
+  function paintAdminMenuItem() {
+    var item = accountMenu.querySelector(".account-menu-admin");
+    item.hidden = !isAdmin;
+    item.textContent = panelTitle();
+  }
+
+  function staffName(userId) {
+    var member = adminState.staff.filter(function (m) { return m.user_id === userId; })[0];
+    return member ? member.display_name : "Equipo";
   }
 
   /* ---- tiempos */
@@ -649,7 +668,7 @@
       return el("div", { class: "request-reply" }, [
         el("p", {
           class: "request-reply-head",
-          text: "Respuesta · " + formatDate(answer.created_at) + (answer.email_sent ? " · correo enviado" : " · correo no enviado")
+          text: "Respuesta de " + staffName(answer.author_id) + " · " + formatDate(answer.created_at) + (answer.email_sent ? " · correo enviado" : " · correo no enviado")
         }),
         el("p", { class: "request-reply-text", text: answer.message })
       ]);
@@ -659,6 +678,13 @@
     // Al responder una solicitud nueva, se propone pasarla a «En proceso».
     var select = optionsSelect(STATUS_LABELS, Object.keys(STATUS_LABELS), item.status === "recibida" ? "en_proceso" : item.status, "Estado de la solicitud");
     var prioritySelect = optionsSelect(PRIORITY_LABELS, PRIORITY_ORDER, item.priority, "Prioridad");
+    var assignLabels = { "": "Sin asignar" };
+    var assignOrder = [""];
+    adminState.staff.forEach(function (m) {
+      assignLabels[m.user_id] = m.display_name + (m.role === "admin" ? " (admin)" : "");
+      assignOrder.push(m.user_id);
+    });
+    var assignSelect = optionsSelect(assignLabels, assignOrder, item.assigned_to || "", "Técnico asignado");
     var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar cambios" });
     var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
     textarea.addEventListener("input", function () {
@@ -673,6 +699,10 @@
         el("label", { class: "admin-label", text: "Estado:" }),
         select
       ]),
+      el("div", { class: "admin-actions-row" }, [
+        el("label", { class: "admin-label", text: "Técnico:" }),
+        assignSelect
+      ]),
       button,
       status
     ]);
@@ -683,9 +713,10 @@
       var changes = {};
       if (select.value !== item.status) changes.status = select.value;
       if (prioritySelect.value !== item.priority) changes.priority = prioritySelect.value;
+      if (assignSelect.value !== (item.assigned_to || "")) changes.assigned_to = assignSelect.value || null;
       if (!text && !Object.keys(changes).length) {
         status.className = "auth-status is-error";
-        status.textContent = "No hay cambios: escribe una respuesta o cambia el estado o la prioridad.";
+        status.textContent = "No hay cambios: escribe una respuesta o cambia el estado, la prioridad o el técnico.";
         return;
       }
       button.disabled = true;
@@ -736,6 +767,7 @@
       el("div", { class: "request-head" }, [
         el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
         el("span", { class: "priority-tag is-" + item.priority, text: "Prioridad " + (PRIORITY_LABELS[item.priority] || item.priority) }),
+        el("span", { class: "assigned-tag", text: item.assigned_to ? "👤 " + staffName(item.assigned_to) : "Sin asignar" }),
         el("time", { datetime: item.created_at, text: formatDate(item.created_at) })
       ]),
       clockNode(item, times, false),
@@ -757,12 +789,13 @@
     function matches(row, key) {
       if (key === "todas") return true;
       if (key === "abiertas") return OPEN_STATUSES.indexOf(row.status) !== -1;
+      if (key === "mias") return row.assigned_to === currentUser.id && OPEN_STATUSES.indexOf(row.status) !== -1;
       return row.status === key;
     }
 
     function paintFilters() {
       filters.innerHTML = "";
-      [["abiertas", "Abiertas"], ["todas", "Todas"]]
+      [["mias", "Asignadas a mí"], ["abiertas", "Abiertas"], ["todas", "Todas"]]
         .concat(Object.keys(STATUS_LABELS).map(function (key) { return [key, STATUS_LABELS[key]]; }))
         .forEach(function (pair) {
           var count = adminState.rows.filter(function (row) { return matches(row, pair[0]); }).length;
@@ -931,12 +964,12 @@
   }
 
   // Barras horizontales con etiqueta y valor a la vista (sin depender del color).
-  function barList(title, items, formatter) {
+  function barList(title, items, formatter, itemFormatter) {
     var max = Math.max.apply(null, items.map(function (i) { return i.value; }).concat([1]));
     return el("section", { class: "chart-card" }, [
       el("h3", { class: "chart-title", text: title }),
       el("div", { class: "bar-list" }, items.map(function (item) {
-        var shown = formatter ? formatter(item.value) : String(item.value);
+        var shown = itemFormatter ? itemFormatter(item) : formatter ? formatter(item.value) : String(item.value);
         return el("div", { class: "bar-row", title: item.label + ": " + shown }, [
           el("span", { class: "bar-name", text: item.label }),
           el("span", { class: "bar-track" }, [
@@ -1004,8 +1037,12 @@
         resolution: el("input", { type: "number", min: "0.25", step: "0.25", class: "admin-select sla-input", value: String(policy.resolution_minutes / 60), "aria-label": "Horas para resolver, prioridad " + PRIORITY_LABELS[key] })
       };
     });
+    var canEdit = staffRole === "admin";
+    if (!canEdit) rows.forEach(function (r) { r.response.disabled = true; r.resolution.disabled = true; });
     var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
-    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar tiempos" });
+    var button = canEdit
+      ? el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar tiempos" })
+      : el("p", { class: "stat-detail", text: "Solo un administrador puede cambiar estos tiempos." });
     var form = el("form", { class: "chart-card chart-card--wide sla-settings" }, [
       el("h3", { class: "chart-title", text: "Tiempos objetivo por prioridad (en horas)" }),
       el("p", { class: "stat-detail", text: "Se cuentan desde que llega la solicitud. «Atender» termina al responder o pasarla a En proceso; «Resolver», al marcarla Resuelta o Cerrada." }),
@@ -1113,6 +1150,15 @@
       barList("Por prioridad", PRIORITY_ORDER.map(function (k) {
         return { label: PRIORITY_LABELS[k], value: stats.byPriority[k] || 0, color: "#FF6044" };
       })),
+      barList("Asignadas por técnico (resueltas / total)", adminState.staff.map(function (m) {
+        var mine = stats.rows.filter(function (r) { return r.assigned_to === m.user_id; });
+        var done = mine.filter(function (r) { return DONE_STATUSES.indexOf(r.status) !== -1; }).length;
+        return { label: m.display_name, value: mine.length, done: done, color: "#1E9BFF" };
+      }).concat([{
+        label: "Sin asignar",
+        value: stats.rows.filter(function (r) { return !r.assigned_to; }).length,
+        color: "#484D47"
+      }]), null, function (item) { return item.done == null ? String(item.value) : item.done + " / " + item.value; }),
       barList("Tiempo promedio en cada estado", OPEN_STATUSES.map(function (k) {
         return { label: STATUS_LABELS[k], value: average(stats.timeInStatus[k]) || 0, color: "#58AFDB" };
       }), function (v) { return v ? durationText(v) : "—"; })
@@ -1122,9 +1168,74 @@
     container.appendChild(slaSettings(load));
   }
 
+  /* ---- pestaña Equipo (solo administradores) */
+  function renderTeamTab(container, load) {
+    container.appendChild(el("p", { class: "auth-lead", text: "Las personas del equipo entran al panel desde el menú de su nombre. Los técnicos atienden solicitudes y ven el tablero; los administradores además gestionan el equipo y los tiempos objetivo. Antes de agregar a alguien, debe crear su cuenta en el sitio y verificar su correo." }));
+
+    var email = el("input", { type: "email", class: "admin-search", placeholder: "Correo de la cuenta (ej. tecnico@gmail.com)", "aria-label": "Correo de la persona", required: "" });
+    var role = optionsSelect({ tecnico: "Técnico", admin: "Administrador" }, ["tecnico", "admin"], "tecnico", "Rol");
+    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Agregar al equipo" });
+    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
+    var form = el("form", { class: "chart-card chart-card--wide team-form" }, [
+      el("h3", { class: "chart-title", text: "Agregar a una persona" }),
+      el("div", { class: "admin-actions-row" }, [email, role, button]),
+      status
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      status.className = "auth-status";
+      status.textContent = "Guardando…";
+      client.rpc("staff_upsert", { p_email: email.value, p_role: role.value }).then(function (result) {
+        button.disabled = false;
+        if (result.error) {
+          status.className = "auth-status is-error";
+          status.textContent = /no existe|verificado|propio|solo un administrador/i.test(result.error.message) ? result.error.message + "." : translateError(result.error);
+          return;
+        }
+        load(result.data.display_name + " ahora es " + (result.data.role === "admin" ? "administrador." : "técnico."));
+      });
+    });
+    container.appendChild(form);
+
+    container.appendChild(el("section", { class: "chart-card chart-card--wide" }, [
+      el("h3", { class: "chart-title", text: "Equipo actual (" + adminState.staff.length + ")" }),
+      el("div", { class: "monitor-list" }, adminState.staff.map(function (member) {
+        var open = adminState.rows.filter(function (r) { return r.assigned_to === member.user_id && OPEN_STATUSES.indexOf(r.status) !== -1; }).length;
+        var me = member.user_id === currentUser.id;
+        return el("div", { class: "monitor-row" }, [
+          el("span", { class: "priority-tag" + (member.role === "admin" ? " is-alta" : " is-media"), text: member.role === "admin" ? "Administrador" : "Técnico" }),
+          el("span", { class: "monitor-name", text: member.display_name + " · " + member.email + (me ? " (tú)" : "") }),
+          el("span", { class: "stat-detail", text: open + (open === 1 ? " solicitud abierta" : " solicitudes abiertas") }),
+          me ? null : el("button", {
+            type: "button",
+            class: "admin-filter",
+            text: member.role === "admin" ? "Cambiar a técnico" : "Hacer administrador",
+            onclick: function () {
+              client.rpc("staff_upsert", { p_email: member.email, p_role: member.role === "admin" ? "tecnico" : "admin" }).then(function (result) {
+                load(result.error ? "" : "Rol actualizado.");
+              });
+            }
+          }),
+          me ? null : el("button", {
+            type: "button",
+            class: "admin-filter is-danger",
+            text: "Quitar del equipo",
+            onclick: function () {
+              if (!window.confirm("¿Quitar a " + member.display_name + " del equipo? Ya no podrá entrar al panel. Sus solicitudes asignadas quedarán sin cambiar.")) return;
+              client.rpc("staff_remove", { p_user_id: member.user_id }).then(function (result) {
+                load(result.error ? "" : member.display_name + " ya no es parte del equipo.");
+              });
+            }
+          })
+        ]);
+      }))
+    ]));
+  }
+
   function renderAdmin(box) {
     box.classList.add("auth-box--admin");
-    box.appendChild(el("h2", { id: "auth-title", text: "Administrador" }));
+    box.appendChild(el("h2", { id: "auth-title", text: panelTitle() }));
     var tabs = el("div", { class: "admin-tabs", role: "tablist" });
     var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
     var body = el("div", { class: "admin-body" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
@@ -1134,7 +1245,9 @@
 
     function paintTabs() {
       tabs.innerHTML = "";
-      [["solicitudes", "Solicitudes"], ["tablero", "Tablero"]].forEach(function (pair) {
+      var list = [["solicitudes", "Solicitudes"], ["tablero", "Tablero"]];
+      if (staffRole === "admin") list.push(["equipo", "Equipo"]);
+      list.forEach(function (pair) {
         tabs.appendChild(el("button", {
           type: "button",
           role: "tab",
@@ -1153,7 +1266,9 @@
     function paint() {
       paintTabs();
       body.innerHTML = "";
+      if (adminState.tab === "equipo" && staffRole !== "admin") adminState.tab = "solicitudes";
       if (adminState.tab === "tablero") renderDashboardTab(body, load);
+      else if (adminState.tab === "equipo") renderTeamTab(body, load);
       else renderRequestsTab(body, load);
     }
 
@@ -1162,19 +1277,21 @@
       return Promise.all([
         client
           .from("support_requests")
-          .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, created_at, updated_at, support_replies (id, message, created_at, email_sent), support_status_history (to_status, changed_at)")
+          .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, created_at, updated_at, assigned_to, support_replies (id, author_id, message, created_at, email_sent), support_status_history (to_status, changed_at)")
           .order("created_at", { ascending: false })
           .order("created_at", { referencedTable: "support_replies", ascending: true })
           .limit(1000),
-        client.from("support_sla_policies").select("priority, response_minutes, resolution_minutes")
+        client.from("support_sla_policies").select("priority, response_minutes, resolution_minutes"),
+        client.from("staff").select("user_id, role, display_name, email").order("display_name")
       ]).then(function (results) {
-        var error = results[0].error || results[1].error;
+        var error = results[0].error || results[1].error || results[2].error;
         if (error) {
           body.innerHTML = "";
           body.appendChild(el("p", { class: "auth-status is-error", text: translateError(error) }));
           return;
         }
         adminState.rows = results[0].data;
+        adminState.staff = results[2].data;
         adminState.policies = {};
         results[1].data.forEach(function (p) { adminState.policies[p.priority] = p; });
         paint();
@@ -1194,7 +1311,7 @@
     accountMenu = el("div", { class: "account-menu", role: "menu", hidden: "" }, [
       el("p", { class: "account-menu-name" }),
       el("button", { type: "button", role: "menuitem", text: "Mis solicitudes", onclick: function () { closeMenu(); openDialog(renderRequests); } }),
-      el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Administrador", onclick: function () { closeMenu(); openAdmin(); } }),
+      el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Panel técnico", onclick: function () { closeMenu(); openAdmin(); } }),
       el("a", { role: "menuitem", href: "soporte.html", text: "Nueva solicitud de soporte" }),
       el("button", {
         type: "button",
@@ -1218,7 +1335,7 @@
   function openMenu() {
     if (!accountMenu) buildAccountMenu();
     var rect = headerButton.getBoundingClientRect();
-    accountMenu.querySelector(".account-menu-admin").hidden = !isAdmin;
+    paintAdminMenuItem();
     accountMenu.querySelector(".account-menu-name").textContent = displayName(currentUser) + (currentUser.email ? " · " + currentUser.email : "");
     accountMenu.style.top = rect.bottom + 8 + "px";
     accountMenu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";

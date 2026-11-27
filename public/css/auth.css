@@ -709,3 +709,28 @@
     padding: 32px 20px 24px;
   }
 }
+
+/* ------------------------------------------------------------ equipo y asignación */
+.assigned-tag {
+  font-size: 11px;
+  color: #C5E8FF;
+  white-space: nowrap;
+}
+.team-form .admin-search {
+  flex: 1 1 260px;
+}
+.team-form .admin-select {
+  flex: 0 1 180px;
+}
+.team-form .admin-save {
+  width: auto;
+  margin: 0;
+  padding: 10px 20px;
+}
+.admin-filter.is-danger:hover {
+  border-color: #FF4D6A;
+  color: #FF4D6A;
+}
+.sla-input:disabled {
+  opacity: 0.7;
+}
