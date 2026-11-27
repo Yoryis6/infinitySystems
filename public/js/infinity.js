@@ -432,6 +432,11 @@
 
         form.setAttribute("data-sending", "");
         showStatus(form, "sending", "Enviando…");
+        // Si el cliente inició sesión, la solicitud de soporte también se guarda en
+        // su cuenta ("Mis solicitudes"). Si falla, el correo se envía igual.
+        if (formName === "Solicitud de soporte de TI" && window.InfinityAuth) {
+          window.InfinityAuth.saveSupportRequest(payload).catch(function () {});
+        }
         fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -766,6 +771,32 @@
     });
   }
 
+  /* ------------------------------------------------------------ cuentas */
+  /* Carga el inicio de sesión (Supabase + public/js/auth.js) en todas las páginas.
+     Se agrega desde aquí para no tocar el HTML exportado de Wix. */
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.defer = true;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  function initAccounts() {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "public/css/auth.css";
+    document.head.appendChild(css);
+    loadScript("public/vendor/supabase/supabase.js")
+      .then(function () {
+        return loadScript("public/js/auth.js");
+      })
+      .catch(function () {});
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -782,6 +813,7 @@
     initFooterLinks();
     initEdgeFades();
     initSectionSnap();
+    initAccounts();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }

@@ -399,3 +399,21 @@ form :has(> textarea):focus-within {
     line-height: 1.1em;
   }
 }
+
+/* Botón "Iniciar sesión" del encabezado: Wix lo cortaba ("Iniciar s…"). Se deja
+   que ocupe el ancho de su texto completo. Al iniciar sesión muestra el nombre
+   del cliente (public/js/auth.js). */
+[id$="_r_comp-mldl9r17"],
+[id$="_r_comp-mldl9r17"] button,
+[id$="_r_comp-mldl9r17"] [class*="logOutText"] {
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+[id$="_r_comp-mldl9r17"] [class*="logOutText"] {
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+}
+[id$="_r_comp-mldl9r17"] button:hover [class*="logOutText"] {
+  color: #1E9BFF;
+}

@@ -1,0 +1,292 @@
+/* Infinity Systems: estilos del inicio de sesión y de "Mis solicitudes"
+   (public/js/auth.js). Usa la paleta y tipografías del sitio. */
+
+/* ------------------------------------------------------------ ventana */
+.auth-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #EFFFEB;
+  max-width: calc(100vw - 32px);
+}
+.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+.auth-box {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 36px 32px 28px;
+  border-radius: 14px;
+  background: #181A18;
+  border: 1px solid rgba(30, 155, 255, 0.35);
+  box-shadow: 0 0 40px rgba(30, 155, 255, 0.12);
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+}
+.auth-box--wide {
+  width: 640px;
+}
+.auth-box h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.auth-lead,
+.auth-note {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9BA699;
+}
+.auth-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9BA699;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.auth-close:hover {
+  color: #EFFFEB;
+}
+
+/* ------------------------------------------------------------ botones de cuentas */
+.auth-provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #484D47;
+  background: #000000;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.auth-provider:hover {
+  border-color: #1E9BFF;
+  box-shadow: 0 0 12px rgba(30, 155, 255, 0.25);
+}
+.auth-provider:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.auth-provider-icon {
+  display: inline-flex;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 12px;
+  color: #9BA699;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #484D47;
+}
+
+/* ------------------------------------------------------------ formulario */
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.auth-field label {
+  font-size: 13px;
+}
+.auth-field input {
+  padding: 10px 2px;
+  border: none;
+  border-bottom: 1px solid #9BA699;
+  background: transparent;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.auth-field input:focus {
+  border-bottom-color: #1E9BFF;
+}
+.auth-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #FF6044;
+  color: #000000;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.auth-submit:hover {
+  background: #D83A1F;
+}
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.auth-status {
+  min-height: 1em;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.auth-status.is-error {
+  color: #FF6044;
+}
+.auth-status.is-ok {
+  color: #58AFDB;
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+.auth-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.auth-link:hover {
+  color: #1E9BFF;
+}
+.auth-dialog :focus-visible {
+  outline: 2px solid #1E9BFF;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ menú de la cuenta */
+.account-menu {
+  position: fixed;
+  z-index: 70;
+  min-width: 240px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #181A18;
+  border: 1px solid rgba(30, 155, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+}
+.account-menu[hidden] {
+  display: none;
+}
+.account-menu-name {
+  margin: 4px 8px 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #484D47;
+  font-size: 12px;
+  color: #9BA699;
+  overflow-wrap: anywhere;
+}
+.account-menu button,
+.account-menu a {
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: #EFFFEB;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.account-menu button:hover,
+.account-menu a:hover {
+  background: #000000;
+  color: #1E9BFF;
+}
+
+/* ------------------------------------------------------------ Mis solicitudes */
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.request-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #000000;
+  border: 1px solid #484D47;
+}
+.request-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #9BA699;
+}
+.request-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid currentColor;
+}
+.request-status.is-recibida { color: #C5E8FF; }
+.request-status.is-en_proceso { color: #1E9BFF; }
+.request-status.is-resuelta { color: #8BDB8B; }
+.request-status.is-cerrada { color: #9BA699; }
+.request-message {
+  margin: 10px 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.request-meta {
+  margin: 0;
+  font-size: 12px;
+  color: #9BA699;
+}
+
+/* Aviso dentro del formulario de soporte cuando hay sesión iniciada. */
+.support-account-note {
+  margin: 12px 0 0;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: #C5E8FF;
+}
+
+@media (max-width: 480px) {
+  .auth-box {
+    padding: 32px 20px 24px;
+  }
+}

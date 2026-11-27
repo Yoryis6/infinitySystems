@@ -30,13 +30,14 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
   - Dominio en Porkbun: CNAME `www` → `infinitysystems.pages.dev` y redirección permanente (301) del dominio raíz a `https://www.infinitysystems.tech`.
   - Formularios con FormSubmit (llegan a diomedesjpp@hotmail.com).
   - Noticias: `scripts/update_news.py` + GitHub Actions actualiza `public/data/noticias.json` a diario.
-  - Registro e inicio de sesión de usuarios: **Supabase** (por construir).
+  - Registro e inicio de sesión de usuarios: **Supabase** (proyecto `infinitySystems`, ref `uxznpobdqueqeturrrmg`, URL `https://uxznpobdqueqeturrrmg.supabase.co`). Cliente `@supabase/supabase-js` 2.119.2 (UMD) alojado en `public/vendor/supabase/`; lógica en `public/js/auth.js` y estilos en `public/css/auth.css`, cargados desde `initAccounts` en `infinity.js`. Migraciones en `supabase/migrations/`.
   - **No migrar** a Next.js, React ni Tailwind: el sitio funciona como HTML estático y así se mantiene salvo decisión explícita del usuario.
 - **Reglas de Negocio Críticas:**
-  - Los usuarios deben poder registrarse e iniciar sesión (botón «Iniciar sesión» del encabezado, aún sin funcionalidad).
+  - Los usuarios se registran e inician sesión desde el botón «Iniciar sesión» del encabezado (texto completo). **Solo** con Google, Microsoft (Hotmail/Outlook) o correo y contraseña; **no** con redes sociales (decisión del usuario). Las cuentas con correo deben **verificar el correo** antes de entrar; se rechazan correos desechables (lista en `auth.js`) y la contraseña pide ≥ 8 caracteres con letras y números.
   - Los visitantes pueden contactar a la empresa por formulario (solicitud de soporte y lista de correo).
   - Acción principal (CTA) del visitante: **por definir con el usuario**.
-  - Qué puede hacer un usuario registrado que no pueda un visitante: **por definir con el usuario**.
+  - Usuario registrado: el formulario de soporte se llena solo con su nombre y correo, cada solicitud se guarda en la tabla `support_requests` y la ve en «Mis solicitudes» (menú de su nombre en el encabezado) con su estado: recibida, en proceso, resuelta o cerrada. El equipo cambia el estado desde el panel de Supabase (Table Editor). Los visitantes sin cuenta pueden seguir enviando el formulario (llega solo por correo).
+  - Envío de correos de Supabase (verificación, recuperar contraseña): con **Brevo** como servidor de correo propio (el de Supabase solo envía a miembros del equipo).
   - Seguridad Supabase: en el HTML solo puede ir la clave pública («anon»/«publishable»); la clave `service_role` nunca va en el código ni en GitHub. Toda tabla debe tener RLS activado.
 - **Estilo Visual:**
   - Paleta (la del diseño de Wix, no cambiarla):
@@ -79,7 +80,7 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 - **Pendientes:**
   1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».
   2. ~~Activar FormSubmit~~ — activado el 27/11/2026 (el boletín ya llega al correo). Falta probar el formulario de la página Soporte. FormSubmit a veces tarda hasta ~45 s en responder; evaluar guardar los mensajes en Supabase.
-  3. Construir el registro e inicio de sesión con Supabase.
+  3. Inicio de sesión: código listo. Falta configuración en paneles (la hace el usuario con guía): URL del sitio y de redirección en Supabase, Brevo como servidor de correo (SMTP) con el dominio verificado en Porkbun, Google y Microsoft como proveedores, y confirmar que «Confirm email» esté activo.
   4. Revisar la versión móvil (Fase 4): en una ventana angosta el logo y el menú de Wix se ven desacomodados (el logo queda debajo del botón de menú).
   5. **Sección de Noticias** (siguiente gran bloque): tarjetas con las noticias de cada fuente; el usuario indicará de qué páginas saldrán. Ahí se resuelve también el **boletín**: hoy el formulario «Únete a nuestro boletín» solo avisa al dueño por FormSubmit (el suscriptor no recibe nada). Cuando se envíen boletines, cada correo debe llevar un enlace para darse de baja (Ley 1581 de 2012). Opción recomendada: un servicio de correo masivo con plan gratuito (Brevo, MailerLite o Mailchimp) conectado al formulario.
 

@@ -34,6 +34,9 @@
 /public/css/site-overrides.css
   Cache-Control: public, max-age=3600
 
+/public/css/auth.css
+  Cache-Control: public, max-age=3600
+
 # Noticias: se actualizan a diario.
 /public/data/*
   Cache-Control: public, max-age=600
