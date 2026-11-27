@@ -73,7 +73,8 @@ form[data-sending] button[type="submit"] {
    proporcional al ANCHO de la ventana (22,7 %), así que en pantallas anchas y bajas
    quedaba cortado abajo. Aquí el margen se calcula con la ALTURA disponible para
    centrarlo (100svh − encabezado − alto del título ≈ 4 líneas de 5,06vw), sin pasar
-   nunca del margen original ni bajar de 24px. Solo escritorio: en móvil Wix ya
+   nunca del margen original ni bajar de 24px. Debajo deja el mismo espacio para que
+   en la primera pantalla solo se vea el título (más un 8 % de margen). Solo escritorio: en móvil Wix ya
    tenía su propio diseño. */
 @media screen and (min-width: 1024px) {
   #main_MF #comp-ml9ev00g {
@@ -84,5 +85,8 @@ form[data-sending] button[type="submit"] {
         calc((100svh - 120px - 20.3vw) / 2)
       )
     );
+    /* El mismo espacio debajo: así el subtítulo ("Usa los datos…") y el botón
+       empiezan justo donde termina la primera pantalla y aparecen al bajar. */
+    margin-bottom: max(24px, calc((100svh - 120px - 20.3vw) / 2 + 8svh));
   }
 }
