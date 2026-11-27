@@ -109,3 +109,29 @@ form[data-sending] button[type="submit"] {
     margin-bottom: max(0.5px, 0.068 * (var(--scaling-factor) - var(--scrollbar-width)));
   }
 }
+
+/* Fondo continuo entre secciones.
+   Cada sección tiene su propio fondo (video o imagen de estrellas). Algunos
+   terminan en un degradado de color (el cielo gris de la portada, el azul de
+   "Orgullosos de nuestras cifras") y se cortaban en seco contra el negro de la
+   sección siguiente. Se difuminan los bordes superior e inferior del contenedor
+   del fondo (el que tiene el tamaño exacto de la sección) hacia el negro, para
+   que al bajar parezca un solo fondo. Se usa :has() porque ese contenedor no
+   tiene una clase propia: es el padre directo del bloque "_media_" de Wix.
+   Lo que queda detrás de ese difuminado es el fondo de la página, por eso se
+   fuerza negro (Wix lo dejaba blanco).
+   Excepción: la portada (#comp-mhs1bc6l) conserva su video intacto, con el
+   resplandor azulado, por decisión del usuario. */
+html,
+body {
+  background-color: #000000;
+}
+section:not(#comp-mhs1bc6l) :has(> [class^="_media_"]) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+}
+
+/* Línea blanca horizontal en la parte superior del pie de página. */
+#comp-kbgakxmn_r_comp-mldjv306 {
+  display: none !important;
+}
