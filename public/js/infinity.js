@@ -323,6 +323,44 @@
     messageRow.parentElement.insertBefore(rowB, messageRow);
   }
 
+  /* Cuadros de texto largos (por ejemplo "Mensaje"): crecen solos mientras se
+     escribe, para que el texto completo siempre quede a la vista sin barra de
+     desplazamiento, y no tienen límite de caracteres. La altura de Wix se usa
+     como mínimo, así el cuadro nunca se ve más pequeño que en el diseño. */
+  function autoGrow(textarea) {
+    textarea.style.height = "auto";
+    textarea.style.height = Math.max(textarea.scrollHeight, textarea._minHeight || 0) + "px";
+  }
+
+  function initAutoGrowTextareas() {
+    Array.prototype.forEach.call(document.querySelectorAll("form textarea"), function (textarea) {
+      textarea.removeAttribute("maxlength");
+      textarea._minHeight = textarea.getBoundingClientRect().height;
+      // Wix fija la altura de los contenedores del cuadro (hasta su fila de la
+      // cuadrícula). Se cambia por una altura mínima para que crezcan con el texto.
+      var box = textarea.parentElement;
+      while (box && box.tagName !== "FORM" && window.getComputedStyle(box).display !== "grid") {
+        box.style.minHeight = box.getBoundingClientRect().height + "px";
+        box.style.height = "auto";
+        box = box.parentElement;
+      }
+      textarea.style.overflowY = "hidden";
+      textarea.style.resize = "none";
+      autoGrow(textarea);
+      textarea.addEventListener("input", function () {
+        autoGrow(textarea);
+      });
+      // Al vaciar el formulario después de enviarlo, vuelve a su tamaño original.
+      if (textarea.form) {
+        textarea.form.addEventListener("reset", function () {
+          setTimeout(function () {
+            autoGrow(textarea);
+          }, 0);
+        });
+      }
+    });
+  }
+
   function syncFieldState(field) {
     var empty = field.type === "checkbox" ? !field.checked : !field.value;
     field.setAttribute("data-empty-state", empty ? "true" : "false");
@@ -437,6 +475,7 @@
     initPhoneCountry();
     initSupportExtraFields();
     initForms();
+    initAutoGrowTextareas();
     window.addEventListener("resize", setScrollPadding);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScrollPadding);
   }
