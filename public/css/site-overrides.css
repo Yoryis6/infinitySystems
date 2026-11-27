@@ -90,3 +90,22 @@ form[data-sending] button[type="submit"] {
     margin-bottom: max(24px, calc((100svh - 120px - 20.3vw) / 2 + 8svh));
   }
 }
+
+/* Espacio entre las tarjetas ("Enfoque Personalizado", "Compromiso y Soporte") y la
+   sección "Impulsamos tu mundo…". En Wix, los elementos de la segunda fila de esa
+   sección tenían márgenes inferiores de ~28 % del ancho (≈545px en 1920px), que
+   junto con el margen superior de la sección siguiente dejaban un hueco negro muy
+   grande al bajar. Se recortan ~13 puntos (≈250px) manteniendo las proporciones
+   entre ellos; en móvil se conserva el diseño de Wix. */
+@media screen and (min-width: 1024px) {
+  #main_MF #comp-ml9i7pwf,
+  #main_MF #comp-ml9fgjj6 {
+    margin-bottom: max(0.5px, 0.155 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+  #main_MF #comp-ml9ff4lc {
+    margin-bottom: max(0.5px, 0.144 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+  #main_MF #comp-ml9i7pvl {
+    margin-bottom: max(0.5px, 0.068 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+}
