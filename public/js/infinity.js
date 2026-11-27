@@ -527,7 +527,14 @@
     });
   }
 
-  /* Botón circular para volver arriba: aparece después de bajar una pantalla. */
+  /* Botón circular para volver arriba. Para no estorbar la lectura:
+     - solo aparece después de bajar casi una pantalla y mientras el usuario se
+       desplaza por la página;
+     - se oculta solo cuando deja de desplazarse 2,5 segundos;
+     - no se oculta mientras el mouse está encima o tiene el foco del teclado;
+     - si el mouse se acerca a la esquina inferior derecha, vuelve a mostrarse. */
+  var BACK_TO_TOP_IDLE_MS = 2500;
+
   function initBackToTop() {
     var button = document.createElement("button");
     button.type = "button";
@@ -539,14 +546,57 @@
       '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.body.appendChild(button);
 
-    function toggle() {
-      button.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+    var hideTimer = null;
+    var hovering = false;
+
+    function farEnough() {
+      return window.scrollY > window.innerHeight * 0.8;
     }
-    window.addEventListener("scroll", toggle, { passive: true });
-    toggle();
+
+    function hide() {
+      button.classList.remove("is-visible");
+    }
+
+    function scheduleHide() {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        if (!hovering && document.activeElement !== button) hide();
+      }, BACK_TO_TOP_IDLE_MS);
+    }
+
+    function show() {
+      if (!farEnough()) {
+        hide();
+        return;
+      }
+      button.classList.add("is-visible");
+      scheduleHide();
+    }
+
+    window.addEventListener("scroll", show, { passive: true });
+
+    // Acercar el mouse a la esquina inferior derecha también lo muestra.
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+        if (window.innerWidth - event.clientX < 120 && window.innerHeight - event.clientY < 120) show();
+      },
+      { passive: true }
+    );
+
+    button.addEventListener("mouseenter", function () {
+      hovering = true;
+      window.clearTimeout(hideTimer);
+    });
+    button.addEventListener("mouseleave", function () {
+      hovering = false;
+      scheduleHide();
+    });
+    button.addEventListener("blur", scheduleHide);
 
     button.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      button.blur();
     });
   }
 
