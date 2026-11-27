@@ -34,6 +34,29 @@ if (configElement) {
     effects[name] = presets[name];
     effects[`LEGACY_${name}`] = presets[name];
   }
+
+  // En Wix, durante "BlurIn" el texto se ve borroso casi desde el principio y se va
+  // enfocando. El preset de motion-presets lo deja invisible el 70 % del tiempo, así
+  // que cuando por fin aparece ya está casi nítido y parece que sale de golpe.
+  // Aquí la opacidad sube en el primer 30 % y el desenfoque dura todo el efecto.
+  if (presets.BlurIn) {
+    const base = presets.BlurIn;
+    const tune = (list, options) =>
+      list.map((anim) => {
+        if (anim.name && anim.name.startsWith("motion-fadeIn")) {
+          return { ...anim, duration: options.duration * 0.3, easing: "linear" };
+        }
+        if (anim.name && anim.name.startsWith("motion-blurIn")) {
+          return { ...anim, easing: "sineInOut" };
+        }
+        return anim;
+      });
+    effects.LEGACY_BlurIn = {
+      ...base,
+      web: (options, ...rest) => tune(base.web(options, ...rest), options),
+      style: (options, ...rest) => tune(base.style(options, ...rest), options),
+    };
+  }
   Interact.registerEffects(effects);
   Interact.forceReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   Interact.setup({

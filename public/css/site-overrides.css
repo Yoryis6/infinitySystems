@@ -57,3 +57,13 @@ form[data-sending] button[type="submit"] {
     transition: none;
   }
 }
+
+/* Animaciones de entrada (viewEnter).
+   El CSS exportado de Wix deja una animación CSS en pausa (--anm-0) que congela el
+   elemento en su primer cuadro hasta que data-interact-enter="done". Como aquí las
+   animaciones las ejecuta @wix/interact con la API de animaciones web, esa pausa se
+   quedaba encima: en "BlurIn" el texto seguía invisible y aparecía de golpe al final.
+   En cuanto empieza la animación real, se quita la pausa. */
+[data-interact-enter] {
+  animation: none !important;
+}
