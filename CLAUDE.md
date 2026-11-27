@@ -59,7 +59,8 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 - **Ajustes propios de diseño:** van en `public/css/site-overrides.css`, cada uno con un comentario que explica qué corrige y por qué. Ahí están hoy:
   - la corrección de las animaciones de entrada que aparecían de golpe;
   - el título de la portada centrado según la altura de la pantalla, con el subtítulo fuera de la primera pantalla;
-  - el espacio reducido entre las tarjetas y la sección «Impulsamos tu mundo…».
+  - el espacio reducido entre las tarjetas y la sección «Impulsamos tu mundo…»;
+  - el fondo continuo: los bordes de cada fondo de sección se difuminan hacia el negro (en la portada solo el borde inferior, para conservar el resplandor azulado), el fondo de la página es negro y se quitó la línea blanca del pie de página.
   Para elementos de Wix usar el selector `#main_MF #comp-xxxx` (gana a las reglas de Wix sin `!important`). Los ajustes de escritorio van dentro de `@media screen and (min-width: 1024px)`, para no tocar el diseño móvil de Wix.
 - **Animaciones:** `public/js/interactions.js` traduce los efectos «LEGACY_*» de Wix a motion-presets. «BlurIn» usa 25/40/60 px de desenfoque según su intensidad. El sitio respeta la preferencia del sistema de reducir movimiento.
 - **`.gitignore`:** usar `/dist/` (con barra inicial). Con `dist/` se excluían las librerías de animación de `public/vendor/`.

@@ -120,8 +120,8 @@ form[data-sending] button[type="submit"] {
    tiene una clase propia: es el padre directo del bloque "_media_" de Wix.
    Lo que queda detrás de ese difuminado es el fondo de la página, por eso se
    fuerza negro (Wix lo dejaba blanco).
-   Excepción: la portada (#comp-mhs1bc6l) conserva su video intacto, con el
-   resplandor azulado, por decisión del usuario. */
+   Excepción: en la portada (#comp-mhs1bc6l) solo se difumina el borde inferior,
+   para conservar el resplandor azulado de arriba y del centro. */
 html,
 body {
   background-color: #000000;
@@ -129,6 +129,10 @@ body {
 section:not(#comp-mhs1bc6l) :has(> [class^="_media_"]) {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+}
+section#comp-mhs1bc6l :has(> [class^="_media_"]) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent 100%);
 }
 
 /* Línea blanca horizontal en la parte superior del pie de página. */
