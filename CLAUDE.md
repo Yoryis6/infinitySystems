@@ -69,7 +69,7 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 - **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC.
 - **Pendientes:**
   1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».
-  2. Activar FormSubmit (enviar un formulario de prueba y confirmar el correo de activación).
+  2. ~~Activar FormSubmit~~ — activado el 27/11/2026 (el boletín ya llega al correo). Falta probar el formulario de la página Soporte. FormSubmit a veces tarda hasta ~45 s en responder; evaluar guardar los mensajes en Supabase.
   3. Construir el registro e inicio de sesión con Supabase.
 
 ---
