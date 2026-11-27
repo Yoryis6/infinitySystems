@@ -378,3 +378,13 @@ form :has(> textarea):focus-within {
     transition: none;
   }
 }
+
+/* Nosotros: el título "¿Quiénes somos?" era un párrafo (≈36px en 1920px) y se veía
+   pobre al lado de "Misión" y "Visión". Se le da el mismo tamaño y espaciado que
+   esos títulos (≈4,1 % del ancho, ≈78px en 1920px). Solo escritorio. */
+@media screen and (min-width: 1024px) {
+  #main_MF #comp-mwxniibf p {
+    font-size: calc(0.04111 * (var(--scaling-factor) - var(--scrollbar-width)));
+    line-height: 1.1em;
+  }
+}
