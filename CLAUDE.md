@@ -71,6 +71,7 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
   1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».
   2. ~~Activar FormSubmit~~ — activado el 27/11/2026 (el boletín ya llega al correo). Falta probar el formulario de la página Soporte. FormSubmit a veces tarda hasta ~45 s en responder; evaluar guardar los mensajes en Supabase.
   3. Construir el registro e inicio de sesión con Supabase.
+  4. **Sección de Noticias** (siguiente gran bloque): tarjetas con las noticias de cada fuente; el usuario indicará de qué páginas saldrán. Ahí se resuelve también el **boletín**: hoy el formulario «Únete a nuestro boletín» solo avisa al dueño por FormSubmit (el suscriptor no recibe nada). Cuando se envíen boletines, cada correo debe llevar un enlace para darse de baja (Ley 1581 de 2012). Opción recomendada: un servicio de correo masivo con plan gratuito (Brevo, MailerLite o Mailchimp) conectado al formulario.
 
 ---
 
