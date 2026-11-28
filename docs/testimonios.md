@@ -47,11 +47,11 @@ No publicar (solo conteo): 0
 > Tenía el computador muy lento. La atención fue excelente y todo quedó excelente
 > después del servicio. Sí los recomiendo, porque tienen un buen servicio.
 
-**María I. — Bogotá — 5/5** (en el formulario escribió «María iluminada» y eligió «Solo nombre e inicial del apellido»)
+**María I. — Bogotá — 5/5** (en el formulario escribió «María iluminada» y eligió «Solo nombre e inicial del apellido»; el 28/11/2026 confirmó a Diomedes que quiso decir «dedicados» y el corrector le puso «delicados»: no volver a cambiarlo)
 
 > La imagen al encender el monitor se tornaba oscura, no muy visible. La atención fue
 > muy buena: explican detalladamente el daño para uno poder entender. Quedó resuelto y
-> quedé satisfecha. Por supuesto los recomendaría; son muy delicados.
+> quedé satisfecha. Por supuesto los recomendaría; son muy dedicados.
 
 **María Cervantes — Bogotá** (pendiente de autorización; texto propuesto a partir de
 su respuesta por WhatsApp)
