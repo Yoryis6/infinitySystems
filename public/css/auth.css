@@ -5,9 +5,18 @@
 .auth-dialog {
   border: none;
   padding: 0;
+  margin: auto;
   background: transparent;
   color: #EFFFEB;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: visible;
+}
+/* Que nada se salga de la ventana en el celular: el relleno cuenta dentro del ancho. */
+.auth-dialog *,
+.auth-dialog *::before,
+.auth-dialog *::after {
+  box-sizing: border-box;
 }
 .auth-dialog::backdrop {
   background: rgba(0, 0, 0, 0.72);
@@ -17,8 +26,9 @@
   position: relative;
   width: 420px;
   max-width: 100%;
-  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 24px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 36px 32px 28px;
   border-radius: 14px;
   background: #181A18;
@@ -312,7 +322,14 @@
 
 @media (max-width: 480px) {
   .auth-box {
-    padding: 32px 20px 24px;
+    padding: 28px 18px 22px;
+  }
+  .auth-box h2 {
+    font-size: 21px;
+    padding-right: 28px;
+  }
+  .auth-field {
+    margin-bottom: 10px;
   }
 }
 

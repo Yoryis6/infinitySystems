@@ -417,3 +417,136 @@ form :has(> textarea):focus-within {
 [id$="_r_comp-mldl9r17"] button:hover [class*="logOutText"] {
   color: #1E9BFF;
 }
+
+/* ------------------------------------------------------------ encabezado del celular */
+/* Menos de 1024px: el encabezado de Wix medía 200-400px (barra con un menú que no
+   abría y el logo debajo). Se oculta y se muestra la barra delgada de infinity.js
+   (initMobileMenu): logo a la izquierda y botón de menú a la derecha que despliega
+   el menú hacia abajo. En computador estas piezas no se muestran. */
+.m-header,
+.m-menu {
+  display: none;
+}
+@media screen and (max-width: 1023px) {
+  header > *:not(.m-header) {
+    display: none !important;
+  }
+  header {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .m-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 8px 0 16px;
+    background: rgba(0, 0, 0, 0.94);
+    border-bottom: 1px solid #1f221f;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .m-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #EFFFEB;
+    text-decoration: none;
+    font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .m-brand img {
+    display: block;
+  }
+  .m-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .m-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #EFFFEB;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .m-header.is-open .m-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .m-header.is-open .m-toggle span:nth-child(2) { opacity: 0; }
+  .m-header.is-open .m-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .m-toggle:focus-visible {
+    outline: 2px solid #1E9BFF;
+    outline-offset: 0;
+  }
+  .m-menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    padding: 8px 0 16px;
+    background: #0d0e0d;
+    border-bottom: 1px solid #484D47;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+    animation: m-menu-down 0.18s ease-out;
+  }
+  .m-menu[hidden] {
+    display: none;
+  }
+  .m-item {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    background: transparent;
+    color: #EFFFEB;
+    text-align: left;
+    text-decoration: none;
+    font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .m-item:hover,
+  .m-item:focus-visible {
+    background: #181A18;
+    color: #C5E8FF;
+    outline: none;
+  }
+  .m-item[aria-current="page"] {
+    color: #FF6044;
+    box-shadow: inset 3px 0 0 #FF6044;
+  }
+  .m-item.m-accent {
+    color: #FF6044;
+  }
+  .m-sep {
+    margin: 8px 24px;
+    border: none;
+    border-top: 1px solid #484D47;
+  }
+  .m-who {
+    margin: 4px 24px 4px;
+    color: #9BA699;
+    font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+    font-size: 13px;
+  }
+}
+@keyframes m-menu-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-menu { animation: none; }
+}

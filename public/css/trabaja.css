@@ -89,7 +89,7 @@
 }
 .jobs-benefits p {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   color: #9BA699;
   line-height: 1.55;
 }
@@ -138,7 +138,7 @@
   font-weight: 500;
 }
 .jobs-steps li span {
-  font-size: 15px;
+  font-size: 16px;
   color: #9BA699;
   line-height: 1.5;
 }
@@ -220,6 +220,13 @@
   .jobs-root {
     padding: 20px 16px;
   }
+  .jobs-terms summary {
+    padding: 14px 44px 14px 16px;
+    font-size: 16px;
+  }
+  .jobs-terms ul {
+    padding: 0 16px 16px 34px;
+  }
 }
 
 /* Condiciones y políticas de la vacante: secciones que se abren y cierran. */
@@ -272,7 +279,7 @@
   position: relative;
   padding: 16px 48px 16px 20px;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
   list-style: none;
 }
@@ -307,7 +314,7 @@
 }
 .jobs-terms li {
   list-style: disc;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: #C8D2C6;
 }

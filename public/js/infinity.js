@@ -772,6 +772,122 @@
     );
   }
 
+  /* ------------------------------------------------------------ menú del celular */
+  /* En pantallas de menos de 1024px, el encabezado de Wix ocupaba casi un tercio de la
+     pantalla y su botón de menú (hamburguesa) no abría: depende de código de Wix que no
+     viene en la exportación. Aquí se pone una barra delgada propia: logo a la izquierda
+     y el botón de menú en la esquina derecha, que despliega hacia abajo las páginas y
+     las opciones de la cuenta. En computador no cambia nada (lo controla el CSS). */
+  var MOBILE_MENU_LINKS = [
+    ["Inicio", "index.html"],
+    ["Nosotros", "nosotros.html"],
+    ["Soluciones", "soluciones.html"],
+    ["Noticias", "noticias.html"],
+    ["Soporte", "soporte.html"],
+    ["Trabaja con nosotros", "trabaja-con-nosotros.html"]
+  ];
+
+  function initMobileMenu() {
+    var header = document.querySelector("header");
+    if (!header || header.querySelector(".m-header")) return;
+    var current = location.pathname.split("/").pop() || "index.html";
+
+    var bar = document.createElement("div");
+    bar.className = "m-header";
+    bar.innerHTML =
+      '<a class="m-brand" href="index.html" aria-label="Infinity Systems, ir al inicio">' +
+      '<img src="public/img/logo-eed000.svg" alt="" width="28" height="28"><span>INFINITY SYSTEMS</span></a>' +
+      '<button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Abrir menú">' +
+      "<span></span><span></span><span></span></button>";
+    var menu = document.createElement("nav");
+    menu.id = "m-menu";
+    menu.className = "m-menu";
+    menu.hidden = true;
+    menu.setAttribute("aria-label", "Menú principal");
+    header.insertBefore(bar, header.firstChild);
+    document.body.appendChild(menu);
+    var toggle = bar.querySelector(".m-toggle");
+
+    function item(text, onClick, href, isCurrent) {
+      var node = document.createElement(href ? "a" : "button");
+      node.className = "m-item";
+      node.textContent = text;
+      if (href) {
+        node.setAttribute("href", href);
+        if (isCurrent) node.setAttribute("aria-current", "page");
+      } else {
+        node.type = "button";
+      }
+      if (onClick) {
+        node.addEventListener("click", function (event) {
+          if (!href) event.preventDefault();
+          close();
+          onClick();
+        });
+      }
+      return node;
+    }
+
+    function paint() {
+      menu.innerHTML = "";
+      MOBILE_MENU_LINKS.forEach(function (link) {
+        var isCurrent = current === link[1] || current + ".html" === link[1];
+        menu.appendChild(item(link[0], null, link[1], isCurrent));
+      });
+      var auth = window.InfinityAuth;
+      var info = auth && auth.state ? auth.state() : null;
+      if (!info) return;
+      var line = document.createElement("hr");
+      line.className = "m-sep";
+      menu.appendChild(line);
+      if (!info.signedIn) {
+        var signIn = item("Iniciar sesión", function () { auth.openSignIn(); });
+        signIn.classList.add("m-accent");
+        menu.appendChild(signIn);
+        return;
+      }
+      var who = document.createElement("p");
+      who.className = "m-who";
+      who.textContent = "Hola, " + info.name;
+      menu.appendChild(who);
+      menu.appendChild(item("Mis solicitudes", function () { auth.openRequests(); }));
+      if (info.staff) menu.appendChild(item("Panel Técnico", null, "panel.html"));
+      menu.appendChild(item("Cerrar sesión", function () { auth.signOut(); }));
+    }
+
+    function open() {
+      paint();
+      menu.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
+      menu.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Cerrar menú");
+      bar.classList.add("is-open");
+    }
+
+    function close() {
+      menu.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menú");
+      bar.classList.remove("is-open");
+    }
+
+    toggle.addEventListener("click", function () {
+      if (menu.hidden) open();
+      else close();
+    });
+    document.addEventListener("click", function (event) {
+      if (!menu.hidden && !menu.contains(event.target) && !bar.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !menu.hidden) {
+        close();
+        toggle.focus();
+      }
+    });
+    window.addEventListener("scroll", function () { if (!menu.hidden) close(); }, { passive: true });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1024) close(); });
+  }
+
   /* ------------------------------------------------------------ pie de página */
   /* Enlaces del pie: Wix los dejó con otro nombre y otro orden que el menú
      ("Visión" llevaba a Nosotros y faltaba Inicio). Se rehacen con el mismo orden
@@ -851,6 +967,7 @@
     initSupportExtraFields();
     initForms();
     initAutoGrowTextareas();
+    initMobileMenu();
     initAutoHideHeader();
     initBackToTop();
     initFooterLinks();

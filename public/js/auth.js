@@ -969,7 +969,17 @@
     openSignIn: function () {
       if (client) openDialog(renderSignIn);
     },
-    openJobs: openJobs
+    openJobs: openJobs,
+    // Para el menú del celular (infinity.js): estado de la sesión y acciones de la cuenta.
+    state: function () {
+      return { signedIn: !!currentUser, name: currentUser ? firstName(currentUser) : "", staff: isAdmin };
+    },
+    openRequests: function () {
+      if (client && currentUser) openDialog(renderRequests);
+    },
+    signOut: function () {
+      if (client) client.auth.signOut();
+    }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
