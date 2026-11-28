@@ -42,12 +42,33 @@ PORTADA_CONTENEDOR_DESPUES = (
 )
 PORTADA_SECUNDARIO = '<a class="hero-secondary" href="noticias.html">Últimas noticias</a>'
 
+# ------------------------------------------------- Inicio: «Orgullosos de nuestras cifras»
+# Cifras reales dadas por el usuario (28/11/2026): 28 años de experiencia en soporte
+# técnico y unos 264 clientes satisfechos. Las otras tres salen del servicio que ya
+# funciona: 5 especialidades, 1 h para atender casos críticos (tiempo objetivo) y
+# seguimiento en línea de cada solicitud. Cada cifra va con su texto debajo.
+CIFRAS = [
+    # (id del número, número de Wix, número nuevo, id del texto, texto nuevo)
+    # El orden se eligió para que se lea bien en las dos vistas: Wix acomoda las
+    # cifras distinto en el celular (allí sale primero la segunda casilla).
+    # Computador: +260 · 28 · 5 · 1 h · 100%   Celular: 28 · 1 h · +260 · 5 · 100%
+    ("comp-ml9ir6ax", "15", "+260", "comp-ml9irb7j", "clientes satisfechos"),
+    ("comp-ml9iuhag", "100", "28", "comp-ml9iui3v", "años en soporte técnico"),
+    ("comp-ml9iui35", "22", "5", "comp-ml9iuk9j", "especialidades tecnológicas"),
+    ("comp-ml9iuk8w", "2600", "1 h", "comp-ml9iuj05", "para atender casos críticos"),
+    ("comp-ml9iuize", "5", "100%", "comp-ml9izu4y", "solicitudes con seguimiento en línea"),
+]
+FIN_CLASE = ' _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>'
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
     ("index.html", PORTADA_ETIQUETA_ANTES, PORTADA_ETIQUETA_DESPUES),
     ("index.html", PORTADA_CONTENEDOR_ANTES, PORTADA_CONTENEDOR_DESPUES),
 ]
+for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
+    CAMBIOS.append(("index.html", f"{_num_id}{FIN_CLASE}{_num_antes}</p>", f"{_num_id}{FIN_CLASE}{_num_nuevo}</p>"))
+    CAMBIOS.append(("index.html", f"{_txt_id}{FIN_CLASE}años de experiencia</p>", f"{_txt_id}{FIN_CLASE}{_txt_nuevo}</p>"))
 
 
 def agregar_boton_secundario(html: str) -> str:

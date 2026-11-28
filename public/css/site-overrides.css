@@ -667,3 +667,19 @@ form :has(> textarea):focus-within {
     transition: none;
   }
 }
+
+/* Menú del encabezado (Nosotros, Soluciones, Noticias): el mismo brillo azul.
+   Wix lo activaba con su propio código (clase menu__item--hover), que no viene
+   en la exportación, así que se usa :hover directamente. */
+#main_MF header .menu .item {
+  border-radius: 6px;
+  transition: box-shadow 0.25s ease;
+}
+#main_MF header .menu .item:hover,
+#main_MF header .menu .item.menu__item--hover,
+#main_MF header .menu a:focus-visible .item {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 12px rgba(30, 155, 255, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  #main_MF header .menu .item { transition: none; }
+}
