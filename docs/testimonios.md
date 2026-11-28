@@ -36,7 +36,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 |---|---|---|---|---|---|
 | 1 | Franklin Camacho Cano | Barranquilla | 5/5 | Formulario, 28/11/2026 16:05 | ✅ Publicado en `public/data/testimonios.json` |
 | 2 | María I. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 16:33 | ✅ Publicado en `public/data/testimonios.json` |
-| 3 | María Cervantes | Bogotá | — (no calificó) | WhatsApp; autorización y texto confirmados a Diomedes el 28/11/2026 | ✅ Publicado (primera de la lista) |
+| 3 | María Cervantes | Bogotá | 5/5 (indicada por Diomedes) | WhatsApp; autorización y texto confirmados a Diomedes el 28/11/2026 | ✅ Publicado (primera de la lista) |
 
 No publicar (solo conteo): 1
 
