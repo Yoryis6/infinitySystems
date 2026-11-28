@@ -683,3 +683,39 @@ form :has(> textarea):focus-within {
 @media (prefers-reduced-motion: reduce) {
   #main_MF header .menu .item { transition: none; }
 }
+
+/* Inicio › «Orgullosos de nuestras cifras» (solo computador): Wix reparte las
+   cinco cifras a todo el ancho de la ventana y las de los extremos quedan pegadas
+   a los bordes. Se reacomodan en cinco columnas iguales de 15 % separadas por 1 %,
+   centradas en la página (de 10,5 % a 89,5 % del ancho), cada número centrado
+   sobre su texto, y se bajan un poco los números para que respiren. */
+@media screen and (min-width: 1024px) {
+  #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize,
+               #comp-ml9irb7j, #comp-ml9iui3v, #comp-ml9iuk9j, #comp-ml9iuj05, #comp-ml9izu4y) {
+    width: 15%;
+    justify-self: start;
+    text-align: center;
+  }
+  #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize,
+               #comp-ml9irb7j, #comp-ml9iui3v, #comp-ml9iuk9j, #comp-ml9iuj05, #comp-ml9izu4y) p {
+    text-align: center;
+  }
+  #main_MF #comp-ml9ir6ax,
+  #main_MF #comp-ml9irb7j { margin-left: 10.5%; }
+  #main_MF #comp-ml9iuhag,
+  #main_MF #comp-ml9iui3v { margin-left: 26.5%; }
+  #main_MF #comp-ml9iui35,
+  #main_MF #comp-ml9iuk9j { margin-left: 42.5%; }
+  #main_MF #comp-ml9iuk8w,
+  #main_MF #comp-ml9iuj05 { margin-left: 58.5%; }
+  #main_MF #comp-ml9iuize,
+  #main_MF #comp-ml9izu4y { margin-left: 74.5%; }
+  #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize) {
+    --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
+    font-size: calc(0.052 * var(--sf));
+  }
+  #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize) p {
+    font-size: inherit;
+    line-height: 1.1;
+  }
+}
