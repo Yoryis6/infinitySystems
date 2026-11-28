@@ -90,7 +90,7 @@ Una vez que yo responda, actualiza mentalmente (o propone actualizar en este arc
 - **Animaciones:** `public/js/interactions.js` traduce los efectos «LEGACY_*» de Wix a motion-presets. «BlurIn» usa 25/40/60 px de desenfoque según su intensidad. El sitio respeta la preferencia del sistema de reducir movimiento.
 - **`.gitignore`:** usar `/dist/` (con barra inicial). Con `dist/` se excluían las librerías de animación de `public/vendor/`.
 - **Videos:** MP4 H.264 sin audio y de menos de 25 MB por archivo (límite de Cloudflare Pages). Hay versiones de 1080p y 720p.
-- **Caché:** los archivos de `public/js/` y `site-overrides.css` se guardan una hora en el navegador. Para ver cambios recientes, usar incógnito o `Ctrl + F5`.
+- **Caché:** los archivos de `public/js/` y `site-overrides.css` se guardan una hora en el navegador. Desde el 28/11/2026 `scripts/versionar.py` (lo corre `build-site.sh`) les agrega al publicar una huella `?v=` según su contenido, así que al cambiar un archivo el navegador baja la versión nueva enseguida (antes, una página nueva podía llegar con estilos viejos: por ejemplo, el botón «Últimas noticias» se vio como un enlace azul suelto). Si se crea otro CSS o JS propio, agregarlo a la lista `PROPIOS` del script.
 - **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC.
 - **Pendientes:**
   1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».

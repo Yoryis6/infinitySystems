@@ -24,6 +24,11 @@ if command -v python3 >/dev/null 2>&1; then
 fi
 cp -R public dist/public
 
+# Huella de versión en estilos y scripts propios (ver scripts/versionar.py).
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/versionar.py dist || echo "Aviso: no se pudieron poner las huellas de versión."
+fi
+
 # Ningún archivo puede pasar de 25 MiB en Cloudflare Pages.
 too_big=$(find dist -type f -size +24M -print)
 if [ -n "$too_big" ]; then
