@@ -929,3 +929,72 @@ form :has(> textarea):focus-within {
   }
 }
 
+
+/* Inicio › «Lo que dicen nuestros clientes» (initTestimonios en infinity.js;
+   datos en public/data/testimonios.json). Va dentro de «Cómo funciona», entre
+   las tarjetas y el botón, y solo aparece con 3 o más testimonios. Mismo
+   estilo de tarjeta (#484D47) y brillo azul al pasar el mouse. */
+#main_MF .testimonios {
+  --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
+  width: 100%;
+  margin-top: calc(0.03 * var(--sf));
+}
+#main_MF .testimonios-titulo {
+  margin: 0 0 calc(0.0208 * var(--sf));
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: calc(0.031 * var(--sf));
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+  color: #EFFFEB;
+}
+#main_MF .testimonios-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(0.2 * var(--sf))), 1fr));
+  gap: calc(0.0139 * var(--sf));
+}
+#main_MF .testimonio {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.0125 * var(--sf));
+  margin: 0;
+  padding: calc(0.0188 * var(--sf)) calc(0.0208 * var(--sf));
+  border-radius: calc(0.0055 * var(--sf));
+  background: #484D47;
+  color: #EFFFEB;
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
+#main_MF .testimonio:hover {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  filter: brightness(1.12);
+}
+#main_MF .testimonio-estrellas {
+  font-size: calc(0.0125 * var(--sf));
+  letter-spacing: 0.15em;
+  color: #FF6044;
+}
+#main_MF .testimonio blockquote {
+  flex: 1;
+  margin: 0;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: calc(0.0109 * var(--sf));
+  line-height: 1.4;
+}
+#main_MF .testimonio figcaption {
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: calc(0.0094 * var(--sf));
+  color: #9BA699;
+}
+#main_MF .testimonio figcaption strong {
+  font-weight: 500;
+  color: #EFFFEB;
+}
+@media screen and (max-width: 1023px) {
+  #main_MF .testimonios { margin-top: 12px; }
+  #main_MF .testimonios-titulo { font-size: 24px; margin-bottom: 18px; }
+  #main_MF .testimonios-lista { grid-template-columns: 1fr; gap: 14px; }
+  #main_MF .testimonio { padding: 22px; gap: 12px; border-radius: 8px; }
+  #main_MF .testimonio-estrellas { font-size: 16px; }
+  #main_MF .testimonio blockquote { font-size: 14px; }
+  #main_MF .testimonio figcaption { font-size: 13px; }
+}

@@ -1,0 +1,18 @@
+{
+  "_nota": "Testimonios publicados en Inicio. Solo clientes que marcaron la autorización en el formulario «Tu experiencia con Infinity Systems». La sección aparece sola cuando hay 3 o más. Lo actualiza la tarea programada «Revisar testimonios de Infinity Systems» (ver docs/testimonios.md).",
+  "minimo_para_mostrar": 3,
+  "testimonios": [
+    {
+      "nombre": "Franklin Camacho Cano",
+      "ciudad": "Barranquilla",
+      "calificacion": 5,
+      "texto": "Tenía el computador muy lento. La atención fue excelente y todo quedó excelente después del servicio. Sí los recomiendo, porque tienen un buen servicio."
+    },
+    {
+      "nombre": "María I.",
+      "ciudad": "Bogotá",
+      "calificacion": 5,
+      "texto": "La imagen al encender el monitor se tornaba oscura, no muy visible. La atención fue muy buena: explican detalladamente el daño para uno poder entender. Quedó resuelto y quedé satisfecha. Por supuesto los recomendaría; son muy delicados."
+    }
+  ]
+}

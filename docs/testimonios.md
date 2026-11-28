@@ -20,17 +20,23 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 3. El nombre se muestra como lo eligió: completo, o nombre + inicial del apellido.
 4. Quien eligió «No publicar» se cuenta, pero su nombre y respuestas **no** se copian
    aquí (datos personales; Ley 1581 de 2012).
-5. Nada se publica en el sitio sin que el usuario (Diomedes) lo confirme.
-6. La sección de testimonios se arma cuando haya **al menos 3** listos para publicar.
+5. **Publicación automática** (aprobada por Diomedes el 28/11/2026): todo testimonio que
+   cumpla la regla 1 se agrega a `public/data/testimonios.json` (nombre como lo eligió,
+   ciudad, calificación y texto) y se publica solo al subirlo a main.
+6. La sección «Lo que dicen nuestros clientes» (Inicio, dentro de «Cómo funciona») solo
+   aparece cuando el archivo tiene **al menos 3** testimonios (`minimo_para_mostrar`).
+7. Si un cliente pide que retiren su testimonio, se borra de `testimonios.json` y se
+   marca aquí como «Retirado a pedido del cliente».
 
 ## Estado
 
-Última revisión: 28/11/2026, 4:30 p. m. (Bogotá) · Filas revisadas en la hoja: 1
+Última revisión: 28/11/2026, 4:40 p. m. (Bogotá) · Filas revisadas en la hoja: 2
 
 | # | Cliente | Ciudad | Calificación | Fuente | Estado |
 |---|---|---|---|---|---|
-| 1 | Franklin Camacho Cano | Barranquilla | 5/5 | Formulario, 28/11/2026 16:05 | ✅ Listo para publicar |
-| 2 | María Cervantes | Bogotá | — | WhatsApp | ⏳ Falta su autorización por el formulario |
+| 1 | Franklin Camacho Cano | Barranquilla | 5/5 | Formulario, 28/11/2026 16:05 | ✅ Publicado en `public/data/testimonios.json` |
+| 2 | María I. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 16:33 | ✅ Publicado en `public/data/testimonios.json` |
+| 3 | María Cervantes | Bogotá | — | WhatsApp | ⏳ Falta su autorización por el formulario |
 
 No publicar (solo conteo): 0
 
@@ -40,6 +46,12 @@ No publicar (solo conteo): 0
 
 > Tenía el computador muy lento. La atención fue excelente y todo quedó excelente
 > después del servicio. Sí los recomiendo, porque tienen un buen servicio.
+
+**María I. — Bogotá — 5/5** (en el formulario escribió «María iluminada» y eligió «Solo nombre e inicial del apellido»)
+
+> La imagen al encender el monitor se tornaba oscura, no muy visible. La atención fue
+> muy buena: explican detalladamente el daño para uno poder entender. Quedó resuelto y
+> quedé satisfecha. Por supuesto los recomendaría; son muy delicados.
 
 **María Cervantes — Bogotá** (pendiente de autorización; texto propuesto a partir de
 su respuesta por WhatsApp)

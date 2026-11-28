@@ -988,6 +988,77 @@
     });
   }
 
+  /* ------------------------------------------------------------ testimonios
+     Inicio › «Lo que dicen nuestros clientes». Los testimonios están en
+     public/data/testimonios.json (solo clientes que autorizaron publicar en el
+     formulario de Google). Se dibujan dentro de «Cómo funciona», entre las
+     tarjetas y el botón «Solicitar soporte», y solo cuando hay al menos
+     «minimo_para_mostrar» (3): con menos, la sección no aparece. Todo el texto
+     se pone con textContent, nunca como HTML. */
+  function initTestimonios() {
+    var host = document.getElementById("como-funciona-pasos");
+    if (!host || !window.fetch) return;
+    fetch("public/data/testimonios.json", { cache: "no-cache" })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.testimonios)) return;
+        var minimum = Number(data.minimo_para_mostrar) || 3;
+        var items = data.testimonios.filter(function (item) {
+          return item && item.nombre && item.texto;
+        });
+        if (items.length < minimum) return;
+
+        var block = document.createElement("section");
+        block.className = "testimonios";
+        block.setAttribute("aria-labelledby", "testimonios-titulo");
+
+        var title = document.createElement("h2");
+        title.id = "testimonios-titulo";
+        title.className = "testimonios-titulo";
+        title.textContent = "Lo que dicen nuestros clientes";
+        block.appendChild(title);
+
+        var list = document.createElement("div");
+        list.className = "testimonios-lista";
+        items.forEach(function (item) {
+          var card = document.createElement("figure");
+          card.className = "testimonio";
+
+          var rating = Math.max(0, Math.min(5, Math.round(Number(item.calificacion) || 0)));
+          if (rating) {
+            var stars = document.createElement("div");
+            stars.className = "testimonio-estrellas";
+            stars.setAttribute("aria-label", "Calificación: " + rating + " de 5");
+            stars.textContent = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
+            card.appendChild(stars);
+          }
+
+          var quote = document.createElement("blockquote");
+          quote.textContent = "«" + String(item.texto).trim() + "»";
+          card.appendChild(quote);
+
+          var caption = document.createElement("figcaption");
+          var name = document.createElement("strong");
+          name.textContent = String(item.nombre).trim();
+          caption.appendChild(name);
+          if (item.ciudad) {
+            caption.appendChild(document.createTextNode(" · " + String(item.ciudad).trim()));
+          }
+          card.appendChild(caption);
+          list.appendChild(card);
+        });
+        block.appendChild(list);
+
+        var button = host.querySelector(".cf-boton");
+        host.insertBefore(block, button || null);
+      })
+      .catch(function () {
+        /* Sin testimonios no se muestra nada; el resto de la página sigue igual. */
+      });
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -996,6 +1067,7 @@
     initVideos();
     initAnimaciones();
     initEntradasPropias();
+    initTestimonios();
     initPhoneCountry();
     initSupportExtraFields();
     initForms();
