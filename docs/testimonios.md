@@ -30,7 +30,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 
 ## Estado
 
-Última revisión: 28/11/2026, 4:40 p. m. (Bogotá) · Filas revisadas en la hoja: 2
+Última revisión: 28/11/2026, 5:55 p. m. (Bogotá) · Filas revisadas en la hoja: 3
 
 | # | Cliente | Ciudad | Calificación | Fuente | Estado |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 | 2 | María I. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 16:33 | ✅ Publicado en `public/data/testimonios.json` |
 | 3 | María Cervantes | Bogotá | — | WhatsApp | ⏳ Falta su autorización por el formulario |
 
-No publicar (solo conteo): 0
+No publicar (solo conteo): 1
 
 ### Textos listos
 
