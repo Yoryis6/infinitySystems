@@ -50,6 +50,12 @@
 /public/css/trabaja.css
   Cache-Control: public, max-age=3600
 
+/public/css/testimonios.css
+  Cache-Control: public, max-age=3600
+
+/public/data/testimonios.json
+  Cache-Control: public, max-age=300
+
 # Panel Técnico: página interna del equipo, fuera de los buscadores y sin guardarse en
 # el navegador (así, después de cerrar sesión, la flecha «atrás» no muestra datos).
 /panel

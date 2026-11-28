@@ -10,12 +10,13 @@ cd "$(dirname "$0")/.."
 # Si no hay Python, se usa la versión ya guardada en el repositorio.
 if command -v python3 >/dev/null 2>&1; then
   python3 scripts/build_trabaja.py || echo "Aviso: no se pudo regenerar trabaja-con-nosotros.html; se usa la guardada."
+  python3 scripts/build_testimonios.py || echo "Aviso: no se pudo regenerar testimonios.html; se usa la guardada."
 fi
 
 rm -rf dist
 mkdir -p dist
 
-cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html panel.html 404.html dist/
+cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html testimonios.html panel.html 404.html dist/
 cp _headers robots.txt sitemap.xml dist/
 
 # Textos y botones propios sobre las páginas de Wix (ver scripts/textos_sitio.py).

@@ -998,3 +998,19 @@ form :has(> textarea):focus-within {
   #main_MF .testimonio blockquote { font-size: 14px; }
   #main_MF .testimonio figcaption { font-size: 13px; }
 }
+
+/* Enlace «Ver todos los testimonios» bajo las tarjetas de Inicio. */
+#main_MF .testimonios-ver-todos {
+  display: block;
+  width: max-content;
+  margin: calc(0.0167 * var(--sf)) auto 0;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: max(14px, calc(0.0094 * var(--sf)));
+  color: #EFFFEB;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#main_MF .testimonios-ver-todos:hover,
+#main_MF .testimonios-ver-todos:focus-visible {
+  color: #1E9BFF;
+}

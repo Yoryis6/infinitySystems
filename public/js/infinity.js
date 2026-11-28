@@ -704,7 +704,7 @@
 
   function initSectionSnap() {
     // Sin ajuste en Políticas (decisión del usuario) ni en «Trabaja con nosotros» (tiene formulario largo).
-    if (/politicas|trabaja-con-nosotros/i.test(location.pathname)) return;
+    if (/politicas|trabaja-con-nosotros|testimonios/i.test(location.pathname)) return;
     if (reducedMotion.matches) return;
     var desktop = window.matchMedia("(min-width: 1024px)");
 
@@ -784,6 +784,7 @@
     ["Soluciones", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
+    ["Testimonios", "testimonios.html"],
     ["Trabaja con nosotros", "trabaja-con-nosotros.html"]
   ];
 
@@ -899,6 +900,7 @@
     ["Soluciones", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
+    ["Testimonios", "testimonios.html"],
     ["Trabaja con nosotros", "trabaja-con-nosotros.html"],
     ["Política de Privacidad", "politicas.html"]
   ];
@@ -989,73 +991,132 @@
   }
 
   /* ------------------------------------------------------------ testimonios
-     Inicio › «Lo que dicen nuestros clientes». Los testimonios están en
-     public/data/testimonios.json (solo clientes que autorizaron publicar en el
-     formulario de Google). Se dibujan dentro de «Cómo funciona», entre las
-     tarjetas y el botón «Solicitar soporte», y solo cuando hay al menos
-     «minimo_para_mostrar» (3): con menos, la sección no aparece. Todo el texto
-     se pone con textContent, nunca como HTML. */
+     Datos en public/data/testimonios.json (solo clientes que autorizaron publicar
+     en el formulario de Google; los agrega la tarea programada «Revisar
+     testimonios de Infinity Systems»). Dos lugares:
+     - Inicio › «Lo que dicen nuestros clientes»: dentro de «Cómo funciona», entre
+       las tarjetas y el botón, solo con «minimo_para_mostrar» (3) o más, y con un
+       enlace a la página completa.
+     - testimonios.html: todos, con el promedio de estrellas y el total.
+     Todo el texto se pone con textContent, nunca como HTML. */
+  function testimonioCard(item) {
+    var card = document.createElement("figure");
+    card.className = "testimonio";
+
+    var rating = Math.max(0, Math.min(5, Math.round(Number(item.calificacion) || 0)));
+    if (rating) {
+      var stars = document.createElement("div");
+      stars.className = "testimonio-estrellas";
+      stars.setAttribute("aria-label", "Calificación: " + rating + " de 5");
+      stars.textContent = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
+      card.appendChild(stars);
+    }
+
+    var quote = document.createElement("blockquote");
+    quote.textContent = "«" + String(item.texto).trim() + "»";
+    card.appendChild(quote);
+
+    var caption = document.createElement("figcaption");
+    var name = document.createElement("strong");
+    name.textContent = String(item.nombre).trim();
+    caption.appendChild(name);
+    if (item.ciudad) {
+      caption.appendChild(document.createTextNode(" · " + String(item.ciudad).trim()));
+    }
+    card.appendChild(caption);
+    return card;
+  }
+
+  function renderTestimoniosHome(host, items, minimum) {
+    if (items.length < minimum) return;
+    var block = document.createElement("section");
+    block.className = "testimonios";
+    block.setAttribute("aria-labelledby", "testimonios-titulo");
+
+    var title = document.createElement("h2");
+    title.id = "testimonios-titulo";
+    title.className = "testimonios-titulo";
+    title.textContent = "Lo que dicen nuestros clientes";
+    block.appendChild(title);
+
+    var list = document.createElement("div");
+    list.className = "testimonios-lista";
+    items.slice(0, 6).forEach(function (item) {
+      list.appendChild(testimonioCard(item));
+    });
+    block.appendChild(list);
+
+    var more = document.createElement("a");
+    more.className = "testimonios-ver-todos";
+    more.href = "testimonios.html";
+    more.textContent = "Ver todos los testimonios (" + items.length + ") →";
+    block.appendChild(more);
+
+    var button = host.querySelector(".cf-boton");
+    host.insertBefore(block, button || null);
+  }
+
+  function renderTestimoniosPage(list, summary, items) {
+    list.textContent = "";
+    if (!items.length) {
+      var empty = document.createElement("p");
+      empty.className = "tst-vacio";
+      empty.textContent = "Muy pronto publicaremos aquí las opiniones de nuestros clientes.";
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function (item) {
+      list.appendChild(testimonioCard(item));
+    });
+
+    var rated = items.filter(function (item) {
+      return Number(item.calificacion) >= 1;
+    });
+    if (summary && rated.length) {
+      var total = rated.reduce(function (sum, item) {
+        return sum + Math.min(5, Number(item.calificacion));
+      }, 0);
+      var average = total / rated.length;
+      var rounded = Math.round(average);
+      summary.textContent = "";
+
+      var value = document.createElement("span");
+      value.className = "tst-promedio";
+      value.textContent = average.toFixed(1).replace(".", ",");
+      summary.appendChild(value);
+
+      var stars = document.createElement("span");
+      stars.className = "tst-resumen-estrellas";
+      stars.setAttribute("aria-label", "Promedio: " + value.textContent + " de 5");
+      stars.textContent = "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
+      summary.appendChild(stars);
+
+      var count = document.createElement("span");
+      count.className = "tst-resumen-total";
+      count.textContent = items.length === 1 ? "1 opinión" : items.length + " opiniones";
+      summary.appendChild(count);
+    }
+  }
+
   function initTestimonios() {
     var host = document.getElementById("como-funciona-pasos");
-    if (!host || !window.fetch) return;
+    var pageList = document.getElementById("testimonios-pagina");
+    if ((!host && !pageList) || !window.fetch) return;
     fetch("public/data/testimonios.json", { cache: "no-cache" })
       .then(function (response) {
         return response.ok ? response.json() : null;
       })
       .then(function (data) {
-        if (!data || !Array.isArray(data.testimonios)) return;
-        var minimum = Number(data.minimo_para_mostrar) || 3;
-        var items = data.testimonios.filter(function (item) {
-          return item && item.nombre && item.texto;
-        });
-        if (items.length < minimum) return;
-
-        var block = document.createElement("section");
-        block.className = "testimonios";
-        block.setAttribute("aria-labelledby", "testimonios-titulo");
-
-        var title = document.createElement("h2");
-        title.id = "testimonios-titulo";
-        title.className = "testimonios-titulo";
-        title.textContent = "Lo que dicen nuestros clientes";
-        block.appendChild(title);
-
-        var list = document.createElement("div");
-        list.className = "testimonios-lista";
-        items.forEach(function (item) {
-          var card = document.createElement("figure");
-          card.className = "testimonio";
-
-          var rating = Math.max(0, Math.min(5, Math.round(Number(item.calificacion) || 0)));
-          if (rating) {
-            var stars = document.createElement("div");
-            stars.className = "testimonio-estrellas";
-            stars.setAttribute("aria-label", "Calificación: " + rating + " de 5");
-            stars.textContent = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
-            card.appendChild(stars);
-          }
-
-          var quote = document.createElement("blockquote");
-          quote.textContent = "«" + String(item.texto).trim() + "»";
-          card.appendChild(quote);
-
-          var caption = document.createElement("figcaption");
-          var name = document.createElement("strong");
-          name.textContent = String(item.nombre).trim();
-          caption.appendChild(name);
-          if (item.ciudad) {
-            caption.appendChild(document.createTextNode(" · " + String(item.ciudad).trim()));
-          }
-          card.appendChild(caption);
-          list.appendChild(card);
-        });
-        block.appendChild(list);
-
-        var button = host.querySelector(".cf-boton");
-        host.insertBefore(block, button || null);
+        var items = data && Array.isArray(data.testimonios)
+          ? data.testimonios.filter(function (item) {
+              return item && item.nombre && item.texto;
+            })
+          : [];
+        if (host) renderTestimoniosHome(host, items, Number(data && data.minimo_para_mostrar) || 3);
+        if (pageList) renderTestimoniosPage(pageList, document.getElementById("testimonios-resumen"), items);
       })
       .catch(function () {
-        /* Sin testimonios no se muestra nada; el resto de la página sigue igual. */
+        if (pageList) renderTestimoniosPage(pageList, null, []);
       });
   }
 

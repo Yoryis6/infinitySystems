@@ -1,0 +1,185 @@
+/* Infinity Systems: página «Testimonios» (testimonios.html, generada por
+   scripts/build_testimonios.py). Las tarjetas las dibuja initTestimonios en
+   public/js/infinity.js con los datos de public/data/testimonios.json; su diseño
+   base (.testimonio) está en site-overrides.css y aquí solo se ajusta a la página. */
+
+/* Los selectores llevan #main_MF para ganarle a las reglas de Wix y a las de la
+   sección de Inicio en site-overrides.css (que también usan #main_MF).
+
+   Wix deja el <main> de la plantilla sin clics (pointer-events: none) porque espera
+   sus propias secciones; aquí se devuelven para que botones y enlaces respondan. */
+#main_MF .tst-page,
+#main_MF .tst-page * {
+  pointer-events: auto;
+}
+#main_MF .tst-page {
+  display: block;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  color: #EFFFEB;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+}
+#main_MF .tst-page section + section {
+  margin-top: 56px;
+}
+
+/* Portada */
+#main_MF .tst-hero {
+  padding: 32px 0 8px;
+  text-align: center;
+}
+#main_MF .tst-kicker {
+  margin: 0 0 12px;
+  color: #1E9BFF;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#main_MF .tst-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+#main_MF .tst-lead {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #9BA699;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Resumen: promedio y total */
+#main_MF .tst-resumen {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border: 1px solid #484D47;
+  border-radius: 10px;
+  background: rgba(24, 26, 24, 0.75);
+}
+#main_MF .tst-resumen:empty {
+  display: none;
+}
+#main_MF .tst-promedio {
+  font-size: 40px;
+  line-height: 1;
+}
+#main_MF .tst-resumen-estrellas {
+  color: #FF6044;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+#main_MF .tst-resumen-total {
+  color: #9BA699;
+  font-size: 14px;
+}
+
+/* Lista: misma tarjeta de Inicio, en columnas */
+#main_MF .tst-page .testimonios-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px));
+  justify-content: center;
+  gap: 20px;
+}
+#main_MF .tst-page .testimonio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 26px 28px;
+  border-radius: 10px;
+  background: #484D47;
+  color: #EFFFEB;
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
+#main_MF .tst-page .testimonio:hover {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  filter: brightness(1.12);
+}
+#main_MF .tst-page .testimonio-estrellas {
+  color: #FF6044;
+  font-size: 22px;
+  letter-spacing: 0.15em;
+}
+#main_MF .tst-page .testimonio blockquote {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+#main_MF .tst-page .testimonio figcaption {
+  color: #9BA699;
+  font-size: 14px;
+}
+#main_MF .tst-page .testimonio figcaption strong {
+  color: #EFFFEB;
+  font-weight: 500;
+}
+#main_MF .tst-cargando,
+#main_MF .tst-vacio {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #9BA699;
+  text-align: center;
+}
+
+/* Llamado final */
+#main_MF .tst-cta {
+  padding: 40px 24px;
+  border: 1px solid #484D47;
+  border-radius: 10px;
+  background: rgba(24, 26, 24, 0.75);
+  text-align: center;
+}
+#main_MF .tst-cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+}
+#main_MF .tst-cta p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  color: #9BA699;
+  line-height: 1.6;
+}
+#main_MF .tst-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+#main_MF .tst-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1px solid #FF6044;
+  border-radius: 6px;
+  background: #FF6044;
+  color: #000000;
+  font-size: 16px;
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, background-color 0.2s;
+}
+#main_MF .tst-boton-secundario {
+  border-color: #484D47;
+  background: #484D47;
+  color: #EFFFEB;
+}
+#main_MF .tst-boton:hover,
+#main_MF .tst-boton:focus-visible {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 14px rgba(30, 155, 255, 0.35);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main_MF .tst-page .testimonio,
+  #main_MF .tst-boton {
+    transition: none;
+  }
+}
