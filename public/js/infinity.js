@@ -988,6 +988,12 @@
       element.classList.add("entrada-propia");
       observer.observe(element);
     });
+    // Páginas propias (por ejemplo testimonios.html): todo lo que lleve el
+    // atributo data-entrada recibe la misma entrada difuminada.
+    document.querySelectorAll("[data-entrada]").forEach(function (element) {
+      element.classList.add("entrada-propia");
+      observer.observe(element);
+    });
   }
 
   /* ------------------------------------------------------------ testimonios

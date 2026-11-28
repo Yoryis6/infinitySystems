@@ -30,22 +30,22 @@ FORM_URL = ""
 
 MAIN = """<main id="testimonios-main" class="tst-page" data-main-content-parent="true">
   <section class="tst-hero">
-    <p class="tst-kicker">Opiniones reales · Clientes en Colombia</p>
-    <h1>Lo que dicen nuestros clientes</h1>
-    <p class="tst-lead">Cada testimonio lo escribió un cliente con sus propias palabras y lo publicamos con su autorización. Solo corregimos la ortografía.</p>
-    <div id="testimonios-resumen" class="tst-resumen" aria-live="polite"></div>
+    <p class="tst-kicker" data-entrada>Opiniones reales · Clientes en Colombia</p>
+    <h1 data-entrada>Lo que dicen nuestros clientes</h1>
+    <p class="tst-lead" data-entrada>Cada testimonio lo escribió un cliente con sus propias palabras y lo publicamos con su autorización. Solo corregimos la ortografía.</p>
+    <div id="testimonios-resumen" class="tst-resumen" aria-live="polite" data-entrada></div>
   </section>
 
-  <section class="tst-lista-seccion" aria-label="Testimonios">
+  <section class="tst-lista-seccion" aria-label="Testimonios" data-entrada>
     <div id="testimonios-pagina" class="testimonios-lista tst-lista">
       <p class="tst-cargando">Cargando testimonios…</p>
     </div>
     <noscript><p>Para ver los testimonios necesitas activar JavaScript en tu navegador.</p></noscript>
   </section>
 
-  <section class="tst-cta">
+  <section class="tst-cta" data-entrada>
     <h2>¿Necesitas ayuda con tu tecnología?</h2>
-    <p>Un técnico verificado de tu ciudad atiende tu caso y puedes seguir el avance en línea.</p>
+    <p>Un técnico calificado por Infinity Systems atenderá tu caso y podrás seguir el avance en línea.</p>
     <div class="tst-acciones">
       <a class="tst-boton" href="soporte.html">Solicitar soporte</a>
       __FORM_LINK__

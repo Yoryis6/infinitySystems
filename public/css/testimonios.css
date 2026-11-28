@@ -30,9 +30,9 @@
   text-align: center;
 }
 #main_MF .tst-kicker {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: #1E9BFF;
-  font-size: 14px;
+  font-size: clamp(16px, 1.25vw, 22px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -46,7 +46,7 @@
   max-width: 720px;
   margin: 0 auto;
   color: #9BA699;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
