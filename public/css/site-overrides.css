@@ -1015,11 +1015,11 @@ form :has(> textarea):focus-within {
   color: #1E9BFF;
 }
 
-/* Soporte › nota debajo de «Enviar solicitud» (initSoporteNota en infinity.js). */
+/* Soporte › nota debajo del subtítulo «¿Qué está fallando…?» (initSoporteNota en infinity.js). */
 #main_MF .soporte-nota {
   box-sizing: border-box;
   max-width: 640px;
-  margin: 18px auto 0;
+  margin: 14px auto 0;
   padding: 0 4px;
   text-align: center;
   pointer-events: auto;
@@ -1027,7 +1027,7 @@ form :has(> textarea):focus-within {
 #main_MF .soporte-nota p {
   margin: 0 0 6px;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: #9BA699;
 }

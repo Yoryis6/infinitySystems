@@ -1136,10 +1136,10 @@
   ];
 
   function initSoporteNota() {
-    var button = document.querySelector('#main_MF form button[aria-label="Enviar solicitud"]');
-    if (!button) return;
-    var form = button.closest("form");
-    if (!form || form.parentNode.querySelector(".soporte-nota")) return;
+    // Va dentro del subtítulo «¿Qué está fallando…?», para que el cliente la lea
+    // antes de llenar el formulario (decisión del usuario, 28/11/2026).
+    var subtitle = document.getElementById("comp-mle1f2vo");
+    if (!subtitle || subtitle.querySelector(".soporte-nota")) return;
     var note = document.createElement("div");
     note.className = "soporte-nota";
     SOPORTE_NOTA.forEach(function (text) {
@@ -1147,7 +1147,7 @@
       paragraph.textContent = text;
       note.appendChild(paragraph);
     });
-    form.parentNode.insertBefore(note, form.nextSibling);
+    subtitle.appendChild(note);
   }
 
   /* ------------------------------------------------------------ arranque */
