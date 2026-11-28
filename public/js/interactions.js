@@ -47,7 +47,7 @@ if (configElement) {
             iterations: 1,
             rangeStart: { name: "cover", offset: { value: 0, unit: "percentage" } },
             rangeEnd: { name: "cover", offset: { value: 50, unit: "percentage" } },
-            namedEffect: { type: "LEGACY_TiltScroll", direction: "right", range: "in", power: "medium" },
+            namedEffect: { type: "LEGACY_TiltScroll", direction: "clockwise", range: "in", power: "medium" },
           },
         ],
       });
