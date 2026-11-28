@@ -40,6 +40,9 @@
 /public/css/panel.css
   Cache-Control: public, max-age=3600
 
+/public/css/trabaja.css
+  Cache-Control: public, max-age=3600
+
 # Panel Técnico: página interna del equipo, fuera de los buscadores.
 /panel
   X-Robots-Tag: noindex, nofollow

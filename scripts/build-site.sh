@@ -5,10 +5,17 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# «Trabaja con nosotros» se arma a partir de politicas.html (mismo encabezado y pie).
+# Si no hay Python, se usa la versión ya guardada en el repositorio.
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/build_trabaja.py || echo "Aviso: no se pudo regenerar trabaja-con-nosotros.html; se usa la guardada."
+fi
+
 rm -rf dist
 mkdir -p dist
 
-cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html panel.html 404.html dist/
+cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html panel.html 404.html dist/
 cp _headers robots.txt sitemap.xml dist/
 cp -R public dist/public
 

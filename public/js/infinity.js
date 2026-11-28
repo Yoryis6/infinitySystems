@@ -703,7 +703,8 @@
   var SNAP_IDLE_MS = 180;
 
   function initSectionSnap() {
-    if (/politicas/i.test(location.pathname)) return;
+    // Sin ajuste en Políticas (decisión del usuario) ni en «Trabaja con nosotros» (tiene formulario largo).
+    if (/politicas|trabaja-con-nosotros/i.test(location.pathname)) return;
     if (reducedMotion.matches) return;
     var desktop = window.matchMedia("(min-width: 1024px)");
 
@@ -782,7 +783,7 @@
     ["Soluciones", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
-    ["Trabaja con nosotros", "#trabaja-con-nosotros"],
+    ["Trabaja con nosotros", "trabaja-con-nosotros.html"],
     ["Política de Privacidad", "politicas.html"]
   ];
 

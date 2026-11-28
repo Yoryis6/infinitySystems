@@ -491,8 +491,8 @@
   // Postulación de técnicos aliados (independientes). Requiere cuenta: así se frena el
   // correo basura y, si se contrata, la cuenta pasa directo al equipo como técnico.
   // La hoja de vida (PDF, máx. 5 MB) va a un almacenamiento privado de Supabase.
-  var JOBS_HASH = "#trabaja-con-nosotros";
-  var JOBS_PENDING_KEY = "infinity-jobs-pending";
+  var JOBS_HASH = "#trabaja-con-nosotros"; // enlace antiguo: ahora lleva a la página
+  var JOBS_PAGE = "trabaja-con-nosotros.html";
   var CV_BUCKET = "hojas-de-vida";
   var CV_MAX_BYTES = 5 * 1024 * 1024;
   var NOTIFY_ENDPOINT = "https://formsubmit.co/ajax/diomedesjpp@hotmail.com";
@@ -509,21 +509,6 @@
   var EXPERIENCE_LABELS = { menos_1: "Menos de 1 año", "1_3": "1 a 3 años", "3_5": "3 a 5 años", mas_5: "Más de 5 años" };
   var TRANSPORT_LABELS = { moto: "Moto", carro: "Carro", bicicleta: "Bicicleta", publico: "Transporte público", ninguno: "No tengo" };
   var APPLICATION_LABELS = { nuevo: "Nueva", revision: "En revisión", entrevista: "Entrevista", contratado: "Contratado", descartado: "Descartado" };
-
-  function setPendingJobs(on) {
-    try {
-      if (on) sessionStorage.setItem(JOBS_PENDING_KEY, "1");
-      else sessionStorage.removeItem(JOBS_PENDING_KEY);
-    } catch (e) {}
-  }
-
-  function hasPendingJobs() {
-    try {
-      return sessionStorage.getItem(JOBS_PENDING_KEY) === "1";
-    } catch (e) {
-      return false;
-    }
-  }
 
   function choiceGroup(name, legend, options, selected) {
     return el("fieldset", { class: "auth-choices" }, [el("legend", { text: legend })].concat(
@@ -547,36 +532,34 @@
     return el("div", { class: "auth-field" }, [el("label", { for: id, text: label }), select]);
   }
 
-  function jobsIntro(box) {
-    box.appendChild(el("h2", { id: "auth-title", text: "Trabaja con nosotros" }));
-    box.appendChild(el("p", { class: "auth-lead", text: "Buscamos técnicos aliados en toda Colombia. Trabajas como independiente en tu ciudad: eliges qué servicios aceptas, manejas tu tiempo y recibes un porcentaje por cada servicio realizado." }));
+  // Llena la sección «Postúlate» de trabaja-con-nosotros.html. Sin sesión, invita a
+  // crear cuenta o entrar; con sesión, muestra el formulario (o la postulación ya enviada).
+  function jobsRoot() {
+    return document.getElementById("jobs-root");
   }
 
-  function renderJobs(box) {
-    box.classList.add("auth-box--wide");
-    jobsIntro(box);
+  function mountJobsPage(successText) {
+    var root = jobsRoot();
+    if (!root || !client) return;
+    root.innerHTML = "";
     if (!currentUser) {
-      setPendingJobs(true);
-      box.appendChild(el("p", { class: "auth-lead", text: "Para postularte necesitas una cuenta. Créala (o inicia sesión) y el formulario se abrirá enseguida." }));
-      box.appendChild(el("button", { type: "button", class: "auth-submit", text: "Crear una cuenta", onclick: function () { openDialog(renderSignUp); } }));
-      box.appendChild(
-        el("div", { class: "auth-links" }, [
-          el("button", { type: "button", class: "auth-link", text: "Ya tengo cuenta: iniciar sesión", onclick: function () { openDialog(renderSignIn); } })
-        ])
-      );
+      root.appendChild(el("p", { class: "auth-lead", text: "Para postularte necesitas una cuenta en el sitio (así protegemos tus datos y, si quedas, con esa misma cuenta entras al Panel Técnico). Créala con tu correo personal o inicia sesión; el formulario aparecerá aquí mismo." }));
+      root.appendChild(el("div", { class: "jobs-actions" }, [
+        el("button", { type: "button", class: "auth-submit", text: "Crear una cuenta", onclick: function () { openDialog(renderSignUp); } }),
+        el("button", { type: "button", class: "auth-link", text: "Ya tengo cuenta: iniciar sesión", onclick: function () { openDialog(renderSignIn); } })
+      ]));
       return;
     }
-    setPendingJobs(false);
-    var holder = el("div", {}, [el("p", { class: "auth-lead", text: "Cargando…" })]);
-    box.appendChild(holder);
+    root.appendChild(el("p", { class: "jobs-loading", text: "Cargando…" }));
     client
       .from("job_applications")
       .select("*")
       .eq("user_id", currentUser.id)
       .maybeSingle()
       .then(function (result) {
-        holder.innerHTML = "";
-        jobsForm(holder, result.data || null);
+        root.innerHTML = "";
+        if (successText) root.appendChild(el("p", { class: "jobs-success", role: "status", text: successText }));
+        jobsForm(root, result.data || null);
       });
   }
 
@@ -752,15 +735,15 @@
               Experiencia: EXPERIENCE_LABELS[record.experience],
               Disponibilidad: record.availability.join(", "),
               Transporte: TRANSPORT_LABELS[record.transport],
-              "Hoja de vida": "Se ve en el panel: Administrador → Candidatos"
+              "Hoja de vida": "Se ve en el Panel Técnico → Candidatos"
             })
           }).catch(function () {});
-          openDialog(
-            renderMessage(
-              existing ? "¡Postulación actualizada!" : "¡Postulación enviada!",
-              "Gracias, " + record.first_name + ". Revisaremos tu perfil y te contactaremos por WhatsApp o correo. Puedes ver el estado de tu postulación en «Trabaja con nosotros»."
-            )
+          mountJobsPage(
+            (existing ? "✓ ¡Postulación actualizada! " : "✓ ¡Postulación enviada! ") +
+            "Gracias, " + record.first_name + ". Revisaremos tu perfil y te contactaremos por WhatsApp o correo. Aquí mismo puedes ver el estado de tu postulación."
           );
+          var section = document.getElementById("postulacion");
+          if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
         })
         .catch(function (error) {
           button.disabled = false;
@@ -770,18 +753,19 @@
   }
 
   function openJobs() {
-    if (client) openDialog(renderJobs);
+    if (jobsRoot()) {
+      var section = document.getElementById("postulacion");
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      location.href = JOBS_PAGE;
+    }
   }
 
+  // Los enlaces antiguos (#trabaja-con-nosotros) ahora llevan a la página.
   function initJobsLinks() {
-    document.addEventListener("click", function (event) {
-      var link = event.target.closest && event.target.closest('a[href$="' + JOBS_HASH + '"]');
-      if (!link) return;
-      event.preventDefault();
-      openJobs();
-    });
+    if (location.hash === JOBS_HASH) location.replace(JOBS_PAGE);
     window.addEventListener("hashchange", function () {
-      if (location.hash === JOBS_HASH) openJobs();
+      if (location.hash === JOBS_HASH) location.href = JOBS_PAGE;
     });
   }
 
@@ -948,7 +932,8 @@
       if (currentUser) fillSupportForm();
       if ((currentUser && currentUser.id) !== previous) checkAdmin();
       // Venía de «Trabaja con nosotros» sin sesión: al entrar, se abre el formulario.
-      if (event === "SIGNED_IN" && currentUser && hasPendingJobs()) openJobs();
+      // En «Trabaja con nosotros»: al entrar o salir, el formulario se vuelve a armar.
+      if ((currentUser && currentUser.id) !== previous) mountJobsPage();
       if (event === "SIGNED_IN" && currentUser && panelPending()) goToPanelIfStaff();
       if (event === "PASSWORD_RECOVERY") openDialog(renderNewPassword);
     });
@@ -971,7 +956,7 @@
       } else {
         checkAdmin();
       }
-      if (location.hash === JOBS_HASH || (currentUser && hasPendingJobs())) openJobs();
+      mountJobsPage();
     });
   }
 
