@@ -100,18 +100,24 @@ PASOS = [
 
 
 def bloque_como_funciona() -> str:
-    """HTML de los cuatro pasos y el botón; va dentro de la cuadrícula de Wix."""
+    """HTML de los cuatro pasos y el botón; va dentro de la cuadrícula de Wix.
+
+    Cada tarjeta copia el diseño de las tarjetas de servicios de Inicio y va dentro
+    de un <interact-element> con clave «propio/tilt/…»: public/js/interactions.js
+    le da el mismo efecto de Wix (se inclina al entrar con el desplazamiento).
+    """
     pasos = []
     for numero, (icono, titulo, texto) in enumerate(PASOS, start=1):
         pasos.append(
-            '<li class="cf-paso">'
+            f'<interact-element data-interact-key="propio/tilt/cf-paso-{numero}">'
+            f'<div class="cf-paso" id="cf-paso-{numero}" role="listitem">'
             f'<span class="cf-icono">{_ICONO.format(icono)}</span>'
             f'<span class="cf-numero">{numero:02d}</span>'
-            f"<h3>{titulo}</h3><p>{texto}</p></li>"
+            f"<h3>{titulo}</h3><p>{texto}</p></div></interact-element>"
         )
     return (
         '<div class="como-funciona" id="como-funciona-pasos">'
-        f'<ol class="cf-pasos">{"".join(pasos)}</ol>'
+        f'<div class="cf-pasos" role="list">{"".join(pasos)}</div>'
         '<a class="cf-boton" href="soporte.html">Solicitar soporte</a>'
         "</div>"
     )

@@ -23,6 +23,37 @@ if (configElement) {
       }
     }
   }
+  // Tarjetas propias (no vienen de Wix) que deben moverse igual que las tarjetas
+  // de servicios de Inicio: se inclinan al entrar con el desplazamiento
+  // («LEGACY_TiltScroll»). Van dentro de <interact-element data-interact-key=
+  // "propio/tilt/<id>">; aquí se les arma la misma interacción que Wix usa.
+  const propias = document.querySelectorAll('interact-element[data-interact-key^="propio/tilt/"]');
+  if (propias.length && entries[0]) {
+    const lista = entries[0].config.interactions || (entries[0].config.interactions = []);
+    propias.forEach((wrapper) => {
+      const key = wrapper.getAttribute("data-interact-key");
+      const id = key.split("/").pop();
+      const selector = `#${id}`;
+      lista.push({
+        key,
+        trigger: "viewProgress",
+        selector,
+        effects: [
+          {
+            key,
+            selector,
+            effectId: `effects-propio-${id}`,
+            fill: "both",
+            iterations: 1,
+            rangeStart: { name: "cover", offset: { value: 0, unit: "percentage" } },
+            rangeEnd: { name: "cover", offset: { value: 50, unit: "percentage" } },
+            namedEffect: { type: "LEGACY_TiltScroll", direction: "right", range: "in", power: "medium" },
+          },
+        ],
+      });
+    });
+  }
+
   const [{ Interact }, presets] = await Promise.all([
     import("../vendor/wix-interact/interact/dist/es/web.min.js"),
     import("../vendor/wix-interact/motion-presets/dist/browser/motion-presets.min.js"),

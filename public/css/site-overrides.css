@@ -793,70 +793,74 @@ form :has(> textarea):focus-within {
   pointer-events: auto;
 }
 #main_MF .cf-pasos {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  align-items: stretch;
+  gap: calc(0.0139 * var(--sf));
   width: 100%;
 }
+/* Mismo diseño que las tarjetas de servicios de Inicio (comp-ml9i7fcj y
+   hermanas): fondo #484D47, esquinas de 0,55 % del ancho, relleno de 30px a
+   1440px, ícono claro de 50px, título IBM Plex Mono 1,875 % y texto 1,09 %.
+   El alto se ajusta al texto. La inclinación al entrar la da interactions.js. */
 #main_MF .cf-paso {
   position: relative;
   box-sizing: border-box;
-  padding: 28px 22px 26px;
-  border: 1px solid #484D47;
-  border-radius: 10px;
-  background: rgba(24, 26, 24, 0.75);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  padding: calc(0.0188 * var(--sf)) calc(0.0208 * var(--sf)) calc(0.0243 * var(--sf));
+  border-radius: calc(0.0055 * var(--sf));
+  background: #484D47;
+  color: #EFFFEB;
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
 }
 #main_MF .cf-paso:hover {
-  border-color: #1E9BFF;
-  box-shadow: 0 0 0 1px #1E9BFF, 0 0 16px rgba(30, 155, 255, 0.3);
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  filter: brightness(1.12);
 }
 #main_MF .cf-icono svg {
-  width: 40px;
-  height: 40px;
+  display: block;
+  width: calc(0.0347 * var(--sf));
+  height: calc(0.0347 * var(--sf));
   fill: none;
-  stroke: #1E9BFF;
+  stroke: #EFFFEB;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 #main_MF .cf-numero {
   position: absolute;
-  top: 22px;
-  right: 22px;
+  top: calc(0.0188 * var(--sf));
+  right: calc(0.0208 * var(--sf));
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
-  font-size: 15px;
-  color: #FF6044;
+  font-size: calc(0.0109 * var(--sf));
+  color: #9BA699;
 }
 #main_MF .cf-paso h3 {
-  margin: 18px 0 10px;
+  margin: calc(0.0181 * var(--sf)) 0 calc(0.0125 * var(--sf));
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
-  font-size: 19px;
+  font-size: calc(0.01875 * var(--sf));
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.2;
   color: #EFFFEB;
 }
 #main_MF .cf-paso p {
   margin: 0;
-  font-family: wix-madefor-text, "Wix Madefor Text", ibm-plex-mono, sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
-  color: #9BA699;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: calc(0.0109 * var(--sf));
+  line-height: 1.25;
+  color: #EFFFEB;
 }
 #main_MF .cf-boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 32px;
+  min-height: max(44px, calc(0.0324 * var(--scaling-factor)));
+  padding: 0 calc(0.0222 * var(--scaling-factor));
   border-radius: 6px;
   background: #FF6044;
   color: #000000;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
-  font-size: 16px;
+  font-size: max(15px, calc(0.0109 * var(--scaling-factor)));
   text-decoration: none;
   transition: box-shadow 0.25s ease, background-color 0.2s;
 }
@@ -874,11 +878,17 @@ form :has(> textarea):focus-within {
   }
   #main_MF .cf-pasos {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 18px;
   }
   #main_MF .cf-paso {
-    padding: 22px 20px;
+    padding: 22px 22px 26px;
+    border-radius: 8px;
   }
+  #main_MF .cf-icono svg { width: 44px; height: 44px; }
+  #main_MF .cf-numero { top: 22px; right: 22px; font-size: 14px; }
+  #main_MF .cf-paso h3 { margin: 16px 0 10px; font-size: 20px; }
+  #main_MF .cf-paso p { font-size: 14px; }
+  #main_MF .cf-boton { padding: 0 28px; }
 }
 @media screen and (min-width: 1024px) and (max-width: 1279px) {
   #main_MF .cf-pasos {

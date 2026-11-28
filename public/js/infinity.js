@@ -964,8 +964,7 @@
      de site-overrides.css. Con «reducir movimiento» no se anima nada. */
   var ENTRADAS_PROPIAS = [
     "comp-ml9iphn7", // Inicio › «Orgullosos de nuestras cifras»
-    "comp-ml9jbiby", // Inicio › título «Cómo funciona» (antes «Nuestros socios»)
-    "como-funciona-pasos" // Inicio › pasos de «Cómo funciona»
+    "comp-ml9jbiby" // Inicio › título «Cómo funciona» (antes «Nuestros socios»)
   ];
 
   function initEntradasPropias() {
