@@ -956,6 +956,37 @@
       .catch(function () {});
   }
 
+  /* ---------------------------------------------- entradas propias (difuminado)
+     Títulos que en Wix no tenían efecto de entrada y que el usuario pidió que
+     aparezcan como «Impulsamos tu mundo…» (difuminado suave, 2 s). Wix no deja
+     agregarlos sin volver a exportar, así que se hace aquí: el título empieza
+     oculto y, cuando asoma en pantalla, corre la animación «entrada-difuminado»
+     de site-overrides.css. Con «reducir movimiento» no se anima nada. */
+  var ENTRADAS_PROPIAS = [
+    "comp-ml9iphn7" // Inicio › «Orgullosos de nuestras cifras»
+  ];
+
+  function initEntradasPropias() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("entrada-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    ENTRADAS_PROPIAS.forEach(function (id) {
+      var element = document.getElementById(id);
+      if (!element) return;
+      element.classList.add("entrada-propia");
+      observer.observe(element);
+    });
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -963,6 +994,7 @@
     initFocusOutline();
     initVideos();
     initAnimaciones();
+    initEntradasPropias();
     initPhoneCountry();
     initSupportExtraFields();
     initForms();
