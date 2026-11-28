@@ -907,3 +907,32 @@ form :has(> textarea):focus-within {
   padding-inline: 28px;
   white-space: nowrap;
 }
+
+/* Pie de página (todas las páginas, solo computador; pedido del usuario,
+   28/11/2026): el bloque del boletín (título y formulario) empezaba a la altura
+   del logo y dejaba un hueco grande debajo. Se baja hasta la altura del menú
+   (Inicio, Nosotros…) para que el logo quede solo arriba y el pie se vea parejo.
+   Se mueve con «top» relativo, así no cambia el alto del pie. Los ids cambian
+   de prefijo en cada página, por eso se usa [id$=…]. */
+/* En pantallas medianas el texto del formulario ocupa más líneas: se baja un
+   poco menos para que «Unirme ahora» no quede pegado al © de abajo, y por
+   debajo de 1280px no se baja (no hay hueco que llenar). */
+@media screen and (min-width: 1280px) {
+  #main_MF footer :is([id$="_r_comp-mlf0fstv"], [id$="_r_comp-ml9vsot5"]) {
+    position: relative;
+    top: calc(0.075 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+}
+@media screen and (min-width: 1600px) {
+  #main_MF footer :is([id$="_r_comp-mlf0fstv"], [id$="_r_comp-ml9vsot5"]) {
+    top: calc(0.094 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+}
+/* En pantallas grandes, con el boletín ya abajo, aún quedaba un hueco antes de
+   la última fila (sitio web y ©): se sube esa fila para cerrar el pie. Solo
+   desde 1800px; más angosto, el formulario ocupa más alto y se taparían. */
+@media screen and (min-width: 1800px) {
+  #main_MF footer :is([id$="_r_comp-ml9wje04"], [id$="_r_comp-ml9wjdym"]) {
+    margin-top: calc(-0.045 * (var(--scaling-factor) - var(--scrollbar-width)));
+  }
+}
