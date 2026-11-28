@@ -720,26 +720,28 @@ form :has(> textarea):focus-within {
   }
 }
 
-/* Inicio › título «Orgullosos de nuestras cifras» (pedido del usuario, 28/11/2026):
-   un poco más pequeño que «Impulsamos tu mundo…» (Wix lo dejaba a la mitad de
-   tamaño y se perdía) y con su misma entrada: aparece difuminado y se enfoca en
-   2 s. La animación la activa initEntradasPropias (infinity.js) al asomar. */
-#main_MF #comp-ml9iphn7 {
+/* Inicio › títulos de sección «Orgullosos de nuestras cifras» y «Nuestros socios»
+   (pedido del usuario, 28/11/2026): un poco más pequeños que «Impulsamos tu
+   mundo…» (Wix los dejaba a la mitad de tamaño y se perdían) y con su misma
+   entrada: aparecen difuminados y se enfocan en 2 s. La animación la activa
+   initEntradasPropias (infinity.js) al asomar. */
+#main_MF :is(#comp-ml9iphn7, #comp-ml9jbiby) {
   --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
 }
 @media screen and (min-width: 1024px) {
-  #main_MF #comp-ml9iphn7 {
+  #main_MF :is(#comp-ml9iphn7, #comp-ml9jbiby) {
     width: 80%;
     margin-left: 10%;
     justify-self: start;
   }
-  #main_MF #comp-ml9iphn7 h2 {
+  #main_MF :is(#comp-ml9iphn7, #comp-ml9jbiby) :is(h2, p) {
     font-size: calc(0.031 * var(--sf));
     line-height: 1.1;
+    text-align: center;
   }
 }
 @media screen and (max-width: 1023px) {
-  #main_MF #comp-ml9iphn7 h2 {
+  #main_MF :is(#comp-ml9iphn7, #comp-ml9jbiby) :is(h2, p) {
     font-size: calc(0.062 * var(--sf));
     line-height: 1.15;
   }

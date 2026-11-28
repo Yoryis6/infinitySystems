@@ -963,7 +963,8 @@
      oculto y, cuando asoma en pantalla, corre la animación «entrada-difuminado»
      de site-overrides.css. Con «reducir movimiento» no se anima nada. */
   var ENTRADAS_PROPIAS = [
-    "comp-ml9iphn7" // Inicio › «Orgullosos de nuestras cifras»
+    "comp-ml9iphn7", // Inicio › «Orgullosos de nuestras cifras»
+    "comp-ml9jbiby" // Inicio › «Nuestros socios»
   ];
 
   function initEntradasPropias() {
