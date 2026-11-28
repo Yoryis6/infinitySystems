@@ -17,6 +17,11 @@ mkdir -p dist
 
 cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html panel.html 404.html dist/
 cp _headers robots.txt sitemap.xml dist/
+
+# Textos y botones propios sobre las páginas de Wix (ver scripts/textos_sitio.py).
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/textos_sitio.py dist || echo "Aviso: no se pudieron aplicar los textos propios."
+fi
 cp -R public dist/public
 
 # Ningún archivo puede pasar de 25 MiB en Cloudflare Pages.
