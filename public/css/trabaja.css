@@ -2,6 +2,13 @@
    generada por scripts/build_trabaja.py). Usa la paleta y tipografías del sitio.
    El formulario lo arma public/js/auth.js (sus estilos están en auth.css). */
 
+/* Wix deja el <main> de la plantilla sin clics (pointer-events: none) porque espera
+   sus propias secciones; aquí se devuelven para que botones, enlaces y el formulario
+   respondan. */
+.jobs-page,
+.jobs-page * {
+  pointer-events: auto;
+}
 .jobs-page {
   display: block;
   max-width: 1080px;
@@ -213,4 +220,105 @@
   .jobs-root {
     padding: 20px 16px;
   }
+}
+
+/* Condiciones y políticas de la vacante: secciones que se abren y cierran. */
+.jobs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.jobs-link {
+  color: #C5E8FF;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: 15px;
+}
+.jobs-link:hover {
+  color: #1E9BFF;
+}
+.jobs-terms {
+  scroll-margin-top: 110px;
+}
+.jobs-terms h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 400;
+}
+.jobs-terms-intro {
+  max-width: 820px;
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #C8D2C6;
+}
+.jobs-terms-date {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #9BA699;
+}
+.jobs-terms details {
+  border: 1px solid #484D47;
+  border-radius: 10px;
+  background: #0d0e0d;
+}
+.jobs-terms details + details {
+  margin-top: 10px;
+}
+.jobs-terms details[open] {
+  border-color: rgba(30, 155, 255, 0.45);
+}
+.jobs-terms summary {
+  position: relative;
+  padding: 16px 48px 16px 20px;
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.jobs-terms summary::-webkit-details-marker {
+  display: none;
+}
+.jobs-terms summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #FF6044;
+  font-size: 22px;
+}
+.jobs-terms details[open] summary::after {
+  content: "−";
+}
+.jobs-terms summary:hover {
+  color: #C5E8FF;
+}
+.jobs-terms summary:focus-visible {
+  outline: 2px solid #1E9BFF;
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.jobs-terms ul {
+  margin: 0;
+  padding: 0 20px 18px 40px;
+  display: grid;
+  gap: 8px;
+}
+.jobs-terms li {
+  list-style: disc;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #C8D2C6;
+}
+.jobs-terms li strong {
+  color: #EFFFEB;
+  font-family: inherit;
+  font-weight: 600;
+}
+.jobs-terms li::marker {
+  color: #FF6044;
+}
+.jobs-terms a {
+  color: #C5E8FF;
 }

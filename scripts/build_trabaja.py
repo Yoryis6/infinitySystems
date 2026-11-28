@@ -28,7 +28,10 @@ MAIN = """<main id="trabaja-main" class="jobs-page" data-main-content-parent="tr
     <p class="jobs-kicker">Técnicos aliados · Toda Colombia</p>
     <h1>Trabaja con nosotros</h1>
     <p class="jobs-lead">Si sabes de soporte técnico, redes, cámaras o software, únete a Infinity Systems como aliado independiente en tu ciudad. Tú decides qué servicios tomas y ganas por cada uno que realizas.</p>
-    <a class="jobs-cta" href="#postulacion">Postularme</a>
+    <div class="jobs-hero-actions">
+      <a class="jobs-cta" href="#postulacion">Postularme</a>
+      <a class="jobs-link" href="#condiciones">Ver condiciones de la vacante</a>
+    </div>
   </section>
 
   <section class="jobs-benefits" aria-label="Beneficios">
@@ -68,6 +71,102 @@ MAIN = """<main id="trabaja-main" class="jobs-page" data-main-content-parent="tr
       <li>Tus propias herramientas de trabajo y forma de transportarte.</li>
       <li>Afiliación a seguridad social como independiente (salud, pensión y ARL).</li>
     </ul>
+  </section>
+
+  <section id="condiciones" class="jobs-terms" aria-labelledby="condiciones-titulo">
+    <h2 id="condiciones-titulo">Condiciones y políticas de la vacante</h2>
+    <p class="jobs-terms-intro">Términos para aliados técnicos de Infinity Systems. Léelos antes de postularte: al enviar tu postulación confirmas que los conoces. Si eres seleccionado, se detallan en el contrato de prestación de servicios que firmamos; si hay alguna diferencia, prevalece el contrato.</p>
+    <p class="jobs-terms-date">Última actualización: 27 de noviembre de 2026.</p>
+
+    <details open>
+      <summary>1. Tipo de vinculación</summary>
+      <ul>
+        <li>Te vinculas como <strong>aliado técnico independiente</strong>, mediante un contrato de prestación de servicios. No es un contrato laboral: no hay salario fijo, horario ni subordinación.</li>
+        <li>Tienes <strong>autonomía técnica</strong>: decides cómo realizar el trabajo, con las buenas prácticas del oficio.</li>
+        <li>No hay exclusividad: puedes prestar servicios a otras personas o empresas.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>2. Asignación y aceptación de servicios</summary>
+      <ul>
+        <li>Los servicios se ofrecen según la <strong>ciudad y las zonas</strong> que atiendes, al aliado disponible con menos servicios abiertos.</li>
+        <li><strong>Tú decides</strong> si aceptas o rechazas cada servicio. Rechazar no tiene penalidad; el servicio se ofrece a otro aliado.</li>
+        <li>Tú activas o desactivas tu disponibilidad en el Panel Técnico cuando quieras.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>3. Compromisos al aceptar un servicio</summary>
+      <ul>
+        <li>Cumplir los <strong>tiempos de atención</strong> del servicio aceptado, que dependen de su prioridad y se ven en el Panel Técnico.</li>
+        <li>Actualizar el avance en el panel: en camino, en sitio, en proceso y solucionado. Si debes detener el trabajo (por ejemplo, esperando un repuesto), registrar la pausa con su motivo.</li>
+        <li>Si después de aceptar no puedes atenderlo, avisar de inmediato desde el panel para reasignarlo antes de salir hacia el cliente.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>4. Remuneración y pagos</summary>
+      <ul>
+        <li>Recibes un <strong>porcentaje del valor de cada servicio realizado</strong>. El porcentaje se acuerda por escrito en tu contrato antes de empezar.</li>
+        <li>Al cerrar cada servicio registras el valor cobrado. Los materiales o repuestos que compres para el servicio se reconocen aparte, con su soporte de compra.</li>
+        <li><strong>Liquidación mensual:</strong> el corte es el último día de cada mes y el pago se hace dentro de los 10 días hábiles siguientes.</li>
+        <li>Para liquidar el mes debes presentar tu cuenta de cobro (o factura, si estás obligado a facturar) y tu <strong>planilla de seguridad social (PILA) al día</strong>.</li>
+        <li>Se aplican las retenciones que ordene la ley.</li>
+        <li>No puedes cobrarle al cliente valores adicionales que no estén autorizados por Infinity Systems.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>5. Seguridad social y riesgos laborales</summary>
+      <ul>
+        <li>Como independiente, debes estar afiliado y pagar cada mes <strong>salud, pensión y riesgos laborales (ARL)</strong>, sobre el 40 % de lo que recibes, como lo exige la ley.</li>
+        <li>Cada mes subes tu planilla PILA en el Panel Técnico. <strong>Sin planilla al día no se liquida el mes.</strong></li>
+        <li>Usa los elementos de protección personal que requiera cada trabajo (por ejemplo, para trabajos eléctricos o en altura).</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>6. Herramientas, transporte y presentación</summary>
+      <ul>
+        <li>Trabajas con <strong>tus propias herramientas</strong> y tu propio medio de transporte.</li>
+        <li>Al visitar a un cliente te presentas como aliado de Infinity Systems, con buena presentación personal y trato respetuoso.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>7. Calidad y garantía</summary>
+      <ul>
+        <li>El trabajo tiene <strong>garantía de 30 días</strong> sobre la mano de obra: si la misma falla vuelve por causa del trabajo realizado, se atiende sin costo para el cliente.</li>
+        <li>Los clientes pueden calificar el servicio. Las calificaciones y el cumplimiento de los tiempos se tienen en cuenta para seguir trabajando juntos.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>8. Confidencialidad y datos personales</summary>
+      <ul>
+        <li>La información de los clientes (datos personales, equipos, contraseñas, redes) es <strong>confidencial</strong>: solo se usa para el servicio asignado y se protege según la Ley 1581 de 2012.</li>
+        <li>No puedes ofrecer directamente a los clientes asignados por Infinity Systems servicios por fuera de la plataforma.</li>
+        <li>Tus datos y tu hoja de vida se usan solo para el proceso de selección y la relación de servicios, según nuestra <a href="politicas.html">Política de Privacidad</a>. Puedes pedir que los actualicemos o eliminemos.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>9. Proceso de selección</summary>
+      <ul>
+        <li>Revisamos tu hoja de vida y te contactamos por WhatsApp o correo. Puede haber una entrevista y una prueba técnica.</li>
+        <li>Antes de empezar verificamos tu identidad y tus referencias.</li>
+        <li>Postularte no garantiza ser seleccionado. Si no quedas, puedes actualizar tu postulación más adelante.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>10. Terminación</summary>
+      <ul>
+        <li>Cualquiera de las partes puede terminar la relación avisando con 15 días de anticipación, después de cerrar o entregar los servicios en curso.</li>
+        <li>Se termina de inmediato en casos de fraude, maltrato a clientes, incumplimiento de la confidencialidad, cobros no autorizados o no tener la seguridad social al día.</li>
+      </ul>
+    </details>
   </section>
 
   <section id="postulacion" class="jobs-apply" aria-labelledby="postulacion-titulo">

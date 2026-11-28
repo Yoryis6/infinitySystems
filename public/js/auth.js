@@ -630,7 +630,11 @@
       ]),
       el("label", { class: "auth-choice auth-choice--single", for: "job-terms" }, [
         termsConsent,
-        el("span", { text: "Entiendo que me vinculo como aliado técnico independiente (prestación de servicios): elijo qué servicios acepto, uso mis propias herramientas, cotizo mi propia seguridad social y recibo un porcentaje por cada servicio realizado." })
+        el("span", {}, [
+          el("span", { text: "He leído y acepto las " }),
+          el("a", { href: "#condiciones", text: "condiciones de la vacante" }),
+          el("span", { text: ": me vinculo como aliado técnico independiente (prestación de servicios), elijo qué servicios acepto, uso mis propias herramientas, cotizo mi propia seguridad social y recibo un porcentaje por cada servicio realizado." })
+        ])
       ]),
       el("label", { class: "auth-choice auth-choice--single", for: "job-data" }, [
         dataConsent,
@@ -669,7 +673,7 @@
       else if (!file && !(existing && existing.cv_path)) problem = "Adjunta tu hoja de vida en PDF.";
       else if (file && !/\.pdf$/i.test(file.name) && file.type !== "application/pdf") problem = "La hoja de vida debe ser un archivo PDF.";
       else if (file && file.size > CV_MAX_BYTES) problem = "La hoja de vida pesa más de 5 MB. Guárdala en un PDF más liviano.";
-      else if (!termsConsent.checked) problem = "Debes aceptar las condiciones de vinculación como independiente.";
+      else if (!termsConsent.checked) problem = "Debes aceptar las condiciones de la vacante.";
       else if (!dataConsent.checked) problem = "Debes autorizar el tratamiento de tus datos para postularte.";
       if (problem) {
         say("error", problem);
