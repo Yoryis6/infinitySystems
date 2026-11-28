@@ -54,6 +54,46 @@ if (configElement) {
     });
   }
 
+  // Entradas propias copiadas de la página Nosotros, para textos de Wix que no traían
+  // efecto. Van dentro de <interact-element data-interact-key="propio/efecto/<id>"
+  // data-efecto="titulo|contenido"> (los pone scripts/textos_sitio.py):
+  // «titulo» = como el título «Misión» (difuminado, 2 s);
+  // «contenido» = como el texto de la misión (se descubre de arriba hacia abajo, 1,2 s).
+  const EFECTOS_PROPIOS = {
+    titulo: { duration: 2000, namedEffect: { type: "LEGACY_BlurIn", power: "soft", blur: BLUR_BY_POWER.soft } },
+    // «from: top»: en Nosotros, Wix fija esa dirección con CSS (--motion-clip-start).
+    contenido: { duration: 1200, namedEffect: { type: "LEGACY_RevealIn", from: "top" } },
+  };
+  const conEfecto = document.querySelectorAll('interact-element[data-interact-key^="propio/efecto/"]');
+  if (conEfecto.length && entries[0]) {
+    const lista = entries[0].config.interactions || (entries[0].config.interactions = []);
+    conEfecto.forEach((wrapper) => {
+      const efecto = EFECTOS_PROPIOS[wrapper.getAttribute("data-efecto")];
+      if (!efecto) return;
+      const key = wrapper.getAttribute("data-interact-key");
+      const id = key.split("/").pop();
+      const selector = `#${id}`;
+      lista.push({
+        key,
+        trigger: "viewEnter",
+        selector,
+        params: { threshold: 0.15 },
+        effects: [
+          {
+            key,
+            selector,
+            effectId: `effects-propio-${id}`,
+            duration: efecto.duration,
+            delay: 0,
+            fill: "backwards",
+            iterations: 1,
+            namedEffect: { ...efecto.namedEffect },
+          },
+        ],
+      });
+    });
+  }
+
   const [{ Interact }, presets] = await Promise.all([
     import("../vendor/wix-interact/interact/dist/es/web.min.js"),
     import("../vendor/wix-interact/motion-presets/dist/browser/motion-presets.min.js"),

@@ -149,12 +149,33 @@ NEGOCIO_BOTON_DESPUES = (
 # ---------------------------------------------------------------- Soporte: encabezado
 # Decisión del usuario (28/11/2026): el título de la plantilla de Wix («Programa una
 # cita» / «Contáctanos para una reunión») no hablaba de soporte. El subtítulo queda como
-# instrucción visible arriba del formulario; el resto del texto del usuario va como
-# nota debajo del botón «Enviar solicitud» (la agrega initSoporteNota en infinity.js).
-SOPORTE_TITULO_ANTES = 'comp-mldlu2ap _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><h1>Programa una cita</h1>'
-SOPORTE_TITULO_DESPUES = 'comp-mldlu2ap _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><h1>Solicita soporte técnico</h1>'
-SOPORTE_SUBTITULO_ANTES = 'comp-mle1f2vo _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>Contáctanos para una reunión</p>'
-SOPORTE_SUBTITULO_DESPUES = 'comp-mle1f2vo _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>¿Qué está fallando en tu estación de trabajo?</p>'
+# instrucción visible arriba del formulario y debajo va una nota con el resto del texto
+# del usuario (la agrega initSoporteNota en infinity.js).
+# Entradas (pedido del usuario): el título aparece como el título «Misión» de Nosotros
+# (difuminado) y el subtítulo con su nota como el texto de la misión (se descubre de
+# arriba hacia abajo). Cada uno va dentro de un <interact-element> con
+# data-interact-key="propio/efecto/<id>" y data-efecto; interactions.js arma el efecto.
+WIX_TEXTO_CLASE = ' class="_WRichTextNewSkin_vcky1_163 _supportTableDesign_vcky1_54 builder-root builder-root {id} _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement">'
+
+
+def texto_wix(comp_id, interior):
+    """El bloque de texto de Wix tal como viene en la exportación."""
+    return '<div id="' + comp_id + '"' + WIX_TEXTO_CLASE.format(id=comp_id) + interior + "</div>"
+
+
+def con_efecto(comp_id, efecto, interior):
+    """El mismo bloque, envuelto para que interactions.js le dé una entrada."""
+    return (
+        '<interact-element data-interact-key="propio/efecto/' + comp_id + '" data-efecto="' + efecto + '">'
+        + texto_wix(comp_id, interior)
+        + "</interact-element>"
+    )
+
+
+SOPORTE_TITULO_ANTES = texto_wix("comp-mldlu2ap", "<h1>Programa una cita</h1>")
+SOPORTE_TITULO_DESPUES = con_efecto("comp-mldlu2ap", "titulo", "<h1>Solicita soporte técnico</h1>")
+SOPORTE_SUBTITULO_ANTES = texto_wix("comp-mle1f2vo", "<p>Contáctanos para una reunión</p>")
+SOPORTE_SUBTITULO_DESPUES = con_efecto("comp-mle1f2vo", "contenido", "<p>¿Qué está fallando en tu estación de trabajo?</p>")
 
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
