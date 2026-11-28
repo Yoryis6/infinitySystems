@@ -928,11 +928,4 @@ form :has(> textarea):focus-within {
     top: calc(0.094 * (var(--scaling-factor) - var(--scrollbar-width)));
   }
 }
-/* En pantallas grandes, con el boletín ya abajo, aún quedaba un hueco antes de
-   la última fila (sitio web y ©): se sube esa fila para cerrar el pie. Solo
-   desde 1800px; más angosto, el formulario ocupa más alto y se taparían. */
-@media screen and (min-width: 1800px) {
-  #main_MF footer :is([id$="_r_comp-ml9wje04"], [id$="_r_comp-ml9wjdym"]) {
-    margin-top: calc(-0.045 * (var(--scaling-factor) - var(--scrollbar-width)));
-  }
-}
+
