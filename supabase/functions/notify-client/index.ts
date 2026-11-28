@@ -1,5 +1,5 @@
 // Función «notify-client»: envía al cliente un correo con la respuesta del equipo.
-// La llama el apartado Administrador justo después de guardar una respuesta.
+// La llama el Panel Técnico (panel.html) justo después de guardar una respuesta.
 // - Comprueba que quien la llama sea del equipo (tabla public.staff: admin o técnico).
 // - Envía el correo con la API de Brevo. La clave va en el secreto BREVO_API_KEY
 //   (Supabase → Edge Functions → Secrets), nunca en el código.
@@ -14,10 +14,14 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8765",
 ];
 const STATUS_LABELS: Record<string, string> = {
-  recibida: "Recibida",
+  pendiente: "Recibida",
+  asignado: "Técnico asignado",
+  aceptada: "Técnico confirmado",
+  en_camino: "Técnico en camino",
+  en_sitio: "Técnico en sitio",
   en_proceso: "En proceso",
-  resuelta: "Resuelta",
-  cerrada: "Cerrada",
+  solucionado: "Solucionada",
+  cerrado: "Cerrada",
 };
 
 function corsHeaders(origin: string | null) {

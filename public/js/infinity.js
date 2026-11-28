@@ -271,9 +271,37 @@
       }
       var id = "form-field-input-" + spec.key;
       var input = fieldCell.querySelector("input");
+      if (spec.options) {
+        // Lista desplegable con el mismo estilo del campo de Wix.
+        var select = document.createElement("select");
+        select.className = input.className;
+        // Igual a los demás campos: sin caja, solo la línea inferior.
+        select.style.color = "#EFFFEB";
+        select.style.background = "transparent";
+        select.style.border = "0";
+        select.style.borderBottom = "1px solid rgba(239, 255, 235, 0.6)";
+        select.style.borderRadius = "0";
+        select.style.padding = "8px 0";
+        select.style.width = "100%";
+        select.style.fontFamily = "inherit";
+        select.style.fontSize = "14px";
+        select.style.cursor = "pointer";
+        spec.options.forEach(function (text, index) {
+          var option = document.createElement("option");
+          option.value = index === 0 && spec.placeholder ? "" : text;
+          option.textContent = text;
+          option.style.background = "#181A18";
+          select.appendChild(option);
+        });
+        // El contenedor de Wix dibuja una caja alrededor de las listas; se quita.
+        input.parentNode.style.border = "0";
+        input.parentNode.style.background = "transparent";
+        input.parentNode.replaceChild(select, input);
+        input = select;
+      }
       input.id = id;
       input.name = spec.key;
-      input.value = "";
+      if (!spec.options) input.value = "";
       input.required = !!spec.required;
       input.removeAttribute("aria-describedby");
       input.setAttribute("autocomplete", spec.autocomplete || "off");
@@ -321,8 +349,19 @@
     var rowB = buildExtraField(templateRow, [
       { key: "direccion", label: "Dirección", required: false, autocomplete: "street-address" }
     ]);
+    // Tipo de falla: ayuda a enviar al técnico indicado (el técnico puede corregirlo).
+    var rowC = buildExtraField(templateRow, [
+      {
+        key: "tipo_falla",
+        label: "Tipo de falla",
+        required: true,
+        placeholder: true,
+        options: ["Elige una opción", "Red / internet", "Computador / hardware", "Impresora", "Cámaras / seguridad", "Programas / software", "Mantenimiento preventivo", "Otro"]
+      }
+    ]);
     messageRow.parentElement.insertBefore(rowA, messageRow);
     messageRow.parentElement.insertBefore(rowB, messageRow);
+    messageRow.parentElement.insertBefore(rowC, messageRow);
   }
 
   /* Cuadros de texto largos (por ejemplo "Mensaje"): crecen solos mientras se

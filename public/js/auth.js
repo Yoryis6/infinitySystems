@@ -30,11 +30,26 @@
     "byom.de", "dropmail.me", "1secmail.com", "1secmail.net", "1secmail.org"
   ];
 
+  // Estados como los ve el cliente en «Mis solicitudes».
   var STATUS_LABELS = {
-    recibida: "Recibida",
+    pendiente: "Recibida",
+    asignado: "Técnico asignado",
+    aceptada: "Técnico confirmado",
+    en_camino: "Técnico en camino",
+    en_sitio: "Técnico en sitio",
     en_proceso: "En proceso",
-    resuelta: "Resuelta",
-    cerrada: "Cerrada"
+    solucionado: "Solucionada",
+    cerrado: "Cerrada"
+  };
+  // Tipo de falla: lo elige el cliente en el formulario de soporte (el técnico puede corregirlo).
+  var FAULT_KEYS = {
+    "Red / internet": "red",
+    "Computador / hardware": "hardware",
+    "Impresora": "impresora",
+    "Cámaras / seguridad": "camaras",
+    "Programas / software": "software",
+    "Mantenimiento preventivo": "mantenimiento",
+    "Otro": "otro"
   };
 
   var client = null;
@@ -375,7 +390,7 @@
     );
     client
       .from("support_requests")
-      .select("id, message, city, status, created_at, updated_at, support_replies (message, created_at)")
+      .select("id, ticket_number, message, city, status, created_at, updated_at, support_replies (message, created_at)")
       .order("created_at", { ascending: false })
       .order("created_at", { referencedTable: "support_replies", ascending: true })
       .then(function (result) {
@@ -395,7 +410,7 @@
             el("article", { class: "request-card" }, [
               el("div", { class: "request-head" }, [
                 el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
-                el("time", { datetime: item.created_at, text: formatDate(item.created_at) })
+                el("time", { datetime: item.created_at, text: "#INF-" + String(item.ticket_number || 0).padStart(4, "0") + " · " + formatDate(item.created_at) })
               ]),
               el("p", { class: "request-message", text: item.message }),
               el("p", { class: "request-meta", text: item.city ? "Ciudad: " + item.city : "" })
@@ -412,25 +427,12 @@
       });
   }
 
-  /* ------------------------------------------------------------ Administrador */
-  // Solo lo ven las cuentas de la tabla admins. Aunque alguien forzara la vista,
-  // la base de datos (RLS) no le entregaría solicitudes ajenas ni le dejaría responder.
-  // Tiene dos pestañas: «Solicitudes» (responder, cambiar estado y prioridad, con
-  // relojes en vivo) y «Tablero» (monitoreo en vivo, resultados del mes y tiempos objetivo).
-  var PRIORITY_LABELS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
-  var PRIORITY_ORDER = ["critica", "alta", "media", "baja"];
-  var OPEN_STATUSES = ["recibida", "en_proceso"];
-  var DONE_STATUSES = ["resuelta", "cerrada"];
-  var RISK_RATIO = 0.75; // desde el 75 % del tiempo objetivo se marca «En riesgo»
-  var SLA_LEVELS = {
-    ok: { icon: "●", label: "A tiempo" },
-    risk: { icon: "▲", label: "En riesgo" },
-    late: { icon: "✕", label: "Vencido" }
-  };
-  var adminState = { tab: "solicitudes", filter: "abiertas", search: "", rows: [], policies: {}, staff: [], month: null };
-  var clockTimer = null;
+  /* ------------------------------------------------------------ Panel Técnico */
+  // El panel del equipo es una página propia: panel.html (www.infinitysystems.tech/panel),
+  // con su código en public/js/panel.js. Aquí solo se comprueba si la cuenta es del
+  // equipo (tabla staff) para mostrar «Panel Técnico» en el menú de su nombre.
+  var PANEL_URL = "panel.html";
 
-  // ¿La cuenta es del equipo? Lee su fila en la tabla staff (admin o técnico).
   function checkAdmin() {
     if (!currentUser) {
       isAdmin = false;
@@ -450,861 +452,39 @@
       });
   }
 
-  function panelTitle() {
-    return staffRole === "admin" ? "Administrador" : "Panel técnico";
-  }
-
   function paintAdminMenuItem() {
-    var item = accountMenu.querySelector(".account-menu-admin");
-    item.hidden = !isAdmin;
-    item.textContent = panelTitle();
-  }
-
-  function staffName(userId) {
-    var member = adminState.staff.filter(function (m) { return m.user_id === userId; })[0];
-    return member ? member.display_name : "Equipo";
-  }
-
-  /* ---- tiempos */
-  function ms(value) {
-    return new Date(value).getTime();
-  }
-
-  function pad(n) {
-    return (n < 10 ? "0" : "") + n;
-  }
-
-  // Reloj: 05:12:33 o «2 d 05:12:33».
-  function clockText(milliseconds) {
-    var total = Math.floor(Math.abs(milliseconds) / 1000);
-    var days = Math.floor(total / 86400);
-    var hours = Math.floor((total % 86400) / 3600);
-    var minutes = Math.floor((total % 3600) / 60);
-    var seconds = total % 60;
-    return (days ? days + " d " : "") + pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
-  }
-
-  // Duración legible: «3 h 12 min», «2 d 4 h», «45 min».
-  function durationText(milliseconds) {
-    if (milliseconds == null || isNaN(milliseconds)) return "—";
-    var minutes = Math.round(milliseconds / 60000);
-    if (minutes < 1) return "menos de 1 min";
-    if (minutes < 60) return minutes + " min";
-    var hours = Math.floor(minutes / 60);
-    if (hours < 24) return hours + " h" + (minutes % 60 ? " " + (minutes % 60) + " min" : "");
-    var days = Math.floor(hours / 24);
-    return days + " d" + (hours % 24 ? " " + (hours % 24) + " h" : "");
-  }
-
-  function hoursText(minutes) {
-    return minutes % 60 === 0 ? minutes / 60 + " h" : durationText(minutes * 60000);
-  }
-
-  // Calcula los tiempos de una solicitud con su historial y su prioridad.
-  function ticketTimes(row) {
-    var policy = adminState.policies[row.priority] || adminState.policies.media || { response_minutes: 480, resolution_minutes: 4320 };
-    var created = ms(row.created_at);
-    var history = (row.support_status_history || []).slice().sort(function (a, b) { return ms(a.changed_at) - ms(b.changed_at); });
-    var firstResponse = null;
-    history.forEach(function (h) {
-      if (h.to_status !== "recibida" && firstResponse === null) firstResponse = ms(h.changed_at);
-    });
-    (row.support_replies || []).forEach(function (r) {
-      var t = ms(r.created_at);
-      if (firstResponse === null || t < firstResponse) firstResponse = t;
-    });
-    var resolved = null;
-    if (DONE_STATUSES.indexOf(row.status) !== -1) {
-      for (var i = history.length - 1; i >= 0; i--) {
-        if (DONE_STATUSES.indexOf(history[i].to_status) === -1) break;
-        resolved = ms(history[i].changed_at);
-      }
-      if (resolved === null) resolved = ms(row.updated_at || row.created_at);
-    }
-    var last = history[history.length - 1];
-    return {
-      policy: policy,
-      created: created,
-      history: history,
-      firstResponse: firstResponse,
-      resolved: resolved,
-      statusSince: last ? ms(last.changed_at) : created,
-      responseDue: created + policy.response_minutes * 60000,
-      resolutionDue: created + policy.resolution_minutes * 60000,
-      responseMet: firstResponse === null ? null : firstResponse <= created + policy.response_minutes * 60000,
-      resolutionMet: resolved === null ? null : resolved <= created + policy.resolution_minutes * 60000
-    };
-  }
-
-  // ¿Qué reloj manda ahora? Recibida → tiempo para atender; en proceso → para resolver.
-  function activeTarget(row, times) {
-    if (row.status === "recibida") return { kind: "Atender", start: times.created, due: times.responseDue };
-    if (row.status === "en_proceso") return { kind: "Resolver", start: times.created, due: times.resolutionDue };
-    return null;
-  }
-
-  function slaLevel(target, now) {
-    var ratio = (now - target.start) / (target.due - target.start);
-    if (ratio >= 1) return "late";
-    if (ratio >= RISK_RATIO) return "risk";
-    return "ok";
-  }
-
-  // Elemento de reloj que se actualiza cada segundo (ver tickClocks).
-  function clockNode(row, times, compact) {
-    var target = activeTarget(row, times);
-    if (!target) {
-      var met = times.resolutionMet;
-      return el("div", { class: "sla-clock is-done" + (met ? " is-ok" : " is-late") }, [
-        el("span", { class: "sla-badge", text: (met ? "✓ Dentro del tiempo" : "✕ Fuera de tiempo") }),
-        el("span", { class: "sla-time", text: "Solucionada en " + durationText(times.resolved - times.created) })
-      ]);
-    }
-    var node = el("div", {
-      class: "sla-clock" + (compact ? " is-compact" : ""),
-      "data-start": String(target.start),
-      "data-due": String(target.due),
-      "data-since": String(times.statusSince),
-      "data-kind": target.kind
-    }, [
-      el("span", { class: "sla-badge" }),
-      el("span", { class: "sla-label" }),
-      el("span", { class: "sla-time" }),
-      el("span", { class: "sla-bar", "aria-hidden": "true" }, [el("span", { class: "sla-bar-fill" })]),
-      compact ? null : el("span", { class: "sla-since" })
-    ]);
-    paintClock(node, Date.now());
-    return node;
-  }
-
-  function paintClock(node, now) {
-    var start = +node.getAttribute("data-start");
-    var due = +node.getAttribute("data-due");
-    var since = +node.getAttribute("data-since");
-    var level = slaLevel({ start: start, due: due }, now);
-    var left = due - now;
-    node.classList.remove("is-ok", "is-risk", "is-late");
-    node.classList.add("is-" + level);
-    node.querySelector(".sla-badge").textContent = SLA_LEVELS[level].icon + " " + SLA_LEVELS[level].label;
-    node.querySelector(".sla-label").textContent = left >= 0 ? node.getAttribute("data-kind") + " en" : "Vencido hace";
-    node.querySelector(".sla-time").textContent = clockText(left);
-    node.querySelector(".sla-bar-fill").style.width = Math.min(100, Math.max(0, ((now - start) / (due - start)) * 100)) + "%";
-    var sinceNode = node.querySelector(".sla-since");
-    if (sinceNode) sinceNode.textContent = "En este estado: " + durationText(now - since);
-  }
-
-  function tickClocks() {
-    if (!dialog || !dialog.open) {
-      stopClocks();
-      return;
-    }
-    var now = Date.now();
-    Array.prototype.forEach.call(dialog.querySelectorAll(".sla-clock[data-due]"), function (node) {
-      paintClock(node, now);
-    });
-    Array.prototype.forEach.call(dialog.querySelectorAll("[data-live-count]"), function (node) {
-      node.textContent = String(liveCounts(now)[node.getAttribute("data-live-count")]);
-    });
-  }
-
-  function startClocks() {
-    stopClocks();
-    clockTimer = setInterval(tickClocks, 1000);
-  }
-
-  function stopClocks() {
-    if (clockTimer) clearInterval(clockTimer);
-    clockTimer = null;
-  }
-
-  function liveCounts(now) {
-    var counts = { abiertas: 0, ok: 0, risk: 0, late: 0 };
-    adminState.rows.forEach(function (row) {
-      var target = activeTarget(row, ticketTimes(row));
-      if (!target) return;
-      counts.abiertas++;
-      counts[slaLevel(target, now)]++;
-    });
-    return counts;
-  }
-
-  // Las abiertas más urgentes primero; luego las cerradas, de la más reciente a la más antigua.
-  function urgencySort(a, b) {
-    var ta = activeTarget(a, ticketTimes(a));
-    var tb = activeTarget(b, ticketTimes(b));
-    if (ta && tb) return ta.due - tb.due;
-    if (ta) return -1;
-    if (tb) return 1;
-    return ms(b.created_at) - ms(a.created_at);
-  }
-
-  /* ---- pestaña Solicitudes */
-  function contactLinks(item) {
-    var links = [el("a", { href: "mailto:" + item.email, text: item.email })];
-    if (item.phone) {
-      var digits = item.phone.replace(/\D/g, "");
-      links.push(el("span", { text: " · " }));
-      links.push(el("a", { href: "tel:+" + digits, text: item.phone }));
-      links.push(el("span", { text: " · " }));
-      links.push(el("a", { href: "https://wa.me/" + digits, target: "_blank", rel: "noopener", text: "WhatsApp" }));
-    }
-    return el("p", { class: "admin-contact" }, links);
-  }
-
-  function optionsSelect(labels, order, current, ariaLabel) {
-    var select = el("select", { class: "admin-select", "aria-label": ariaLabel });
-    order.forEach(function (key) {
-      var option = el("option", { value: key, text: labels[key] });
-      if (key === current) option.selected = true;
-      select.appendChild(option);
-    });
-    return select;
-  }
-
-  function adminCard(item, refresh) {
-    var times = ticketTimes(item);
-    var place = [item.city, item.neighborhood, item.address].filter(Boolean).join(" · ");
-    var replies = (item.support_replies || []).map(function (answer) {
-      return el("div", { class: "request-reply" }, [
-        el("p", {
-          class: "request-reply-head",
-          text: "Respuesta de " + staffName(answer.author_id) + " · " + formatDate(answer.created_at) + (answer.email_sent ? " · correo enviado" : " · correo no enviado")
-        }),
-        el("p", { class: "request-reply-text", text: answer.message })
-      ]);
-    });
-
-    var textarea = el("textarea", { class: "admin-reply-input", rows: "3", placeholder: "Escribe la respuesta para el cliente (opcional)…", "aria-label": "Respuesta para el cliente" });
-    // Al responder una solicitud nueva, se propone pasarla a «En proceso».
-    var select = optionsSelect(STATUS_LABELS, Object.keys(STATUS_LABELS), item.status === "recibida" ? "en_proceso" : item.status, "Estado de la solicitud");
-    var prioritySelect = optionsSelect(PRIORITY_LABELS, PRIORITY_ORDER, item.priority, "Prioridad");
-    var assignLabels = { "": "Sin asignar" };
-    var assignOrder = [""];
-    adminState.staff.forEach(function (m) {
-      assignLabels[m.user_id] = m.display_name + (m.role === "admin" ? " (admin)" : "");
-      assignOrder.push(m.user_id);
-    });
-    var assignSelect = optionsSelect(assignLabels, assignOrder, item.assigned_to || "", "Técnico asignado");
-    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar cambios" });
-    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
-    textarea.addEventListener("input", function () {
-      button.textContent = textarea.value.trim() ? "Enviar respuesta" : "Guardar cambios";
-    });
-
-    var form = el("form", { class: "admin-actions" }, [
-      textarea,
-      el("div", { class: "admin-actions-row" }, [
-        el("label", { class: "admin-label", text: "Prioridad:" }),
-        prioritySelect,
-        el("label", { class: "admin-label", text: "Estado:" }),
-        select
-      ]),
-      el("div", { class: "admin-actions-row" }, [
-        el("label", { class: "admin-label", text: "Técnico:" }),
-        assignSelect
-      ]),
-      button,
-      status
-    ]);
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var text = textarea.value.trim();
-      var changes = {};
-      if (select.value !== item.status) changes.status = select.value;
-      if (prioritySelect.value !== item.priority) changes.priority = prioritySelect.value;
-      if (assignSelect.value !== (item.assigned_to || "")) changes.assigned_to = assignSelect.value || null;
-      if (!text && !Object.keys(changes).length) {
-        status.className = "auth-status is-error";
-        status.textContent = "No hay cambios: escribe una respuesta o cambia el estado, la prioridad o el técnico.";
-        return;
-      }
-      button.disabled = true;
-      status.className = "auth-status";
-      status.textContent = "Guardando…";
-
-      var steps = Promise.resolve(null);
-      if (Object.keys(changes).length) {
-        steps = steps.then(function () {
-          return client.from("support_requests").update(changes).eq("id", item.id).then(function (result) {
-            if (result.error) throw result.error;
-          });
-        });
-      }
-      if (text) {
-        steps = steps.then(function () {
-          return client
-            .from("support_replies")
-            .insert({ request_id: item.id, message: text })
-            .select("id")
-            .single()
-            .then(function (result) {
-              if (result.error) throw result.error;
-              return client.functions.invoke("notify-client", { body: { reply_id: result.data.id } }).then(function (sent) {
-                return sent.data && sent.data.sent ? "sent" : "not_sent";
-              });
-            });
-        });
-      }
-      steps
-        .then(function (mail) {
-          refresh(
-            mail === "not_sent"
-              ? "Respuesta guardada. El cliente la verá en «Mis solicitudes», pero el correo de aviso no se pudo enviar."
-              : mail === "sent"
-              ? "Respuesta enviada al cliente por correo y guardada."
-              : "Cambios guardados."
-          );
-        })
-        .catch(function (error) {
-          button.disabled = false;
-          status.className = "auth-status is-error";
-          status.textContent = translateError(error);
-        });
-    });
-
-    return el("article", { class: "request-card admin-card" }, [
-      el("div", { class: "request-head" }, [
-        el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
-        el("span", { class: "priority-tag is-" + item.priority, text: "Prioridad " + (PRIORITY_LABELS[item.priority] || item.priority) }),
-        el("span", { class: "assigned-tag", text: item.assigned_to ? "👤 " + staffName(item.assigned_to) : "Sin asignar" }),
-        el("time", { datetime: item.created_at, text: formatDate(item.created_at) })
-      ]),
-      clockNode(item, times, false),
-      el("p", { class: "admin-client", text: (item.first_name + " " + item.last_name).trim() }),
-      contactLinks(item),
-      place ? el("p", { class: "request-meta", text: place }) : null,
-      el("p", { class: "request-message", text: item.message })
-    ].concat(replies, [form]));
-  }
-
-  function renderRequestsTab(container, load) {
-    var filters = el("div", { class: "admin-filters", role: "group", "aria-label": "Filtrar por estado" });
-    var search = el("input", { type: "search", class: "admin-search", placeholder: "Buscar por nombre, correo, ciudad o mensaje…", "aria-label": "Buscar solicitudes", value: adminState.search });
-    var list = el("div", { class: "requests-list admin-list", "aria-live": "polite" });
-    container.appendChild(filters);
-    container.appendChild(search);
-    container.appendChild(list);
-
-    function matches(row, key) {
-      if (key === "todas") return true;
-      if (key === "abiertas") return OPEN_STATUSES.indexOf(row.status) !== -1;
-      if (key === "mias") return row.assigned_to === currentUser.id && OPEN_STATUSES.indexOf(row.status) !== -1;
-      return row.status === key;
-    }
-
-    function paintFilters() {
-      filters.innerHTML = "";
-      [["mias", "Asignadas a mí"], ["abiertas", "Abiertas"], ["todas", "Todas"]]
-        .concat(Object.keys(STATUS_LABELS).map(function (key) { return [key, STATUS_LABELS[key]]; }))
-        .forEach(function (pair) {
-          var count = adminState.rows.filter(function (row) { return matches(row, pair[0]); }).length;
-          filters.appendChild(
-            el("button", {
-              type: "button",
-              class: "admin-filter" + (adminState.filter === pair[0] ? " is-active" : ""),
-              "aria-pressed": adminState.filter === pair[0] ? "true" : "false",
-              text: pair[1] + " (" + count + ")",
-              onclick: function () {
-                adminState.filter = pair[0];
-                paintFilters();
-                paintList();
-              }
-            })
-          );
-        });
-    }
-
-    function paintList() {
-      list.innerHTML = "";
-      var term = adminState.search.toLowerCase();
-      var rows = adminState.rows
-        .filter(function (row) {
-          if (!matches(row, adminState.filter)) return false;
-          if (!term) return true;
-          return [row.first_name, row.last_name, row.email, row.phone, row.city, row.neighborhood, row.message]
-            .join(" ")
-            .toLowerCase()
-            .indexOf(term) !== -1;
-        })
-        .sort(urgencySort);
-      if (!rows.length) {
-        list.appendChild(el("p", { class: "auth-lead", text: "No hay solicitudes con este filtro." }));
-        return;
-      }
-      rows.forEach(function (row) {
-        list.appendChild(adminCard(row, load));
-      });
-    }
-
-    search.addEventListener("input", function () {
-      adminState.search = search.value;
-      paintList();
-    });
-    paintFilters();
-    paintList();
-  }
-
-  /* ---- pestaña Tablero */
-  function monthKey(date) {
-    return date.getFullYear() + "-" + pad(date.getMonth() + 1);
-  }
-
-  function monthRange(key) {
-    var parts = key.split("-");
-    var start = new Date(+parts[0], +parts[1] - 1, 1);
-    var end = new Date(+parts[0], +parts[1], 1);
-    return { start: start.getTime(), end: end.getTime(), days: Math.round((end - start) / 86400000) };
-  }
-
-  function previousMonth(key) {
-    var parts = key.split("-");
-    return monthKey(new Date(+parts[0], +parts[1] - 2, 1));
-  }
-
-  function monthName(key) {
-    var parts = key.split("-");
-    return new Date(+parts[0], +parts[1] - 1, 1).toLocaleDateString("es-CO", { month: "long", year: "numeric" });
-  }
-
-  function average(values) {
-    if (!values.length) return null;
-    return values.reduce(function (a, b) { return a + b; }, 0) / values.length;
-  }
-
-  function percent(part, total) {
-    return total ? Math.round((part / total) * 100) : null;
-  }
-
-  // Resultados de un mes (solicitudes que llegaron ese mes).
-  function monthStats(key) {
-    var range = monthRange(key);
-    var now = Date.now();
-    var rows = adminState.rows.filter(function (row) {
-      var t = ms(row.created_at);
-      return t >= range.start && t < range.end;
-    });
-    var stats = {
-      rows: rows,
-      total: rows.length,
-      byStatus: {},
-      byPriority: {},
-      byDay: [],
-      responseTimes: [],
-      resolutionTimes: [],
-      responseMet: 0,
-      responseMeasured: 0,
-      resolutionMet: 0,
-      resolutionMeasured: 0,
-      timeInStatus: {}
-    };
-    for (var d = 0; d < range.days; d++) stats.byDay.push(0);
-    Object.keys(STATUS_LABELS).forEach(function (k) { stats.byStatus[k] = 0; stats.timeInStatus[k] = []; });
-    PRIORITY_ORDER.forEach(function (k) { stats.byPriority[k] = 0; });
-
-    rows.forEach(function (row) {
-      var times = ticketTimes(row);
-      stats.byStatus[row.status] = (stats.byStatus[row.status] || 0) + 1;
-      stats.byPriority[row.priority] = (stats.byPriority[row.priority] || 0) + 1;
-      stats.byDay[new Date(times.created).getDate() - 1]++;
-      // Atención: cuenta si ya se atendió o si ya venció sin atenderse.
-      if (times.firstResponse !== null) {
-        stats.responseTimes.push(times.firstResponse - times.created);
-        stats.responseMeasured++;
-        if (times.responseMet) stats.responseMet++;
-      } else if (now > times.responseDue) {
-        stats.responseMeasured++;
-      }
-      if (times.resolved !== null) {
-        stats.resolutionTimes.push(times.resolved - times.created);
-        stats.resolutionMeasured++;
-        if (times.resolutionMet) stats.resolutionMet++;
-      } else if (now > times.resolutionDue) {
-        stats.resolutionMeasured++;
-      }
-      // Tiempo en cada estado (del historial).
-      times.history.forEach(function (h, i) {
-        var next = times.history[i + 1];
-        if (DONE_STATUSES.indexOf(h.to_status) !== -1) return; // los estados finales no «corren»
-        var end = next ? ms(next.changed_at) : now;
-        if (stats.timeInStatus[h.to_status]) stats.timeInStatus[h.to_status].push(end - ms(h.changed_at));
-      });
-    });
-    stats.resolvedCount = stats.byStatus.resuelta + stats.byStatus.cerrada;
-    stats.avgResponse = average(stats.responseTimes);
-    stats.avgResolution = average(stats.resolutionTimes);
-    stats.responsePct = percent(stats.responseMet, stats.responseMeasured);
-    stats.resolutionPct = percent(stats.resolutionMet, stats.resolutionMeasured);
-    return stats;
-  }
-
-  function statTile(label, value, detail, extra) {
-    return el("div", Object.assign({ class: "stat-tile" }, extra || {}), [
-      el("p", { class: "stat-label", text: label }),
-      el("p", { class: "stat-value", text: value }),
-      detail ? el("p", { class: "stat-detail", text: detail }) : null
-    ]);
-  }
-
-  function liveTile(label, key, level, now) {
-    var tile = statTile(label, String(liveCounts(now)[key]), null, { class: "stat-tile" + (level ? " is-" + level : "") });
-    tile.querySelector(".stat-value").setAttribute("data-live-count", key);
-    if (level) tile.querySelector(".stat-label").textContent = SLA_LEVELS[level].icon + " " + label;
-    return tile;
-  }
-
-  // Comparación con el mes anterior: «▲ 3 vs. octubre».
-  // neutral: solo dice si subió o bajó (por ejemplo, la cantidad de solicitudes).
-  function deltaText(current, previous, prevKey, suffix, neutral) {
-    if (current == null || previous == null) return "Sin datos del mes anterior";
-    var diff = current - previous;
-    if (Math.abs(diff) < 0.5) return "Igual que " + monthName(prevKey).split(" ")[0];
-    var verdict = neutral ? "" : diff > 0 ? " (mejor)" : " (peor)";
-    return (diff > 0 ? "▲ " : "▼ ") + Math.abs(Math.round(diff)) + (suffix || "") + " vs. " + monthName(prevKey).split(" ")[0] + verdict;
-  }
-
-  // Barras horizontales con etiqueta y valor a la vista (sin depender del color).
-  function barList(title, items, formatter, itemFormatter) {
-    var max = Math.max.apply(null, items.map(function (i) { return i.value; }).concat([1]));
-    return el("section", { class: "chart-card" }, [
-      el("h3", { class: "chart-title", text: title }),
-      el("div", { class: "bar-list" }, items.map(function (item) {
-        var shown = itemFormatter ? itemFormatter(item) : formatter ? formatter(item.value) : String(item.value);
-        return el("div", { class: "bar-row", title: item.label + ": " + shown }, [
-          el("span", { class: "bar-name", text: item.label }),
-          el("span", { class: "bar-track" }, [
-            el("span", { class: "bar-fill", style: "width:" + (item.value / max) * 100 + "%;background:" + item.color })
-          ]),
-          el("span", { class: "bar-value", text: shown })
-        ]);
-      }))
-    ]);
-  }
-
-  // Columnas por día del mes, un solo color; el valor sale al pasar el mouse.
-  function dayColumns(title, counts, key) {
-    var max = Math.max.apply(null, counts.concat([1]));
-    var parts = key.split("-");
-    return el("section", { class: "chart-card chart-card--wide" }, [
-      el("h3", { class: "chart-title", text: title }),
-      el("div", { class: "day-columns", role: "img", "aria-label": title + ": " + counts.reduce(function (a, b) { return a + b; }, 0) + " en total" },
-        counts.map(function (count, i) {
-          var label = new Date(+parts[0], +parts[1] - 1, i + 1).toLocaleDateString("es-CO", { weekday: "short", day: "numeric" });
-          return el("span", { class: "day-col", title: label + ": " + count + (count === 1 ? " solicitud" : " solicitudes") }, [
-            el("span", { class: "day-col-fill", style: "height:" + (count ? Math.max(4, (count / max) * 100) : 0) + "%" })
-          ]);
-        })
-      ),
-      el("div", { class: "day-axis" }, [el("span", { text: "1" }), el("span", { text: String(Math.ceil(counts.length / 2)) }), el("span", { text: String(counts.length) })])
-    ]);
-  }
-
-  function downloadMonthCsv(key) {
-    var stats = monthStats(key);
-    var header = ["Fecha", "Cliente", "Correo", "Ciudad", "Prioridad", "Estado", "Primera atención", "Atención a tiempo", "Tiempo de solución", "Solución a tiempo"];
-    var lines = [header].concat(
-      stats.rows.map(function (row) {
-        var t = ticketTimes(row);
-        return [
-          formatDate(row.created_at),
-          (row.first_name + " " + row.last_name).trim(),
-          row.email,
-          row.city,
-          PRIORITY_LABELS[row.priority],
-          STATUS_LABELS[row.status],
-          t.firstResponse === null ? "Pendiente" : durationText(t.firstResponse - t.created),
-          t.responseMet === null ? "—" : t.responseMet ? "Sí" : "No",
-          t.resolved === null ? "Pendiente" : durationText(t.resolved - t.created),
-          t.resolutionMet === null ? "—" : t.resolutionMet ? "Sí" : "No"
-        ];
-      })
-    );
-    var csv = "﻿" + lines.map(function (line) {
-      return line.map(function (cell) { return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"'; }).join(";");
-    }).join("\r\n");
-    var link = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: "informe-soporte-" + key + ".csv" });
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }
-
-  function slaSettings(load) {
-    var rows = PRIORITY_ORDER.map(function (key) {
-      var policy = adminState.policies[key] || { response_minutes: 60, resolution_minutes: 240 };
-      return {
-        key: key,
-        response: el("input", { type: "number", min: "0.25", step: "0.25", class: "admin-select sla-input", value: String(policy.response_minutes / 60), "aria-label": "Horas para atender, prioridad " + PRIORITY_LABELS[key] }),
-        resolution: el("input", { type: "number", min: "0.25", step: "0.25", class: "admin-select sla-input", value: String(policy.resolution_minutes / 60), "aria-label": "Horas para resolver, prioridad " + PRIORITY_LABELS[key] })
-      };
-    });
-    var canEdit = staffRole === "admin";
-    if (!canEdit) rows.forEach(function (r) { r.response.disabled = true; r.resolution.disabled = true; });
-    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
-    var button = canEdit
-      ? el("button", { type: "submit", class: "auth-submit admin-save", text: "Guardar tiempos" })
-      : el("p", { class: "stat-detail", text: "Solo un administrador puede cambiar estos tiempos." });
-    var form = el("form", { class: "chart-card chart-card--wide sla-settings" }, [
-      el("h3", { class: "chart-title", text: "Tiempos objetivo por prioridad (en horas)" }),
-      el("p", { class: "stat-detail", text: "Se cuentan desde que llega la solicitud. «Atender» termina al responder o pasarla a En proceso; «Resolver», al marcarla Resuelta o Cerrada." }),
-      el("table", { class: "sla-table" }, [
-        el("thead", {}, [el("tr", {}, [el("th", { text: "Prioridad" }), el("th", { text: "Atender en" }), el("th", { text: "Resolver en" })])]),
-        el("tbody", {}, rows.map(function (r) {
-          return el("tr", {}, [
-            el("td", {}, [el("span", { class: "priority-tag is-" + r.key, text: PRIORITY_LABELS[r.key] })]),
-            el("td", {}, [r.response]),
-            el("td", {}, [r.resolution])
-          ]);
-        }))
-      ]),
-      button,
-      status
-    ]);
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var invalid = rows.some(function (r) {
-        return !(+r.response.value > 0) || !(+r.resolution.value > 0) || +r.resolution.value < +r.response.value;
-      });
-      if (invalid) {
-        status.className = "auth-status is-error";
-        status.textContent = "Revisa los valores: deben ser mayores que cero y «Resolver» no puede ser menor que «Atender».";
-        return;
-      }
-      button.disabled = true;
-      status.className = "auth-status";
-      status.textContent = "Guardando…";
-      Promise.all(rows.map(function (r) {
-        return client.from("support_sla_policies").update({
-          response_minutes: Math.round(+r.response.value * 60),
-          resolution_minutes: Math.round(+r.resolution.value * 60)
-        }).eq("priority", r.key).then(function (result) {
-          if (result.error) throw result.error;
-        });
-      }))
-        .then(function () { load("Tiempos objetivo actualizados."); })
-        .catch(function (error) {
-          button.disabled = false;
-          status.className = "auth-status is-error";
-          status.textContent = translateError(error);
-        });
-    });
-    return form;
-  }
-
-  function renderDashboardTab(container, load) {
-    var now = Date.now();
-    if (!adminState.month) adminState.month = monthKey(new Date());
-    var key = adminState.month;
-    var prevKey = previousMonth(key);
-    var stats = monthStats(key);
-    var prev = monthStats(prevKey);
-
-    // 1. Monitoreo en vivo.
-    container.appendChild(el("h3", { class: "dash-heading", text: "En vivo" }));
-    container.appendChild(el("div", { class: "stat-grid" }, [
-      liveTile("Abiertas", "abiertas", null, now),
-      liveTile("A tiempo", "ok", "ok", now),
-      liveTile("En riesgo", "risk", "risk", now),
-      liveTile("Vencidas", "late", "late", now)
-    ]));
-    var urgent = adminState.rows.filter(function (row) { return OPEN_STATUSES.indexOf(row.status) !== -1; }).sort(urgencySort).slice(0, 8);
-    container.appendChild(el("section", { class: "chart-card chart-card--wide" }, [
-      el("h3", { class: "chart-title", text: "Próximas a vencer" }),
-      urgent.length
-        ? el("div", { class: "monitor-list" }, urgent.map(function (row) {
-            return el("div", { class: "monitor-row" }, [
-              el("span", { class: "priority-tag is-" + row.priority, text: PRIORITY_LABELS[row.priority] }),
-              el("span", { class: "monitor-name", text: (row.first_name + " " + row.last_name).trim() + " · " + row.city }),
-              el("span", { class: "request-status is-" + row.status, text: STATUS_LABELS[row.status] }),
-              clockNode(row, ticketTimes(row), true)
-            ]);
-          }))
-        : el("p", { class: "stat-detail", text: "No hay solicitudes abiertas. 🎉" })
-    ]));
-
-    // 2. Resultados del mes.
-    var monthInput = el("input", { type: "month", class: "admin-select month-input", value: key, max: monthKey(new Date()), "aria-label": "Mes del informe" });
-    monthInput.addEventListener("change", function () {
-      if (!monthInput.value) return;
-      adminState.month = monthInput.value;
-      load();
-    });
-    container.appendChild(el("div", { class: "dash-month-bar" }, [
-      el("h3", { class: "dash-heading", text: "Resultados de " + monthName(key) }),
-      monthInput,
-      el("button", { type: "button", class: "admin-filter", text: "Descargar informe (Excel/CSV)", onclick: function () { downloadMonthCsv(key); } })
-    ]));
-    container.appendChild(el("div", { class: "stat-grid" }, [
-      statTile("Solicitudes recibidas", String(stats.total), deltaText(stats.total, prev.total, prevKey, "", true)),
-      statTile("Solucionadas", String(stats.resolvedCount), stats.total ? percent(stats.resolvedCount, stats.total) + " % del mes" : "—"),
-      statTile("Atendidas a tiempo", stats.responsePct == null ? "—" : stats.responsePct + " %", deltaText(stats.responsePct, prev.responsePct, prevKey, " pts", false)),
-      statTile("Solucionadas a tiempo", stats.resolutionPct == null ? "—" : stats.resolutionPct + " %", deltaText(stats.resolutionPct, prev.resolutionPct, prevKey, " pts", false)),
-      statTile("Promedio para atender", durationText(stats.avgResponse), stats.avgResponse == null || prev.avgResponse == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(prev.avgResponse)),
-      statTile("Promedio para solucionar", durationText(stats.avgResolution), stats.avgResolution == null || prev.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(prev.avgResolution))
-    ]));
-
-    container.appendChild(el("div", { class: "chart-grid" }, [
-      dayColumns("Solicitudes por día", stats.byDay, key),
-      barList("Por estado", Object.keys(STATUS_LABELS).map(function (k) {
-        return { label: STATUS_LABELS[k], value: stats.byStatus[k] || 0, color: { recibida: "#C5E8FF", en_proceso: "#1E9BFF", resuelta: "#8BDB8B", cerrada: "#9BA699" }[k] };
-      })),
-      barList("Por prioridad", PRIORITY_ORDER.map(function (k) {
-        return { label: PRIORITY_LABELS[k], value: stats.byPriority[k] || 0, color: "#FF6044" };
-      })),
-      barList("Asignadas por técnico (resueltas / total)", adminState.staff.map(function (m) {
-        var mine = stats.rows.filter(function (r) { return r.assigned_to === m.user_id; });
-        var done = mine.filter(function (r) { return DONE_STATUSES.indexOf(r.status) !== -1; }).length;
-        return { label: m.display_name, value: mine.length, done: done, color: "#1E9BFF" };
-      }).concat([{
-        label: "Sin asignar",
-        value: stats.rows.filter(function (r) { return !r.assigned_to; }).length,
-        color: "#484D47"
-      }]), null, function (item) { return item.done == null ? String(item.value) : item.done + " / " + item.value; }),
-      barList("Tiempo promedio en cada estado", OPEN_STATUSES.map(function (k) {
-        return { label: STATUS_LABELS[k], value: average(stats.timeInStatus[k]) || 0, color: "#58AFDB" };
-      }), function (v) { return v ? durationText(v) : "—"; })
-    ]));
-
-    // 3. Configuración de tiempos.
-    container.appendChild(slaSettings(load));
-  }
-
-  /* ---- pestaña Equipo (solo administradores) */
-  function renderTeamTab(container, load) {
-    container.appendChild(el("p", { class: "auth-lead", text: "Las personas del equipo entran al panel desde el menú de su nombre. Los técnicos atienden solicitudes y ven el tablero; los administradores además gestionan el equipo y los tiempos objetivo. Antes de agregar a alguien, debe crear su cuenta en el sitio y verificar su correo." }));
-
-    var email = el("input", { type: "email", class: "admin-search", placeholder: "Correo de la cuenta (ej. tecnico@gmail.com)", "aria-label": "Correo de la persona", required: "" });
-    var role = optionsSelect({ tecnico: "Técnico", admin: "Administrador" }, ["tecnico", "admin"], "tecnico", "Rol");
-    var button = el("button", { type: "submit", class: "auth-submit admin-save", text: "Agregar al equipo" });
-    var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
-    var form = el("form", { class: "chart-card chart-card--wide team-form" }, [
-      el("h3", { class: "chart-title", text: "Agregar a una persona" }),
-      el("div", { class: "admin-actions-row" }, [email, role, button]),
-      status
-    ]);
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      button.disabled = true;
-      status.className = "auth-status";
-      status.textContent = "Guardando…";
-      client.rpc("staff_upsert", { p_email: email.value, p_role: role.value }).then(function (result) {
-        button.disabled = false;
-        if (result.error) {
-          status.className = "auth-status is-error";
-          status.textContent = /no existe|verificado|propio|solo un administrador/i.test(result.error.message) ? result.error.message + "." : translateError(result.error);
-          return;
-        }
-        load(result.data.display_name + " ahora es " + (result.data.role === "admin" ? "administrador." : "técnico."));
-      });
-    });
-    container.appendChild(form);
-
-    container.appendChild(el("section", { class: "chart-card chart-card--wide" }, [
-      el("h3", { class: "chart-title", text: "Equipo actual (" + adminState.staff.length + ")" }),
-      el("div", { class: "monitor-list" }, adminState.staff.map(function (member) {
-        var open = adminState.rows.filter(function (r) { return r.assigned_to === member.user_id && OPEN_STATUSES.indexOf(r.status) !== -1; }).length;
-        var me = member.user_id === currentUser.id;
-        return el("div", { class: "monitor-row" }, [
-          el("span", { class: "priority-tag" + (member.role === "admin" ? " is-alta" : " is-media"), text: member.role === "admin" ? "Administrador" : "Técnico" }),
-          el("span", { class: "monitor-name", text: member.display_name + " · " + member.email + (me ? " (tú)" : "") }),
-          el("span", { class: "stat-detail", text: open + (open === 1 ? " solicitud abierta" : " solicitudes abiertas") }),
-          me ? null : el("button", {
-            type: "button",
-            class: "admin-filter",
-            text: member.role === "admin" ? "Cambiar a técnico" : "Hacer administrador",
-            onclick: function () {
-              client.rpc("staff_upsert", { p_email: member.email, p_role: member.role === "admin" ? "tecnico" : "admin" }).then(function (result) {
-                load(result.error ? "" : "Rol actualizado.");
-              });
-            }
-          }),
-          me ? null : el("button", {
-            type: "button",
-            class: "admin-filter is-danger",
-            text: "Quitar del equipo",
-            onclick: function () {
-              if (!window.confirm("¿Quitar a " + member.display_name + " del equipo? Ya no podrá entrar al panel. Sus solicitudes asignadas quedarán sin cambiar.")) return;
-              client.rpc("staff_remove", { p_user_id: member.user_id }).then(function (result) {
-                load(result.error ? "" : member.display_name + " ya no es parte del equipo.");
-              });
-            }
-          })
-        ]);
-      }))
-    ]));
-  }
-
-  function renderAdmin(box) {
-    box.classList.add("auth-box--admin");
-    box.appendChild(el("h2", { id: "auth-title", text: panelTitle() }));
-    var tabs = el("div", { class: "admin-tabs", role: "tablist" });
-    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
-    var body = el("div", { class: "admin-body" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
-    box.appendChild(tabs);
-    box.appendChild(notice);
-    box.appendChild(body);
-
-    function paintTabs() {
-      tabs.innerHTML = "";
-      var list = [["solicitudes", "Solicitudes"], ["tablero", "Tablero"]];
-      if (staffRole === "admin") list.push(["candidatos", "Candidatos"], ["equipo", "Equipo"]);
-      list.forEach(function (pair) {
-        tabs.appendChild(el("button", {
-          type: "button",
-          role: "tab",
-          class: "admin-tab" + (adminState.tab === pair[0] ? " is-active" : ""),
-          "aria-selected": adminState.tab === pair[0] ? "true" : "false",
-          text: pair[1],
-          onclick: function () {
-            adminState.tab = pair[0];
-            notice.textContent = "";
-            paint();
-          }
-        }));
-      });
-    }
-
-    function paint() {
-      paintTabs();
-      body.innerHTML = "";
-      if ((adminState.tab === "equipo" || adminState.tab === "candidatos") && staffRole !== "admin") adminState.tab = "solicitudes";
-      if (adminState.tab === "tablero") renderDashboardTab(body, load);
-      else if (adminState.tab === "equipo") renderTeamTab(body, load);
-      else if (adminState.tab === "candidatos") renderCandidatesTab(body);
-      else renderRequestsTab(body, load);
-    }
-
-    function load(message) {
-      notice.textContent = message || "";
-      return Promise.all([
-        client
-          .from("support_requests")
-          .select("id, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, created_at, updated_at, assigned_to, support_replies (id, author_id, message, created_at, email_sent), support_status_history (to_status, changed_at)")
-          .order("created_at", { ascending: false })
-          .order("created_at", { referencedTable: "support_replies", ascending: true })
-          .limit(1000),
-        client.from("support_sla_policies").select("priority, response_minutes, resolution_minutes"),
-        client.from("staff").select("user_id, role, display_name, email").order("display_name")
-      ]).then(function (results) {
-        var error = results[0].error || results[1].error || results[2].error;
-        if (error) {
-          body.innerHTML = "";
-          body.appendChild(el("p", { class: "auth-status is-error", text: translateError(error) }));
-          return;
-        }
-        adminState.rows = results[0].data;
-        adminState.staff = results[2].data;
-        adminState.policies = {};
-        results[1].data.forEach(function (p) { adminState.policies[p.priority] = p; });
-        paint();
-      });
-    }
-
-    load().then(startClocks);
+    accountMenu.querySelector(".account-menu-admin").hidden = !isAdmin;
   }
 
   function openAdmin() {
-    if (!isAdmin) return;
-    openDialog(renderAdmin);
+    if (isAdmin) location.href = PANEL_URL;
+  }
+
+  // El Panel Técnico manda aquí (index.html?entrar=panel) a quien no ha iniciado sesión.
+  // Al entrar, si la cuenta es del equipo, vuelve al panel.
+  var PANEL_PENDING_KEY = "infinity-panel-pending";
+
+  function setPanelPending(on) {
+    try {
+      if (on) sessionStorage.setItem(PANEL_PENDING_KEY, "1");
+      else sessionStorage.removeItem(PANEL_PENDING_KEY);
+    } catch (e) {}
+  }
+
+  function panelPending() {
+    try {
+      return sessionStorage.getItem(PANEL_PENDING_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function goToPanelIfStaff() {
+    return checkAdmin().then(function (staff) {
+      setPanelPending(false);
+      if (staff) location.href = PANEL_URL;
+      else openDialog(renderMessage("Acceso solo para el equipo", "Tu cuenta no tiene acceso al Panel Técnico. Si eres técnico de Infinity Systems, pídele al administrador que te agregue al equipo."));
+    });
   }
 
   /* ------------------------------------------------------------ Trabaja con nosotros */
@@ -1605,179 +785,12 @@
     });
   }
 
-  /* ---- pestaña Candidatos (solo administradores) */
-  function renderCandidatesTab(container) {
-    var state = adminState.candidates || (adminState.candidates = { filter: "abiertas", search: "" });
-    var filters = el("div", { class: "admin-filters", role: "group", "aria-label": "Filtrar candidatos" });
-    var search = el("input", { type: "search", class: "admin-search", placeholder: "Buscar por nombre, ciudad, especialidad o correo…", "aria-label": "Buscar candidatos", value: state.search });
-    var notice = el("p", { class: "auth-status is-ok", role: "status", "aria-live": "polite" });
-    var list = el("div", { class: "requests-list admin-list" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
-    container.appendChild(el("p", { class: "auth-lead", text: "Personas que se postularon en «Trabaja con nosotros». Revisa su hoja de vida, escríbeles por WhatsApp y, si te convence, contrátalas como técnico." }));
-    container.appendChild(filters);
-    container.appendChild(search);
-    container.appendChild(notice);
-    container.appendChild(list);
-    var rows = [];
-
-    function matches(row, key) {
-      if (key === "todas") return true;
-      if (key === "abiertas") return ["nuevo", "revision", "entrevista"].indexOf(row.status) !== -1;
-      return row.status === key;
-    }
-
-    function paint() {
-      filters.innerHTML = "";
-      [["abiertas", "Por revisar"], ["todas", "Todos"]].concat(Object.keys(APPLICATION_LABELS).map(function (k) { return [k, APPLICATION_LABELS[k]]; })).forEach(function (pair) {
-        filters.appendChild(el("button", {
-          type: "button",
-          class: "admin-filter" + (state.filter === pair[0] ? " is-active" : ""),
-          "aria-pressed": state.filter === pair[0] ? "true" : "false",
-          text: pair[1] + " (" + rows.filter(function (r) { return matches(r, pair[0]); }).length + ")",
-          onclick: function () { state.filter = pair[0]; paint(); }
-        }));
-      });
-      list.innerHTML = "";
-      var term = state.search.toLowerCase();
-      var shown = rows.filter(function (r) {
-        if (!matches(r, state.filter)) return false;
-        if (!term) return true;
-        return [r.first_name, r.last_name, r.email, r.city, r.zones, (r.specialties || []).join(" ")].join(" ").toLowerCase().indexOf(term) !== -1;
-      });
-      if (!shown.length) {
-        list.appendChild(el("p", { class: "auth-lead", text: "No hay candidatos con este filtro." }));
-        return;
-      }
-      shown.forEach(function (row) { list.appendChild(candidateCard(row)); });
-    }
-
-    function candidateCard(row) {
-      var digits = row.phone.replace(/\D/g, "");
-      var isStaff = adminState.staff.some(function (m) { return m.user_id === row.user_id; });
-      var statusSelect = optionsSelect(APPLICATION_LABELS, Object.keys(APPLICATION_LABELS), row.status, "Estado de la postulación");
-      var notes = el("textarea", { class: "admin-reply-input", rows: "2", placeholder: "Notas internas (solo las ve el administrador)…", "aria-label": "Notas internas" });
-      notes.value = row.admin_notes || "";
-      var status = el("p", { class: "auth-status", role: "status", "aria-live": "polite" });
-
-      function save(changes, message) {
-        status.className = "auth-status";
-        status.textContent = "Guardando…";
-        return client.from("job_applications").update(changes).eq("id", row.id).then(function (result) {
-          if (result.error) {
-            status.className = "auth-status is-error";
-            status.textContent = translateError(result.error);
-            return false;
-          }
-          load(message);
-          return true;
-        });
-      }
-
-      var actions = el("div", { class: "admin-actions" }, [
-        notes,
-        el("div", { class: "admin-actions-row" }, [
-          el("label", { class: "admin-label", text: "Estado:" }),
-          statusSelect,
-          el("button", {
-            type: "button",
-            class: "admin-filter",
-            text: "Guardar",
-            onclick: function () { save({ status: statusSelect.value, admin_notes: notes.value.trim() || null }, "Candidato actualizado."); }
-          })
-        ]),
-        el("div", { class: "admin-actions-row" }, [
-          el("button", {
-            type: "button",
-            class: "admin-filter",
-            text: "📄 Ver hoja de vida",
-            onclick: function () {
-              // Se abre la ventana antes para que el navegador no la bloquee.
-              var win = window.open("", "_blank");
-              client.storage.from(CV_BUCKET).createSignedUrl(row.cv_path, 300).then(function (result) {
-                if (result.error || !result.data) {
-                  if (win) win.close();
-                  status.className = "auth-status is-error";
-                  status.textContent = "No se pudo abrir la hoja de vida.";
-                  return;
-                }
-                if (win) win.location = result.data.signedUrl;
-                else location.href = result.data.signedUrl;
-              });
-            }
-          }),
-          el("a", { class: "admin-filter", href: "https://wa.me/" + digits, target: "_blank", rel: "noopener", text: "WhatsApp" }),
-          isStaff
-            ? el("span", { class: "stat-detail", text: "✓ Ya es parte del equipo" })
-            : el("button", {
-                type: "button",
-                class: "auth-submit admin-hire",
-                text: "Contratar como técnico",
-                onclick: function () {
-                  if (!window.confirm("¿Agregar a " + row.first_name + " " + row.last_name + " al equipo como técnico? Podrá entrar al Panel técnico.")) return;
-                  client.rpc("staff_upsert", { p_email: row.email, p_role: "tecnico" }).then(function (result) {
-                    if (result.error) {
-                      status.className = "auth-status is-error";
-                      status.textContent = result.error.message + ".";
-                      return;
-                    }
-                    save({ status: "contratado" }, row.first_name + " ya es técnico del equipo.");
-                  });
-                }
-              })
-        ]),
-        status
-      ]);
-      if (!row.cv_path) actions.querySelector(".admin-actions-row:nth-child(3) button").disabled = true;
-
-      return el("article", { class: "request-card admin-card" }, [
-        el("div", { class: "request-head" }, [
-          el("span", { class: "request-status is-" + (row.status === "contratado" ? "resuelta" : row.status === "descartado" ? "cerrada" : row.status === "nuevo" ? "recibida" : "en_proceso"), text: APPLICATION_LABELS[row.status] }),
-          el("time", { datetime: row.created_at, text: formatDate(row.created_at) })
-        ]),
-        el("p", { class: "admin-client", text: row.first_name + " " + row.last_name }),
-        el("p", { class: "admin-contact" }, [
-          el("a", { href: "mailto:" + row.email, text: row.email }),
-          el("span", { text: " · " }),
-          el("a", { href: "tel:+" + digits, text: row.phone })
-        ]),
-        el("p", { class: "request-meta", text: "📍 " + row.city + (row.zones ? " · " + row.zones : "") }),
-        el("div", { class: "tag-list" }, (row.specialties || []).map(function (s) { return el("span", { class: "priority-tag", text: s }); })),
-        el("p", { class: "request-meta", text: "Experiencia: " + (EXPERIENCE_LABELS[row.experience] || row.experience) + " · Transporte: " + (TRANSPORT_LABELS[row.transport] || row.transport) + " · Herramientas propias: " + (row.own_tools ? "sí" : "no") }),
-        el("p", { class: "request-meta", text: "Disponibilidad: " + (row.availability || []).join(", ") }),
-        row.about ? el("p", { class: "request-message", text: row.about }) : null,
-        actions
-      ]);
-    }
-
-    function load(message) {
-      notice.textContent = message || "";
-      return Promise.all([
-        client.from("job_applications").select("*").order("created_at", { ascending: false }),
-        client.from("staff").select("user_id, role, display_name, email").order("display_name")
-      ]).then(function (results) {
-        if (results[0].error) {
-          list.innerHTML = "";
-          list.appendChild(el("p", { class: "auth-status is-error", text: translateError(results[0].error) }));
-          return;
-        }
-        rows = results[0].data;
-        if (!results[1].error) adminState.staff = results[1].data;
-        paint();
-      });
-    }
-
-    search.addEventListener("input", function () {
-      state.search = search.value;
-      paint();
-    });
-    load();
-  }
-
   /* ------------------------------------------------------------ encabezado */
   function buildAccountMenu() {
     accountMenu = el("div", { class: "account-menu", role: "menu", hidden: "" }, [
       el("p", { class: "account-menu-name" }),
       el("button", { type: "button", role: "menuitem", text: "Mis solicitudes", onclick: function () { closeMenu(); openDialog(renderRequests); } }),
-      el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Panel técnico", onclick: function () { closeMenu(); openAdmin(); } }),
+      el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Panel Técnico", onclick: function () { closeMenu(); openAdmin(); } }),
       el("a", { role: "menuitem", href: "soporte.html", text: "Nueva solicitud de soporte" }),
       el("button", {
         type: "button",
@@ -1888,6 +901,7 @@
         city: payload.Ciudad || "",
         neighborhood: payload.Barrio || null,
         address: payload["Dirección"] || null,
+        fault_type: FAULT_KEYS[payload["Tipo de falla"]] || "otro",
         message: payload.Mensaje || ""
       })
       .then(function (result) {
@@ -1935,6 +949,7 @@
       if ((currentUser && currentUser.id) !== previous) checkAdmin();
       // Venía de «Trabaja con nosotros» sin sesión: al entrar, se abre el formulario.
       if (event === "SIGNED_IN" && currentUser && hasPendingJobs()) openJobs();
+      if (event === "SIGNED_IN" && currentUser && panelPending()) goToPanelIfStaff();
       if (event === "PASSWORD_RECOVERY") openDialog(renderNewPassword);
     });
     // getSession espera a que Supabase lea el enlace (si se volvió de Google,
@@ -1944,10 +959,18 @@
       updateHeader();
       fillSupportForm();
       handleReturnFromEmail();
-      // Enlace directo: www.infinitysystems.tech/#administrador
-      checkAdmin().then(function (admin) {
-        if (admin && location.hash === "#administrador") openAdmin();
-      });
+      // Entrar al Panel Técnico: ?entrar=panel (o el enlace antiguo #administrador).
+      var wantsPanel = new URLSearchParams(location.search).get("entrar") === "panel" || location.hash === "#administrador";
+      if (wantsPanel) {
+        history.replaceState(null, "", location.pathname);
+        if (currentUser) goToPanelIfStaff();
+        else {
+          setPanelPending(true);
+          openDialog(renderSignIn);
+        }
+      } else {
+        checkAdmin();
+      }
       if (location.hash === JOBS_HASH || (currentUser && hasPendingJobs())) openJobs();
     });
   }
