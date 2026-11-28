@@ -36,7 +36,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 |---|---|---|---|---|---|
 | 1 | Franklin Camacho Cano | Barranquilla | 5/5 | Formulario, 28/11/2026 16:05 | ✅ Publicado en `public/data/testimonios.json` |
 | 2 | María I. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 16:33 | ✅ Publicado en `public/data/testimonios.json` |
-| 3 | María Cervantes | Bogotá | — | WhatsApp | ⏳ Falta su autorización por el formulario |
+| 3 | María Cervantes | Bogotá | — (no calificó) | WhatsApp; autorización y texto confirmados a Diomedes el 28/11/2026 | ✅ Publicado (primera de la lista) |
 
 No publicar (solo conteo): 1
 
@@ -53,8 +53,8 @@ No publicar (solo conteo): 1
 > muy buena: explican detalladamente el daño para uno poder entender. Quedó resuelto y
 > quedé satisfecha. Por supuesto los recomendaría; son muy dedicados.
 
-**María Cervantes — Bogotá** (pendiente de autorización; texto propuesto a partir de
-su respuesta por WhatsApp)
+**María Cervantes — Bogotá** (autorizó por WhatsApp y aprobó este texto; Diomedes lo
+confirmó el 28/11/2026. Va primera en la lista porque fue el primer testimonio)
 
 > Mi computador estaba muy lento al encender y tenía un disco mecánico. La
 > comunicación fue muy clara al exponer mi dificultad y me prestaron una atención

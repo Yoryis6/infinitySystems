@@ -3,6 +3,11 @@
   "minimo_para_mostrar": 3,
   "testimonios": [
     {
+      "nombre": "María Cervantes",
+      "ciudad": "Bogotá",
+      "texto": "Mi computador estaba muy lento al encender y tenía un disco mecánico. La comunicación fue muy clara al exponer mi dificultad y me prestaron una atención oportuna. Muy buena explicación: saben guiar y me ayudaron mucho con el problema. Por supuesto lo recomendaría; son muy dedicados a solucionar y a escuchar al cliente."
+    },
+    {
       "nombre": "Franklin Camacho Cano",
       "ciudad": "Barranquilla",
       "calificacion": 5,
