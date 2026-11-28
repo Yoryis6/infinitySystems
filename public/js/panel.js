@@ -351,7 +351,12 @@
       .catch(function (error) { toast(errorText(error), "error"); });
   }
 
+  var busy = false; // evita doble clic: una acción a la vez
+
   function runAction(row, action, reason, userId) {
+    if (busy) return Promise.resolve();
+    busy = true;
+    document.body.classList.add("is-busy");
     return client
       .rpc("support_action", { p_request_id: row.id, p_action: action, p_reason: reason || null, p_user: userId || null })
       .then(function (result) {
@@ -372,7 +377,11 @@
         };
         return refresh(labels[action]);
       })
-      .catch(function (error) { toast(errorText(error), "error"); });
+      .catch(function (error) { toast(errorText(error), "error"); })
+      .then(function () {
+        busy = false;
+        document.body.classList.remove("is-busy");
+      });
   }
 
   /* ============================================================ ventana pequeña (motivos) */
@@ -1374,6 +1383,12 @@
       if (event === "SIGNED_OUT") location.href = "index.html";
     });
   }
+
+  // Si el navegador muestra la página desde su memoria (flecha «atrás» después de cerrar
+  // sesión), se recarga para volver a comprobar la sesión y no dejar datos a la vista.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) location.reload();
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

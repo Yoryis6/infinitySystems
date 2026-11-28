@@ -5,6 +5,11 @@
 .cache/
 /dist/
 
+# Claves y variables locales: nunca al repositorio
+.env
+.env.*
+*.pem
+
 # Python
 __pycache__/
 *.pyc

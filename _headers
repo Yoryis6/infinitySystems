@@ -1,10 +1,17 @@
 # Cabeceras para Cloudflare Pages (Netlify usa el mismo formato).
+# Content-Security-Policy (CSP): el navegador solo ejecuta scripts de este mismo sitio y solo
+# se conecta a Supabase y FormSubmit. Si alguien lograra inyectar código en un campo de texto,
+# no se ejecutaría. Si se agrega un servicio externo nuevo (mapas, analítica, chat…), hay que
+# sumarlo aquí o el navegador lo bloqueará. Strict-Transport-Security obliga a usar https.
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://uxznpobdqueqeturrrmg.supabase.co wss://uxznpobdqueqeturrrmg.supabase.co https://formsubmit.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests
 
 # Archivos con hash en el nombre o que no cambian: caché de un año.
 /public/fonts/*
@@ -43,9 +50,15 @@
 /public/css/trabaja.css
   Cache-Control: public, max-age=3600
 
-# Panel Técnico: página interna del equipo, fuera de los buscadores.
+# Panel Técnico: página interna del equipo, fuera de los buscadores y sin guardarse en
+# el navegador (así, después de cerrar sesión, la flecha «atrás» no muestra datos).
 /panel
   X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/panel.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
 
 # Noticias: se actualizan a diario.
 /public/data/*

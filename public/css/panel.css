@@ -518,3 +518,10 @@ table.tickets, table.simple { width: 100%; border-collapse: collapse; }
   .drawer { width: 100vw; border-left: none; }
   .drawer-box { padding: 16px; }
 }
+
+/* Mientras se guarda una acción, los botones no responden (evita el doble clic). */
+body.is-busy .btn,
+body.is-busy .chip {
+  pointer-events: none;
+  opacity: 0.6;
+}

@@ -982,6 +982,16 @@
     }
   };
 
+  // Flecha «atrás» después de cerrar sesión: si el navegador muestra la página desde su
+  // memoria con una ventana de la cuenta abierta (por ejemplo «Mis solicitudes»), se cierra.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted && dialog && dialog.open && client) {
+      client.auth.getSession().then(function (result) {
+        if (!result.data.session) dialog.close();
+      });
+    }
+  });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
