@@ -29,6 +29,11 @@ URL = "https://www.infinitysystems.tech/testimonios.html"
 FORM_URL = ""
 
 MAIN = """<main id="testimonios-main" class="tst-page" data-main-content-parent="true">
+  <div class="tst-fondo" aria-hidden="true">
+    <div class="tst-fondo-video">
+      <video playsinline muted loop preload="none" data-src-1080="public/assets/fondo2.mp4" data-src-720="public/assets/fondo2-720.mp4"></video>
+    </div>
+  </div>
   <section class="tst-hero">
     <p class="tst-kicker">Opiniones reales · Clientes en Colombia</p>
     <h1 data-entrada>Lo que dicen nuestros clientes</h1>

@@ -13,12 +13,20 @@
   pointer-events: auto;
 }
 #main_MF .tst-page {
+  position: relative;
   display: block;
-  max-width: 1180px;
-  margin: 0 auto;
+  margin: 0;
   padding: 48px 24px 96px;
   color: #EFFFEB;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+}
+/* El contenido va centrado y por encima del video de fondo. */
+#main_MF .tst-page > section {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
 }
 #main_MF .tst-page section + section {
   margin-top: 56px;
@@ -182,4 +190,29 @@
   #main_MF .tst-boton {
     transition: none;
   }
+}
+
+/* Video de fondo (fondo2, el mismo de las secciones de Inicio y del resto del
+   sitio). Ocupa toda la página detrás del contenido; sus bordes de arriba y de
+   abajo se difuminan hacia el negro, como en las demás secciones. Lo pone a
+   correr initVideos (infinity.js): con «reducir movimiento» queda quieto. */
+#main_MF .tst-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+}
+#main_MF .tst-fondo-video,
+#main_MF .tst-fondo video {
+  width: 100%;
+  height: 100%;
+}
+#main_MF .tst-fondo video {
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
