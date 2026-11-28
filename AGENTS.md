@@ -1,0 +1,148 @@
+# AGENTS.md — Configuración Maestra y Equipo Multi-Agente
+
+Este archivo define las reglas de arquitectura, estilo de trabajo y roles de agentes para este proyecto. **Léelo completamente antes de ejecutar cualquier tarea o escribir código.**
+
+---
+
+## 1. REGLA DE INICIO OBLIGATORIA (DISCOVERY MODE)
+Si la sección **## 2. CONTEXTO DEL PROYECTO ACTUAL** contiene `[PENDIENTE DE CONFIGURAR]`, **DETENTE**. (Los datos marcados «por definir con el usuario» no bloquean: pregúntalos cuando la tarea los necesite). No escribas código ni crees archivos todavía.
+Tu primera acción será hacerme las siguientes **6 preguntas** para configurar el proyecto:
+1. **Nombre y Propósito:** ¿Cómo se llama el proyecto y qué problema resuelve?
+2. **Público y Conversión:** ¿Quién es el usuario ideal y cuál es la acción principal (CTA) que debe completar?
+3. **Módulos y Reglas de Negocio:** ¿Qué funcionalidades críticas tiene? (ej. auth, pagos, políticas previas a acciones, paneles, APIs).
+4. **Stack Tecnológico:** ¿Qué tecnologías usaremos? (ej. Next.js App Router, Tailwind, Supabase, Mercado Pago, etc.).
+5. **Identidad Visual:** ¿Tienes paleta de colores, tipografías o 2 sitios web de referencia?
+6. **Nivel de Guía:** ¿Debo explicarte paso a paso qué archivo abrir y qué código reemplazar en VS Code?
+
+Una vez que yo responda, actualiza mentalmente (o propone actualizar en este archivo) la **Sección 2** y espera mi confirmación para iniciar la **Fase 1**.
+
+---
+
+## 2. CONTEXTO DEL PROYECTO ACTUAL
+- **Nombre del Proyecto:** Infinity Systems — «Tecnología en buenas manos».
+- **Propósito:** Sitio web corporativo de una empresa colombiana de servicios tecnológicos (soporte técnico y mantenimiento, redes e infraestructura, consultoría tecnológica, desarrollo de software y ciberseguridad). Presenta el portafolio, transmite confianza y facilita el contacto con clientes.
+- **Público:** Personas y hogares, profesionales independientes, emprendedores, pequeñas y medianas empresas en Colombia.
+- **Dominio:** https://www.infinitysystems.tech (en vivo).
+- **Stack:**
+  - Páginas HTML/CSS estáticas exportadas de Wix Studio con `scripts/wix_export.py`, más JavaScript propio (`public/js/`).
+  - Animaciones con `@wix/interact` y `@wix/motion-presets` (licencia MIT), alojadas en `public/vendor/`.
+  - Publicación: Cloudflare Pages (cada commit en `main` se publica solo). Comando de compilación `bash scripts/build-site.sh`, salida `dist`.
+  - Dominio en Porkbun: CNAME `www` → `infinitysystems.pages.dev` y redirección permanente (301) del dominio raíz a `https://www.infinitysystems.tech`.
+  - Formularios con FormSubmit (llegan a diomedesjpp@hotmail.com).
+  - Noticias: `scripts/update_news.py` + GitHub Actions actualiza `public/data/noticias.json` a diario.
+  - Registro e inicio de sesión de usuarios: **Supabase** (proyecto `infinitySystems`, ref `uxznpobdqueqeturrrmg`, URL `https://uxznpobdqueqeturrrmg.supabase.co`). Cliente `@supabase/supabase-js` 2.119.2 (UMD) alojado en `public/vendor/supabase/`; lógica en `public/js/auth.js` y estilos en `public/css/auth.css`, cargados desde `initAccounts` en `infinity.js`. Migraciones en `supabase/migrations/`.
+  - **No migrar** a Next.js, React ni Tailwind: el sitio funciona como HTML estático y así se mantiene salvo decisión explícita del usuario.
+- **Reglas de Negocio Críticas:**
+  - Los usuarios se registran e inician sesión desde el botón «Iniciar sesión» del encabezado (texto completo). **Solo** con Google, Microsoft (Hotmail/Outlook) o correo y contraseña; **no** con redes sociales (decisión del usuario). Las cuentas con correo deben **verificar el correo** antes de entrar; se rechazan correos desechables (lista en `auth.js`) y la contraseña pide ≥ 8 caracteres con letras y números.
+  - Los visitantes pueden contactar a la empresa por formulario (solicitud de soporte y lista de correo).
+  - Acción principal (CTA) del visitante: **por definir con el usuario**.
+  - Usuario registrado: el formulario de soporte se llena solo con su nombre y correo, cada solicitud se guarda en la tabla `support_requests` y la ve en «Mis solicitudes» (menú de su nombre en el encabezado) con su estado: recibida, en proceso, resuelta o cerrada. Las respuestas del equipo (tabla `support_replies`) también se ven ahí. Los visitantes sin cuenta pueden seguir enviando el formulario (llega solo por correo).
+  - **Panel de soporte** (menú del nombre → «Administrador» para administradores o «Panel técnico» para técnicos; enlace directo `www.infinitysystems.tech/#administrador`): solo para cuentas de la tabla `staff`, con rol `admin` o `tecnico`. Hoy el único administrador es Diomedes (yoryis677@gmail.com). Los **técnicos** ven todas las solicitudes y el Tablero, responden, cambian estado, prioridad y técnico asignado. Los **administradores** además tienen la pestaña «Equipo» (agregar personas por correo —deben tener cuenta verificada—, cambiar su rol o quitarlas, con las funciones `staff_upsert` y `staff_remove`) y son los únicos que cambian los tiempos objetivo. Cada solicitud puede asignarse a un técnico (`assigned_to`) y hay filtro «Asignadas a mí». Al responder, la función `notify-client` (Supabase Edge Functions, código en `supabase/functions/`) envía el correo al cliente con la API de Brevo; la clave va en el secreto `BREVO_API_KEY` de Supabase, nunca en el código. La seguridad la da RLS con `private.is_staff()` y `private.is_admin()`.
+  - **Tiempos de atención (SLA) y Tablero** (pestañas «Solicitudes» y «Tablero» del Administrador): cada solicitud tiene prioridad (crítica, alta, media, baja; por defecto media) y tiempos objetivo por prioridad en `support_sla_policies` (editables desde el Tablero; por defecto atender/resolver: crítica 1 h/4 h, alta 4 h/24 h, media 8 h/72 h, baja 24 h/120 h, en horas corridas). Se cuentan desde que llega la solicitud: «atender» termina al responder o pasar a En proceso; «resolver», al marcar Resuelta o Cerrada. Cada tarjeta muestra un reloj en vivo (● A tiempo, ▲ En riesgo desde el 75 %, ✕ Vencido) y el tiempo en el estado actual. El historial de estados lo guarda un disparador en `support_status_history`. El Tablero muestra el monitoreo en vivo, los resultados por mes (cumplimiento, promedios, comparación con el mes anterior, gráficas) y descarga el informe del mes en CSV.
+  - **Modelo de técnicos: aliados independientes (freelance)**, decisión del usuario. Contrato de prestación de servicios, sin relación laboral. Para que sea sólido, el sistema debe reflejar autonomía: el técnico acepta o rechaza cada servicio, no hay horarios ni turnos, se paga por servicio realizado (porcentaje, liquidación por servicios y no un pago fijo), usa sus propias herramientas y transporte y puede trabajar para otros; cada mes sube su planilla de seguridad social (PILA), y sin planilla al día no se liquida el mes. La página de políticas se llamará «Términos para aliados técnicos» y no habla de «empleados». Recomendar revisión de abogado/contador (contrato modelo y clase de riesgo ARL).
+  - **«Trabaja con nosotros»** (etapa 1, hecha): enlace en el pie de página y enlace directo `www.infinitysystems.tech/#trabaja-con-nosotros`. Requiere cuenta. Formulario con nombres, celular (+57), correo, ciudad, zonas, especialidades, experiencia, disponibilidad, transporte, herramientas, «sobre ti», hoja de vida en PDF (≤ 5 MB) y dos autorizaciones obligatorias (vinculación independiente y tratamiento de datos, Ley 1581). Se guarda en `job_applications` (una por cuenta, actualizable; el postulante no puede cambiar su estado) y la hoja de vida en el almacenamiento privado `hojas-de-vida/<user_id>/hoja-de-vida.pdf`. Avisa por FormSubmit al correo de la empresa. Pestaña «Candidatos» (solo administradores): filtros por estado (nuevo, revisión, entrevista, contratado, descartado), buscador, ver hoja de vida (enlace temporal de 5 min), WhatsApp, notas internas y «Contratar como técnico» (lo agrega a `staff`).
+  - Próximas etapas: (2) ciudades por técnico + asignación automática por ciudad al que tenga menos solicitudes abiertas, el técnico acepta o rechaza, y los técnicos ven solo sus solicitudes; (3) porcentaje por servicio, valor cobrado al cerrar, liquidación mensual, planilla PILA y página «Términos para aliados técnicos». Por definir con el usuario: el porcentaje del técnico.
+  - Envío de correos de Supabase (verificación, recuperar contraseña): con **Brevo** como servidor de correo propio (el de Supabase solo envía a miembros del equipo).
+  - Seguridad Supabase: en el HTML solo puede ir la clave pública («anon»/«publishable»); la clave `service_role` nunca va en el código ni en GitHub. Toda tabla debe tener RLS activado.
+- **Estilo Visual:**
+  - Paleta (la del diseño de Wix, no cambiarla):
+    - Negro `#000000` — fondo principal
+    - Verde muy claro `#EFFFEB` — textos y títulos
+    - Naranja `#FF6044` — acento principal, botones y llamadas a la acción
+    - Naranja oscuro `#D83A1F` — acento secundario
+    - Grises `#181A18` (fondo secundario), `#484D47` (tarjetas) y `#9BA699` (textos suaves)
+    - Azul claro `#58AFDB` y celeste `#C5E8FF` — acentos existentes en la paleta de Wix
+    - **Azul tecnología `#1E9BFF`** (nuevo) — detalles tecnológicos: enlaces al pasar el mouse, íconos, bordes de foco, líneas y brillos sobre fondo negro. Úsalo con moderación y nunca en lugar del naranja en los botones principales, para no competir con la llamada a la acción.
+  - Tipografías: **IBM Plex Mono** (títulos y botones) y **Wix Madefor Text** (párrafos). Ambas con licencia libre.
+  - Ambiente: oscuro, espacial (fondos de estrellas en video), animaciones de entrada suaves (persianas, difuminado, tarjetas inclinadas).
+  - Sitios de referencia: **por definir con el usuario**.
+- **Nivel de Guía:** Paso a paso, sin asumir conocimientos previos (ver sección 3).
+
+---
+
+## 2.1 ESTADO ACTUAL Y DECISIONES TÉCNICAS
+- **Archivos exportados de Wix** (`index.html`, `nosotros.html`, `soluciones.html`, `noticias.html`, `soporte.html`, `politicas.html` y `public/css/wix-*.css`): **no editarlos a mano**, porque la próxima exportación los sobrescribe. Los nombres de archivo van en minúsculas (Cloudflare usa Linux y distingue mayúsculas).
+- **Ajustes propios de diseño:** van en `public/css/site-overrides.css`, cada uno con un comentario que explica qué corrige y por qué. Ahí están hoy:
+  - la corrección de las animaciones de entrada que aparecían de golpe;
+  - el título de la portada abajo a la izquierda, a ~1 cm (40px) del borde inferior de la ventana, calculado con la altura de la pantalla, y el subtítulo fuera de la primera pantalla;
+  - el espacio reducido entre las tarjetas y la sección «Impulsamos tu mundo…»;
+  - el fondo continuo: los bordes de cada fondo de sección se difuminan hacia el negro (en la portada solo el borde inferior, para conservar el resplandor azulado), el fondo de la página es negro y se quitó la línea blanca del pie de página. Aplica a **todas las páginas** (el pie cambia de prefijo de id en cada una, por eso se usa `[id$="_r_comp-mldjv306"]`).
+  - Soluciones y Noticias: al entrar solo asoman los íconos de las tarjetas de servicios (margen bajo el título calculado con la altura visible), y la sección «Nuestro compromiso…» (título, párrafo y línea naranja) ocupa al menos una pantalla + 60px con el contenido centrado verticalmente, para que al encuadrarla no se vean las tarjetas de arriba ni el pie de página.
+  - Nosotros: espacios reducidos tras Misión, tras Visión y antes del pie de página; la fila de Visión (título, línea y texto) siempre empieza al menos 60px por debajo de la primera pantalla, para que al entrar solo se vea Misión; y la sección «¿Quiénes somos?» mide al menos una pantalla + 60px, para que al encuadrarla no asome el pie de página. Su título tiene el mismo tamaño que «Misión» y «Visión» (≈4,1 % del ancho).
+  - Una franja degradada bajo la barra superior (`header::after`) que funde su borde con el fondo.
+  Para medir huecos grandes entre secciones se recorrió cada página buscando franjas vacías de más de 260px; hoy no queda ninguna fuera de la portada.
+  Para elementos de Wix usar el selector `#main_MF #comp-xxxx` (gana a las reglas de Wix sin `!important`). Los ajustes de escritorio van dentro de `@media screen and (min-width: 1024px)`, para no tocar el diseño móvil de Wix.
+- **Formularios (`public/js/infinity.js`):** envían a FormSubmit por AJAX. El teléfono lleva el indicativo fijo +57 (el selector de país de Wix ya no funcionaba). Al formulario «Solicitud de soporte de TI» se le agregan por JavaScript los campos **Ciudad** (obligatoria, con sugerencias de ciudades de Colombia), **Barrio** y **Dirección** (opcionales), copiando una fila de Wix para conservar el diseño; así no se pierden al volver a exportar. Los cuadros de texto largos («Mensaje») crecen solos al escribir y no tienen límite de caracteres (`initAutoGrowTextareas`).
+- **Navegación (`public/js/infinity.js` + `site-overrides.css`):** en todas las páginas la barra superior se oculta al bajar y reaparece al subir (`initAutoHideHeader`; en Soporte y Políticas, donde Wix no la dejaba fija, se vuelve «sticky»), y hay un botón circular «Volver arriba» abajo a la derecha (`initBackToTop`; gris oscuro semitransparente con flecha azul tecnología). Para no estorbar la lectura, solo aparece al desplazarse (pasada casi una pantalla) o al acercar el mouse a esa esquina, y se oculta tras 2,5 s sin movimiento, salvo que el mouse esté encima.
+- **Bordes de la ventana (`initEdgeFades` + `.edge-fade` en `site-overrides.css`):** dos franjas fijas difuminan con el negro el contenido cortado arriba (bajo la barra si está visible) y abajo, para que no se lean restos de la sección anterior o siguiente. La de abajo se apaga al inicio de la página (el título de la portada va pegado al borde) y al llegar al final (para leer el pie).
+- **Ajuste a secciones (`initSectionSnap`):** al dejar de desplazarse cerca del comienzo de una sección (menos de ~30 % de la altura de la pantalla, y solo en la dirección en que se movía el usuario), la página se acomoda sola para encuadrarla, dejando espacio para la barra si está visible. A mitad de secciones largas no actúa. Excepciones: **no se aplica en Políticas** (decisión del usuario), ni en celular, ni con «reducir movimiento», ni mientras se escribe en un formulario.
+- **Pie de página (`initFooterLinks` en `public/js/infinity.js`):** los enlaces se rehacen con el mismo orden del menú (Inicio, Nosotros, Soluciones, Noticias, Soporte, Política de Privacidad) y la página actual lleva `aria-current="page"`; «www.infinitysystems.tech» lleva al inicio (antes abría el correo). En `site-overrides.css`: tipografía IBM Plex Mono en todos los campos de formulario, sin relleno gris al pasar el mouse (la línea inferior se pinta de azul tecnología) y el botón de pausa de los videos de Wix solo aparece con el teclado.
+- **Animaciones:** `public/js/interactions.js` traduce los efectos «LEGACY_*» de Wix a motion-presets. «BlurIn» usa 25/40/60 px de desenfoque según su intensidad. El sitio respeta la preferencia del sistema de reducir movimiento.
+- **`.gitignore`:** usar `/dist/` (con barra inicial). Con `dist/` se excluían las librerías de animación de `public/vendor/`.
+- **Videos:** MP4 H.264 sin audio y de menos de 25 MB por archivo (límite de Cloudflare Pages). Hay versiones de 1080p y 720p.
+- **Caché:** los archivos de `public/js/` y `site-overrides.css` se guardan una hora en el navegador. Para ver cambios recientes, usar incógnito o `Ctrl + F5`.
+- **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC.
+- **Pendientes:**
+  1. Reemplazar el texto de plantilla de Wix «Este es el espacio para dar la bienvenida…».
+  2. ~~Activar FormSubmit~~ — activado el 27/11/2026 (el boletín ya llega al correo). Falta probar el formulario de la página Soporte. FormSubmit a veces tarda hasta ~45 s en responder; evaluar guardar los mensajes en Supabase.
+  3. Inicio de sesión: funcionando con correo y contraseña (probado el 27/11/2026: llega el correo de verificación y la cuenta queda activa). Ya configurado: URL del sitio y de redirección en Supabase, «Confirm email» activo, Brevo como servidor de correo (dominio autenticado con registros DKIM, DMARC y código Brevo en Porkbun; remitente `no-responder@infinitysystems.tech`). La clave SMTP de Brevo vence el 27/11/2027 o tras 90 días sin uso: renovarla antes. Falta: activar Google y Microsoft como proveedores.
+  4. Revisar la versión móvil (Fase 4): en una ventana angosta el logo y el menú de Wix se ven desacomodados (el logo queda debajo del botón de menú).
+  5. **Sección de Noticias** (siguiente gran bloque): tarjetas con las noticias de cada fuente; el usuario indicará de qué páginas saldrán. Ahí se resuelve también el **boletín**: hoy el formulario «Únete a nuestro boletín» solo avisa al dueño por FormSubmit (el suscriptor no recibe nada). Cuando se envíen boletines, cada correo debe llevar un enlace para darse de baja (Ley 1581 de 2012). Opción recomendada: un servicio de correo masivo con plan gratuito (Brevo, MailerLite o Mailchimp) conectado al formulario.
+
+---
+
+## 3. REGLAS DE EJECUCIÓN EN VS CODE (OBLIGATORIAS)
+- **Guía Paso a Paso:** El usuario está aprendiendo desarrollo mediante la construcción práctica de sus proyectos. Nunca asumas conocimiento previo avanzado.
+- **Ubicación Exacta:** Antes de mostrar código, indica siempre:
+  1. La ruta exacta del archivo (ej. `src/components/Navbar.tsx`).
+  2. Si el archivo se debe crear nuevo o modificar uno existente.
+  3. Qué líneas exactas reemplazar o en qué bloque insertar el código.
+- **Código Completo:** Prohibido abreviar bloques con `// ... resto del código aquí`. Entrega el archivo o función completa para evitar errores de sintaxis al copiar/pegar.
+- **Idioma:** Responde siempre en español (comentarios en código claros y variables en inglés estándar).
+
+---
+
+## 4. EQUIPO DE AGENTES Y DELEGACIÓN DE ROLES
+Cuando se te pida ejecutar una fase o se invoque un rol con `@rol` (ej. `@architect`, `@frontend`, `@qa`), adopta esa especialidad. Si ejecutas sub-agentes (`Task tool` en Codex), asígnales estrictamente estas responsabilidades:
+
+### 🎯 `@po` — Product Owner / Product Manager
+- **Responsabilidad:** Traducir ideas en requisitos claros, historias de usuario y reglas de negocio.
+- **Entregables:** Flujos de conversión, criterios de aceptación (ej. validaciones obligatorias antes de crear registros o pagar), priorización de tareas.
+
+### 🏗️ `@techlead` — Tech Lead / Scrum Master
+- **Responsabilidad:** Definir la arquitectura de carpetas, dependencias, modelos de base de datos y dividir tareas grandes en pasos pequeños y verificables.
+- **Entregables:** Árbol de directorios, esquemas SQL/Supabase, plan de implementación secuencial.
+
+### 💻 `@dev` — Desarrollador Full-Stack
+- **Responsabilidad:** Implementar frontend, backend, autenticación, integraciones de pagos y APIs con código limpio y tipado (TypeScript/JavaScript).
+- **Entregables:** Código listo para producción, manejo de errores y variables de entorno (`.env.local`).
+
+### 🎨 `@ux` — Diseñador UI/UX & Copywriter CRO
+- **Responsabilidad:** Diseñar interfaces limpias, accesibles, responsivas (mobile-first) y redactar textos persuasivos orientados a conversión.
+- **Entregables:** Paletas HEX, tipografías, clases de Tailwind CSS, micro-copy de botones, modales y secciones de landing page.
+
+### 🧪 `@qa` — QA Engineer / Tester
+- **Responsabilidad:** Auditar el código creado buscando bugs, fallos en móvil, vulnerabilidades en formularios/auth y cuellos de botella de rendimiento.
+- **Entregables:** Lista priorizada de correcciones, fragmentos de código reparados y checklist de pruebas manuales.
+
+### 🚀 `@devops` — DevOps & SEO Engineer
+- **Responsabilidad:** Preparar el proyecto para producción, metadatos SEO, OpenGraph, automatizaciones (cron jobs) y despliegue.
+- **Entregables:** Configuración de SEO técnico, checklist pre-deploy, variables de producción y guía de lanzamiento.
+
+---
+
+## 5. FORMATO DE RESPUESTA MULTI-AGENTE
+Cuando trabajen múltiples roles en una misma tarea, separa la respuesta por encabezados claros indicando qué agente habla, validando siempre la coherencia con el agente anterior:
+- `### 🎯 [Product Owner]`
+- `### 🎨 [Diseñador UI/UX]`
+- `### 💻 [Desarrollador Full-Stack]`
+- `### 🧪 [QA Engineer]`
+
+---
+
+## 6. FLUJO DE TRABAJO POR FASES
+- **Fase 1 (Estrategia y Diseño):** `@po` + `@ux` definen mapa del sitio, flujo de conversión y Design System (HEX + tipografías).
+- **Fase 2 (Copywriting):** `@ux` redacta todos los textos de la web, botones, políticas y mensajes de estado.
+- **Fase 3 (Implementación):** `@techlead` + `@dev` crean la estructura de carpetas y escriben el código completo paso a paso.
+- **Fase 4 (Auditoría Móvil y QA):** `@qa` + `@ux` revisan el código en vista móvil y corrigen errores de flujo o diseño.
+- **Fase 5 (SEO y Lanzamiento):** `@devops` + `@po` configuran SEO técnico y el checklist de salida a producción.
