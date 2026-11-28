@@ -60,11 +60,69 @@ CIFRAS = [
 ]
 FIN_CLASE = ' _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>'
 
+# ------------------------------------------------------ Inicio: «Cómo funciona»
+# Decisión del usuario (28/11/2026): la sección «Nuestros socios» traía logos de
+# marcas inventadas de la plantilla de Wix. Se reemplaza por «Cómo funciona», en
+# cuatro pasos que describen el servicio tal como funciona hoy, y un botón a
+# Soporte. Los logos se ocultan en site-overrides.css; los pasos se insertan justo
+# después del título (estilos en site-overrides.css, «Cómo funciona»).
+SOCIOS_TITULO_ANTES = 'comp-ml9jbiby' + ' _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>Nuestros socios</p></div>'
+COMO_FUNCIONA_TITULO = 'comp-ml9jbiby' + ' _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>Cómo funciona</p></div>'
+
+_ICONO = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">{}</svg>'
+PASOS = [
+    (
+        '<rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/>',
+        "Solicitas",
+        "Llenas el formulario de Soporte y eliges el tipo de falla. "
+        "Tu caso recibe un número, por ejemplo <span class=\"cf-nobr\">#INF-0001</span>.",
+    ),
+    (
+        '<circle cx="24" cy="15" r="7"/><path d="M10 41c1.5-8 7-12 14-12s12.5 4 14 12"/>'
+        '<path d="M31 9l3 3 6-6"/>',
+        "Un técnico de tu ciudad acepta",
+        "Un técnico verificado que atiende tu zona toma el caso. "
+        "Los casos críticos se atienden en máximo 1 hora.",
+    ),
+    (
+        '<circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/>',
+        "Sigues el avance en línea",
+        "Desde «Mis solicitudes» ves cada etapa: aceptada, en camino, "
+        "en sitio y en proceso.",
+    ),
+    (
+        '<path d="M8 25l10 10 22-22"/>',
+        "Queda solucionado",
+        "Te enviamos por correo lo que se hizo y el caso queda registrado "
+        "en tu cuenta.",
+    ),
+]
+
+
+def bloque_como_funciona() -> str:
+    """HTML de los cuatro pasos y el botón; va dentro de la cuadrícula de Wix."""
+    pasos = []
+    for numero, (icono, titulo, texto) in enumerate(PASOS, start=1):
+        pasos.append(
+            '<li class="cf-paso">'
+            f'<span class="cf-icono">{_ICONO.format(icono)}</span>'
+            f'<span class="cf-numero">{numero:02d}</span>'
+            f"<h3>{titulo}</h3><p>{texto}</p></li>"
+        )
+    return (
+        '<div class="como-funciona" id="como-funciona-pasos">'
+        f'<ol class="cf-pasos">{"".join(pasos)}</ol>'
+        '<a class="cf-boton" href="soporte.html">Solicitar soporte</a>'
+        "</div>"
+    )
+
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
     ("index.html", PORTADA_ETIQUETA_ANTES, PORTADA_ETIQUETA_DESPUES),
     ("index.html", PORTADA_CONTENEDOR_ANTES, PORTADA_CONTENEDOR_DESPUES),
+    ("index.html", SOCIOS_TITULO_ANTES, COMO_FUNCIONA_TITULO + bloque_como_funciona()),
 ]
 for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
     CAMBIOS.append(("index.html", f"{_num_id}{FIN_CLASE}{_num_antes}</p>", f"{_num_id}{FIN_CLASE}{_num_nuevo}</p>"))
