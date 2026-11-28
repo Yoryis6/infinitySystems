@@ -554,8 +554,8 @@ form :has(> textarea):focus-within {
 /* ------------------------------------------------------------ Inicio: botón secundario de la portada */
 /* «Últimas noticias» se agrega al publicar (scripts/textos_sitio.py) junto al botón de Wix
    «Solicitar soporte». Ocupa la misma celda de la cuadrícula de Wix, a la derecha del
-   botón principal, con su mismo alto, letra y esquinas, pero solo con borde para no
-   competir con la llamada a la acción naranja. Las medidas siguen la escala de Wix. */
+   botón principal, con su mismo alto, letra y esquinas, en el gris de las tarjetas para
+   no competir con la llamada a la acción naranja. Las medidas siguen la escala de Wix. */
 #main_MF .hero-secondary {
   --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
   grid-area: 3 / 1 / 4 / 2;
@@ -569,9 +569,9 @@ form :has(> textarea):focus-within {
   width: 13.3%;
   min-height: max(40px, calc(0.0324221 * var(--sf)));
   margin-left: calc(5.75098814229249% + 13.3% + 0.0111 * var(--sf));
-  border: 1px solid rgba(239, 255, 235, 0.7);
+  border: 1px solid #484D47;
   border-radius: calc(0.0046875 * var(--sf));
-  background: rgba(0, 0, 0, 0.25);
+  background: #484D47; /* mismo gris de las tarjetas (decisión del usuario) */
   color: #EFFFEB;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: max(13px, calc(0.0109375 * var(--sf)));
@@ -582,8 +582,7 @@ form :has(> textarea):focus-within {
 }
 #main_MF .hero-secondary:hover {
   border-color: #1E9BFF;
-  color: #C5E8FF;
-  background: rgba(30, 155, 255, 0.08);
+  background: #565C55;
 }
 #main_MF .hero-secondary:focus-visible {
   outline: 2px solid #1E9BFF;
