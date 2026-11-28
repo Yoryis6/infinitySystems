@@ -117,12 +117,37 @@ def bloque_como_funciona() -> str:
     )
 
 
+# ------------------------------------------- Inicio: «¿Quieres impulsar tu negocio?»
+# Decisión del usuario (28/11/2026): la última sección de Inicio le habla a las
+# empresas. Reemplaza el texto de plantilla de Wix y el botón «Empezar». El
+# diagnóstico técnico inicial sin costo lo confirmó el usuario.
+NEGOCIO_TEXTO_ANTES = (
+    "<p>Este es el espacio para dar la bienvenida a los visitantes del sitio. "
+    "Capta su atención con un texto que explique claramente de qué trata el sitio. "
+    "Puedes añadir una imagen o un video atractivos.</p>"
+)
+NEGOCIO_TEXTO_DESPUES = (
+    "<p>Cuéntanos cuántos equipos tienes y qué te preocupa. Evaluamos tus computadores, "
+    "tu red y la seguridad de tu información, y te proponemos un plan de soporte y "
+    "mantenimiento a la medida de tu empresa. El diagnóstico técnico inicial es sin costo.</p>"
+)
+NEGOCIO_BOTON_ANTES = (
+    'id="comp-ml9jb4qb1" data-semantic-classname="button"><span class="label _label_jzgsr_48 '
+    'wixui-button__label" data-testid="stylablebutton-label">Empezar</span>'
+)
+NEGOCIO_BOTON_DESPUES = (
+    'id="comp-ml9jb4qb1" data-semantic-classname="button"><span class="label _label_jzgsr_48 '
+    'wixui-button__label" data-testid="stylablebutton-label">Hablemos de tu empresa</span>'
+)
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
     ("index.html", PORTADA_ETIQUETA_ANTES, PORTADA_ETIQUETA_DESPUES),
     ("index.html", PORTADA_CONTENEDOR_ANTES, PORTADA_CONTENEDOR_DESPUES),
     ("index.html", SOCIOS_TITULO_ANTES, COMO_FUNCIONA_TITULO + bloque_como_funciona()),
+    ("index.html", NEGOCIO_TEXTO_ANTES, NEGOCIO_TEXTO_DESPUES),
+    ("index.html", NEGOCIO_BOTON_ANTES, NEGOCIO_BOTON_DESPUES),
 ]
 for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
     CAMBIOS.append(("index.html", f"{_num_id}{FIN_CLASE}{_num_antes}</p>", f"{_num_id}{FIN_CLASE}{_num_nuevo}</p>"))

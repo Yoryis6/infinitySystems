@@ -888,3 +888,12 @@ form :has(> textarea):focus-within {
 #main_MF .cf-nobr {
   white-space: nowrap;
 }
+
+/* Inicio › «¿Quieres impulsar tu negocio?»: el botón dice ahora «Hablemos de tu
+   empresa» (textos_sitio.py) y en el ancho de Wix partía el texto en dos líneas.
+   Se deja crecer con el texto, en una sola línea. */
+#main_MF #comp-ml9jb4qb1 {
+  width: max-content;
+  padding-inline: 28px;
+  white-space: nowrap;
+}
