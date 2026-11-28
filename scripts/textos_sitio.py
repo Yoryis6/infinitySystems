@@ -146,6 +146,16 @@ NEGOCIO_BOTON_DESPUES = (
     'wixui-button__label" data-testid="stylablebutton-label">Hablemos de tu empresa</span>'
 )
 
+# ---------------------------------------------------------------- Soporte: encabezado
+# Decisión del usuario (28/11/2026): el título de la plantilla de Wix («Programa una
+# cita» / «Contáctanos para una reunión») no hablaba de soporte. El subtítulo queda como
+# instrucción visible arriba del formulario; el resto del texto del usuario va como
+# nota debajo del botón «Enviar solicitud» (la agrega initSoporteNota en infinity.js).
+SOPORTE_TITULO_ANTES = 'comp-mldlu2ap _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><h1>Programa una cita</h1>'
+SOPORTE_TITULO_DESPUES = 'comp-mldlu2ap _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><h1>Solicita soporte técnico</h1>'
+SOPORTE_SUBTITULO_ANTES = 'comp-mle1f2vo _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>Contáctanos para una reunión</p>'
+SOPORTE_SUBTITULO_DESPUES = 'comp-mle1f2vo _wrichtext_aqg9v_1 wrichtext wixui-rich-text" data-testid="richTextElement"><p>¿Qué está fallando en tu estación de trabajo?</p>'
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
@@ -154,6 +164,8 @@ CAMBIOS = [
     ("index.html", SOCIOS_TITULO_ANTES, COMO_FUNCIONA_TITULO + bloque_como_funciona()),
     ("index.html", NEGOCIO_TEXTO_ANTES, NEGOCIO_TEXTO_DESPUES),
     ("index.html", NEGOCIO_BOTON_ANTES, NEGOCIO_BOTON_DESPUES),
+    ("soporte.html", SOPORTE_TITULO_ANTES, SOPORTE_TITULO_DESPUES),
+    ("soporte.html", SOPORTE_SUBTITULO_ANTES, SOPORTE_SUBTITULO_DESPUES),
 ]
 for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
     CAMBIOS.append(("index.html", f"{_num_id}{FIN_CLASE}{_num_antes}</p>", f"{_num_id}{FIN_CLASE}{_num_nuevo}</p>"))

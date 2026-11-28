@@ -1126,6 +1126,30 @@
       });
   }
 
+  /* ----------------------------------------------------- Soporte: nota bajo el botón
+     Texto del usuario (28/11/2026) que va como nota al pie debajo de «Enviar
+     solicitud», en la página de Soporte. La pregunta «¿Qué está fallando en tu
+     estación de trabajo?» va arriba, como subtítulo (scripts/textos_sitio.py). */
+  var SOPORTE_NOTA = [
+    "Cuéntanos los detalles del inconveniente para asignar tu caso; un especialista de Infinity Systems se pondrá en contacto contigo a la brevedad.",
+    "Si ya tienes cuenta, podrás monitorear cada actualización en tiempo real desde «Mis solicitudes»."
+  ];
+
+  function initSoporteNota() {
+    var button = document.querySelector('#main_MF form button[aria-label="Enviar solicitud"]');
+    if (!button) return;
+    var form = button.closest("form");
+    if (!form || form.parentNode.querySelector(".soporte-nota")) return;
+    var note = document.createElement("div");
+    note.className = "soporte-nota";
+    SOPORTE_NOTA.forEach(function (text) {
+      var paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      note.appendChild(paragraph);
+    });
+    form.parentNode.insertBefore(note, form.nextSibling);
+  }
+
   /* ------------------------------------------------------------ arranque */
   function start() {
     setScrollbarWidth();
@@ -1135,6 +1159,7 @@
     initAnimaciones();
     initEntradasPropias();
     initTestimonios();
+    initSoporteNota();
     initPhoneCountry();
     initSupportExtraFields();
     initForms();
