@@ -604,3 +604,66 @@ form :has(> textarea):focus-within {
     width: 36%;
   }
 }
+
+/* ==========================================================================
+   Brillo azul al pasar el mouse (decisión del usuario, 28/11/2026)
+   El mismo efecto del botón «Últimas noticias»: el borde se ilumina en azul
+   tecnología (#1E9BFF) con un resplandor suave. Se usa box-shadow en vez de
+   border para que nada cambie de tamaño ni se mueva. Los botones naranjas
+   conservan su color: solo ganan el borde azul.
+   ========================================================================== */
+#main_MF a.wixui-button,
+#main_MF button.wixui-button,
+#main_MF [class*="_login_"],
+#main_MF button.sPSoqOG,
+.back-to-top,
+.m-toggle,
+.auth-submit,
+.auth-provider,
+.request-card,
+#main_MF [class*="_root_1w52m_1"] > [class*="_internalContainerRoot"] > [class*="_backgroundLayer"],
+#main_MF .sN4uTVR {
+  transition: box-shadow 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
+}
+
+#main_MF a.wixui-button:hover,
+#main_MF a.wixui-button:focus-visible,
+#main_MF button.wixui-button:hover,
+#main_MF button.sPSoqOG:hover,
+#main_MF button.sPSoqOG:focus-visible,
+.back-to-top:hover,
+.m-toggle:hover,
+.auth-submit:hover,
+.auth-provider:hover,
+#main_MF .hero-secondary:hover {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 14px rgba(30, 155, 255, 0.35);
+}
+
+#main_MF [class*="_login_"]:hover {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 12px rgba(30, 155, 255, 0.3);
+  border-radius: 6px;
+}
+
+/* Tarjetas: las de servicios de Inicio, Soluciones y Noticias (cajas de Wix
+   dentro de <main>, así no se toca la cápsula del menú del encabezado), la
+   caja del formulario de Soporte y las tarjetas de «Mis solicitudes». */
+#main_MF main [class*="_root_1w52m_1"]:hover > [class*="_internalContainerRoot"] > [class*="_backgroundLayer"],
+#main_MF .sN4uTVR:hover,
+.request-card:hover {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  filter: brightness(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main_MF a.wixui-button,
+  #main_MF button.wixui-button,
+  #main_MF [class*="_login_"],
+  .back-to-top,
+  .auth-submit,
+  .auth-provider,
+  .request-card,
+  #main_MF [class*="_backgroundLayer"],
+  #main_MF .sN4uTVR {
+    transition: none;
+  }
+}

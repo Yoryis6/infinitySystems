@@ -525,3 +525,17 @@ body.is-busy .chip {
   pointer-events: none;
   opacity: 0.6;
 }
+
+/* Brillo azul al pasar el mouse, igual que en el resto del sitio. Los
+   indicadores con color de estado (verde, amarillo, rojo) lo conservan. */
+.btn,
+.kpi,
+.candidate {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.2s;
+}
+.btn:not(:disabled):hover,
+.kpi:not(.is-ok):not(.is-risk):not(.is-late):hover,
+.candidate:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue), 0 0 14px rgba(30, 155, 255, 0.3);
+}
