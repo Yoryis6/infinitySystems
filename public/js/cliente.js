@@ -336,18 +336,48 @@
     return group;
   }
 
+  // Solicitudes cuya calificación el cliente está cambiando (muestra el formulario).
+  var editingRating = {};
+
+  function ratingSummary(row, saved) {
+    return el("section", { class: "request-block rating-block" }, [
+      el("h3", { text: "Tu calificación" }),
+      el("div", { class: "rating-summary" }, [
+        el("p", {}, [el("span", { class: "muted", text: "El técnico: " }), el("span", { class: "rating-stars", text: "★★★★★".slice(0, saved.tech_score) + "☆☆☆☆☆".slice(0, 5 - saved.tech_score) }), el("span", { text: " " + STAR_WORDS[saved.tech_score] })]),
+        el("p", {}, [el("span", { class: "muted", text: "El servicio: " }), el("span", { class: "rating-stars", text: "★★★★★".slice(0, saved.service_score) + "☆☆☆☆☆".slice(0, 5 - saved.service_score) }), el("span", { text: " " + STAR_WORDS[saved.service_score] })]),
+        saved.comment ? el("p", { class: "message", text: "«" + saved.comment + "»" }) : null
+      ]),
+      el("p", { class: "muted small", text: "¡Gracias por calificarnos! Tu opinión nos ayuda a mejorar." }),
+      el("div", { class: "row-actions" }, [
+        el("button", { type: "button", class: "btn ghost small", text: "Cambiar mi calificación", onclick: function () {
+          editingRating[row.id] = true;
+          render();
+        } })
+      ])
+    ]);
+  }
+
   function ratingBlock(row) {
     var saved = state.ratings && state.ratings[row.id];
+    // Ya calificada: se muestra el resumen (no el formulario con el texto adentro).
+    if (saved && !editingRating[row.id]) return ratingSummary(row, saved);
     var comment = el("textarea", { class: "input", rows: "2", maxlength: "1000", "data-nota": "calificacion-" + row.id, placeholder: "¿Algo que quieras contarnos del servicio? (opcional)", "aria-label": "Comentario sobre el servicio" });
     if (saved && saved.comment) comment.value = saved.comment;
-    var button = el("button", { type: "submit", class: "btn primary", text: saved ? "Actualizar calificación" : "Enviar calificación" });
+    var button = el("button", { type: "submit", class: "btn primary", text: saved ? "Guardar cambios" : "Enviar calificación" });
     var form = el("form", { class: "rating-form" }, [
       el("div", { class: "rating-grid" }, [
         starPicker("tec-" + row.id, "El técnico", saved && saved.tech_score),
         starPicker("srv-" + row.id, "El servicio", saved && saved.service_score)
       ]),
       comment,
-      el("div", { class: "row-actions" }, [button])
+      el("div", { class: "row-actions" }, [
+        saved ? el("button", { type: "button", class: "btn ghost", text: "Cancelar", onclick: function () {
+          comment.value = "";
+          delete editingRating[row.id];
+          render();
+        } }) : null,
+        button
+      ])
     ]);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -369,14 +399,19 @@
           toast(errorText(result.error), "error");
           return;
         }
+        // Se cierra el formulario y se muestra el resumen con lo que se guardó.
         comment.value = "";
+        delete editingRating[row.id];
+        state.ratings = state.ratings || {};
+        state.ratings[row.id] = Object.assign({ request_id: row.id }, values);
+        render();
         toast(saved ? "Calificación actualizada. ¡Gracias!" : "¡Gracias por calificarnos! Tu opinión nos ayuda a mejorar.", "ok");
         refresh();
       });
     });
     return el("section", { class: "request-block rating-block" }, [
-      el("h3", { text: saved ? "Tu calificación" : "Califica el servicio" }),
-      el("p", { class: "muted small", text: saved ? "Gracias por calificarnos. Puedes cambiarla cuando quieras." : "Tu opinión nos ayuda a mejorar y a reconocer a los mejores técnicos." }),
+      el("h3", { text: saved ? "Cambia tu calificación" : "Califica el servicio" }),
+      el("p", { class: "muted small", text: saved ? "Elige de nuevo las estrellas y guarda los cambios." : "Tu opinión nos ayuda a mejorar y a reconocer a los mejores técnicos." }),
       form
     ]);
   }

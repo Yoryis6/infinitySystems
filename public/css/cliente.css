@@ -131,3 +131,7 @@
   .rating-grid { grid-template-columns: 1fr; }
   .rating-form .row-actions .btn { width: 100%; }
 }
+/* Resumen de la calificación ya enviada (en lugar del formulario). */
+.rating-summary p { margin: 0 0 6px; }
+.rating-summary .rating-stars { color: var(--orange); letter-spacing: 2px; font-size: 18px; }
+.rating-block .row-actions { justify-content: flex-end; }
