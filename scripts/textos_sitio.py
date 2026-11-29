@@ -177,6 +177,17 @@ SOPORTE_TITULO_DESPUES = con_efecto("comp-mldlu2ap", "titulo", "<h1>Solicita sop
 SOPORTE_SUBTITULO_ANTES = texto_wix("comp-mle1f2vo", "<p>Contáctanos para una reunión</p>")
 SOPORTE_SUBTITULO_DESPUES = con_efecto("comp-mle1f2vo", "contenido", "<p>¿Qué está fallando en tu estación de trabajo?</p>")
 
+# Noticias (29/11/2026): misma estructura de Portafolio, textos de noticias. Las
+# tarjetas las llena initNoticias (public/js/infinity.js) con noticias por tema.
+NOTICIAS_ETIQUETA_ANTES = texto_wix("comp-mwxu1rt31", "<p>Portafolio de Servicios</p>")
+NOTICIAS_ETIQUETA_DESPUES = texto_wix("comp-mwxu1rt31", "<p>Noticias de tecnología</p>")
+NOTICIAS_TITULO_ANTES = texto_wix("comp-mwxu1rta2", "<p>Infinity Systems contempla cinco líneas principales de negocio</p>")
+NOTICIAS_TITULO_DESPUES = texto_wix("comp-mwxu1rta2", "<p>Lo último en tecnología, ordenado por nuestras cinco especialidades</p>")
+NOTICIAS_CIERRE_TITULO_ANTES = texto_wix("comp-mwxu1rvf", "<p>Nuestro compromiso:</p>\n\n<p>hacer que la tecnología trabaje a favor de las personas y las organizaciones</p>")
+NOTICIAS_CIERRE_TITULO_DESPUES = texto_wix("comp-mwxu1rvf", "<p>Información que te ayuda a decidir:</p>\n\n<p>lo que pasa en tecnología y cómo te afecta</p>")
+NOTICIAS_CIERRE_TEXTO_ANTES = texto_wix("comp-mwxu1rvh12", "<p>En Infinity Systems integramos conocimientos, servicios y soluciones tecnológicas para ayudar a personas y empresas a aprovechar mejor sus recursos informáticos.</p>\n\n<p>\xa0</p>\n\n<p>Nuestro enfoque se basa en comprender las necesidades de cada cliente y ofrecer alternativas tecnológicas funcionales, confiables y adaptadas a sus objetivos.</p>")
+NOTICIAS_CIERRE_TEXTO_DESPUES = texto_wix("comp-mwxu1rvh12", "<p>Cada día revisamos medios especializados en español y ordenamos sus noticias por tema, para que estés al tanto de lo que puede afectar tus equipos, tu red y tu información.</p>\n\n<p>\xa0</p>\n\n<p>Cada titular te lleva a la nota completa en su medio original. Si una noticia te genera dudas sobre tu caso, cuéntanos y te orientamos.</p>")
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
@@ -187,6 +198,10 @@ CAMBIOS = [
     ("index.html", NEGOCIO_BOTON_ANTES, NEGOCIO_BOTON_DESPUES),
     ("soporte.html", SOPORTE_TITULO_ANTES, SOPORTE_TITULO_DESPUES),
     ("soporte.html", SOPORTE_SUBTITULO_ANTES, SOPORTE_SUBTITULO_DESPUES),
+    ("noticias.html", NOTICIAS_ETIQUETA_ANTES, NOTICIAS_ETIQUETA_DESPUES),
+    ("noticias.html", NOTICIAS_TITULO_ANTES, NOTICIAS_TITULO_DESPUES),
+    ("noticias.html", NOTICIAS_CIERRE_TITULO_ANTES, NOTICIAS_CIERRE_TITULO_DESPUES),
+    ("noticias.html", NOTICIAS_CIERRE_TEXTO_ANTES, NOTICIAS_CIERRE_TEXTO_DESPUES),
 ]
 for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
     CAMBIOS.append(("index.html", f"{_num_id}{FIN_CLASE}{_num_antes}</p>", f"{_num_id}{FIN_CLASE}{_num_nuevo}</p>"))

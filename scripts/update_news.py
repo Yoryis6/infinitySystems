@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Fetch official technology RSS feeds and refresh the static news cache."""
+"""Descarga noticias de tecnología en español y las ordena por tema.
+
+Fuentes: medios especializados en español (decisión del usuario, 29/11/2026).
+Cada noticia recibe un tema («category») según las palabras de su título y su
+resumen; la página Noticias muestra una tarjeta por tema, con las mismas cinco
+líneas del Portafolio: soporte, redes, consultoria, desarrollo y ciberseguridad.
+Las noticias que no encajan en ningún tema no se guardan.
+"""
 
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -10,38 +17,104 @@ from urllib.request import Request, urlopen
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "data" / "noticias.json"
 MAX_FEED_BYTES = 8 * 1024 * 1024
-MAX_ITEMS_PER_FEED = 10
-MAX_TOTAL_ITEMS = 50
+MAX_ITEMS_PER_FEED = 30
+MAX_TOTAL_ITEMS = 120
 USER_AGENT = "InfinitySystemsNews/1.0 (+https://www.infinitysystems.tech)"
 
 SOURCES = (
     {
-        "name": "Microsoft Security Blog",
-        "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+        "name": "WeLiveSecurity (ESET)",
+        "url": "https://www.welivesecurity.com/es/rss/feed/",
+        "default": "ciberseguridad",
     },
     {
-        "name": "Google Cloud Blog",
-        "url": "https://cloudblog.withgoogle.com/rss/",
+        "name": "Enter.co",
+        "url": "https://www.enter.co/feed/",
     },
     {
-        "name": "Cisco Security",
-        "url": "https://blogs.cisco.com/security/feed",
+        "name": "Impacto TIC",
+        "url": "https://impactotic.co/feed/",
     },
     {
-        "name": "AWS Security Blog",
-        "url": "https://aws.amazon.com/blogs/security/feed/",
+        "name": "Xataka",
+        "url": "https://feeds.weblogssl.com/xataka2",
     },
     {
-        "name": "CISA Advisories",
-        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "name": "Genbeta",
+        "url": "https://feeds.weblogssl.com/genbeta",
+    },
+    {
+        "name": "Hipertextual",
+        "url": "https://hipertextual.com/feed",
     },
 )
+
+# Palabras de cada tema (sin tildes y en minúscula). Una palabra en el título vale 2
+# puntos y en el resumen 1; la noticia va al tema con más puntos (mínimo 2). Si
+# empatan, gana el que aparece primero en esta lista.
+CATEGORIES = (
+    ("ciberseguridad", (
+        "ciberseguridad", "ciberataque", "ciberataques", "ciberdelincuente", "ciberdelincuentes",
+        "hacker", "hackers", "hackeo", "hackeado", "malware", "ransomware", "phishing", "smishing",
+        "vishing", "estafa", "estafas", "fraude", "fraudes", "vulnerabilidad", "vulnerabilidades",
+        "contrasena", "contrasenas", "filtracion", "brecha", "robo de datos", "troyano", "virus",
+        "spyware", "suplantacion", "amenaza", "amenazas", "seguridad informatica", "antivirus",
+        "doble factor", "autenticacion", "parche de seguridad", "privacidad", "botnet",
+    )),
+    ("redes", (
+        "wifi", "wi-fi", "router", "routers", "redes", "fibra optica", "5g", "4g", "conectividad",
+        "banda ancha", "internet", "starlink", "operador", "operadores", "servidor", "servidores",
+        "centro de datos", "centros de datos", "data center", "nube", "cloud", "dns", "vpn",
+        "infraestructura", "telecomunicaciones", "espectro", "satelital", "cableado",
+    )),
+    ("soporte", (
+        "windows", "computador", "computadores", "portatil", "portatiles", "pc", "laptop", "macos",
+        "impresora", "impresoras", "actualizacion", "actualizaciones", "disco duro", "ssd",
+        "memoria ram", "ram", "bateria", "hardware", "procesador", "procesadores", "teclado",
+        "monitor", "office", "excel", "drivers", "controladores", "reparar", "reparacion",
+        "mantenimiento", "copia de seguridad", "respaldo", "almacenamiento", "usb", "pantalla azul",
+    )),
+    ("desarrollo", (
+        "software", "aplicacion", "aplicaciones", "app", "apps", "programacion", "programador",
+        "programadores", "desarrollador", "desarrolladores", "codigo", "api", "github", "python",
+        "javascript", "inteligencia artificial", "ia", "chatgpt", "gemini", "copilot", "openai",
+        "automatizacion", "automatizar", "saas", "codigo abierto", "linux", "navegador",
+    )),
+    ("consultoria", (
+        "empresas", "empresa", "pymes", "pyme", "transformacion digital", "negocio", "negocios",
+        "productividad", "mintic", "gobierno", "regulacion", "ley", "inversion", "mercado",
+        "emprendimiento", "emprendedores", "startup", "startups", "estrategia", "economia digital",
+        "teletrabajo", "trabajo remoto", "digitalizacion", "colombia",
+    )),
+)
+
+
+def normalize(text):
+    text = unicodedata.normalize("NFD", text.lower())
+    return "".join(c for c in text if unicodedata.category(c) != "Mn")
+
+
+def keyword_hits(text, words):
+    return sum(1 for word in words if re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", text))
+
+
+def categorize(title, summary, default=None):
+    title_n, summary_n = normalize(title), normalize(summary)
+    best, best_score = None, 0
+    for name, words in CATEGORIES:
+        score = 2 * keyword_hits(title_n, words) + keyword_hits(summary_n, words)
+        if score > best_score:
+            best, best_score = name, score
+    if best_score >= 2:
+        return best
+    return default
 
 
 def local_name(tag):
@@ -92,7 +165,7 @@ def plain_text(value):
     return " ".join(value.split())
 
 
-def parse_feed(payload, source_name):
+def parse_feed(payload, source_name, default_category=None):
     root = ET.fromstring(payload)
     entries = [
         node
@@ -119,13 +192,20 @@ def parse_feed(payload, source_name):
         published = child_text(
             entry, {"pubdate", "published", "updated", "date"}
         )
+        summary_text = plain_text(summary)
+        # WordPress agrega «La entrada … se publicó primero en …»; se quita.
+        summary_text = re.split(r"\b(La entrada|The post)\b", summary_text)[0].strip()
+        category = categorize(title, summary_text, default_category)
+        if not category:
+            continue
         articles.append(
             {
                 "title": title,
                 "url": url,
                 "source": source_name,
+                "category": category,
                 "publishedAt": parse_published(published),
-                "summary": plain_text(summary)[:500],
+                "summary": summary_text[:500],
             }
         )
 
@@ -166,7 +246,7 @@ def collect_news():
 
     for source in SOURCES:
         try:
-            fetched = parse_feed(fetch_feed(source), source["name"])
+            fetched = parse_feed(fetch_feed(source), source["name"], source.get("default"))
             if not fetched:
                 raise ValueError("Feed contained no usable articles")
             articles.extend(fetched)
@@ -195,6 +275,7 @@ def collect_news():
     if not any(status["ok"] for status in statuses):
         raise RuntimeError("All official news feeds failed; existing cache was kept.")
 
+    # Las noticias guardadas de una fuente que falló hoy se conservan (marcadas «stale»).
     if failed_sources:
         current_keys = {item["url"].rstrip("/").lower() for item in articles}
         for old_item in existing_articles():

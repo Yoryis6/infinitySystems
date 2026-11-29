@@ -1496,6 +1496,82 @@
       });
   }
 
+  /* ----------------------------------------------------- Noticias por tema
+     La página Noticias conserva el esquema de Portafolio (decisión del usuario,
+     29/11/2026): las mismas cinco tarjetas, pero cada una muestra las noticias más
+     recientes de su tema. Las noticias las descarga y clasifica a diario
+     scripts/update_news.py (GitHub Actions) en public/data/noticias.json. Todo se
+     escribe con textContent y los enlaces abren la nota original en otra pestaña. */
+  var NOTICIAS_TARJETAS = [
+    ["soporte", "comp-mwxu1rtq"],
+    ["redes", "comp-mwxu1ru34"],
+    ["consultoria", "comp-mwxu1ruj"],
+    ["desarrollo", "comp-mwxu1ruv"],
+    ["ciberseguridad", "comp-mwxu1rv7"]
+  ];
+  var NOTICIAS_POR_TARJETA = 3;
+
+  function noticiaFecha(value) {
+    var time = value ? new Date(value).getTime() : NaN;
+    if (isNaN(time)) return "";
+    var days = Math.floor((Date.now() - time) / 86400000);
+    if (days <= 0) return "hoy";
+    if (days === 1) return "ayer";
+    if (days < 7) return "hace " + days + " días";
+    return new Date(time).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+  }
+
+  function initNoticias() {
+    var first = document.getElementById(NOTICIAS_TARJETAS[0][1]);
+    if (!first || !window.fetch) return;
+    fetch("public/data/noticias.json", { cache: "no-cache" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        var articles = data && Array.isArray(data.articles) ? data.articles : [];
+        NOTICIAS_TARJETAS.forEach(function (pair) {
+          var box = document.getElementById(pair[1]);
+          if (!box) return;
+          var list = articles.filter(function (a) {
+            return a && a.category === pair[0] && a.title && /^https:\/\//.test(a.url || "");
+          }).slice(0, NOTICIAS_POR_TARJETA);
+          box.textContent = "";
+          box.classList.add("noticias-lista");
+          if (!list.length) {
+            var empty = document.createElement("p");
+            empty.className = "noticia-vacia";
+            empty.textContent = "Pronto tendremos noticias de este tema.";
+            box.appendChild(empty);
+            return;
+          }
+          var ul = document.createElement("ul");
+          list.forEach(function (a) {
+            var li = document.createElement("li");
+            var link = document.createElement("a");
+            link.href = a.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = a.title;
+            var meta = document.createElement("span");
+            meta.className = "noticia-meta";
+            meta.textContent = [a.source, noticiaFecha(a.publishedAt)].filter(Boolean).join(" · ");
+            li.appendChild(link);
+            li.appendChild(meta);
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        });
+        // Fecha de la última actualización, debajo del título.
+        var subtitle = document.getElementById("comp-mwxu1rta2");
+        if (subtitle && data && data.updatedAt && !subtitle.querySelector(".noticias-fecha")) {
+          var when = document.createElement("p");
+          when.className = "noticias-fecha";
+          when.textContent = "Actualizado " + new Date(data.updatedAt).toLocaleString("es-CO", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+          subtitle.appendChild(when);
+        }
+      })
+      .catch(function () {});
+  }
+
   /* ----------------------------------------------------- Soporte: nota bajo el botón
      Texto del usuario (28/11/2026) que va como nota al pie debajo de «Enviar
      solicitud», en la página de Soporte. La pregunta «¿Qué está fallando en tu
@@ -1530,6 +1606,7 @@
     initEntradasPropias();
     initTestimonios();
     initSoporteNota();
+    initNoticias();
     initPhoneCountry();
     initRequiredPhone();
     initSupportExtraFields();
