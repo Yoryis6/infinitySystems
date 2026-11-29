@@ -30,17 +30,34 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 
 ## Estado
 
-Última revisión: 28/11/2026, 5:55 p. m. (Bogotá) · Filas revisadas en la hoja: 3
+Última revisión: 28/11/2026, 10:15 p. m. (Bogotá) · Filas revisadas en la hoja: 5
 
 | # | Cliente | Ciudad | Calificación | Fuente | Estado |
 |---|---|---|---|---|---|
 | 1 | Franklin Camacho Cano | Barranquilla | 5/5 | Formulario, 28/11/2026 16:05 | ✅ Publicado en `public/data/testimonios.json` |
 | 2 | María I. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 16:33 | ✅ Publicado en `public/data/testimonios.json` |
 | 3 | María Cervantes | Bogotá | 5/5 (indicada por Diomedes) | WhatsApp; autorización y texto confirmados a Diomedes el 28/11/2026 | ✅ Publicado (primera de la lista) |
+| 4 | Guillermo C. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 20:52 | ✅ Publicado en `public/data/testimonios.json` |
+| 5 | Carlos David Soto Camacho | Medellín | 5/5 | Formulario, 28/11/2026 21:33 | ✅ Publicado en `public/data/testimonios.json` |
+
+Respuesta de «Luis Camacho Cano» (28/11/2026 21:38): **borrada de la hoja a pedido de Diomedes** (le pidió volver a llenar el formulario); no se publicó. Si llega una nueva, se revisa como cualquier otra.
 
 No publicar (solo conteo): 1
 
 ### Textos listos
+
+**Guillermo C. — Bogotá — 5/5** (en el formulario: «Guillermo Cervantes Vargas», eligió «Solo nombre e inicial del apellido»)
+
+> Mi PC no tenía corriente aun estando conectado. La atención fue muy oportuna: me
+> atendieron en menos de 24 horas y me brindaron una solución eficaz. Quedó funcionando
+> por completo, con todas las capacidades normales del equipo. Recomiendo esta empresa
+> por su profesionalismo y su oportuna atención.
+
+**Carlos David Soto Camacho — Medellín — 5/5**
+
+> Tenía el PC lento, sin espacio y sin memoria. La atención fue excelente, inmediata y
+> personalizada. El computador quedó excelente, trabajando como nuevo. Sí los
+> recomiendo: excelente servicio.
 
 **Franklin Camacho Cano — Barranquilla — 5/5**
 

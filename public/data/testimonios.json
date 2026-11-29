@@ -19,6 +19,18 @@
       "ciudad": "Bogotá",
       "calificacion": 5,
       "texto": "La imagen al encender el monitor se tornaba oscura, no muy visible. La atención fue muy buena: explican detalladamente el daño para uno poder entender. Quedó resuelto y quedé satisfecha. Por supuesto los recomendaría; son muy dedicados."
+    },
+    {
+      "nombre": "Guillermo C.",
+      "ciudad": "Bogotá",
+      "calificacion": 5,
+      "texto": "Mi PC no tenía corriente aun estando conectado. La atención fue muy oportuna: me atendieron en menos de 24 horas y me brindaron una solución eficaz. Quedó funcionando por completo, con todas las capacidades normales del equipo. Recomiendo esta empresa por su profesionalismo y su oportuna atención."
+    },
+    {
+      "nombre": "Carlos David Soto Camacho",
+      "ciudad": "Medellín",
+      "calificacion": 5,
+      "texto": "Tenía el PC lento, sin espacio y sin memoria. La atención fue excelente, inmediata y personalizada. El computador quedó excelente, trabajando como nuevo. Sí los recomiendo: excelente servicio."
     }
   ]
 }
