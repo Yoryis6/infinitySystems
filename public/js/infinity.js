@@ -234,11 +234,45 @@
     });
   }
 
+  /* Números de teléfono con espacios automáticos (pedido del usuario, 28/11/2026):
+     mientras se escribe, «3001234567» se ve como «300 123 4567». Se cuentan los
+     dígitos que hay antes del cursor para dejarlo en el mismo lugar después de
+     acomodar los espacios. Un número de otro país (empieza por «+») no se toca. */
+  function groupDigits(digits, groups) {
+    var parts = [];
+    var index = 0;
+    groups.forEach(function (size, position) {
+      if (index >= digits.length) return;
+      var isLast = position === groups.length - 1;
+      parts.push(digits.slice(index, isLast ? undefined : index + size));
+      index += size;
+    });
+    return parts.join(" ");
+  }
+
+  function formatWhileTyping(input, groups, maxDigits) {
+    var value = input.value;
+    if (value.trim().charAt(0) === "+") return;
+    var caret = input.selectionStart === null ? value.length : input.selectionStart;
+    var digitsBeforeCaret = value.slice(0, caret).replace(/\D/g, "").length;
+    var digits = value.replace(/\D/g, "").slice(0, maxDigits);
+    var formatted = groupDigits(digits, groups);
+    if (formatted === value) return;
+    input.value = formatted;
+    var position = 0;
+    var seen = 0;
+    while (position < formatted.length && seen < digitsBeforeCaret) {
+      if (/\d/.test(formatted.charAt(position))) seen++;
+      position++;
+    }
+    if (document.activeElement === input) input.setSelectionRange(position, position);
+  }
+
   /* Celular obligatorio en la solicitud de soporte (decisión del usuario, 28/11/2026):
      el técnico necesita llamar o escribir por WhatsApp para coordinar la visita, y es
      más rápido que el correo. Wix lo dejaba opcional. Se acepta un celular de 10
-     dígitos que empiece por 3, un fijo nuevo de 10 dígitos que empiece por 60, o un
-     número de otro país escrito con su «+». */
+     dígitos que empiece por 3 o un número de otro país escrito con su «+». El
+     teléfono fijo va aparte y es opcional (initLandline). */
   var PHONE_ERROR = "Escribe un celular de 10 dígitos que empiece por 3 (ej. 300 123 4567).";
 
   function phoneProblem(value) {
@@ -246,7 +280,8 @@
     var digits = text.replace(/\D/g, "");
     if (!digits) return "Escribe tu celular para que el técnico pueda contactarte.";
     if (text.charAt(0) === "+") return digits.length >= 8 && digits.length <= 15 ? "" : PHONE_ERROR;
-    if (digits.length === 10 && (digits.charAt(0) === "3" || digits.indexOf("60") === 0)) return "";
+    if (digits.length === 10 && digits.charAt(0) === "3") return "";
+    if (digits.indexOf("60") === 0) return "Ese parece un teléfono fijo: escríbelo en «Teléfono fijo» y aquí tu celular.";
     return PHONE_ERROR;
   }
 
@@ -270,10 +305,132 @@
       if (star && !label.querySelector("span[aria-hidden]")) label.appendChild(star.cloneNode(true));
     }
     var check = function () {
+      formatWhileTyping(input, [3, 3, 4], 10);
       input.setCustomValidity(phoneProblem(input.value));
     };
     input.addEventListener("input", check);
     check();
+  }
+
+  /* Teléfono fijo (opcional) con el indicativo de la ciudad (pedido del usuario,
+     28/11/2026). Desde 2021 los fijos en Colombia tienen 10 dígitos: «60» + el número
+     de la región + los 7 dígitos de siempre. Al escribir la ciudad se detecta el
+     indicativo y se muestra delante del campo (por ejemplo «+57 605»), y el cliente
+     solo escribe los 7 dígitos. Si la ciudad no está en la lista, escribe los 10.
+     Fuente: Circular CRC 127 de 2020 (San Andrés usa el 608). */
+  var LANDLINE_BY_DEPARTMENT = {
+    "601": ["bogota", "cundinamarca"],
+    "602": ["cauca", "narino", "valle", "valle del cauca"],
+    "604": ["antioquia", "cordoba", "choco"],
+    "605": ["atlantico", "bolivar", "cesar", "la guajira", "guajira", "magdalena", "sucre"],
+    "606": ["caldas", "quindio", "risaralda"],
+    "607": ["arauca", "norte de santander", "santander"],
+    "608": ["amazonas", "boyaca", "casanare", "caqueta", "guaviare", "guainia", "huila", "meta",
+            "tolima", "putumayo", "san andres", "san andres y providencia", "vaupes", "vichada"]
+  };
+  var LANDLINE_BY_CITY = {
+    "601": ["bogota", "soacha", "girardot", "zipaquira", "chia", "facatativa", "fusagasuga", "mosquera", "madrid", "funza", "cajica"],
+    "602": ["cali", "pasto", "popayan", "palmira", "buenaventura", "tulua", "jamundi", "cartago", "buga", "ipiales", "tumaco"],
+    "604": ["medellin", "monteria", "quibdo", "bello", "itagui", "envigado", "rionegro", "sabaneta", "apartado", "turbo", "caldas antioquia"],
+    "605": ["barranquilla", "cartagena", "santa marta", "valledupar", "sincelejo", "riohacha", "soledad", "malambo", "maicao", "cienaga", "magangue"],
+    "606": ["pereira", "manizales", "armenia", "dosquebradas", "la dorada", "calarca", "santa rosa de cabal"],
+    "607": ["cucuta", "bucaramanga", "floridablanca", "giron", "piedecuesta", "barrancabermeja", "ocana", "pamplona", "villa del rosario"],
+    "608": ["ibague", "villavicencio", "neiva", "tunja", "florencia", "yopal", "san andres", "leticia", "mocoa",
+            "san jose del guaviare", "inirida", "mitu", "puerto carreno", "sogamoso", "duitama", "pitalito",
+            "espinal", "acacias", "chiquinquira", "aguazul"]
+  };
+
+  function plainText(text) {
+    return (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/\bd\.?\s*c\.?/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function findInTable(table, name) {
+    var code = "";
+    Object.keys(table).forEach(function (key) {
+      if (!code && table[key].indexOf(name) !== -1) code = key;
+    });
+    return code;
+  }
+
+  // «Barranquilla», «Bello, Antioquia» o «Antioquia» → «605», «604», «604».
+  function landlineCode(cityText) {
+    var parts = (cityText || "").split(/[,\-(]/).map(plainText).filter(Boolean);
+    for (var i = 0; i < parts.length; i++) {
+      var code = findInTable(LANDLINE_BY_CITY, parts[i]);
+      if (code) return code;
+    }
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var byDepartment = findInTable(LANDLINE_BY_DEPARTMENT, parts[j]);
+      if (byDepartment) return byDepartment;
+    }
+    return "";
+  }
+
+  // Número completo para el correo y la cuenta: «+57 605 123 4567».
+  function landlineFull(input) {
+    var digits = input.value.replace(/\D/g, "");
+    if (!digits) return "";
+    var code = input.getAttribute("data-indicativo") || "";
+    if (digits.length === 10 && digits.indexOf("60") === 0) code = "";
+    var all = code + digits;
+    return "+57 " + groupDigits(all, [3, 3, 4]);
+  }
+
+  function landlineProblem(input) {
+    var digits = input.value.replace(/\D/g, "");
+    if (!digits) return "";
+    var code = input.getAttribute("data-indicativo");
+    if (digits.length === 10 && digits.indexOf("60") === 0) return "";
+    if (code && digits.length === 7) return "";
+    return code
+      ? "Escribe los 7 dígitos del teléfono fijo (ej. 123 4567); el indicativo " + code + " ya está puesto."
+      : "Escribe el fijo con su indicativo, 10 dígitos que empiezan por 60 (ej. 601 234 5678).";
+  }
+
+  function initLandline() {
+    var form = document.querySelector('form[aria-label="Solicitud de soporte de TI"]');
+    var input = form && form.querySelector("#form-field-input-telefono_fijo");
+    var city = form && form.querySelector("#form-field-input-ciudad");
+    if (!input || !city || input.hasAttribute("data-fijo")) return;
+    input.setAttribute("data-fijo", "");
+    input.setAttribute("inputmode", "tel");
+    input.setAttribute("autocomplete", "off");
+    var box = input.parentNode;
+    box.classList.add("fijo-caja");
+    var prefix = document.createElement("span");
+    prefix.className = "fijo-indicativo";
+    prefix.setAttribute("aria-hidden", "true");
+    box.insertBefore(prefix, input);
+
+    var update = function () {
+      var code = landlineCode(city.value);
+      if (code) {
+        input.setAttribute("data-indicativo", code);
+        prefix.textContent = "+57 " + code;
+        input.placeholder = "123 4567";
+        input.setAttribute("aria-label", "Teléfono fijo, indicativo " + code + " ya puesto");
+      } else {
+        input.removeAttribute("data-indicativo");
+        prefix.textContent = "+57";
+        input.placeholder = "601 234 5678";
+        input.setAttribute("aria-label", "Teléfono fijo con indicativo");
+      }
+      var digits = input.value.replace(/\D/g, "");
+      var long = !code || (digits.length > 7 && digits.indexOf("60") === 0);
+      formatWhileTyping(input, long ? [3, 3, 4] : [3, 4], long ? 10 : 10);
+      input.setCustomValidity(landlineProblem(input));
+    };
+    // En celular, las filas con teléfonos van en una sola columna para que el número
+    // completo quepa (site-overrides.css, .fila-apilada).
+    var celular = form.querySelector('[data-field-type="CONTACTS_PHONE"]');
+    if (celular && celular.parentElement) celular.parentElement.classList.add("fila-apilada");
+    var fijoRow = input.closest("[data-extra-field]");
+    if (fijoRow) fijoRow.classList.add("fila-apilada");
+    input.addEventListener("input", update);
+    city.addEventListener("input", update);
+    city.addEventListener("change", update);
+    update();
   }
 
   /* Campos de ubicación del formulario de soporte (Ciudad, Barrio y Dirección).
@@ -389,7 +546,8 @@
       { key: "barrio", label: "Barrio", required: false, autocomplete: "off" }
     ]);
     var rowB = buildExtraField(templateRow, [
-      { key: "direccion", label: "Dirección", required: false, autocomplete: "street-address" }
+      { key: "direccion", label: "Dirección", required: false, autocomplete: "street-address" },
+      { key: "telefono_fijo", label: "Teléfono fijo", required: false, autocomplete: "off" }
     ]);
     // Tipo de falla: ayuda a enviar al técnico indicado (el técnico puede corregirlo).
     var rowC = buildExtraField(templateRow, [
@@ -502,6 +660,8 @@
             payload[key] = field.checked ? "Sí" : "No";
           } else if (field.type === "radio") {
             if (field.checked) payload[key] = field.value;
+          } else if (field.hasAttribute("data-fijo")) {
+            if (field.value.trim()) payload[key] = landlineFull(field);
           } else if (field.value.trim()) {
             var value = field.value.trim();
             if ((field.getAttribute("autocomplete") === "tel" || field.type === "tel" || /tel[eé]fono/i.test(key)) && value.charAt(0) !== "+") {
@@ -1205,6 +1365,7 @@
     initPhoneCountry();
     initRequiredPhone();
     initSupportExtraFields();
+    initLandline();
     initForms();
     initAutoGrowTextareas();
     initMobileMenu();

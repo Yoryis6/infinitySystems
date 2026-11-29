@@ -890,7 +890,8 @@
         neighborhood: payload.Barrio || null,
         address: payload["Dirección"] || null,
         fault_type: FAULT_KEYS[payload["Tipo de falla"]] || "otro",
-        message: payload.Mensaje || ""
+        // El fijo (opcional) no tiene columna propia: va al final del mensaje.
+        message: (payload.Mensaje || "") + (payload["Teléfono fijo"] ? "\n\nTeléfono fijo: " + payload["Teléfono fijo"] : "")
       })
       .then(function (result) {
         return !result.error;
