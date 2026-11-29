@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T22:29:49Z",
+  "updatedAt": "2026-11-29T22:32:57Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,25 +11,25 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 20
+      "itemCount": 14
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 15
+      "itemCount": 14
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 17
+      "itemCount": 6
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 2
     },
     {
       "name": "Hipertextual",
@@ -48,22 +48,6 @@
       "summary": "La inteligencia artificial integrada en los celulares de OPPO y OnePlus comenzaría a funcionar bajo un modelo de suscripción. Algunas herramientas de edición fotográfica, traducción y transcripción tendrían límites de uso gratuito, con la posibilidad de pagar para ampliar el cupo disponible. OnePlus confirmó esta modalidad durante una sesión de preguntas y respuestas en su […]"
     },
     {
-      "title": "España y Francia avanzan en la ingeniería de un gasoducto submarino de 380 kilómetros para transportar hidrógeno",
-      "url": "https://www.xataka.com/energia/espana-francia-avanzan-ingenieria-gasoducto-submarino-380-kilometros-para-transportar-hidrogeno",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-11-29T20:00:29Z",
-      "summary": "El fondo del mar alberga algunas de las infraestructuras que hacen posible nuestro día a día. Por él discurren cables que permiten intercambiar electricidad entre territorios y tuberías que transportan gas natural de un país a otro. Son soluciones de ingeniería que conocemos desde hace décadas, pero los planes para incorporar el hidrógeno renovable al sistema energético europeo están planteando nuevas necesidades. Una de ellas pasa por desarrollar gasoductos concebidos específicamente para trans"
-    },
-    {
-      "title": "En 1913, Argentina tuvo una idea de negocio: repartir semillas de gusanos de seda. Hoy sabemos por qué la industria nunca despegó",
-      "url": "https://www.xataka.com/ecologia-y-naturaleza/1913-argentina-tuvo-idea-negocio-repartir-semillas-gusanos-seda-hoy-sabemos-que-industria-nunca-despego",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T19:30:22Z",
-      "summary": "Corría el año 1913 cuando en la provincia argentina de San Luis tuvieron una idea para generar ingresos extra a las familias rurales: criar gusanos de seda. Así que la Dirección General de Enseñanza Agrícola envió dos onzas de \"semillas\" de gusano (unos 57 gramos) desde Córdoba para que un agrónomo las repartiera por allí. La por aquel entonces innovadora idea era replicar el ejemplo de países europeos donde la sericultura se había consolidado, como por ejemplo en Como, en Italia . Antes de nada"
-    },
-    {
       "title": "Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas",
       "url": "https://hipertextual.com/software/microsoft-por-fin-se-deshace-del-cliente-telnet-de-windows/",
       "source": "Hipertextual",
@@ -75,7 +59,7 @@
       "title": "La IA necesita tanta electricidad que Noruega ha decidido ponerle freno: ni siquiera tener energía barata garantiza poder construir más centros de datos",
       "url": "https://www.xataka.com/energia/ia-necesita-tanta-electricidad-que-noruega-ha-decidido-ponerle-freno-siquiera-tener-energia-barata-garantiza-poder-construir-centros-datos",
       "source": "Xataka",
-      "category": "redes",
+      "category": "desarrollo",
       "publishedAt": "2026-11-29T17:30:27Z",
       "summary": "Noruega genera casi toda su electricidad (99%) con fuentes bajas en carbono y es un exportador neto de energía . Y a pesar de eso, ha suspendido temporalmente las nuevas reservas de capacidad de centros de datos al ver superada la de su sistema eléctrico. No se trata de un cierre de los centros existentes ni tampoco una prohibición general de las de construir nuevas instalaciones, pero sí da una idea de un problema que empieza a afectar a los países que quieren atraer a la industria de la inteli"
     },
@@ -88,76 +72,12 @@
       "summary": "Cuando pensamos en infraestructura universitaria, se nos vienen a la cabeza en tangibles como una buena biblioteca, salas de estudio o gimnasio, pero en tiempos de inteligencia artificial y la nube, la capacidad de computación puede ser un elemento diferencial. Y aquí, China ya ha dado un paso adelante: la Universidad de Finanzas y Economía de Shanghái (SUFE) ha empezado a repartir tokens como si fuera un recurso básico porque bueno, en realidad cada vez más, lo es. Repartiendo tokens . Más conc"
     },
     {
-      "title": "Hisense quiere llevar sus televisores RGB MiniLED más allá del RGB: \"En el futuro podríamos trabajar con cinco o seis colores\"",
-      "url": "https://www.xataka.com/televisores/hisense-quiere-llevar-sus-televisores-rgb-miniled-alla-rgb-futuro-podriamos-trabajar-cinco-seis-colores",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T16:30:26Z",
-      "summary": "Si 2024 y 2025 fueron los años del gran despegue del MiniLED , 2026 y 2027 lo están siendo para su evolución de la mano de la tecnología RGB MiniLED . La carrera por mejorar la calidad de imagen de los televisores está llevando a los fabricantes a explorar nuevas arquitecturas de panel y sistemas de iluminación . Hisense fue uno de los pioneros en apostar por el RGB MiniLED como alternativa para competir en la gama más alta del mercado, pero sus planes van más allá de combinar solo tres subpíxel"
-    },
-    {
-      "title": "Graba hasta 4K a 60fps y tiene un preciazo: así es la GoPro reacondicionada que tiene control por voz",
-      "url": "https://www.xataka.com/seleccion/graba-4k-a-60fps-tiene-preciazo-asi-gopro-reacondicionada-que-tiene-control-voz",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-11-29T16:30:25Z",
-      "summary": "Las GoPro no suelen ser cámaras de acción especialmente baratas, por lo que muchas veces sale más a cuenta comprarlas reacondicionadas que nuevas. Y si llevas un tiempo buscando un buen precio, la GoPro Hero6 ahora mismo se encuentra en Back Market por 185 euros: GoPro Hero6 en estado Correcto por 365 euros . GoPro Hero6 en estado Muy bueno por 185 euros . GoPro Hero6 Reacondicionados PVP en Back Market — 185,00 € El precio podría variar. Obtenemos comisión por estos enlaces Una GoPro mucho más "
-    },
-    {
-      "title": "GTA 6 en Mac, cómo jugar sin una versión nativa",
-      "url": "https://www.enter.co/cultura-digital/videojuegos/gta-6-en-mac-como-jugar-sin-una-version-nativa/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T16:26:26Z",
-      "summary": "Jugar GTA 6 en Mac es posible, aunque Rockstar Games todavía no ofrece una edición para macOS. Existe una alternativa mediante la reproducción remota, una tecnología que permite utilizar la pantalla del computador de Apple para acceder al título desde una consola compatible. El lanzamiento tuvo lugar el 19 de noviembre de 2026 para PlayStation […]"
-    },
-    {
-      "title": "JBL Pulse 6, análisis: pensaba que era un simple altavoz y ahora es un fijo en la mesita de noche",
-      "url": "https://www.xataka.com/analisis/jbl-pulse-6-analisis-caracteristicas-precio-especificaciones",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T14:32:22Z",
-      "summary": "Desde hace unos días estoy probando el JBL Pulse 6 y tenía especial curiosidad. Eeste tipo de altavoces no es nuevo para mí ya que tengo en casa un JBL Pulse 2 que compré en su momento. Una prueba que me va a servir para comprobar cuánto ha evolucionado este altavoz y su sistema de iluminación. Lo que no esperaba era acabar utilizándolo tanto en la mesita de noche. Llegó para escuchar música y ha terminado acompañándome también cuando quiero desconectar un rato. Después de estos días, tengo bast"
-    },
-    {
-      "title": "El Black Friday ha terminado, pero las ofertas no. AliExpress tiene todos estos descuentos en smartwatches, tablets y más",
-      "url": "https://www.xataka.com/seleccion/black-friday-ha-terminado-ofertas-no-aliexpress-tiene-todos-estos-descuentos-smartwatches-tablets",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T14:16:21Z",
-      "summary": "El Black Friday ha finalizado, pero todavía quedan muchas ofertas por delante con un inminente Cyber Monday . No obstante, no hace falta esperar, AliExpress ya ha lanzado un buen surtido de ofertas en dispositivos como relojes inteligentes, tablets y más. iPad por 433,99 euros , la tablet más económica de Apple aún más barata. Xiaomi UltraThin Magnetic Power Bank por 53,98 euros , una powerbank muy delgada con carga magnética. Honor MagicPad 4 por 669 euros , una tablet muy potente y con buena p"
-    },
-    {
-      "title": "La factura del gas tiene una “trampa” para este invierno: estamos pagando menos solo de momento",
-      "url": "https://www.xataka.com/energia/factura-gas-tiene-trampa-para-este-invierno-estamos-pagando-solo-momento",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T14:00:26Z",
-      "summary": "Con la subida de los precios de la energía, el Gobierno ha puesto límites a la tarifa regulada del gas (TUR) para mitigar el impacto que pueda tener en plena temporada de frío. Sin embargo, esa diferencia de precio entre la factura y el real no va a desaparecer: tan solo se va a posponer, convirtiéndose en una deuda que los consumidores tendrán que asumir más adelante. Meses complicados para el gas. La tarifa de último recurso (TUR) es la tarifa regulada del gas natural, cuyos precios fija la Ad"
-    },
-    {
-      "title": "Realme 17 Ultra tendría ventilador y batería de 9.000 mAh",
-      "url": "https://www.enter.co/smartphones/realme-17-ultra-tendria-ventilador-y-bateria-de-9-000-mah/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T13:20:35Z",
-      "summary": "La refrigeración mediante ventiladores integrados comienza a extenderse más allá de los celulares especializados en videojuegos. Realme incorporaría esta tecnología a su serie numerada con un equipo que también apostaría por la fotografía de alta resolución y una batería de gran capacidad. El Realme 17 Ultra estaría destinado exclusivamente a mercados internacionales, sin comercializarse en […]"
-    },
-    {
       "title": "El INE ya permite conectar agentes de IA con su MCP oficial. Acabo de probarlo y me ha creado una gráfica del paro en minutos",
       "url": "https://www.xataka.com/robotica-e-ia/ine-permite-conectar-agentes-ia-su-mcp-oficial-acabo-probarlo-me-ha-creado-grafica-paro-minutos",
       "source": "Xataka",
       "category": "desarrollo",
       "publishedAt": "2026-11-29T13:00:27Z",
       "summary": "El Instituto Nacional de Estadística acumula una ingente cantidad de datos públicos que ofrece a través de su web. Como muchas páginas de la administración española, la del INE no es precisamente moderna: pese a dar acceso a la información completa, encontrarla es una tortura. Aunque esta vez se han subido al carro de la IA: acaban de estrenar un servidor MCP propio . El INE abre la puerta a la IA . A sabiendas de que la inteligencia artificial allana el camino para las tareas más tediosas, en e"
-    },
-    {
-      "title": "iPad plegable de hasta 20 pulgadas podría costar 5.000 dólares",
-      "url": "https://www.enter.co/chips-bits/gadgets/ipad-plegable-20-pulgadas-precio/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T12:34:48Z",
-      "summary": "Apple estaría explorando una nueva categoría de dispositivos con pantalla flexible. Después de entrar al mercado de los celulares plegables, la compañía trabajaría en una tableta que, al desplegarse, alcanzaría dimensiones superiores a las de sus computadores portátiles. El proyecto, identificado internamente como J312, incorporaría una pantalla de entre 19 y 20 pulgadas. Así lo […]"
     },
     {
       "title": "Llevo años usando KeePassXC como gestor de contraseñas. El hackeo de 1Password me recuerda las ventajas (y los riesgos) de hacerlo",
@@ -168,14 +88,6 @@
       "summary": "Hace unas horas nos enterábamos de que 1Password, uno de los gestores de contraseñas más populares del mundo, había sido hackeado . El alcance del problema parece que no ha sido trágico, pero aun así nos recuerda una vez más que la seguridad perfecta no existe. Es una buena ocasión de que existen alternativas que evitan esos riesgos, pero también de recordar que todas ellas tienen sus pegas. En mi caso esa alternativa se llama KeePassXC . Todas mis contraseñas en un fichero . KeePassXC es una ap"
     },
     {
-      "title": "Disneyland París ha convertido 11.200 plazas de su aparcamiento en una de las mayores centrales solares sobre parkings de Europa",
-      "url": "https://www.xataka.com/energia/disneyland-paris-ha-convertido-11-200-plazas-su-aparcamiento-mayores-centrales-solares-parkings-europa",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T10:30:26Z",
-      "summary": "Encontrar aparcamiento en lugares tan multitudinarios como el Movistar Arena o Disneyland es una odisea. Y si lo consigues y vas a pasar el día entero, dejarlo en la solana en pleno verano no es lo más apetecible del mundo. Por eso una plaza con techo es un bien preciado. En Disneyland París han encontrado la forma de que ese techo además produzca electricidad: su aparcamiento es uno de los parques solares sobre parkings de referencia en el continente. El proyecto . Todo empezó en 2020, con una "
-    },
-    {
       "title": "Sanitas confirma un ciberataque y advierte de un \"riesgo alto\" de fraude: el DNI y datos médicos, al descubierto",
       "url": "https://www.xataka.com/seguridad/sanitas-confirma-ciberataque-a-su-app-advierte-riesgo-alto-fraude-estafas",
       "source": "Xataka",
@@ -184,28 +96,12 @@
       "summary": "Si eres cliente de Sanitas, ándate con mil ojos porque la empresa de salud ha sufrido un incidente de seguridad bastante grave en el que información tan importante como el nombre y apellidos, DNI y datos de salud se han visto afectados. Sanitas ha comenzado a informar a sus clientes mediante mail de este acceso no autorizado de información tan sensible. Esto es lo que sabemos (y lo que no) de la brecha de MiSanitas. El incidente . Xataka ha tenido acceso al mail enviado por Sanitas a sus cliente"
     },
     {
-      "title": "Volver a llenar el Mar de Aral: la apuesta de científicos españoles para evitar la liberación de millones de toneladas de CO₂",
-      "url": "https://www.genbeta.com/internacional/volver-a-llenar-mar-aral-apuesta-cientificos-espanoles-para-evitar-liberacion-millones-toneladas-co2",
-      "source": "Genbeta",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T10:00:26Z",
-      "summary": "El mar de Aral empezó a desaparecer cuando el agua que debería ir a él fue a los campos. En la frontera entre Kazajistán y Uzbekistán, un gigante se vino abajo. El que fue el 4.° lago más grande del mundo empezó a achicarse a partir de los años 60 . Las razones son conocidas: para favorecer el algodón soviético, se desviaron los ríos que lo alimentaban. El resultado es un gran desierto salino . Pero además de eso, hay un problema que se ha pasado por alto durante mucho tiempo. Con el agua que se"
-    },
-    {
       "title": "Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido",
       "url": "https://hipertextual.com/inteligencia-artificial/cambio-gpt-6-2-agota-limite-mas-rapido/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-11-29T10:00:00Z",
       "summary": "Si eres un ávido usuario de ChatGPT, esto te va a interesar (y enojar). Desde OpenAI han implementado un cambio que hace que GPT-6.2 Astra y Sol agoten tus límites mucho más rápido. Lo más curioso de todo es que la modificación no responde a la finalización de un período promocional, o algo por el […] Seguir leyendo: Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido"
-    },
-    {
-      "title": "En Francia han ideado una segunda vida para los aviones de pasajeros: convertirlos en hidroaviones contra incendios",
-      "url": "https://www.xataka.com/transporte/francia-han-ideado-segunda-vida-para-aviones-pasajeros-convertirlos-hidroaviones-incendios",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-11-29T09:30:23Z",
-      "summary": "Cada verano, los incendios forestales nos recuerdan hasta qué punto Europa necesita estar preparada para combatir el fuego también desde el aire . En España conocemos bien el papel que desempeñan los aviones y helicópteros que trabajan junto a los equipos terrestres, especialmente cuando las llamas avanzan por terrenos de difícil acceso. Este verano hemos vuelto a ver cómo varios países movilizaban sus aeronaves para ayudar a España y Francia . Pero disponer de suficientes medios aéreos especial"
     },
     {
       "title": "Liquidación en el outlet online de MediaMarkt tras el Black Friday con iPhone, MacBook y más de oferta",
@@ -232,28 +128,12 @@
       "summary": "La Sega Mega Drive es una de las consolas más icónicas de la década de 1990. Aunque la mayoría de los jugadores se decanta por la Super Nintendo como la campeona de los 16 bits, muchos le tienen un cariño especial a la consola de Sega gracias a franquicias como Sonic the Hedgehog o Streets […] Seguir leyendo: Este usuario convirtió una Sega Mega Drive en un PC: tiene escritorio, multitarea y hasta Python"
     },
     {
-      "title": "Aragón montará un gimnasio para robots en 2027: allí aprenderán el oficio de los operarios de fábrica",
-      "url": "https://www.xataka.com/robotica-e-ia/aragon-montara-gimnasio-para-robots-2027-donde-aprenderan-oficio-operarios-fabricas",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T08:25:00Z",
-      "summary": "Los prototipos e invenciones pueden dejarnos con la boca abierta, pero la auténtica hora de la verdad llega con el salto del laboratorio a la fábrica. Y en el caso de los robots, con todo el sentido del mundo: la carrera de los robots humanoides tiene como objetivo automatizar tareas de la manufactura hasta ahora destinadas a los operarios humanos. La única forma de tener éxito es con un exhaustivo entrenamiento y en Huesca los robots van a tener un sitio:el NEURA Gym Aragón . Date de alta sin m"
-    },
-    {
       "title": "Así es AtlasOS, la versión de Windows que elimina lo que nadie usa y acelera tu PC",
       "url": "https://hipertextual.com/software/atlasos-que-es-como-funciona-como-instalar-windows-11/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-11-29T08:00:00Z",
       "summary": "Windows 11 siempre ha tenido la mala fama de ser un sistema operativo \"pesado\". Dependiendo de tu configuración de hardware, el arranque o rendimiento puede ser más lento de lo que experimentabas en Windows 10. Afortunadamente, existe AtlasOS, una modificación de código abierto que permite optimizar el sistema operativo de Microsoft como nunca antes. De […] Seguir leyendo: Así es AtlasOS, la versión de Windows que elimina lo que nadie usa y acelera tu PC"
-    },
-    {
-      "title": "He viajado a Toulouse para conocer un avión que quiere volar sin una gota de combustible: funciona con hidrógeno",
-      "url": "https://www.xataka.com/energia/he-viajado-a-toulouse-para-conocer-avion-que-quiere-volar-gota-combustible-funciona-hidrogeno",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-11-29T07:00:23Z",
-      "summary": "Amanece en Toulouse. Sobre esta ciudad, el 9 de octubre de 1890 se elevó en el aire el primer prototipo de avión de la historia. Su creador, un ingeniero local llamado Clément Ader, consiguió planear unos 50 metros basándose en el vuelo de los murciélagos. Más de cien años después, Toulouse se ha convertido en todo un símbolo de la aviación . La enorme actividad del sector la sitúa como la capital europea de la aeronáutica y entre sus límites han desarrollado verdaderos mitos del cielo como el C"
     },
     {
       "title": "La “bomba” de la IA que podría romper el cifrado de internet",
@@ -272,28 +152,12 @@
       "summary": "La FIFA confirmó que fue víctima de un ciberataque criminal: un grupo de hackers accedió a “un conjunto limitado de información personal y empresarial” de la organización y, después de que un intento de extorsión fracasara, publicó los archivos en un foro de cibercriminales. El grupo, que se hace llamar Handsome Boy Hacking Club (HBHC), […]"
     },
     {
-      "title": "En Noruega, la importancia de la vida personal es tan grande que salir de trabajar a las 3 es la norma, así que la Generación Z ya sueña con la semana de 4 días",
-      "url": "https://www.genbeta.com/laboral/noruega-importancia-vida-personal-grande-que-salir-trabajar-a-3-norma-asi-que-generacion-z-suena-semana-4-dias",
-      "source": "Genbeta",
-      "category": "consultoria",
-      "publishedAt": "2026-11-28T19:00:23Z",
-      "summary": "Los noruegos tienen un modelo de jornada flexible y aun así hay mucho debate sobre cuál debe ser el número de horas. La Inspección de Trabajo de Noruega establece que el límite general de la jornada ordinaria es de 40 horas semanales, pero es frecuente que las empresas lleguen a un acuerdo de 37,5. Además, han participado en un experimento de reducción de horas (manteniendo el salario). Por otro lado, los profesionales jóvenes están pidiendo flexibilidad. En una encuesta de HR Norge , el 76 % de"
-    },
-    {
       "title": "Sharp lanza un celular para adultos mayores que alerta sobre posibles estafas telefónicas",
       "url": "https://www.enter.co/smartphones/sharp-lanza-un-celular-para-adultos-mayores-que-alerta-sobre-posibles-estafas-telefonicas/",
       "source": "Enter.co",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-28T14:20:02Z",
       "summary": "Una llamada de un supuesto funcionario, un mensaje que pide confirmar datos bancarios o una persona que se hace pasar por un familiar pueden terminar en una estafa. Para quienes no están familiarizados con las nuevas modalidades de fraude digital, identificar estas situaciones no siempre es sencillo. Sharp quiere abordar parte de este problema desde […]"
-    },
-    {
-      "title": "Margarita, albañila con 8 años de experiencia: \"Dejé la administración y ahora gano 33.000 € al año en la construcción\"",
-      "url": "https://www.genbeta.com/nuevo/margarita-albanila-8-anos-experiencia-deje-administracion-ahora-gano-33-000-eur-al-ano-construccion",
-      "source": "Genbeta",
-      "category": "consultoria",
-      "publishedAt": "2026-11-28T13:00:33Z",
-      "summary": "Margarita llevaba siete años en la construcción cuando contó su historia en una entrevista con El Español en marzo de 2026. Antes había pasado por trabajos que ella misma consideraba precarios, como la limpieza o la administración, y en ese momento era encargada de obra con un salario de unos 33.000 euros al año, aunque el diario no detalla si se trata de una cifra bruta ni en cuántas pagas se reparte. Una minoría que va a más . Las mujeres siguen siendo pocas en un oficio que tradicionalmente h"
     },
     {
       "title": "10 herramientas de Windows 11 para detectar fallos en tu PC",
@@ -320,14 +184,6 @@
       "summary": "Acceder a los programas de un Mac desde el celular y manejarlos como si se tratara de un pequeño computador portátil ya es posible con el primer plegable de Apple. Dos aplicaciones aprovechan las posiciones intermedias del dispositivo para distribuir el escritorio y los controles entre las mitades de su pantalla. La primera es Screens, […]"
     },
     {
-      "title": "De tarjeta corporativa a banco: así avanza Kapital en Colombia",
-      "url": "https://www.enter.co/fintech/kapital-colombia-de-tarjeta-corporativa-a-banco/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-11-27T18:56:32Z",
-      "summary": "Entre julio y octubre de 2026, Kapital lanzó un producto en Colombia, cerró una ronda de financiamiento, compró una empresa de inteligencia artificial y recibió una autorización regulatoria clave. El repaso es del mapeo semanal de LatamFintech, y cada movimiento apunta en la misma dirección: crecer más allá de México y ampliar lo que su […]"
-    },
-    {
       "title": "‘Spiralware’: los chatbots que venden un ‘despertar espiritual’ y podrían crear los primeros cultos de IA",
       "url": "https://www.enter.co/especiales/dev/spiralware-chatbots-despertar-espiritual-cultos-ia/",
       "source": "Enter.co",
@@ -350,22 +206,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-11-27T15:52:05Z",
       "summary": "La ciberseguridad es un campo que va mucho más allá de encontrar vulnerabilidades o realizar ataques informáticos. Detrás de la protección de los sistemas de una empresa hay profesionales con distintas responsabilidades, desde diseñar controles de seguridad hasta monitorear amenazas y evaluar riesgos. Así lo explicó Martín Figueroa, ingeniero en telecomunicaciones y especialista en ciberseguridad, […]"
-    },
-    {
-      "title": "¿Cómo saber si un celular usado es robado en Colombia? Consulta el IMEI gratis.",
-      "url": "https://www.enter.co/empresas/seguridad/como-saber-si-un-celular-usado-es-robado-en-colombia-consulta-el-imei-gratis/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-11-27T15:22:45Z",
-      "summary": "Comprar un celular usado puede representar un ahorro importante, especialmente cuando se trata de modelos de gama alta que tienen varios meses o años en el mercado. Sin embargo, antes de entregar el dinero, hay una comprobación que no debería pasarse por alto: revisar el IMEI del dispositivo para saber si tiene algún reporte por […]"
-    },
-    {
-      "title": "Samsung lanza en Colombia un monitor gamer de 1.100 Hz: así funciona el Odyssey G6",
-      "url": "https://www.enter.co/chips-bits/samsung-lanza-en-colombia-un-monitor-gamer-de-1-100-hz-asi-funciona-el-odyssey-g6/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-11-27T15:13:15Z",
-      "summary": "Samsung lanzó en Colombia el Odyssey G6 de 27 pulgadas, un monitor gamer que alcanza una frecuencia de actualización de hasta 1.100 Hz y que, según la compañía, es el primero del mundo en llegar a esa cifra en un equipo comercial. El dispositivo llega al mercado colombiano en noviembre, justo antes del Black Friday, […]"
     },
     {
       "title": "¿Puede un bot llevar las cuentas de una empresa? La apuesta de la colombiana Alegra",
@@ -435,7 +275,7 @@
       "title": "En su celebración de 15 años Google Colombia anuncia más de un millón de dólares para IA",
       "url": "https://impactotic.co/formatos/noticias-tic/google-colombia-15-anos/",
       "source": "Impacto TIC",
-      "category": "consultoria",
+      "category": "desarrollo",
       "publishedAt": "2026-11-26T23:45:55Z",
       "summary": "En el marco de Google 15 años en Colombia, Google.org anunció más de un millón de dólares para formar en Inteligencia Artificial a docentes, jóvenes rurales y pymes, y para acompañar la recuperación de las zonas afectadas por el terremoto de agosto."
     },
@@ -478,14 +318,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-11-25T20:14:10Z",
       "summary": "La IA en atención ciudadana ya tiene cifras en Colombia. La Línea 195 de Bogotá redujo en 81 % las llamadas perdidas, y la Unidad para las Víctimas multiplicó por 2,3 la capacidad de cada gestor. Las personas siguen tomando la decisión final."
-    },
-    {
-      "title": "La violencia digital contra las mujeres ya no necesita fotos reales",
-      "url": "https://impactotic.co/opinion/violencia-digital-contra-las-mujeres-america-latina/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-11-25T16:54:47Z",
-      "summary": "En América Latina, 9 de cada 10 mujeres han vivido violencia facilitada por la tecnología. La violencia digital contra las mujeres ya decide quién se atreve a opinar en Internet, y Colombia sigue sin una ley que la sancione."
     },
     {
       "title": "Unesco respalda guía para que plataformas e IA compensen a medios",
@@ -675,7 +507,7 @@
       "title": "Cómo opera una estafa de inversión que utiliza medios falsos, figuras públicas y la identidad de una empresa financiera real",
       "url": "https://www.welivesecurity.com/es/estafas-enganos/estafa-de-inversion-suplanta-a-vymarkets/",
       "source": "WeLiveSecurity (ESET)",
-      "category": "consultoria",
+      "category": "ciberseguridad",
       "publishedAt": "2026-10-15T17:25:13Z",
       "summary": "Una investigación de ESET reconstruyó cada etapa del fraude, desde los anuncios hasta el contacto con supuestos asesores y una plataforma que suplanta la identidad de una empresa real."
     },
