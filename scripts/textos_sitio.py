@@ -193,6 +193,31 @@ for _num_id, _num_antes, _num_nuevo, _txt_id, _txt_nuevo in CIFRAS:
     CAMBIOS.append(("index.html", f"{_txt_id}{FIN_CLASE}años de experiencia</p>", f"{_txt_id}{FIN_CLASE}{_txt_nuevo}</p>"))
 
 
+# «Soluciones» se llama «Portafolio» en el menú, el pie y la pestaña del navegador
+# (decisión del usuario, 29/11/2026). El archivo sigue siendo soluciones.html para no
+# romper enlaces; /portafolio redirige ahí (_redirects).
+MENU_RENOMBRAR = [
+    ('data-part="label">Soluciones</span>', 'data-part="label">Portafolio</span>'),
+    ('<a href="soluciones.html">Soluciones</a>', '<a href="soluciones.html">Portafolio</a>'),
+    ("<title>Soluciones | Infinity Systems", "<title>Portafolio | Infinity Systems"),
+    ('content="Soluciones | Infinity Systems"', 'content="Portafolio | Infinity Systems"'),
+    ('content="Soluciones de Infinity Systems:', 'content="Portafolio de Infinity Systems:'),
+]
+
+
+def renombrar_menu(base: Path) -> int:
+    cambios = 0
+    for ruta in sorted(base.glob("*.html")):
+        html = ruta.read_text(encoding="utf-8")
+        nuevo = html
+        for antes, despues in MENU_RENOMBRAR:
+            nuevo = nuevo.replace(antes, despues)
+        if nuevo != html:
+            ruta.write_text(nuevo, encoding="utf-8")
+            cambios += 1
+    return cambios
+
+
 def agregar_boton_secundario(html: str) -> str:
     """Inserta «Últimas noticias» después del botón principal de la portada."""
     inicio = html.find(PORTADA_CONTENEDOR_DESPUES)
@@ -223,6 +248,7 @@ def main(carpeta: str) -> None:
     for pagina, html in paginas.items():
         (base / pagina).write_text(html, encoding="utf-8")
     print(f"Textos propios aplicados ({len(CAMBIOS)} cambios, {avisos} avisos).")
+    print(f"Menú «Portafolio» aplicado en {renombrar_menu(base)} páginas.")
 
 
 if __name__ == "__main__":

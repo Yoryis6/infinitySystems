@@ -1151,7 +1151,7 @@
   var MOBILE_MENU_LINKS = [
     ["Inicio", "index.html"],
     ["Nosotros", "nosotros.html"],
-    ["Soluciones", "soluciones.html"],
+    ["Portafolio", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
     ["Testimonios", "testimonios.html"],
@@ -1267,7 +1267,7 @@
   var FOOTER_LINKS = [
     ["Inicio", "index.html"],
     ["Nosotros", "nosotros.html"],
-    ["Soluciones", "soluciones.html"],
+    ["Portafolio", "soluciones.html"],
     ["Noticias", "noticias.html"],
     ["Soporte", "soporte.html"],
     ["Testimonios", "testimonios.html"],
