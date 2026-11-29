@@ -250,17 +250,15 @@
     return parts.join(" ");
   }
 
-  // areaCode: el primer grupo va entre paréntesis, como se escribe un fijo: «(605) 345 6789».
-  function formatWhileTyping(input, groups, maxDigits, areaCode) {
+  // Acomoda el número mientras se escribe con la función «formatter» (recibe solo
+  // los dígitos y devuelve el texto) y deja el cursor junto al mismo dígito.
+  function applyFormat(input, maxDigits, formatter) {
     var value = input.value;
     if (value.trim().charAt(0) === "+") return;
     var caret = input.selectionStart === null ? value.length : input.selectionStart;
     var digitsBeforeCaret = value.slice(0, caret).replace(/\D/g, "").length;
     var digits = value.replace(/\D/g, "").slice(0, maxDigits);
-    var formatted = groupDigits(digits, groups);
-    if (areaCode && digits.length > groups[0]) {
-      formatted = "(" + digits.slice(0, groups[0]) + ") " + groupDigits(digits.slice(groups[0]), groups.slice(1));
-    }
+    var formatted = formatter(digits);
     if (formatted === value) return;
     input.value = formatted;
     var position = 0;
@@ -272,21 +270,89 @@
     if (document.activeElement === input) input.setSelectionRange(position, position);
   }
 
+  // areaCode: el primer grupo va entre paréntesis, como se escribe un fijo: «(605) 345 6789».
+  function formatWhileTyping(input, groups, maxDigits, areaCode) {
+    applyFormat(input, maxDigits, function (digits) {
+      if (areaCode && digits.length > groups[0]) {
+        return "(" + digits.slice(0, groups[0]) + ") " + groupDigits(digits.slice(groups[0]), groups.slice(1));
+      }
+      return groupDigits(digits, groups);
+    });
+  }
+
+  // Estados Unidos y Canadá: «(857) 919-7219», como se guarda en el teléfono.
+  function formatNorthAmerica(digits) {
+    if (digits.length <= 3) return digits;
+    var text = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6);
+    if (digits.length > 6) text += "-" + digits.slice(6);
+    return text;
+  }
+
   /* Celular obligatorio en la solicitud de soporte (decisión del usuario, 28/11/2026):
      el técnico necesita llamar o escribir por WhatsApp para coordinar la visita, y es
-     más rápido que el correo. Wix lo dejaba opcional. Se acepta un celular de 10
-     dígitos que empiece por 3 o un número de otro país escrito con su «+». El
-     teléfono fijo va aparte y es opcional (initLandline). */
-  var PHONE_ERROR = "Escribe un celular de 10 dígitos que empiece por 3 (ej. 300 123 4567).";
+     más rápido que el correo. Wix lo dejaba opcional. El teléfono fijo va aparte y
+     es opcional (initLandline).
+     País del celular (pedido del usuario): hay clientes en el exterior que reciben
+     soporte remoto. Por defecto es Colombia y no se muestra «+57» (la operación es
+     nacional); se puede elegir otro país en la lista que reemplaza el selector de
+     Wix que ya no funcionaba. Cada país tiene su forma de escribir el número. Al
+     enviar se agrega el indicativo del país («+57 300 123 4567», «+1 (857) 919-7219»)
+     para que los botones de llamar y de WhatsApp del Panel Técnico funcionen. */
+  var PHONE_COUNTRIES = [
+    { id: "CO", short: "CO", name: "Colombia", dial: "57", min: 10, max: 10, example: "300 123 4567",
+      format: function (d) { return groupDigits(d, [3, 3, 4]); } },
+    { id: "US", short: "+1", name: "Estados Unidos / Canadá (+1)", dial: "1", min: 10, max: 10, example: "(857) 919-7219",
+      format: formatNorthAmerica },
+    { id: "MX", short: "+52", name: "México (+52)", dial: "52", min: 10, max: 10, example: "55 1234 5678",
+      format: function (d) { return groupDigits(d, [2, 4, 4]); } },
+    { id: "ES", short: "+34", name: "España (+34)", dial: "34", min: 9, max: 9, example: "612 345 678",
+      format: function (d) { return groupDigits(d, [3, 3, 3]); } },
+    { id: "VE", short: "+58", name: "Venezuela (+58)", dial: "58", min: 10, max: 10, example: "412 123 4567",
+      format: function (d) { return groupDigits(d, [3, 3, 4]); } },
+    { id: "EC", short: "+593", name: "Ecuador (+593)", dial: "593", min: 9, max: 9, example: "99 123 4567",
+      format: function (d) { return groupDigits(d, [2, 3, 4]); } },
+    { id: "PA", short: "+507", name: "Panamá (+507)", dial: "507", min: 8, max: 8, example: "6123 4567",
+      format: function (d) { return groupDigits(d, [4, 4]); } },
+    { id: "PE", short: "+51", name: "Perú (+51)", dial: "51", min: 9, max: 9, example: "912 345 678",
+      format: function (d) { return groupDigits(d, [3, 3, 3]); } },
+    { id: "CL", short: "+56", name: "Chile (+56)", dial: "56", min: 9, max: 9, example: "9 1234 5678",
+      format: function (d) { return groupDigits(d, [1, 4, 4]); } },
+    { id: "AR", short: "+54", name: "Argentina (+54)", dial: "54", min: 10, max: 11, example: "9 11 1234 5678",
+      format: function (d) { return d.length > 10 ? groupDigits(d, [1, 2, 4, 4]) : groupDigits(d, [2, 4, 4]); } },
+    { id: "OT", short: "+", name: "Otro país (escribe el número con +)", dial: "", min: 8, max: 15, example: "+44 7700 900123",
+      format: null }
+  ];
 
-  function phoneProblem(value) {
-    var text = value.trim();
+  function phoneCountry(input) {
+    var id = input.getAttribute("data-pais") || "CO";
+    for (var i = 0; i < PHONE_COUNTRIES.length; i++) if (PHONE_COUNTRIES[i].id === id) return PHONE_COUNTRIES[i];
+    return PHONE_COUNTRIES[0];
+  }
+
+  function phoneProblem(input) {
+    var country = phoneCountry(input);
+    var text = input.value.trim();
     var digits = text.replace(/\D/g, "");
     if (!digits) return "Escribe tu celular para que el técnico pueda contactarte.";
-    if (text.charAt(0) === "+") return digits.length >= 8 && digits.length <= 15 ? "" : PHONE_ERROR;
-    if (digits.length === 10 && digits.charAt(0) === "3") return "";
-    if (digits.indexOf("60") === 0) return "Ese parece un teléfono fijo: escríbelo en «Teléfono fijo» y aquí tu celular.";
-    return PHONE_ERROR;
+    if (text.charAt(0) === "+" || !country.dial) {
+      if (text.charAt(0) !== "+") return "Escribe el número completo empezando por «+» y el indicativo del país.";
+      return digits.length >= 8 && digits.length <= 15 ? "" : "Revisa el número: con el indicativo del país debe tener entre 8 y 15 dígitos.";
+    }
+    if (country.id === "CO") {
+      if (digits.length === 10 && digits.charAt(0) === "3") return "";
+      if (digits.indexOf("60") === 0) return "Ese parece un teléfono fijo: escríbelo en «Teléfono fijo» y aquí tu celular.";
+      return "Escribe un celular de 10 dígitos que empiece por 3 (ej. 300 123 4567).";
+    }
+    if (digits.length >= country.min && digits.length <= country.max) return "";
+    return "Revisa el número de " + country.name.replace(/ \(.*$/, "") + " (ej. " + country.example + ").";
+  }
+
+  // Número completo para el correo y la cuenta: «+57 300 123 4567».
+  function phoneFull(input) {
+    var value = input.value.trim();
+    if (!value || value.charAt(0) === "+") return value;
+    var country = phoneCountry(input);
+    return country.dial ? "+" + country.dial + " " + value : value;
   }
 
   function initRequiredPhone() {
@@ -295,11 +361,11 @@
     var input = form.querySelector('[data-field-type="CONTACTS_PHONE"] input');
     if (!input || input.hasAttribute("data-celular")) return;
     input.setAttribute("data-celular", "");
+    input.setAttribute("data-pais", "CO");
     input.required = true;
     input.setAttribute("aria-required", "true");
     input.setAttribute("inputmode", "tel");
-    input.setAttribute("autocomplete", "tel");
-    input.placeholder = "300 123 4567";
+    input.setAttribute("autocomplete", "tel-national");
     var label = input.id && form.querySelector('label[for="' + input.id + '"]');
     if (label) {
       label.firstChild.textContent = "Celular";
@@ -308,12 +374,48 @@
       var star = form.querySelector("label span[aria-hidden]");
       if (star && !label.querySelector("span[aria-hidden]")) label.appendChild(star.cloneNode(true));
     }
+
+    // Lista de países en lugar del botón de Wix. Se ve solo el código corto («CO»,
+    // «+1»); al tocarlo se abre la lista con los nombres completos.
+    var picker = document.createElement("span");
+    picker.className = "cel-pais";
+    var shown = document.createElement("span");
+    shown.className = "cel-pais-texto";
+    shown.setAttribute("aria-hidden", "true");
+    var select = document.createElement("select");
+    select.setAttribute("aria-label", "País del celular");
+    PHONE_COUNTRIES.forEach(function (country) {
+      var option = document.createElement("option");
+      option.value = country.id;
+      option.textContent = country.name;
+      select.appendChild(option);
+    });
+    picker.appendChild(shown);
+    picker.appendChild(select);
+    var trigger = form.querySelector('[data-field-type="CONTACTS_PHONE"] [data-hook="country-selector-trigger"]');
+    if (trigger) trigger.parentNode.replaceChild(picker, trigger);
+    else input.parentNode.insertBefore(picker, input);
+
     var check = function () {
-      formatWhileTyping(input, [3, 3, 4], 10);
-      input.setCustomValidity(phoneProblem(input.value));
+      var country = phoneCountry(input);
+      if (country.format) applyFormat(input, country.max, country.format);
+      input.setCustomValidity(phoneProblem(input));
     };
+    var choose = function () {
+      var country = PHONE_COUNTRIES.filter(function (c) { return c.id === select.value; })[0] || PHONE_COUNTRIES[0];
+      input.setAttribute("data-pais", country.id);
+      shown.textContent = country.short + " ▾";
+      input.placeholder = country.example;
+      if (!country.dial && !input.value.trim()) input.value = "+";
+      if (country.dial && input.value.trim() === "+") input.value = "";
+      check();
+    };
+    select.addEventListener("change", function (event) {
+      choose();
+      if (event.isTrusted) input.focus();
+    });
     input.addEventListener("input", check);
-    check();
+    choose();
   }
 
   /* Teléfono fijo (opcional) con el indicativo de la ciudad (pedido del usuario,
@@ -660,11 +762,14 @@
         Array.prototype.forEach.call(form.elements, function (field) {
           if (!/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) return;
           if (/^(submit|button|reset|file|hidden)$/i.test(field.type)) return;
+          if (field.closest(".cel-pais")) return; // el país va dentro del celular
           var key = fieldLabel(field, form);
           if (field.type === "checkbox") {
             payload[key] = field.checked ? "Sí" : "No";
           } else if (field.type === "radio") {
             if (field.checked) payload[key] = field.value;
+          } else if (field.hasAttribute("data-celular")) {
+            if (field.value.trim()) payload[key] = phoneFull(field);
           } else if (field.hasAttribute("data-fijo")) {
             if (field.value.trim()) payload[key] = landlineFull(field);
           } else if (field.value.trim()) {
@@ -702,6 +807,9 @@
             Array.prototype.forEach.call(form.elements, function (field) {
               if (/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) syncFieldState(field);
             });
+            // Vuelve a Colombia en el país del celular (y a su ejemplo).
+            var country = form.querySelector(".cel-pais select");
+            if (country) country.dispatchEvent(new Event("change"));
             showStatus(form, "ok", "¡Gracias! Recibimos tu mensaje y te responderemos pronto.");
           })
           .catch(function () {

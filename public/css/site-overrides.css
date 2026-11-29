@@ -1090,3 +1090,43 @@ form :has(> textarea):focus-within {
   #main_MF form .fila-apilada > :nth-child(3) { grid-row: 3 !important; margin-top: 20px; }
   #main_MF form .fila-apilada > :nth-child(4) { grid-row: 4 !important; }
 }
+
+/* Soporte › país del celular (initRequiredPhone en infinity.js). Reemplaza el botón de
+   país de Wix, que no funcionaba. Se ve solo el código corto («CO», «+1») en gris; la
+   lista real va encima, transparente, y al tocarla muestra los nombres completos. */
+#main_MF form .cel-pais {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-right: 8px;
+  padding: 0 4px 0 12px;
+  border-radius: 4px;
+}
+#main_MF form .cel-pais-texto {
+  font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: #9BA699;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#main_MF form .cel-pais select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+#main_MF form .cel-pais select option {
+  background: #181A18;
+  color: #EFFFEB;
+}
+#main_MF form .cel-pais:hover .cel-pais-texto {
+  color: #1E9BFF;
+}
+#main_MF form .cel-pais:focus-within {
+  outline: 2px solid #1E9BFF;
+  outline-offset: 2px;
+}
