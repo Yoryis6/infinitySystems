@@ -737,7 +737,9 @@
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
       G.ringTile({ key: "sup/sin", label: "Sin técnico", ratio: share(pending.length, open.length), value: String(pending.length), level: pending.length ? "risk" : "ok", note: pending.length + " de " + open.length + " abiertos", detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }),
-      G.ringTile({ key: "sup/abiertos", label: "Abiertos", ratio: share(waitingCount, open.length), value: String(open.length), note: waitingCount + " esperando aceptación" }),
+      // El círculo es la parte de los servicios del mes que siguen abiertos (antes era la
+      // parte que espera aceptación y con 0 esperando quedaba vacío aunque hubiera abiertos).
+      G.ringTile({ key: "sup/abiertos", label: "Abiertos", ratio: share(open.length, Math.max(s.total, open.length)), value: String(open.length), note: open.length + " de " + Math.max(s.total, open.length) + " del mes siguen abiertos", detail: waitingCount + " esperando aceptación" }),
       G.ringTile({ key: "sup/progreso", label: "En progreso", ratio: share(inProgress, open.length), value: String(inProgress), note: inProgress + " de " + open.length + " abiertos", detail: "aceptados, en camino o trabajando" }),
       G.ringTile({ key: "sup/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " del mes", detail: "en el mes" }),
       G.ringTile({ key: "sup/vencidos", label: "Vencidos ahora", ratio: share(overdue.length, open.length), value: String(overdue.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", note: overdue.length + " de " + open.length + " abiertos", detail: risk.length + " en riesgo" }),
