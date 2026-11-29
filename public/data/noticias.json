@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T20:32:27Z",
+  "updatedAt": "2026-11-29T20:42:38Z",
   "sourceStatus": [
     {
       "name": "Microsoft Security Blog",
@@ -33,13 +33,6 @@
     }
   ],
   "articles": [
-    {
-      "title": "Defending against ARTEX with Microsoft Perception",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
-      "source": "Microsoft Security Blog",
-      "publishedAt": "2026-11-29T18:15:41Z",
-      "summary": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes. The post Defending against ARTEX with Microsoft Perception appeared first on Microsoft Security Blog ."
-    },
     {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
@@ -319,6 +312,13 @@
       "source": "Microsoft Security Blog",
       "publishedAt": "2026-11-11T19:49:57Z",
       "summary": "Threat actors are deploying GSocket on compromised Linux servers to keep encrypted remote access after the original vulnerability is patched. Learn how to detect, investigate, and remediate this activity. The post The global socket: how threat actors are weaponizing GSocket for stealthy C2 appeared first on Microsoft Security Blog ."
+    },
+    {
+      "title": "Lessons from 59 Linux Kernel Bug Reports",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/11/lessons-from-59-linux-kernel-bug-reports/",
+      "source": "Microsoft Security Blog",
+      "publishedAt": "2026-11-11T16:55:00Z",
+      "summary": "Microsoft FORGE Lab researchers used codename MDASH to investigate Linux kernel vulnerabilities, resulting in 59 upstream bug reports, 33 assigned CVEs, and 38 merged fixes. The research includes eight demonstrated local root privilege-escalation exploits and examines the challenges of turning AI-generated findings into validated vulnerabilities and upstream fixes. The post Lessons from 59 Linux Kernel Bug Reports appeared first on Microsoft Security Blog ."
     },
     {
       "title": "Two Forrester Waves. One Connected Security Strategy.",
