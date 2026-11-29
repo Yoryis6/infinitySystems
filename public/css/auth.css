@@ -221,6 +221,12 @@
   color: #9BA699;
   overflow-wrap: anywhere;
 }
+/* Un elemento oculto del menú (por ejemplo «Panel Técnico» para quien no es del
+   equipo) debe seguir oculto: sin esta regla, «display: block» le ganaba al atributo
+   hidden y el cliente veía «Panel Técnico». */
+.account-menu [hidden] {
+  display: none !important;
+}
 .account-menu button,
 .account-menu a {
   display: block;
