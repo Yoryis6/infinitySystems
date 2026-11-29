@@ -75,6 +75,7 @@
     monitor: { tech: "", status: "abiertos", priority: "", city: "", search: "" },
     month: null,
     openId: null,
+    zoom: null, // indicador abierto en detalle («#detalle/<clave>»)
     candidates: { filter: "abiertas", search: "" }
   };
   var app = document.getElementById("app");
@@ -652,6 +653,133 @@
     };
   }
 
+  /* ============================================================ detalle de un indicador */
+  // Al tocar un indicador se abre un apartado con los servicios que cuenta
+  // (pedido del usuario, 29/11/2026). Va en la dirección «#detalle/<clave>», así la
+  // flecha «atrás» del navegador vuelve al tablero.
+  function zoomTile(tile, key) {
+    tile.classList.add("is-link");
+    tile.setAttribute("role", "link");
+    tile.setAttribute("tabindex", "0");
+    tile.setAttribute("aria-label", tile.title + ". Ver el detalle");
+    tile.appendChild(el("p", { class: "kpi-more", text: "Ver detalle →" }));
+    function go() { location.hash = "#detalle/" + key; }
+    tile.addEventListener("click", go);
+    tile.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); go(); }
+    });
+    return tile;
+  }
+
+  function isLateRow(r) {
+    return (DONE.indexOf(r.status) !== -1 && ticketTimes(r).resolutionMet === false) ||
+      (OPEN.indexOf(r.status) !== -1 && isOverdueNow(r));
+  }
+
+  function newestFirst(a, b) { return ms(b.created_at) - ms(a.created_at); }
+
+  // Qué muestra cada indicador: título, explicación y grupos de servicios.
+  function zoomConfig(key) {
+    var monthStart = startOfMonth();
+    var all = state.rows;
+    var mine = all.filter(function (r) { return r.assigned_to === state.user.id; });
+    var isOpen = function (r) { return OPEN.indexOf(r.status) !== -1; };
+    var isDone = function (r) { return DONE.indexOf(r.status) !== -1; };
+    var inMonth = function (r) { return ms(r.created_at) >= monthStart; };
+    var risky = function (r) { var c = clockState(r, ticketTimes(r), Date.now()); return !!(c && c.level === "risk"); };
+    var rated = function (rows) { return rows.filter(function (r) { return state.ratings && state.ratings[r.id]; }).sort(newestFirst); };
+    var myRated = function () { return rated(all).filter(function (r) { return state.ratings[r.id].technician_id === state.user.id; }); };
+    var sup = { parent: "supervision", admin: true };
+    var mis = { parent: "mis-servicios", admin: false };
+    function cfg(base, title, text, groups, extra) {
+      return { parent: base.parent, admin: base.admin, title: title, text: text, groups: groups, extra: extra };
+    }
+    switch (key) {
+      case "sup-sin":
+        return cfg(sup, "Sin técnico", "Servicios que no tienen técnico: no había uno disponible en su ciudad o todos lo rechazaron. Ábrelos para asignar uno.", [
+          { rows: all.filter(function (r) { return r.status === "pendiente"; }).sort(byUrgency), empty: "Todos los servicios tienen técnico." }]);
+      case "sup-abiertos":
+        return cfg(sup, "Abiertos", "Servicios que aún no se solucionan, del más urgente al menos urgente.", [
+          { title: "Esperando que el técnico acepte", rows: all.filter(function (r) { return WAITING.indexOf(r.status) !== -1; }).sort(byUrgency), empty: "Ninguno está esperando aceptación." },
+          { title: "En progreso", rows: all.filter(function (r) { return WORKING.indexOf(r.status) !== -1; }).sort(byUrgency), empty: "Ninguno está en progreso." }]);
+      case "sup-progreso":
+        return cfg(sup, "En progreso", "Servicios aceptados: el técnico va en camino, está en el sitio o trabajando.", [
+          { rows: all.filter(function (r) { return WORKING.indexOf(r.status) !== -1; }).sort(byUrgency), empty: "Ningún servicio está en progreso." }]);
+      case "sup-solucionados":
+        return cfg(sup, "Solucionados del mes", "Servicios de este mes que ya se solucionaron o se cerraron, del más reciente al más antiguo.", [
+          { rows: all.filter(function (r) { return inMonth(r) && isDone(r); }).sort(newestFirst), empty: "Aún no hay servicios solucionados este mes." }]);
+      case "sup-vencidos":
+        return cfg(sup, "Vencidos y en riesgo", "Servicios abiertos que ya pasaron su tiempo objetivo o están cerca (desde el 75 %), y los del mes que se solucionaron fuera de tiempo.", [
+          { title: "Vencidos ahora", rows: all.filter(function (r) { return isOpen(r) && isOverdueNow(r); }).sort(byUrgency), empty: "Ningún servicio abierto está vencido." },
+          { title: "En riesgo", rows: all.filter(function (r) { return isOpen(r) && risky(r); }).sort(byUrgency), empty: "Ninguno está en riesgo." },
+          { title: "Solucionados fuera de tiempo este mes", rows: all.filter(function (r) { return inMonth(r) && isDone(r) && ticketTimes(r).resolutionMet === false; }).sort(newestFirst), empty: "Ninguno se solucionó fuera de tiempo." }]);
+      case "sup-satisfaccion":
+        return cfg(sup, "Satisfacción de clientes", "Lo que respondieron los clientes al calificar cada servicio, del más reciente al más antiguo.", [
+          { title: "Servicios calificados", rows: rated(all), empty: "Aún no hay calificaciones." }], function () { return ratingsList(rated(all)); });
+      case "sup-cumplimiento":
+        return cfg(sup, "Cumplimiento del mes", "Servicios del mes solucionados dentro del tiempo objetivo y los que no (incluye los abiertos que ya vencieron).", [
+          { title: "Dentro del tiempo", rows: all.filter(function (r) { return inMonth(r) && isDone(r) && ticketTimes(r).resolutionMet; }).sort(newestFirst), empty: "Aún no hay servicios solucionados a tiempo este mes." },
+          { title: "Fuera del tiempo", rows: all.filter(function (r) { return inMonth(r) && isLateRow(r); }).sort(newestFirst), empty: "Ninguno fuera de tiempo." }]);
+      case "mis-asignados":
+        return cfg(mis, "Asignados hoy", "Servicios que te asignaron hoy.", [
+          { rows: mine.filter(function (r) { return ms(r.created_at) >= startOfToday(); }).sort(byUrgency), empty: "Hoy no te han asignado servicios." }]);
+      case "mis-efectividad":
+        return cfg(mis, "Mis servicios del mes", "Todos los servicios que te asignaron este mes.", [
+          { title: "Solucionados", rows: mine.filter(function (r) { return inMonth(r) && isDone(r); }).sort(newestFirst), empty: "Aún no hay solucionados." },
+          { title: "Sin solucionar", rows: mine.filter(function (r) { return inMonth(r) && isOpen(r); }).sort(byUrgency), empty: "No tienes servicios pendientes." }]);
+      case "mis-solucionados":
+      case "mis-solucion":
+      case "mis-sitio":
+        return cfg(mis, "Mis solucionados del mes", "Servicios que solucionaste este mes. Abre cada uno para ver sus tiempos y su historial.", [
+          { rows: mine.filter(function (r) { return inMonth(r) && isDone(r); }).sort(newestFirst), empty: "Aún no has solucionado servicios este mes." }]);
+      case "mis-vencidos":
+        return cfg(mis, "Mis vencidos del mes", "Servicios del mes que pasaron su tiempo objetivo: abiertos vencidos y solucionados fuera de tiempo.", [
+          { rows: mine.filter(function (r) { return inMonth(r) && isLateRow(r); }).sort(byUrgency), empty: "Ninguno fuera de tiempo. ¡Bien!" }]);
+      case "mis-calificacion":
+        return cfg(mis, "Mi calificación", "Lo que respondieron los clientes sobre tus servicios.", [
+          { title: "Servicios calificados", rows: myRated(), empty: "Aún no tienes calificaciones." }], function () { return ratingsList(myRated()); });
+    }
+    return null;
+  }
+
+  // Tarjetas con cada calificación: estrellas, comentario, cliente y técnico.
+  function ratingsList(rows) {
+    if (!rows.length) return null;
+    return el("div", { class: "rating-cards" }, rows.map(function (row) {
+      var r = state.ratings[row.id];
+      return el("button", { type: "button", class: "rating-card", onclick: function () { openDrawer(row.id); } }, [
+        el("span", { class: "rating-card-head" }, [
+          el("strong", { class: "code", text: ticketCode(row) }),
+          el("span", { class: "muted small", text: formatShort(r.updated_at || r.created_at) })
+        ]),
+        el("span", { class: "rating-line" }, [el("span", { class: "muted small", text: "Técnico " }), el("span", { class: "rating-stars", text: starsText(r.tech_score) }), el("span", { class: "small", text: " " + r.tech_score + "/5" })]),
+        el("span", { class: "rating-line" }, [el("span", { class: "muted small", text: "Servicio " }), el("span", { class: "rating-stars", text: starsText(r.service_score) }), el("span", { class: "small", text: " " + r.service_score + "/5" })]),
+        el("span", { class: "rating-comment", text: r.comment ? "«" + r.comment + "»" : "Sin comentario" }),
+        el("span", { class: "muted small", text: (row.first_name + " " + row.last_name).trim() + " · " + (r.technician_id ? staffName(r.technician_id) : "sin técnico") })
+      ]);
+    }));
+  }
+
+  function renderZoom(conf) {
+    var parentName = conf.parent === "supervision" ? "Supervisión" : "Mis servicios";
+    var total = conf.groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
+    app.appendChild(el("a", { class: "back-link", href: "#" + conf.parent, text: "← Volver a " + parentName }));
+    app.appendChild(el("section", { class: "page-head" }, [
+      el("div", {}, [
+        el("h1", { text: conf.title + " (" + total + ")" }),
+        el("p", { class: "muted", text: conf.text + " Toca un servicio para ver su detalle; la lista se actualiza en vivo." })
+      ])
+    ]));
+    var extra = conf.extra && conf.extra();
+    if (extra) app.appendChild(el("section", { class: "card" }, [el("h2", { text: "Comentarios de los clientes" }), extra]));
+    conf.groups.forEach(function (g) {
+      var body = [];
+      if (g.title) body.push(el("h2", { text: g.title + " (" + g.rows.length + ")" }));
+      body.push(ticketTable(g.rows, { showTech: isAdmin(), actions: conf.parent === "mis-servicios", empty: g.empty }));
+      app.appendChild(el("section", { class: "card zoom-group" }, body));
+    });
+  }
+
   /* ============================================================ vista: Mis servicios */
   function renderMine() {
     var mine = state.rows.filter(function (r) { return r.assigned_to === state.user.id; });
@@ -687,13 +815,13 @@
     ]));
 
     app.appendChild(el("div", { class: "kpis" }, [
-      G.ringTile({ key: "mis/asignados", label: "Asignados hoy", ratio: share(today.length, thisMonth.length), value: String(today.length), note: today.length + " de " + thisMonth.length + " en el mes" }),
-      G.ringTile({ key: "mis/efectividad", label: "Efectividad del mes", percent: s.effectiveness, detail: s.solved + " de " + s.total + " solucionados" }),
-      G.ringTile({ key: "mis/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " asignados", detail: "en el mes" }),
-      G.ringTile({ key: "mis/vencidos", label: "Vencidos", ratio: share(s.late, s.total), value: String(s.late), level: s.late ? "late" : "ok", note: s.late + " de " + s.total + " asignados", detail: s.late ? "fuera de tiempo en el mes" : "ninguno fuera de tiempo" }),
-      timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas", "mis/solucion"),
-      ratingTile("mis/calificacion", "Mi calificación", ratingSummary(state.user.id), "tech"),
-      G.ringTile({ key: "mis/sitio", label: "Tiempo en sitio", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), value: s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h", note: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución" : "en el mes", detail: "horas reales en el sitio este mes" })
+      zoomTile(G.ringTile({ key: "mis/asignados", label: "Asignados hoy", ratio: share(today.length, thisMonth.length), value: String(today.length), note: today.length + " de " + thisMonth.length + " en el mes" }), "mis-asignados"),
+      zoomTile(G.ringTile({ key: "mis/efectividad", label: "Efectividad del mes", percent: s.effectiveness, detail: s.solved + " de " + s.total + " solucionados" }), "mis-efectividad"),
+      zoomTile(G.ringTile({ key: "mis/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " asignados", detail: "en el mes" }), "mis-solucionados"),
+      zoomTile(G.ringTile({ key: "mis/vencidos", label: "Vencidos", ratio: share(s.late, s.total), value: String(s.late), level: s.late ? "late" : "ok", note: s.late + " de " + s.total + " asignados", detail: s.late ? "fuera de tiempo en el mes" : "ninguno fuera de tiempo" }), "mis-vencidos"),
+      zoomTile(timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas", "mis/solucion"), "mis-solucion"),
+      zoomTile(ratingTile("mis/calificacion", "Mi calificación", ratingSummary(state.user.id), "tech"), "mis-calificacion"),
+      zoomTile(G.ringTile({ key: "mis/sitio", label: "Tiempo en sitio", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), value: s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h", note: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución" : "en el mes", detail: "horas reales en el sitio este mes" }), "mis-sitio")
     ]));
 
     var filters = [["activos", "Activos"], ["solucionados", "Solucionados"], ["todos", "Todos"]];
@@ -736,15 +864,15 @@
       el("div", {}, [el("h1", { text: "Supervisión" }), el("p", { class: "muted", text: "Toda la operación en tiempo real: los relojes avanzan cada segundo y los cambios llegan en vivo." })])
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
-      G.ringTile({ key: "sup/sin", label: "Sin técnico", ratio: share(pending.length, open.length), value: String(pending.length), level: pending.length ? "risk" : "ok", note: pending.length + " de " + open.length + " abiertos", detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }),
+      zoomTile(G.ringTile({ key: "sup/sin", label: "Sin técnico", ratio: share(pending.length, open.length), value: String(pending.length), level: pending.length ? "risk" : "ok", note: pending.length + " de " + open.length + " abiertos", detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }), "sup-sin"),
       // El círculo es la parte de los servicios del mes que siguen abiertos (antes era la
       // parte que espera aceptación y con 0 esperando quedaba vacío aunque hubiera abiertos).
-      G.ringTile({ key: "sup/abiertos", label: "Abiertos", ratio: share(open.length, Math.max(s.total, open.length)), value: String(open.length), note: open.length + " de " + Math.max(s.total, open.length) + " del mes siguen abiertos", detail: waitingCount + " esperando aceptación" }),
-      G.ringTile({ key: "sup/progreso", label: "En progreso", ratio: share(inProgress, open.length), value: String(inProgress), note: inProgress + " de " + open.length + " abiertos", detail: "aceptados, en camino o trabajando" }),
-      G.ringTile({ key: "sup/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " del mes", detail: "en el mes" }),
-      G.ringTile({ key: "sup/vencidos", label: "Vencidos ahora", ratio: share(overdue.length, open.length), value: String(overdue.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", note: overdue.length + " de " + open.length + " abiertos", detail: risk.length + " en riesgo" }),
-      ratingTile("sup/satisfaccion", "Satisfacción de clientes", ratingSummary(), "service"),
-      G.ringTile({ key: "sup/cumplimiento", label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h") })
+      zoomTile(G.ringTile({ key: "sup/abiertos", label: "Abiertos", ratio: share(open.length, Math.max(s.total, open.length)), value: String(open.length), note: open.length + " de " + Math.max(s.total, open.length) + " del mes siguen abiertos", detail: waitingCount + " esperando aceptación" }), "sup-abiertos"),
+      zoomTile(G.ringTile({ key: "sup/progreso", label: "En progreso", ratio: share(inProgress, open.length), value: String(inProgress), note: inProgress + " de " + open.length + " abiertos", detail: "aceptados, en camino o trabajando" }), "sup-progreso"),
+      zoomTile(G.ringTile({ key: "sup/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " del mes", detail: "en el mes" }), "sup-solucionados"),
+      zoomTile(G.ringTile({ key: "sup/vencidos", label: "Vencidos ahora", ratio: share(overdue.length, open.length), value: String(overdue.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", note: overdue.length + " de " + open.length + " abiertos", detail: risk.length + " en riesgo" }), "sup-vencidos"),
+      zoomTile(ratingTile("sup/satisfaccion", "Satisfacción de clientes", ratingSummary(), "service"), "sup-satisfaccion"),
+      zoomTile(G.ringTile({ key: "sup/cumplimiento", label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h") }), "sup-cumplimiento")
     ]));
 
     // Rendimiento por técnico.
@@ -1442,7 +1570,10 @@
     paintNav();
     var scroll = window.scrollY;
     app.innerHTML = "";
-    if (state.view === "mis-servicios") renderMine();
+    var zoom = state.zoom ? zoomConfig(state.zoom) : null;
+    if (zoom && (zoom.admin && !isAdmin())) zoom = null;
+    if (zoom && allowed.indexOf(zoom.parent) !== -1) renderZoom(zoom);
+    else if (state.view === "mis-servicios") renderMine();
     else if (state.view === "supervision") renderSupervision();
     else if (state.view === "resultados") renderResults();
     else if (state.view === "candidatos") renderCandidates();
@@ -1451,13 +1582,24 @@
     if (state.openId) paintDrawer();
   }
 
-  window.addEventListener("hashchange", function () {
-    var view = location.hash.replace("#", "");
-    if (view && view !== state.view) {
-      state.view = view;
-      window.scrollTo(0, 0);
-      if (state.me) render();
+  // Lee la dirección: «#supervision» abre una pestaña y «#detalle/sup-abiertos», el
+  // detalle de un indicador (su pestaña queda marcada).
+  function readHash() {
+    var hash = location.hash.replace("#", "");
+    if (hash.indexOf("detalle/") === 0) {
+      state.zoom = hash.slice(8);
+      var conf = zoomConfig(state.zoom);
+      if (conf) state.view = conf.parent;
+    } else {
+      state.zoom = null;
+      if (hash) state.view = hash;
     }
+  }
+
+  window.addEventListener("hashchange", function () {
+    readHash();
+    window.scrollTo(0, 0);
+    if (state.me) render();
   });
 
   /* ============================================================ acceso */
@@ -1509,9 +1651,10 @@
           return;
         }
         state.me = me.data;
-        state.view = location.hash.replace("#", "") || (isAdmin() ? "supervision" : "mis-servicios");
+        state.view = isAdmin() ? "supervision" : "mis-servicios";
         paintUser();
         return loadData().then(function () {
+          readHash();
           render();
           subscribeLive();
           // Al volver a esta pestaña se actualiza enseguida.
