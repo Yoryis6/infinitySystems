@@ -20,10 +20,13 @@ PROPIOS = [
     "public/css/panel.css",
     "public/css/trabaja.css",
     "public/css/testimonios.css",
+    "public/css/cliente.css",
     "public/js/infinity.js",
     "public/js/interactions.js",
     "public/js/auth.js",
     "public/js/panel.js",
+    "public/js/reloj.js",
+    "public/js/cliente.js",
 ]
 
 

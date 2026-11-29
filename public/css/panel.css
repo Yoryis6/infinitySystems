@@ -518,7 +518,9 @@ table.tickets, table.simple { width: 100%; border-collapse: collapse; }
   .topbar { padding: 10px 14px; }
   .brand-name { display: none; }
   .user-name .muted { display: none; }
-  .topbar-user .btn:first-of-type { display: none; } /* «Volver al sitio»: el logo ya lleva al sitio */
+  /* «Volver al sitio» se oculta (el logo ya lleva al sitio). Antes la regla era
+     .btn:first-of-type y también escondía «Cerrar sesión» (el primer <button>). */
+  .topbar-user a.btn { display: none; }
   .views { top: 55px; padding: 0 10px; }
   .app { padding: 16px 12px; }
   h1 { font-size: 20px; }
@@ -568,3 +570,9 @@ body.is-busy .chip {
   border-color: var(--blue);
   box-shadow: 0 0 0 1px var(--blue), 0 0 14px rgba(30, 155, 255, 0.3);
 }
+
+/* Observaciones del cliente (detalle del servicio y panel del cliente): borde azul,
+   para distinguirlas de las respuestas del equipo (borde naranja). */
+.reply.is-client { border-left-color: var(--blue); }
+.note-flag { color: var(--blue); }
+.select:disabled { opacity: 0.85; cursor: not-allowed; color: var(--text); }

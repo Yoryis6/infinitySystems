@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /panel
+Disallow: /mis-solicitudes
 
 Sitemap: https://www.infinitysystems.tech/sitemap.xml

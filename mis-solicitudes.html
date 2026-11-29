@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página privada de cada cliente: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mis solicitudes · Infinity Systems</title>
+  <link rel="icon" href="public/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="public/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="public/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="public/css/panel.css">
+  <link rel="stylesheet" href="public/css/cliente.css">
+</head>
+<body>
+  <!-- «Mis solicitudes»: panel del cliente (no es una página de Wix: se mantiene a mano).
+       Usa el mismo diseño y el mismo reloj del Panel Técnico (panel.css y reloj.js).
+       Todo el contenido lo arma public/js/cliente.js después de comprobar la sesión;
+       la base de datos solo le entrega al cliente sus propias solicitudes. -->
+  <header class="topbar">
+    <a class="brand" href="index.html" title="Volver al sitio">
+      <img src="public/img/logo-eed000.svg" alt="" width="34" height="34">
+      <span class="brand-name">INFINITY SYSTEMS</span>
+      <span class="brand-sub">Mis solicitudes</span>
+    </a>
+    <div class="topbar-user" id="topbar-user" hidden></div>
+  </header>
+  <main id="app" class="app" aria-live="polite">
+    <p class="loading">Cargando tus solicitudes…</p>
+  </main>
+  <noscript><p class="gate">Esta página necesita JavaScript activado.</p></noscript>
+  <script src="public/vendor/supabase/supabase.js" defer></script>
+  <script src="public/js/reloj.js" defer></script>
+  <script src="public/js/cliente.js" defer></script>
+</body>
+</html>

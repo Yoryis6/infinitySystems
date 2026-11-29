@@ -195,69 +195,24 @@
 
   /* ============================================================ tiempos */
   // Milisegundos en pausa dentro del intervalo [from, to].
+  // Cálculo del tiempo objetivo: compartido con el panel del cliente (public/js/reloj.js).
+  var Reloj = window.InfinityReloj;
+
   function pausedWithin(pauses, from, to) {
-    return (pauses || []).reduce(function (sum, p) {
-      var a = Math.max(ms(p.started_at), from);
-      var b = Math.min(p.ended_at ? ms(p.ended_at) : Date.now(), to);
-      return sum + Math.max(0, b - a);
-    }, 0);
+    return Reloj.pausedWithin(pauses, from, to);
   }
 
   function ticketTimes(row) {
-    var policy = state.policies[row.priority] || state.policies.media || { response_minutes: 480, resolution_minutes: 4320 };
-    var created = ms(row.created_at);
-    var history = (row.support_status_history || []).slice().sort(function (a, b) { return ms(a.changed_at) - ms(b.changed_at); });
-    var pauses = row.support_pauses || [];
-    var accepted = null;
-    var onSite = null;
-    history.forEach(function (h) {
-      if (accepted === null && WAITING.indexOf(h.to_status) === -1) accepted = ms(h.changed_at);
-      if (onSite === null && h.to_status === "en_sitio") onSite = ms(h.changed_at);
-    });
-    var resolved = null;
-    if (DONE.indexOf(row.status) !== -1) {
-      for (var i = history.length - 1; i >= 0; i--) {
-        if (DONE.indexOf(history[i].to_status) === -1) break;
-        resolved = ms(history[i].changed_at);
-      }
-      if (resolved === null) resolved = ms(row.updated_at);
-    }
-    var responseTotal = policy.response_minutes * 60000;
-    var resolutionTotal = policy.resolution_minutes * 60000;
-    var last = history[history.length - 1];
-    var end = resolved || Date.now();
-    return {
-      created: created,
-      accepted: accepted,
-      resolved: resolved,
-      statusSince: last ? ms(last.changed_at) : created,
-      pauses: pauses,
-      responseTotal: responseTotal,
-      resolutionTotal: resolutionTotal,
-      responseMet: accepted === null ? null : accepted - created <= responseTotal,
-      resolutionMet: resolved === null ? null : resolved - created - pausedWithin(pauses, created, resolved) <= resolutionTotal,
-      onSiteMs: onSite === null ? null : end - onSite - pausedWithin(pauses, onSite, end),
-      workMs: resolved === null ? null : resolved - created - pausedWithin(pauses, created, resolved)
-    };
+    return Reloj.times(row, state.policies);
   }
 
   // Reloj que manda: esperando → tiempo para aceptar; en curso → para resolver.
   function activeTarget(row, times) {
-    if (WAITING.indexOf(row.status) !== -1) return { kind: "Aceptar", total: times.responseTotal };
-    if (WORKING.indexOf(row.status) !== -1) return { kind: "Resolver", total: times.resolutionTotal };
-    return null;
+    return Reloj.target(row, times);
   }
 
   function clockState(row, times, now) {
-    var target = activeTarget(row, times);
-    if (!target) return null;
-    var pausedSince = row.paused_at ? ms(row.paused_at) : null;
-    var closedPauses = times.pauses.filter(function (p) { return p.ended_at; });
-    var effectiveNow = pausedSince || now;
-    var elapsed = effectiveNow - times.created - pausedWithin(closedPauses, times.created, effectiveNow);
-    var ratio = elapsed / target.total;
-    var level = pausedSince ? "paused" : ratio >= 1 ? "late" : ratio >= RISK_RATIO ? "risk" : "ok";
-    return { kind: target.kind, left: target.total - elapsed, ratio: ratio, level: level, overdue: ratio >= 1 };
+    return Reloj.state(row, times, now);
   }
 
   /* Reloj redondo del tiempo objetivo (pedido del usuario, 28/11/2026). El anillo se
@@ -268,41 +223,9 @@
      empieza una segunda vuelta roja con el tiempo de retraso. En pausa se pone celeste
      y punteado. En la tabla el reloj es pequeño (muestra el %); en el detalle, grande
      (muestra el tiempo que falta). */
-  var SVG_NS = "http://www.w3.org/2000/svg";
-  var CLOCK_COLORS = { ok: [139, 219, 139], risk: [245, 196, 81], late: [255, 77, 106], paused: [197, 232, 255] };
-
-  function svg(tag, attrs) {
-    var node = document.createElementNS(SVG_NS, tag);
-    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
-    return node;
-  }
-
-  function mix(a, b, t) {
-    return a.map(function (value, i) { return Math.round(value + (b[i] - value) * t); });
-  }
-
-  // Color según el tiempo transcurrido: verde → amarillo (0–75 %) → rojo (75–100 %).
-  function clockColor(ratio, level) {
-    var rgb;
-    if (level === "paused") rgb = CLOCK_COLORS.paused;
-    else if (ratio >= 1) rgb = CLOCK_COLORS.late;
-    else if (ratio <= RISK_RATIO) rgb = mix(CLOCK_COLORS.ok, CLOCK_COLORS.risk, Math.max(0, ratio) / RISK_RATIO);
-    else rgb = mix(CLOCK_COLORS.risk, CLOCK_COLORS.late, (ratio - RISK_RATIO) / (1 - RISK_RATIO));
-    return "rgb(" + rgb.join(",") + ")";
-  }
-
+  // El anillo lo dibuja public/js/reloj.js (el mismo del panel del cliente).
   function clockRing(center) {
-    var ring = svg("svg", { class: "clock-svg", viewBox: "0 0 100 100", "aria-hidden": "true" });
-    var group = svg("g", { transform: "rotate(-90 50 50)" });
-    var zone = RISK_RATIO * 100;
-    // Zonas por fuera: verde hasta el 75 %, amarilla hasta el 100 %.
-    group.appendChild(svg("circle", { class: "clock-zone", cx: 50, cy: 50, r: 47, pathLength: 100, stroke: "rgb(" + CLOCK_COLORS.ok.join(",") + ")", "stroke-dasharray": zone + " " + (100 - zone) }));
-    group.appendChild(svg("circle", { class: "clock-zone", cx: 50, cy: 50, r: 47, pathLength: 100, stroke: "rgb(" + CLOCK_COLORS.risk.join(",") + ")", "stroke-dasharray": "0 " + zone + " " + (100 - zone) + " 0" }));
-    group.appendChild(svg("circle", { class: "clock-track", cx: 50, cy: 50, r: 39, pathLength: 100 }));
-    group.appendChild(svg("circle", { class: "clock-arc", cx: 50, cy: 50, r: 39, pathLength: 100, "stroke-dasharray": "0 100" }));
-    group.appendChild(svg("circle", { class: "clock-extra", cx: 50, cy: 50, r: 39, pathLength: 100, "stroke-dasharray": "0 100", style: "visibility: hidden" }));
-    ring.appendChild(group);
-    return el("span", { class: "clock-ring" }, [ring, el("span", { class: "clock-center" }, [center])]);
+    return Reloj.ring(center);
   }
 
   function clockNode(row, compact) {
@@ -318,9 +241,7 @@
           el("span", { class: "clock-time small", text: durationText(times.workMs) })
         ])
       ]);
-      var arc = doneNode.querySelector(".clock-arc");
-      arc.setAttribute("stroke-dasharray", "100 0");
-      arc.style.stroke = met ? "rgb(" + CLOCK_COLORS.ok.join(",") + ")" : "rgb(" + CLOCK_COLORS.late.join(",") + ")";
+      Reloj.paintDone(doneNode, met);
       return doneNode;
     }
     var center = el("span", { class: "clock-center-text" });
@@ -341,8 +262,7 @@
     if (!c) return;
     var compact = /\bis-compact\b/.test(node.className);
     node.className = node.className.replace(/\bis-(ok|risk|late|paused)\b/g, "").replace(/\s+/g, " ").trim() + " is-" + c.level;
-    var color = clockColor(c.ratio, c.level);
-    node.style.setProperty("--c", color);
+    Reloj.paintRing(node, c);
     var label = c.level === "paused" ? (row.pause_reason || "Reloj detenido") : c.left >= 0 ? c.kind + " en" : "Vencido hace";
     var time = clockText(c.left);
     var percent = Math.max(0, Math.round(c.ratio * 100));
@@ -350,16 +270,6 @@
     node.querySelector(".clock-label").textContent = label;
     node.querySelector(".clock-time").textContent = time;
     node.querySelector(".clock-center-text").textContent = compact ? (c.level === "paused" ? "⏸" : percent + "%") : time;
-    var progress = Math.min(1, Math.max(0, c.ratio)) * 100;
-    var arc = node.querySelector(".clock-arc");
-    arc.setAttribute("stroke-dasharray", progress + " " + (100 - progress));
-    arc.style.stroke = color;
-    // Vencido: segunda vuelta con el retraso (una vuelta = otro tiempo objetivo completo).
-    var extra = c.ratio > 1 ? ((c.ratio - 1) % 1) * 100 : 0;
-    var extraArc = node.querySelector(".clock-extra");
-    extraArc.setAttribute("stroke-dasharray", extra + " " + (100 - extra));
-    // Sin retraso no se dibuja (la punta redonda dejaba un punto rojo arriba).
-    extraArc.style.visibility = extra > 0 ? "visible" : "hidden";
     node.setAttribute("title", SLA_LEVELS[c.level].label + " · " + label + " " + time + " · " + percent + " % del tiempo objetivo");
   }
 
@@ -396,7 +306,7 @@
     var queries = [
       client
         .from("support_requests")
-        .select("id, ticket_number, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, fault_type, assigned_to, paused_at, pause_reason, created_at, updated_at, support_replies (id, author_id, message, created_at, email_sent), support_status_history (to_status, changed_at, changed_by), support_pauses (reason, started_at, ended_at)")
+        .select("id, ticket_number, first_name, last_name, email, phone, city, neighborhood, address, message, status, priority, fault_type, assigned_to, paused_at, pause_reason, created_at, updated_at, support_replies (id, author_id, message, created_at, email_sent), support_status_history (to_status, changed_at, changed_by), support_pauses (reason, started_at, ended_at), support_client_notes (id, message, created_at)")
         .order("created_at", { ascending: false })
         .order("created_at", { referencedTable: "support_replies", ascending: true })
         .limit(2000),
@@ -547,7 +457,9 @@
           var cells = [
             el("td", { "data-label": "Ticket" }, [
               el("strong", { class: "code", text: ticketCode(row) }),
-              el("span", { class: "muted small", text: formatShort(row.created_at) })
+              el("span", { class: "muted small", text: formatShort(row.created_at) }),
+              // Aviso de observaciones del cliente (se leen en el detalle).
+              (row.support_client_notes || []).length ? el("span", { class: "small note-flag", text: "💬 " + row.support_client_notes.length + ((row.support_client_notes.length === 1) ? " observación" : " observaciones") }) : null
             ]),
             el("td", { "data-label": "Cliente" }, [
               el("span", { text: (row.first_name + " " + row.last_name).trim() }),
@@ -846,13 +758,13 @@
     var place = [row.address, row.neighborhood, row.city].filter(Boolean).join(", ");
     var mine = row.assigned_to === state.user.id;
 
-    var fault = optionsSelect(FAULT_LABELS, FAULT_ORDER, row.fault_type, { "aria-label": "Tipo de falla" });
-    fault.addEventListener("change", function () {
-      client.from("support_requests").update({ fault_type: fault.value }).eq("id", row.id).then(function (result) {
-        if (result.error) toast(errorText(result.error), "error");
-        else refresh("Tipo de falla actualizado.");
-      });
-    });
+    // El tipo de falla lo indica el cliente y solo él lo cambia (desde «Mis solicitudes»);
+    // aquí solo se muestra (decisión del usuario, 28/11/2026).
+    // Mismo recuadro de antes, pero bloqueado: el técnico ve la falla y no la cambia.
+    var fault = optionsSelect(FAULT_LABELS, FAULT_ORDER, row.fault_type, { "aria-label": "Tipo de falla (lo indica el cliente)", disabled: true, title: "Lo indica el cliente; solo él lo puede cambiar" });
+
+    // Observaciones que el cliente agregó después de enviar la solicitud.
+    var notes = (row.support_client_notes || []).slice().sort(function (a, b) { return ms(a.created_at) - ms(b.created_at); });
 
     // Línea de tiempo: estados + pausas.
     var events = (row.support_status_history || []).map(function (h) {
@@ -940,8 +852,18 @@
       el("section", { class: "drawer-block" }, [
         el("h3", { text: "Solicitud" }),
         el("p", { class: "message", text: row.message }),
-        el("div", { class: "field-grid" }, [el("label", { text: "Tipo de falla" }), fault])
+        el("div", { class: "field-grid" }, [el("label", { text: "Tipo de falla" }), fault]),
+        el("p", { class: "muted small", text: "🔒 El tipo de falla lo indica el cliente; solo él lo puede cambiar." })
       ]),
+      notes.length ? el("section", { class: "drawer-block" }, [
+        el("h3", { text: "Observaciones del cliente (" + notes.length + ")" }),
+        el("div", { class: "replies" }, notes.map(function (note) {
+          return el("div", { class: "reply is-client" }, [
+            el("p", { class: "muted small", text: formatDate(note.created_at) }),
+            el("p", { class: "message", text: note.message })
+          ]);
+        }))
+      ]) : null,
       el("section", { class: "drawer-block" }, [
         el("h3", { text: "Tiempos" }),
         el("p", { class: "small", text: "Aceptado: " + (times.accepted ? durationText(times.accepted - times.created) + " después de llegar" + (times.responseMet ? " ✓" : " ✕") : "pendiente") }),

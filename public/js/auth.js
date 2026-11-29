@@ -378,53 +378,31 @@
   }
 
   /* ------------------------------------------------------------ Mis solicitudes */
-  function renderRequests(box) {
-    box.classList.add("auth-box--wide");
-    box.appendChild(el("h2", { id: "auth-title", text: "Mis solicitudes" }));
-    var list = el("div", { class: "requests-list", "aria-live": "polite" }, [el("p", { class: "auth-lead", text: "Cargando…" })]);
-    box.appendChild(list);
-    box.appendChild(
-      el("div", { class: "auth-links" }, [
-        el("a", { class: "auth-link", href: "soporte.html", text: "Crear una nueva solicitud" })
-      ])
-    );
-    client
-      .from("support_requests")
-      .select("id, ticket_number, message, city, status, created_at, updated_at, support_replies (message, created_at)")
-      .order("created_at", { ascending: false })
-      .order("created_at", { referencedTable: "support_replies", ascending: true })
-      .then(function (result) {
-        list.innerHTML = "";
-        if (result.error) {
-          list.appendChild(el("p", { class: "auth-status is-error", text: translateError(result.error) }));
-          return;
-        }
-        if (!result.data.length) {
-          list.appendChild(
-            el("p", { class: "auth-lead", text: "Aún no tienes solicitudes. Cuando envíes una desde la página Soporte con tu sesión iniciada, aparecerá aquí con su estado." })
-          );
-          return;
-        }
-        result.data.forEach(function (item) {
-          list.appendChild(
-            el("article", { class: "request-card" }, [
-              el("div", { class: "request-head" }, [
-                el("span", { class: "request-status is-" + item.status, text: STATUS_LABELS[item.status] || item.status }),
-                el("time", { datetime: item.created_at, text: "#INF-" + String(item.ticket_number || 0).padStart(4, "0") + " · " + formatDate(item.created_at) })
-              ]),
-              el("p", { class: "request-message", text: item.message }),
-              el("p", { class: "request-meta", text: item.city ? "Ciudad: " + item.city : "" })
-            ].concat(
-              (item.support_replies || []).map(function (answer) {
-                return el("div", { class: "request-reply" }, [
-                  el("p", { class: "request-reply-head", text: "Respuesta de Infinity Systems · " + formatDate(answer.created_at) }),
-                  el("p", { class: "request-reply-text", text: answer.message })
-                ]);
-              })
-            ))
-          );
-        });
-      });
+  /* ------------------------------------------------------------ Mis solicitudes */
+  // «Mis solicitudes» es una página propia: mis-solicitudes.html, con su código en
+  // public/js/cliente.js (relojes, etapas, respuestas y observaciones del cliente).
+  // Sin sesión, esa página manda a index.html?entrar=solicitudes: se abre el inicio
+  // de sesión y, al entrar, se vuelve a la página.
+  var REQUESTS_URL = "mis-solicitudes.html";
+  var REQUESTS_PENDING_KEY = "infinity-solicitudes-pending";
+
+  function setRequestsPending(on) {
+    try {
+      if (on) sessionStorage.setItem(REQUESTS_PENDING_KEY, "1");
+      else sessionStorage.removeItem(REQUESTS_PENDING_KEY);
+    } catch (e) {}
+  }
+
+  function requestsPending() {
+    try {
+      return sessionStorage.getItem(REQUESTS_PENDING_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function openRequests() {
+    location.href = REQUESTS_URL;
   }
 
   /* ------------------------------------------------------------ Panel Técnico */
@@ -777,7 +755,7 @@
   function buildAccountMenu() {
     accountMenu = el("div", { class: "account-menu", role: "menu", hidden: "" }, [
       el("p", { class: "account-menu-name" }),
-      el("button", { type: "button", role: "menuitem", text: "Mis solicitudes", onclick: function () { closeMenu(); openDialog(renderRequests); } }),
+      el("a", { role: "menuitem", href: REQUESTS_URL, text: "Mis solicitudes" }),
       el("button", { type: "button", role: "menuitem", class: "account-menu-admin", hidden: "", text: "Panel Técnico", onclick: function () { closeMenu(); openAdmin(); } }),
       el("a", { role: "menuitem", href: "soporte.html", text: "Nueva solicitud de soporte" }),
       el("button", {
@@ -949,6 +927,10 @@
       // En «Trabaja con nosotros»: al entrar o salir, el formulario se vuelve a armar.
       if ((currentUser && currentUser.id) !== previous) mountJobsPage();
       if (event === "SIGNED_IN" && currentUser && panelPending()) goToPanelIfStaff();
+      else if (event === "SIGNED_IN" && currentUser && requestsPending()) {
+        setRequestsPending(false);
+        openRequests();
+      }
       if (event === "PASSWORD_RECOVERY") openDialog(renderNewPassword);
     });
     // getSession espera a que Supabase lea el enlace (si se volvió de Google,
@@ -965,6 +947,14 @@
         if (currentUser) goToPanelIfStaff();
         else {
           setPanelPending(true);
+          openDialog(renderSignIn);
+        }
+      } else if (new URLSearchParams(location.search).get("entrar") === "solicitudes") {
+        // Viene de mis-solicitudes.html sin sesión.
+        history.replaceState(null, "", location.pathname);
+        if (currentUser) openRequests();
+        else {
+          setRequestsPending(true);
           openDialog(renderSignIn);
         }
       } else {
@@ -984,9 +974,7 @@
     state: function () {
       return { signedIn: !!currentUser, name: currentUser ? firstName(currentUser) : "", staff: isAdmin };
     },
-    openRequests: function () {
-      if (client && currentUser) openDialog(renderRequests);
-    },
+    openRequests: openRequests,
     signOut: function () {
       if (client) client.auth.signOut();
     }

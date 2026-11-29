@@ -53,6 +53,9 @@
 /public/css/testimonios.css
   Cache-Control: public, max-age=3600
 
+/public/css/cliente.css
+  Cache-Control: public, max-age=3600
+
 /public/data/testimonios.json
   Cache-Control: public, max-age=300
 
@@ -63,6 +66,16 @@
   Cache-Control: no-store
 
 /panel.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# «Mis solicitudes»: página privada de cada cliente, igual que el panel: fuera de los
+# buscadores y sin guardarse en el navegador.
+/mis-solicitudes
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/mis-solicitudes.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
