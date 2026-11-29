@@ -878,7 +878,7 @@
   // la solicitud en Supabase; si no, no hace nada (el correo se envía igual).
   function saveSupportRequest(payload) {
     if (!client || !currentUser) return Promise.resolve(false);
-    var phone = payload["Teléfono"] || null;
+    var phone = payload.Celular || payload["Teléfono"] || null; // «Celular» desde el 28/11/2026
     return client
       .from("support_requests")
       .insert({

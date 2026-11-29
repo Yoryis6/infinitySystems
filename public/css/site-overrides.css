@@ -1043,3 +1043,10 @@ form :has(> textarea):focus-within {
     text-align: center;
   }
 }
+
+/* Soporte › «Celular» (initRequiredPhone en infinity.js): el ejemplo «300 123 4567»
+   se veía tan claro como un número escrito; se atenúa para que se lea como guía. */
+#main_MF form input[data-celular]::placeholder {
+  color: #9BA699;
+  opacity: 0.55;
+}

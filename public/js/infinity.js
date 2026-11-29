@@ -234,6 +234,48 @@
     });
   }
 
+  /* Celular obligatorio en la solicitud de soporte (decisión del usuario, 28/11/2026):
+     el técnico necesita llamar o escribir por WhatsApp para coordinar la visita, y es
+     más rápido que el correo. Wix lo dejaba opcional. Se acepta un celular de 10
+     dígitos que empiece por 3, un fijo nuevo de 10 dígitos que empiece por 60, o un
+     número de otro país escrito con su «+». */
+  var PHONE_ERROR = "Escribe un celular de 10 dígitos que empiece por 3 (ej. 300 123 4567).";
+
+  function phoneProblem(value) {
+    var text = value.trim();
+    var digits = text.replace(/\D/g, "");
+    if (!digits) return "Escribe tu celular para que el técnico pueda contactarte.";
+    if (text.charAt(0) === "+") return digits.length >= 8 && digits.length <= 15 ? "" : PHONE_ERROR;
+    if (digits.length === 10 && (digits.charAt(0) === "3" || digits.indexOf("60") === 0)) return "";
+    return PHONE_ERROR;
+  }
+
+  function initRequiredPhone() {
+    var form = document.querySelector('form[aria-label="Solicitud de soporte de TI"]');
+    if (!form) return;
+    var input = form.querySelector('[data-field-type="CONTACTS_PHONE"] input');
+    if (!input || input.hasAttribute("data-celular")) return;
+    input.setAttribute("data-celular", "");
+    input.required = true;
+    input.setAttribute("aria-required", "true");
+    input.setAttribute("inputmode", "tel");
+    input.setAttribute("autocomplete", "tel");
+    input.placeholder = "300 123 4567";
+    var label = input.id && form.querySelector('label[for="' + input.id + '"]');
+    if (label) {
+      label.firstChild.textContent = "Celular";
+      input.setAttribute("aria-label", "Celular");
+      // El mismo asterisco que Wix pone en los campos obligatorios.
+      var star = form.querySelector("label span[aria-hidden]");
+      if (star && !label.querySelector("span[aria-hidden]")) label.appendChild(star.cloneNode(true));
+    }
+    var check = function () {
+      input.setCustomValidity(phoneProblem(input.value));
+    };
+    input.addEventListener("input", check);
+    check();
+  }
+
   /* Campos de ubicación del formulario de soporte (Ciudad, Barrio y Dirección).
      El formulario viene de Wix y no los tenía. Se agregan desde aquí, y no en el
      HTML, para que no se pierdan cuando se vuelva a exportar el sitio: se copia
@@ -1161,6 +1203,7 @@
     initTestimonios();
     initSoporteNota();
     initPhoneCountry();
+    initRequiredPhone();
     initSupportExtraFields();
     initForms();
     initAutoGrowTextareas();
