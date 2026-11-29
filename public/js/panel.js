@@ -313,6 +313,7 @@
       client.from("support_sla_policies").select("priority, response_minutes, resolution_minutes"),
       client.from("staff").select("user_id, role, display_name, email, cities, available, created_at").order("display_name")
     ];
+    queries.push(client.from("support_ratings").select("request_id, technician_id, tech_score, service_score, comment, created_at, updated_at"));
     if (isAdmin()) queries.push(client.from("support_rejections").select("request_id, user_id, reason, created_at"));
     return Promise.all(queries).then(function (results) {
       var error = results[0].error || results[1].error || results[2].error;
@@ -322,7 +323,9 @@
       results[1].data.forEach(function (p) { state.policies[p.priority] = p; });
       state.staff = results[2].data;
       state.me = state.staff.filter(function (m) { return m.user_id === state.user.id; })[0] || state.me;
-      state.rejections = results[3] && !results[3].error ? results[3].data : [];
+      state.ratings = {};
+      (results[3] && !results[3].error ? results[3].data : []).forEach(function (r) { state.ratings[r.request_id] = r; });
+      state.rejections = results[4] && !results[4].error ? results[4].data : [];
     });
   }
 
@@ -358,7 +361,7 @@
 
   function subscribeLive() {
     var channel = client.channel("panel-" + state.user.id);
-    ["support_requests", "support_status_history", "support_replies", "support_pauses", "support_client_notes"].forEach(function (table) {
+    ["support_requests", "support_status_history", "support_replies", "support_pauses", "support_client_notes", "support_ratings"].forEach(function (table) {
       channel.on("postgres_changes", { event: "*", schema: "public", table: table }, liveRefresh);
     });
     channel.subscribe();
@@ -488,6 +491,7 @@
               el("strong", { class: "code", text: ticketCode(row) }),
               el("span", { class: "muted small", text: formatShort(row.created_at) }),
               // Aviso de observaciones del cliente (se leen en el detalle).
+              state.ratings && state.ratings[row.id] ? el("span", { class: "small rating-flag", title: "Calificación del cliente: técnico " + state.ratings[row.id].tech_score + " y servicio " + state.ratings[row.id].service_score + " de 5", text: "★ " + state.ratings[row.id].tech_score + "/5" }) : null,
               (row.support_client_notes || []).length ? el("span", { class: "small note-flag", text: "💬 " + row.support_client_notes.length + ((row.support_client_notes.length === 1) ? " observación" : " observaciones") }) : null
             ]),
             el("td", { "data-label": "Cliente" }, [
@@ -552,6 +556,46 @@
       note: value == null ? "sin datos aún" : durationText(value) + " de " + durationText(target),
       detail: detail,
       title: label + ": " + durationText(value) + " · " + (pct == null ? "—" : pct + " %") + " del objetivo de " + durationText(target) + " (prioridad media)"
+    });
+  }
+
+  /* ============================================================ calificaciones */
+  // Calificaciones del cliente (support_ratings, 1 a 5 estrellas para el técnico y
+  // para el servicio). El administrador ve el ranking; cada técnico, las suyas.
+  function starsText(score) {
+    var n = Math.round(score || 0);
+    return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  }
+
+  function scoreText(value) {
+    return value == null ? "—" : (Math.round(value * 10) / 10).toString().replace(".", ",");
+  }
+
+  // Resumen de calificaciones de un técnico (o de todos si no se indica).
+  function ratingSummary(techId) {
+    var list = Object.keys(state.ratings || {}).map(function (k) { return state.ratings[k]; })
+      .filter(function (r) { return !techId || r.technician_id === techId; });
+    return {
+      count: list.length,
+      tech: average(list.map(function (r) { return r.tech_score; })),
+      service: average(list.map(function (r) { return r.service_score; })),
+      list: list
+    };
+  }
+
+  // Tarjeta con círculo: promedio de estrellas sobre 5.
+  function ratingTile(key, label, summary, field) {
+    var value = summary[field];
+    var pct = value == null ? null : Math.round((value / 5) * 100);
+    return G.ringTile({
+      key: key,
+      label: label,
+      ratio: value == null ? 0 : value / 5,
+      value: value == null ? "—" : scoreText(value) + " ★",
+      level: pct == null ? null : G.levelForPercent(pct, 84, 64),
+      levelText: value == null ? null : starsText(value),
+      note: summary.count ? summary.count + (summary.count === 1 ? " calificación" : " calificaciones") : "aún sin calificaciones",
+      detail: "promedio sobre 5 estrellas"
     });
   }
 
@@ -648,6 +692,7 @@
       G.ringTile({ key: "mis/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " asignados", detail: "en el mes" }),
       G.ringTile({ key: "mis/vencidos", label: "Vencidos", ratio: share(s.late, s.total), value: String(s.late), level: s.late ? "late" : "ok", note: s.late + " de " + s.total + " asignados", detail: s.late ? "fuera de tiempo en el mes" : "ninguno fuera de tiempo" }),
       timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas", "mis/solucion"),
+      ratingTile("mis/calificacion", "Mi calificación", ratingSummary(state.user.id), "tech"),
       G.ringTile({ key: "mis/sitio", label: "Tiempo en sitio", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), value: s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h", note: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución" : "en el mes", detail: "horas reales en el sitio este mes" })
     ]));
 
@@ -696,6 +741,7 @@
       G.ringTile({ key: "sup/progreso", label: "En progreso", ratio: share(inProgress, open.length), value: String(inProgress), note: inProgress + " de " + open.length + " abiertos", detail: "aceptados, en camino o trabajando" }),
       G.ringTile({ key: "sup/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " del mes", detail: "en el mes" }),
       G.ringTile({ key: "sup/vencidos", label: "Vencidos ahora", ratio: share(overdue.length, open.length), value: String(overdue.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", note: overdue.length + " de " + open.length + " abiertos", detail: risk.length + " en riesgo" }),
+      ratingTile("sup/satisfaccion", "Satisfacción de clientes", ratingSummary(), "service"),
       G.ringTile({ key: "sup/cumplimiento", label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h") })
     ]));
 
@@ -707,6 +753,34 @@
       var rejected = state.rejections.filter(function (x) { return x.user_id === m.user_id && ms(x.created_at) >= startOfMonth(); }).length;
       return { m: m, load: all.filter(function (r) { return OPEN.indexOf(r.status) !== -1; }).length, t: t, rejected: rejected };
     });
+    // Ranking de técnicos según la calificación de los clientes (pedido del usuario).
+    var ranking = state.staff.map(function (m) { return { m: m, r: ratingSummary(m.user_id) }; })
+      .filter(function (x) { return x.m.role !== "admin" || x.r.count; })
+      .sort(function (a, b) {
+        if (!a.r.count !== !b.r.count) return a.r.count ? -1 : 1;
+        return (b.r.tech || 0) - (a.r.tech || 0) || (b.r.service || 0) - (a.r.service || 0) || b.r.count - a.r.count;
+      });
+    var medals = ["🥇", "🥈", "🥉"];
+    app.appendChild(el("section", { class: "card" }, [
+      el("h2", { text: "Ranking de técnicos (calificación de los clientes)" }),
+      ranking.length ? el("div", { class: "table-wrap" }, [
+        el("table", { class: "simple ranking" }, [
+          el("thead", {}, [el("tr", {}, ["Puesto", "Técnico", "Técnico (★)", "Servicio (★)", "Calificaciones", "Último comentario"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+          el("tbody", {}, ranking.map(function (x, i) {
+            var lastComment = x.r.list.filter(function (r) { return r.comment; }).sort(function (a, b) { return ms(b.updated_at) - ms(a.updated_at); })[0];
+            return el("tr", {}, [
+              el("td", { "data-label": "Puesto", class: "rank-pos", text: x.r.count ? (medals[i] || String(i + 1)) : "—" }),
+              el("td", { "data-label": "Técnico" }, [el("strong", { text: x.m.display_name })]),
+              el("td", { "data-label": "Técnico (★)" }, [x.r.count ? cellMeter(scoreText(x.r.tech) + " " + starsText(x.r.tech), x.r.tech / 5, G.levelForPercent(Math.round(x.r.tech / 5 * 100), 84, 64), x.m.display_name + ": " + scoreText(x.r.tech) + " de 5 estrellas", "rank-t/" + x.m.user_id) : el("span", { class: "muted", text: "Sin calificaciones" })]),
+              el("td", { "data-label": "Servicio (★)" }, [x.r.count ? cellMeter(scoreText(x.r.service) + " " + starsText(x.r.service), x.r.service / 5, G.levelForPercent(Math.round(x.r.service / 5 * 100), 84, 64), "Servicio de " + x.m.display_name + ": " + scoreText(x.r.service) + " de 5 estrellas", "rank-s/" + x.m.user_id) : el("span", { class: "muted", text: "—" })]),
+              el("td", { "data-label": "Calificaciones", text: String(x.r.count) }),
+              el("td", { "data-label": "Último comentario", class: "muted small", text: lastComment ? "«" + lastComment.comment + "»" : "—" })
+            ]);
+          }))
+        ])
+      ]) : el("p", { class: "muted", text: "Aún no hay técnicos en el equipo." })
+    ]));
+
     var maxLoad = Math.max.apply(null, perTech.map(function (p) { return p.load; }).concat([1]));
     app.appendChild(el("section", { class: "card" }, [
       el("h2", { text: "Rendimiento por técnico (mes actual)" }),
@@ -930,6 +1004,16 @@
           ]);
         }))
       ]) : null,
+      (function () {
+        var rating = state.ratings && state.ratings[row.id];
+        if (!rating) return DONE.indexOf(row.status) !== -1 ? el("section", { class: "drawer-block" }, [el("h3", { text: "Calificación del cliente" }), el("p", { class: "muted small", text: "El cliente aún no ha calificado este servicio." })]) : null;
+        return el("section", { class: "drawer-block" }, [
+          el("h3", { text: "Calificación del cliente" }),
+          el("p", { class: "rating-line" }, [el("span", { class: "muted", text: "Técnico: " }), el("span", { class: "rating-stars", text: starsText(rating.tech_score) }), el("span", { text: " " + rating.tech_score + " de 5" })]),
+          el("p", { class: "rating-line" }, [el("span", { class: "muted", text: "Servicio: " }), el("span", { class: "rating-stars", text: starsText(rating.service_score) }), el("span", { text: " " + rating.service_score + " de 5" })]),
+          rating.comment ? el("p", { class: "message", text: "«" + rating.comment + "»" }) : null
+        ]);
+      })(),
       el("section", { class: "drawer-block" }, [
         el("h3", { text: "Tiempos" }),
         el("p", { class: "small", text: "Aceptado: " + (times.accepted ? durationText(times.accepted - times.created) + " después de llegar" + (times.responseMet ? " ✓" : " ✕") : "pendiente") }),

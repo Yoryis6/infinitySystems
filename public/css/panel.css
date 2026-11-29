@@ -622,3 +622,10 @@ body.is-busy .chip {
 .mini-ring { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .stage .gauge.is-small { margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .gauge-arc { transition: none; } }
+
+/* Calificaciones del cliente (estrellas naranja de la paleta). */
+.rating-flag { color: var(--orange); }
+.rating-stars { color: var(--orange); letter-spacing: 1px; }
+.rating-line { margin: 0 0 4px; }
+.ranking .rank-pos { font-size: 18px; text-align: center; width: 60px; }
+.ranking .mini-ring-text { white-space: nowrap; }

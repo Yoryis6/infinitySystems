@@ -299,6 +299,88 @@
     }).catch(function () {});
   }
 
+  /* ============================================================ calificación */
+  /* Pedido del usuario (28/11/2026): cuando la solicitud está solucionada o cerrada,
+     el cliente califica al técnico y al servicio (1 a 5 estrellas) y puede dejar un
+     comentario; puede cambiarla después. Se guarda en support_ratings (el técnico
+     calificado lo pone el servidor) y el administrador ve el ranking de técnicos. */
+  var STAR_WORDS = ["", "Muy malo", "Malo", "Regular", "Bueno", "Excelente"];
+
+  function starPicker(name, legend, value) {
+    var current = value || 0;
+    var labels = [];
+    var word = el("span", { class: "stars-word", text: current ? STAR_WORDS[current] : "Elige de 1 a 5 estrellas" });
+    function paint(n) {
+      labels.forEach(function (label, i) { label.classList.toggle("is-on", i < n); });
+    }
+    var group = el("fieldset", { class: "stars" }, [el("legend", { text: legend })]);
+    var row = el("div", { class: "stars-row" });
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var id = name + "-" + n;
+        var input = el("input", { type: "radio", name: name, id: id, value: String(n), class: "stars-input", required: true });
+        if (n === current) input.checked = true;
+        input.addEventListener("change", function () { current = n; paint(n); word.textContent = STAR_WORDS[n]; });
+        var label = el("label", { for: id, class: "star", title: n + (n === 1 ? " estrella" : " estrellas") + " · " + STAR_WORDS[n], text: "★" });
+        label.setAttribute("aria-label", n + (n === 1 ? " estrella, " : " estrellas, ") + STAR_WORDS[n]);
+        label.addEventListener("mouseenter", function () { paint(n); });
+        label.addEventListener("mouseleave", function () { paint(current); });
+        labels.push(label);
+        row.appendChild(input);
+        row.appendChild(label);
+      })(i);
+    }
+    paint(current);
+    group.appendChild(row);
+    group.appendChild(word);
+    return group;
+  }
+
+  function ratingBlock(row) {
+    var saved = state.ratings && state.ratings[row.id];
+    var comment = el("textarea", { class: "input", rows: "2", maxlength: "1000", "data-nota": "calificacion-" + row.id, placeholder: "¿Algo que quieras contarnos del servicio? (opcional)", "aria-label": "Comentario sobre el servicio" });
+    if (saved && saved.comment) comment.value = saved.comment;
+    var button = el("button", { type: "submit", class: "btn primary", text: saved ? "Actualizar calificación" : "Enviar calificación" });
+    var form = el("form", { class: "rating-form" }, [
+      el("div", { class: "rating-grid" }, [
+        starPicker("tec-" + row.id, "El técnico", saved && saved.tech_score),
+        starPicker("srv-" + row.id, "El servicio", saved && saved.service_score)
+      ]),
+      comment,
+      el("div", { class: "row-actions" }, [button])
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var tech = form.querySelector('input[name="tec-' + row.id + '"]:checked');
+      var service = form.querySelector('input[name="srv-' + row.id + '"]:checked');
+      if (!tech || !service) {
+        toast("Elige las estrellas para el técnico y para el servicio.", "error");
+        return;
+      }
+      if (button.disabled) return;
+      button.disabled = true;
+      var values = { tech_score: +tech.value, service_score: +service.value, comment: comment.value.trim() || null };
+      var request = saved
+        ? client.from("support_ratings").update(values).eq("request_id", row.id)
+        : client.from("support_ratings").insert(Object.assign({ request_id: row.id }, values));
+      request.then(function (result) {
+        button.disabled = false;
+        if (result.error) {
+          toast(errorText(result.error), "error");
+          return;
+        }
+        comment.value = "";
+        toast(saved ? "Calificación actualizada. ¡Gracias!" : "¡Gracias por calificarnos! Tu opinión nos ayuda a mejorar.", "ok");
+        refresh();
+      });
+    });
+    return el("section", { class: "request-block rating-block" }, [
+      el("h3", { text: saved ? "Tu calificación" : "Califica el servicio" }),
+      el("p", { class: "muted small", text: saved ? "Gracias por calificarnos. Puedes cambiarla cuando quieras." : "Tu opinión nos ayuda a mejorar y a reconocer a los mejores técnicos." }),
+      form
+    ]);
+  }
+
   function requestCard(row) {
     var info = STATUS_TEXT[row.status] || { label: row.status, text: "" };
     var paused = row.paused_at && isOpen(row);
@@ -322,6 +404,7 @@
         el("p", { class: "message", text: row.message }),
         el("div", { class: "field-grid" }, [el("label", { text: "Tipo de falla" }), faultControl(row)])
       ]),
+      isOpen(row) ? null : ratingBlock(row),
       el("section", { class: "request-block" }, [
         el("h3", { text: "Mensajes" }),
         conversation(row),
@@ -441,12 +524,15 @@
         .from("support_requests")
         .select("id, ticket_number, first_name, last_name, city, neighborhood, message, status, priority, fault_type, paused_at, pause_reason, created_at, updated_at, support_replies (id, message, created_at), support_status_history (to_status, changed_at), support_pauses (reason, started_at, ended_at), support_client_notes (id, message, created_at)")
         .eq("user_id", state.user.id)
-        .order("created_at", { ascending: false })
+        .order("created_at", { ascending: false }),
+      client.from("support_ratings").select("request_id, tech_score, service_score, comment").eq("user_id", state.user.id)
     ]).then(function (results) {
       if (results[1].error) throw results[1].error;
       state.policies = {};
       (results[0].data || []).forEach(function (p) { state.policies[p.priority] = p; });
       state.rows = results[1].data || [];
+      state.ratings = {};
+      (results[2].data || []).forEach(function (r) { state.ratings[r.request_id] = r; });
     });
   }
 
