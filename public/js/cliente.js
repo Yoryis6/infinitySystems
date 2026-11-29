@@ -242,6 +242,7 @@
     if (row.status === "cerrado") return el("p", { class: "muted small", text: STATUS_TEXT.cerrado.text });
     var box = el("textarea", {
       class: "input",
+      "data-nota": row.id,
       rows: "3",
       maxlength: "4000",
       "aria-label": "Agregar una observación a " + ticketCode(row),
@@ -331,6 +332,29 @@
 
   /* ============================================================ página */
   function render() {
+    // Al redibujar (por ejemplo, con un aviso en vivo) se conserva lo que el cliente
+    // esté escribiendo en las observaciones, y el cursor.
+    var drafts = {};
+    var focused = document.activeElement;
+    var focusId = focused && focused.getAttribute && focused.getAttribute("data-nota");
+    var caret = focusId ? [focused.selectionStart, focused.selectionEnd] : null;
+    Array.prototype.forEach.call(document.querySelectorAll("textarea[data-nota]"), function (t) {
+      if (t.value) drafts[t.getAttribute("data-nota")] = t.value;
+    });
+    var scroll = window.scrollY;
+    paint();
+    Array.prototype.forEach.call(document.querySelectorAll("textarea[data-nota]"), function (t) {
+      var id = t.getAttribute("data-nota");
+      if (drafts[id]) t.value = drafts[id];
+      if (id === focusId) {
+        t.focus({ preventScroll: true });
+        if (caret) t.setSelectionRange(caret[0], caret[1]);
+      }
+    });
+    window.scrollTo(0, scroll);
+  }
+
+  function paint() {
     var open = state.rows.filter(isOpen);
     var list = state.filter === "activas" ? open : state.rows;
     // Si el cliente está escribiendo, no se redibuja (para no perder el texto).
@@ -338,10 +362,12 @@
     app.appendChild(el("div", { class: "page-head" }, [
       el("div", {}, [
         el("h1", { text: "Mis solicitudes" }),
-        el("p", { class: "muted", text: "Sigue en tiempo real cada solicitud: el reloj muestra el tiempo objetivo de atención y la línea de avance, en qué va tu servicio." })
+        el("p", { class: "muted", text: "Sigue en tiempo real cada solicitud: el reloj muestra el tiempo objetivo de atención y la línea de avance, en qué va tu servicio." }),
+        el("p", { class: "live " + (state.live ? "is-on" : "is-off"), text: state.live ? "● En vivo: los cambios del técnico aparecen al instante" : "○ Se actualiza cada minuto" })
       ]),
       el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "soporte.html", text: "Nueva solicitud" })])
     ]));
+    if (state.rows.length) app.appendChild(summaryTiles(open));
     app.appendChild(el("div", { class: "filters", role: "group", "aria-label": "Mostrar" }, [
       filterButton("activas", "En curso (" + open.length + ")"),
       filterButton("todas", "Todas (" + state.rows.length + ")")
@@ -354,6 +380,39 @@
       return;
     }
     list.forEach(function (row) { app.appendChild(requestCard(row)); });
+  }
+
+  /* Indicadores del cliente con barras y círculos (public/js/graficas.js), como los
+     del Panel Técnico: solicitudes en curso, cuántas se resolvieron a tiempo y los
+     tiempos promedio frente al tiempo objetivo. */
+  function average(values) {
+    return values.length ? values.reduce(function (a, b) { return a + b; }, 0) / values.length : null;
+  }
+
+  function summaryTiles(open) {
+    var G = window.InfinityGraficas;
+    var policy = state.policies.media || { response_minutes: 480, resolution_minutes: 4320 };
+    var all = state.rows.map(function (r) { return Reloj.times(r, state.policies); });
+    var solved = all.filter(function (t) { return t.resolved !== null; });
+    var onTime = solved.filter(function (t) { return t.resolutionMet; }).length;
+    var avgAccept = average(all.filter(function (t) { return t.accepted !== null; }).map(function (t) { return t.accepted - t.created; }));
+    var avgSolve = average(solved.map(function (t) { return t.workMs; }).filter(function (v) { return v != null; }));
+    function timeTile(label, value, target, detail) {
+      return G.meterTile({
+        label: label,
+        value: durationText(value),
+        ratio: value == null ? 0 : value / target,
+        level: G.levelForTime(value, target),
+        scale: ["0", "objetivo " + durationText(target)],
+        detail: detail
+      });
+    }
+    return el("div", { class: "kpis" }, [
+      G.meterTile({ label: "En curso", value: String(open.length), ratio: state.rows.length ? open.length / state.rows.length : 0, scale: ["0", state.rows.length + (state.rows.length === 1 ? " solicitud" : " solicitudes")], detail: "solicitudes abiertas" }),
+      G.ringTile({ label: "Resueltas a tiempo", percent: solved.length ? Math.round((onTime / solved.length) * 100) : null, detail: solved.length ? onTime + " de " + solved.length + " resueltas" : "aún no hay solicitudes resueltas" }),
+      timeTile("Promedio para asignar técnico", avgAccept, policy.response_minutes * 60000, "desde que envías la solicitud"),
+      timeTile("Promedio de solución", avgSolve, policy.resolution_minutes * 60000, "sin contar pausas")
+    ]);
   }
 
   function filterButton(key, text) {
@@ -387,6 +446,41 @@
 
   function refresh() {
     return loadData().then(render).catch(function (error) { toast(errorText(error), "error"); });
+  }
+
+  /* En vivo (Supabase Realtime): cuando el técnico cambia el estado, responde o
+     pausa, la página se actualiza en segundos. La base de datos solo avisa de las
+     solicitudes de este cliente (reglas RLS). Si la conexión en vivo falla, sigue
+     la recarga de cada minuto y al volver a la pestaña. */
+  var liveTimer = null;
+
+  function liveRefresh() {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () {
+      // Si está eligiendo en una lista desplegable, espera un momento.
+      var active = document.activeElement;
+      if (active && active.tagName === "SELECT") return liveRefresh();
+      refresh();
+    }, 700);
+  }
+
+  function subscribeLive() {
+    var channel = client.channel("mis-solicitudes-" + state.user.id);
+    channel.on("postgres_changes", { event: "*", schema: "public", table: "support_requests", filter: "user_id=eq." + state.user.id }, liveRefresh);
+    ["support_status_history", "support_replies", "support_pauses", "support_client_notes"].forEach(function (table) {
+      channel.on("postgres_changes", { event: "*", schema: "public", table: table }, liveRefresh);
+    });
+    channel.subscribe(function (status) {
+      var on = status === "SUBSCRIBED";
+      if (on !== !!state.live) {
+        state.live = on;
+        var badge = document.querySelector(".live");
+        if (badge) {
+          badge.className = "live " + (on ? "is-on" : "is-off");
+          badge.textContent = on ? "● En vivo: los cambios del técnico aparecen al instante" : "○ Se actualiza cada minuto";
+        }
+      }
+    });
   }
 
   function gate(title, text, actions) {
@@ -433,14 +527,18 @@
       paintUser();
       return loadData().then(function () {
         render();
+        subscribeLive();
         setInterval(tick, 1000);
+        // Respaldo: recarga cada minuto (lo que esté escribiendo se conserva).
         setInterval(function () {
-          // No se recarga mientras escribe (para no perder el texto).
           var active = document.activeElement;
-          if (active && /^(TEXTAREA|INPUT|SELECT)$/.test(active.tagName)) return;
-          if (Array.prototype.some.call(document.querySelectorAll(".note-form textarea"), function (t) { return t.value.trim(); })) return;
+          if (active && active.tagName === "SELECT") return;
           refresh();
         }, REFRESH_MS);
+        // Al volver a esta pestaña (por ejemplo, desde el Panel Técnico) se actualiza enseguida.
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") refresh();
+        });
       });
     }).catch(function (error) {
       gate("No se pudieron cargar tus solicitudes", errorText(error), [el("a", { class: "btn primary", href: "mis-solicitudes.html", text: "Reintentar" })]);

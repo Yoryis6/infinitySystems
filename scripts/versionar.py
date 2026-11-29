@@ -26,6 +26,7 @@ PROPIOS = [
     "public/js/auth.js",
     "public/js/panel.js",
     "public/js/reloj.js",
+    "public/js/graficas.js",
     "public/js/cliente.js",
 ]
 

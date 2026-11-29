@@ -335,6 +335,35 @@
       .catch(function (error) { toast(errorText(error), "error"); });
   }
 
+  /* En vivo (Supabase Realtime): cuando llega o cambia un servicio, el cliente agrega
+     una observación o alguien responde, el panel se actualiza en segundos. Cada
+     cuenta solo recibe avisos de lo que sus reglas RLS le dejan ver. Si en ese
+     momento se está escribiendo o hay una ventana abierta, espera y lo intenta de
+     nuevo, para no perder lo escrito. */
+  var liveTimer = null;
+
+  function liveRefresh() {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () {
+      var active = document.activeElement;
+      var typing = (active && /^(TEXTAREA|INPUT|SELECT)$/.test(active.tagName)) ||
+        Array.prototype.some.call(document.querySelectorAll("textarea"), function (t) { return t.value.trim(); });
+      if (typing || (modal && modal.open) || busy) {
+        liveTimer = setTimeout(liveRefresh, 4000);
+        return;
+      }
+      refresh();
+    }, 700);
+  }
+
+  function subscribeLive() {
+    var channel = client.channel("panel-" + state.user.id);
+    ["support_requests", "support_status_history", "support_replies", "support_pauses", "support_client_notes"].forEach(function (table) {
+      channel.on("postgres_changes", { event: "*", schema: "public", table: table }, liveRefresh);
+    });
+    channel.subscribe();
+  }
+
   var busy = false; // evita doble clic: una acción a la vez
 
   function runAction(row, action, reason, userId) {
@@ -491,12 +520,37 @@
   }
 
   /* ============================================================ indicadores */
-  function kpi(label, value, detail, level) {
-    return el("div", { class: "kpi" + (level ? " is-" + level : "") }, [
-      el("p", { class: "kpi-label", text: (level && SLA_LEVELS[level] ? SLA_LEVELS[level].icon + " " : "") + label }),
-      el("p", { class: "kpi-value", text: value }),
-      detail ? el("p", { class: "kpi-detail", text: detail }) : null
-    ]);
+
+  // Indicadores con gráficas (barras y círculos): public/js/graficas.js.
+  var G = window.InfinityGraficas;
+
+  // Tiempos objetivo de la prioridad media (con la que llegan las solicitudes).
+  function targetMs(kind) {
+    var p = state.policies.media || { response_minutes: 480, resolution_minutes: 4320 };
+    return (kind === "aceptar" ? p.response_minutes : p.resolution_minutes) * 60000;
+  }
+
+  function share(part, total) {
+    return total ? part / total : 0;
+  }
+
+  // Indicador de un tiempo promedio frente a su objetivo.
+  function timeTile(label, value, kind, detail) {
+    var target = targetMs(kind);
+    return G.meterTile({
+      label: label,
+      value: durationText(value),
+      ratio: value == null ? 0 : value / target,
+      level: G.levelForTime(value, target),
+      scale: ["0", "objetivo " + durationText(target)],
+      detail: detail,
+      title: label + ": " + durationText(value) + " · objetivo " + durationText(target) + " (prioridad media)"
+    });
+  }
+
+  // Barra pequeña con su cifra, para celdas de tablas.
+  function cellMeter(text, ratio, level, aria) {
+    return el("span", { class: "cell-meter" }, [G.meter(ratio, level, aria), el("span", { text: String(text) })]);
   }
 
   function startOfToday() {
@@ -542,6 +596,7 @@
       compliance: percent(times.filter(function (t) { return t.resolutionMet; }).length, solved.length + lateOpen),
       avgResolution: average(times.map(function (t) { return t.workMs; }).filter(function (v) { return v != null; })),
       onSiteTotal: onSite.reduce(function (a, b) { return a + b; }, 0),
+      workTotal: times.map(function (t) { return t.workMs || 0; }).reduce(function (a, b) { return a + b; }, 0),
       open: rows.filter(function (r) { return OPEN.indexOf(r.status) !== -1; }).length
     };
   }
@@ -581,12 +636,12 @@
     ]));
 
     app.appendChild(el("div", { class: "kpis" }, [
-      kpi("Asignados", String(today.length) + " hoy", thisMonth.length + " en el mes"),
-      kpi("Efectividad del mes", s.effectiveness == null ? "—" : s.effectiveness + " %", s.solved + " de " + s.total + " solucionados"),
-      kpi("Solucionados", String(s.solved), "en el mes", "ok"),
-      kpi("Vencidos", String(s.late), "fuera del tiempo objetivo en el mes", s.late ? "late" : null),
-      kpi("Promedio de solución", durationText(s.avgResolution), "sin contar pausas"),
-      kpi("Tiempo en sitio", s.onSiteTotal ? durationText(s.onSiteTotal) : "—", "suma del mes")
+      G.meterTile({ label: "Asignados", value: today.length + " hoy", ratio: share(today.length, thisMonth.length), scale: ["0", thisMonth.length + " en el mes"], detail: "la barra es la parte de hoy en el mes" }),
+      G.ringTile({ label: "Efectividad del mes", percent: s.effectiveness, detail: s.solved + " de " + s.total + " solucionados" }),
+      G.meterTile({ label: "Solucionados", value: String(s.solved), ratio: share(s.solved, s.total), level: "ok", scale: ["0", s.total + " asignados"], detail: "en el mes" }),
+      G.meterTile({ label: "Vencidos", value: String(s.late), ratio: share(s.late, s.total), level: s.late ? "late" : "ok", scale: ["0", s.total + " asignados"], detail: s.late ? "fuera del tiempo objetivo en el mes" : "ninguno fuera de tiempo en el mes" }),
+      timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas"),
+      G.meterTile({ label: "Tiempo en sitio", value: s.onSiteTotal ? durationText(s.onSiteTotal) : "—", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), scale: ["0", "tiempo de solución"], detail: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución fue en sitio" : "suma del mes" })
     ]));
 
     var filters = [["activos", "Activos"], ["solucionados", "Solucionados"], ["todos", "Todos"]];
@@ -622,17 +677,19 @@
     var pending = state.rows.filter(function (r) { return r.status === "pendiente"; });
     var overdue = open.filter(isOverdueNow);
     var risk = open.filter(function (r) { var c = clockState(r, ticketTimes(r), now); return c && c.level === "risk"; });
+    var waitingCount = open.filter(function (r) { return WAITING.indexOf(r.status) !== -1; }).length;
+    var inProgress = open.filter(function (r) { return WORKING.indexOf(r.status) !== -1; }).length;
 
     app.appendChild(el("section", { class: "page-head" }, [
       el("div", {}, [el("h1", { text: "Supervisión" }), el("p", { class: "muted", text: "Toda la operación en tiempo real. Los relojes avanzan cada segundo y los datos se actualizan cada minuto." })])
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
-      kpi("Sin técnico", String(pending.length), "pendientes de asignar", pending.length ? "risk" : null),
-      kpi("Abiertos", String(open.length), WAITING.reduce(function (n, k) { return n + open.filter(function (r) { return r.status === k; }).length; }, 0) + " esperando aceptación"),
-      kpi("En progreso", String(open.filter(function (r) { return WORKING.indexOf(r.status) !== -1; }).length), "aceptados, en camino, en sitio o en proceso"),
-      kpi("Solucionados", String(s.solved), "en el mes", "ok"),
-      kpi("Vencidos ahora", String(overdue.length), risk.length + " en riesgo", overdue.length ? "late" : null),
-      kpi("Cumplimiento del mes", s.compliance == null ? "—" : s.compliance + " %", "tiempo en sitio del equipo: " + (s.onSiteTotal ? durationText(s.onSiteTotal) : "—"))
+      G.meterTile({ label: "Sin técnico", value: String(pending.length), ratio: share(pending.length, open.length), level: pending.length ? "risk" : "ok", scale: ["0", open.length + " abiertos"], detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }),
+      G.meterTile({ label: "Abiertos", value: String(open.length), ratio: share(waitingCount, open.length), scale: ["0", open.length + " abiertos"], detail: waitingCount + " esperando aceptación (la barra)" }),
+      G.meterTile({ label: "En progreso", value: String(inProgress), ratio: share(inProgress, open.length), scale: ["0", open.length + " abiertos"], detail: "aceptados, en camino, en sitio o en proceso" }),
+      G.meterTile({ label: "Solucionados", value: String(s.solved), ratio: share(s.solved, s.total), level: "ok", scale: ["0", s.total + " del mes"], detail: "en el mes" }),
+      G.meterTile({ label: "Vencidos ahora", value: String(overdue.length), ratio: share(overdue.length, open.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", scale: ["0", open.length + " abiertos"], detail: risk.length + " en riesgo" }),
+      G.ringTile({ label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? durationText(s.onSiteTotal) : "—") })
     ]));
 
     // Rendimiento por técnico.
@@ -643,6 +700,7 @@
       var rejected = state.rejections.filter(function (x) { return x.user_id === m.user_id && ms(x.created_at) >= startOfMonth(); }).length;
       return { m: m, load: all.filter(function (r) { return OPEN.indexOf(r.status) !== -1; }).length, t: t, rejected: rejected };
     });
+    var maxLoad = Math.max.apply(null, perTech.map(function (p) { return p.load; }).concat([1]));
     app.appendChild(el("section", { class: "card" }, [
       el("h2", { text: "Rendimiento por técnico (mes actual)" }),
       el("div", { class: "table-wrap" }, [
@@ -653,9 +711,9 @@
               el("td", { "data-label": "Técnico" }, [el("strong", { text: p.m.display_name }), p.m.role === "admin" ? el("span", { class: "muted small", text: " (admin)" }) : null]),
               el("td", { "data-label": "Ciudades", text: (p.m.cities || []).join(", ") || "—" }),
               el("td", { "data-label": "Disponible", text: p.m.available ? "● Sí" : "○ No" }),
-              el("td", { "data-label": "Carga actual", text: String(p.load) }),
+              el("td", { "data-label": "Carga actual" }, [cellMeter(p.load, share(p.load, maxLoad), null, p.m.display_name + ": " + p.load + " servicios abiertos")]),
               el("td", { "data-label": "Asignados", text: String(p.t.total) }),
-              el("td", { "data-label": "% cierre", text: p.t.effectiveness == null ? "—" : p.t.effectiveness + " %" }),
+              el("td", { "data-label": "% cierre" }, [p.t.effectiveness == null ? el("span", { text: "—" }) : cellMeter(p.t.effectiveness + " %", p.t.effectiveness / 100, G.levelForPercent(p.t.effectiveness), p.m.display_name + ": " + p.t.effectiveness + " % de cierre")]),
               el("td", { "data-label": "Vencidos", class: p.t.late ? "is-late-text" : "", text: (p.t.late ? "✕ " : "") + p.t.late }),
               el("td", { "data-label": "Rechazos", text: String(p.rejected) }),
               el("td", { "data-label": "Tiempo en sitio", text: p.t.onSiteTotal ? durationText(p.t.onSiteTotal) : "—" })
@@ -700,7 +758,8 @@
       }, [
         el("span", { class: "stage-name", text: STATUS_LABELS[k] }),
         el("span", { class: "stage-count", text: String(inStage.length) }),
-        el("span", { class: "muted small", text: inStage.length ? "máx. " + durationText(Math.max.apply(null, waits)) : "—" })
+        el("span", { class: "muted small", text: inStage.length ? "máx. " + durationText(Math.max.apply(null, waits)) : "—" }),
+        G.meter(share(inStage.length, open.length), null, STATUS_LABELS[k] + ": " + inStage.length + " de " + open.length + " abiertos")
       ]);
     }));
 
@@ -986,12 +1045,12 @@
       el("div", { class: "row-actions" }, [monthInput, el("button", { type: "button", class: "btn ghost", text: "Descargar informe (Excel)", onclick: function () { downloadCsv(key, s); } })])
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
-      kpi("Servicios", String(s.total), deltaText(s.total, p.total, prevKey, "", true)),
-      kpi("Solucionados", String(s.solved), s.effectiveness == null ? "—" : s.effectiveness + " % del mes"),
-      kpi("Aceptados a tiempo", s.acceptPct == null ? "—" : s.acceptPct + " %", deltaText(s.acceptPct, p.acceptPct, prevKey, " pts")),
-      kpi("Solucionados a tiempo", s.compliance == null ? "—" : s.compliance + " %", deltaText(s.compliance, p.compliance, prevKey, " pts")),
-      kpi("Promedio para aceptar", durationText(s.avgAccept), p.avgAccept == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgAccept)),
-      kpi("Promedio de solución", durationText(s.avgResolution), p.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgResolution))
+      G.meterTile({ label: "Servicios", value: String(s.total), ratio: share(s.total, Math.max(s.total, p.total)), scale: ["0", "mes anterior: " + p.total], detail: deltaText(s.total, p.total, prevKey, "", true) }),
+      G.ringTile({ label: "Solucionados", percent: s.effectiveness, detail: s.solved + " de " + s.total + " servicios" }),
+      G.ringTile({ label: "Aceptados a tiempo", percent: s.acceptPct, detail: deltaText(s.acceptPct, p.acceptPct, prevKey, " pts") }),
+      G.ringTile({ label: "Solucionados a tiempo", percent: s.compliance, detail: deltaText(s.compliance, p.compliance, prevKey, " pts") }),
+      timeTile("Promedio para aceptar", s.avgAccept, "aceptar", p.avgAccept == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgAccept)),
+      timeTile("Promedio de solución", s.avgResolution, "resolver", p.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgResolution))
     ]));
     var statusColors = { pendiente: "#C5E8FF", asignado: "#C5E8FF", aceptada: "#58AFDB", en_camino: "#58AFDB", en_sitio: "#1E9BFF", en_proceso: "#1E9BFF", solucionado: "#8BDB8B", cerrado: "#9BA699" };
     app.appendChild(el("div", { class: "charts" }, [
@@ -1361,6 +1420,11 @@
         paintUser();
         return loadData().then(function () {
           render();
+          subscribeLive();
+          // Al volver a esta pestaña se actualiza enseguida.
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") liveRefresh();
+          });
           clockTimer = setInterval(tick, 1000);
           refreshTimer = setInterval(function () {
             // No se recarga mientras escriben (para no perder el texto).

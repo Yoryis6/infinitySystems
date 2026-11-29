@@ -106,3 +106,8 @@
   .step-time { margin-left: auto; }
   .note-form .row-actions .btn { width: 100%; }
 }
+
+/* Aviso «En vivo» bajo el título (cliente.js, subscribeLive). */
+.live { margin: 6px 0 0; font-size: 12px; }
+.live.is-on { color: var(--ok); }
+.live.is-off { color: var(--muted); }
