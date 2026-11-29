@@ -56,30 +56,31 @@ SOURCES = (
     },
 )
 
-# Palabras de cada tema (sin tildes y en minúscula). Una palabra en el título vale 2
-# puntos y en el resumen 1; la noticia va al tema con más puntos (mínimo 2). Si
-# empatan, gana el que aparece primero en esta lista.
+# Palabras de cada tema (sin tildes y en minúscula). El título debe tener al menos
+# una palabra del tema (así no entran notas generales que solo la mencionan de paso
+# en el resumen). Entre los temas con palabras en el título gana el de más puntos:
+# 2 por palabra en el título y 1 en el resumen; si empatan, el primero de la lista.
 CATEGORIES = (
     ("ciberseguridad", (
         "ciberseguridad", "ciberataque", "ciberataques", "ciberdelincuente", "ciberdelincuentes",
-        "hacker", "hackers", "hackeo", "hackeado", "malware", "ransomware", "phishing", "smishing",
+        "hacker", "hackers", "hackeo", "hackeado", "hackearon", "hackean", "malware", "ransomware", "phishing", "smishing",
         "vishing", "estafa", "estafas", "fraude", "fraudes", "vulnerabilidad", "vulnerabilidades",
         "contrasena", "contrasenas", "filtracion", "brecha", "robo de datos", "troyano", "virus",
         "spyware", "suplantacion", "amenaza", "amenazas", "seguridad informatica", "antivirus",
-        "doble factor", "autenticacion", "parche de seguridad", "privacidad", "botnet",
+        "doble factor", "autenticacion", "parche de seguridad", "botnet", "gestor de contrasenas",
     )),
     ("redes", (
         "wifi", "wi-fi", "router", "routers", "redes", "fibra optica", "5g", "4g", "conectividad",
-        "banda ancha", "internet", "starlink", "operador", "operadores", "servidor", "servidores",
-        "centro de datos", "centros de datos", "data center", "nube", "cloud", "dns", "vpn",
-        "infraestructura", "telecomunicaciones", "espectro", "satelital", "cableado",
+        "banda ancha", "internet", "starlink", "servidor", "servidores", "centro de datos",
+        "centros de datos", "data center", "nube", "cloud", "dns", "vpn", "telecomunicaciones",
+        "cobertura movil", "senal movil", "cableado", "mesh",
     )),
     ("soporte", (
-        "windows", "computador", "computadores", "portatil", "portatiles", "pc", "laptop", "macos",
-        "impresora", "impresoras", "actualizacion", "actualizaciones", "disco duro", "ssd",
-        "memoria ram", "ram", "bateria", "hardware", "procesador", "procesadores", "teclado",
-        "monitor", "office", "excel", "drivers", "controladores", "reparar", "reparacion",
-        "mantenimiento", "copia de seguridad", "respaldo", "almacenamiento", "usb", "pantalla azul",
+        "windows", "computador", "computadores", "ordenador", "ordenadores", "portatil",
+        "portatiles", "pc", "laptop", "macos", "macbook", "impresora", "impresoras",
+        "disco duro", "ssd", "memoria ram", "hardware", "procesador", "procesadores",
+        "office", "excel", "drivers", "controladores", "reparar", "reparacion", "mantenimiento",
+        "copia de seguridad", "copias de seguridad", "respaldo", "pantalla azul", "bios",
     )),
     ("desarrollo", (
         "software", "aplicacion", "aplicaciones", "app", "apps", "programacion", "programador",
@@ -88,10 +89,10 @@ CATEGORIES = (
         "automatizacion", "automatizar", "saas", "codigo abierto", "linux", "navegador",
     )),
     ("consultoria", (
-        "empresas", "empresa", "pymes", "pyme", "transformacion digital", "negocio", "negocios",
-        "productividad", "mintic", "gobierno", "regulacion", "ley", "inversion", "mercado",
-        "emprendimiento", "emprendedores", "startup", "startups", "estrategia", "economia digital",
-        "teletrabajo", "trabajo remoto", "digitalizacion", "colombia",
+        "pymes", "pyme", "empresa", "empresas", "transformacion digital", "comercio electronico", "productividad", "mintic", "digitalizacion",
+        "economia digital", "teletrabajo", "trabajo remoto", "emprendimiento", "emprendedores",
+        "startup", "startups", "empresas tecnologicas", "gobierno digital", "regulacion",
+        "proteccion de datos", "habeas data", "licencias de software", "factura electronica",
     )),
 )
 
@@ -109,12 +110,13 @@ def categorize(title, summary, default=None):
     title_n, summary_n = normalize(title), normalize(summary)
     best, best_score = None, 0
     for name, words in CATEGORIES:
-        score = 2 * keyword_hits(title_n, words) + keyword_hits(summary_n, words)
+        in_title = keyword_hits(title_n, words)
+        if not in_title:
+            continue
+        score = 2 * in_title + keyword_hits(summary_n, words)
         if score > best_score:
             best, best_score = name, score
-    if best_score >= 2:
-        return best
-    return default
+    return best or default
 
 
 def local_name(tag):
