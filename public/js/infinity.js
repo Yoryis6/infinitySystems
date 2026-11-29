@@ -250,13 +250,17 @@
     return parts.join(" ");
   }
 
-  function formatWhileTyping(input, groups, maxDigits) {
+  // areaCode: el primer grupo va entre paréntesis, como se escribe un fijo: «(605) 345 6789».
+  function formatWhileTyping(input, groups, maxDigits, areaCode) {
     var value = input.value;
     if (value.trim().charAt(0) === "+") return;
     var caret = input.selectionStart === null ? value.length : input.selectionStart;
     var digitsBeforeCaret = value.slice(0, caret).replace(/\D/g, "").length;
     var digits = value.replace(/\D/g, "").slice(0, maxDigits);
     var formatted = groupDigits(digits, groups);
+    if (areaCode && digits.length > groups[0]) {
+      formatted = "(" + digits.slice(0, groups[0]) + ") " + groupDigits(digits.slice(groups[0]), groups.slice(1));
+    }
     if (formatted === value) return;
     input.value = formatted;
     var position = 0;
@@ -315,7 +319,8 @@
   /* Teléfono fijo (opcional) con el indicativo de la ciudad (pedido del usuario,
      28/11/2026). Desde 2021 los fijos en Colombia tienen 10 dígitos: «60» + el número
      de la región + los 7 dígitos de siempre. Al escribir la ciudad se detecta el
-     indicativo y se muestra delante del campo (por ejemplo «+57 605»), y el cliente
+     indicativo y se muestra delante del campo, entre paréntesis («(605)»; los fijos
+     no llevan +57, corrección del usuario), y el cliente
      solo escribe los 7 dígitos. Si la ciudad no está en la lista, escribe los 10.
      Fuente: Circular CRC 127 de 2020 (San Andrés usa el 608). */
   var LANDLINE_BY_DEPARTMENT = {
@@ -367,14 +372,14 @@
     return "";
   }
 
-  // Número completo para el correo y la cuenta: «+57 605 123 4567».
+  // Número completo para el correo y la cuenta: «(605) 123 4567».
   function landlineFull(input) {
     var digits = input.value.replace(/\D/g, "");
     if (!digits) return "";
     var code = input.getAttribute("data-indicativo") || "";
     if (digits.length === 10 && digits.indexOf("60") === 0) code = "";
     var all = code + digits;
-    return "+57 " + groupDigits(all, [3, 3, 4]);
+    return "(" + all.slice(0, 3) + ") " + groupDigits(all.slice(3), [3, 4]);
   }
 
   function landlineProblem(input) {
@@ -385,7 +390,7 @@
     if (code && digits.length === 7) return "";
     return code
       ? "Escribe los 7 dígitos del teléfono fijo (ej. 123 4567); el indicativo " + code + " ya está puesto."
-      : "Escribe el fijo con su indicativo, 10 dígitos que empiezan por 60 (ej. 601 234 5678).";
+      : "Escribe el fijo con su indicativo, 10 dígitos que empiezan por 60 (ej. (601) 234 5678).";
   }
 
   function initLandline() {
@@ -407,18 +412,18 @@
       var code = landlineCode(city.value);
       if (code) {
         input.setAttribute("data-indicativo", code);
-        prefix.textContent = "+57 " + code;
+        prefix.textContent = "(" + code + ")";
         input.placeholder = "123 4567";
         input.setAttribute("aria-label", "Teléfono fijo, indicativo " + code + " ya puesto");
       } else {
         input.removeAttribute("data-indicativo");
-        prefix.textContent = "+57";
-        input.placeholder = "601 234 5678";
+        prefix.textContent = "";
+        input.placeholder = "(601) 234 5678";
         input.setAttribute("aria-label", "Teléfono fijo con indicativo");
       }
       var digits = input.value.replace(/\D/g, "");
       var long = !code || (digits.length > 7 && digits.indexOf("60") === 0);
-      formatWhileTyping(input, long ? [3, 3, 4] : [3, 4], long ? 10 : 10);
+      formatWhileTyping(input, long ? [3, 3, 4] : [3, 4], 10, long);
       input.setCustomValidity(landlineProblem(input));
     };
     // En celular, las filas con teléfonos van en una sola columna para que el número

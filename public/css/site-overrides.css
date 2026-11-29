@@ -1052,7 +1052,8 @@ form :has(> textarea):focus-within {
 }
 
 /* Soporte › «Teléfono fijo» (initLandline en infinity.js): el indicativo de la ciudad
-   («+57 605») va delante del campo, con el mismo tono que el «+57» del celular. */
+   («(605)», sin +57: los fijos no lo llevan) va delante del campo, con el mismo tono
+   que el «+57» del celular. Sin ciudad conocida no se muestra nada. */
 #main_MF form .fijo-caja {
   display: flex;
   align-items: center;
@@ -1064,6 +1065,9 @@ form :has(> textarea):focus-within {
   font-size: 14px;
   color: #9BA699;
   white-space: nowrap;
+}
+#main_MF form .fijo-indicativo:empty {
+  display: none;
 }
 #main_MF form .fijo-caja input {
   flex: 1;
