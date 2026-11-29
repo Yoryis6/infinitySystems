@@ -397,21 +397,27 @@
     var onTime = solved.filter(function (t) { return t.resolutionMet; }).length;
     var avgAccept = average(all.filter(function (t) { return t.accepted !== null; }).map(function (t) { return t.accepted - t.created; }));
     var avgSolve = average(solved.map(function (t) { return t.workMs; }).filter(function (v) { return v != null; }));
-    function timeTile(label, value, target, detail) {
-      return G.meterTile({
+    var WORDS = { ok: "● Dentro del objetivo", risk: "▲ Cerca del objetivo", late: "✕ Sobre el objetivo" };
+    // Tiempo promedio en círculo, como porcentaje del tiempo objetivo.
+    function timeTile(key, label, value, target, detail) {
+      var level = G.levelForTime(value, target);
+      var pct = value == null ? null : Math.round((value / target) * 100);
+      return G.ringTile({
+        key: key,
         label: label,
-        value: durationText(value),
         ratio: value == null ? 0 : value / target,
-        level: G.levelForTime(value, target),
-        scale: ["0", "objetivo " + durationText(target)],
+        value: pct == null ? "—" : pct + " %",
+        level: level,
+        levelText: level ? WORDS[level] : null,
+        note: value == null ? "sin datos aún" : durationText(value) + " de " + durationText(target),
         detail: detail
       });
     }
     return el("div", { class: "kpis" }, [
-      G.meterTile({ label: "En curso", value: String(open.length), ratio: state.rows.length ? open.length / state.rows.length : 0, scale: ["0", state.rows.length + (state.rows.length === 1 ? " solicitud" : " solicitudes")], detail: "solicitudes abiertas" }),
-      G.ringTile({ label: "Resueltas a tiempo", percent: solved.length ? Math.round((onTime / solved.length) * 100) : null, detail: solved.length ? onTime + " de " + solved.length + " resueltas" : "aún no hay solicitudes resueltas" }),
-      timeTile("Promedio para asignar técnico", avgAccept, policy.response_minutes * 60000, "desde que envías la solicitud"),
-      timeTile("Promedio de solución", avgSolve, policy.resolution_minutes * 60000, "sin contar pausas")
+      G.ringTile({ key: "cli/curso", label: "En curso", ratio: state.rows.length ? open.length / state.rows.length : 0, value: String(open.length), note: open.length + " de " + state.rows.length + (state.rows.length === 1 ? " solicitud" : " solicitudes"), detail: "solicitudes abiertas" }),
+      G.ringTile({ key: "cli/atiempo", label: "Resueltas a tiempo", percent: solved.length ? Math.round((onTime / solved.length) * 100) : null, detail: solved.length ? onTime + " de " + solved.length + " resueltas" : "aún no hay solicitudes resueltas" }),
+      timeTile("cli/asignar", "Promedio para asignar técnico", avgAccept, policy.response_minutes * 60000, "desde que envías la solicitud"),
+      timeTile("cli/solucion", "Promedio de solución", avgSolve, policy.resolution_minutes * 60000, "sin contar pausas")
     ]);
   }
 

@@ -534,23 +534,30 @@
     return total ? part / total : 0;
   }
 
-  // Indicador de un tiempo promedio frente a su objetivo.
-  function timeTile(label, value, kind, detail) {
+  // Indicador de un tiempo promedio en círculo, como porcentaje del tiempo objetivo
+  // (pedido del usuario): «36 %» = el promedio usa el 36 % del tiempo permitido.
+  var TIME_WORDS = { ok: "● Dentro del objetivo", risk: "▲ Cerca del objetivo", late: "✕ Sobre el objetivo" };
+
+  function timeTile(label, value, kind, detail, key) {
     var target = targetMs(kind);
-    return G.meterTile({
+    var level = G.levelForTime(value, target);
+    var pct = value == null ? null : Math.round((value / target) * 100);
+    return G.ringTile({
+      key: key,
       label: label,
-      value: durationText(value),
       ratio: value == null ? 0 : value / target,
-      level: G.levelForTime(value, target),
-      scale: ["0", "objetivo " + durationText(target)],
+      value: pct == null ? "—" : pct + " %",
+      level: level,
+      levelText: level ? TIME_WORDS[level] : null,
+      note: value == null ? "sin datos aún" : durationText(value) + " de " + durationText(target),
       detail: detail,
-      title: label + ": " + durationText(value) + " · objetivo " + durationText(target) + " (prioridad media)"
+      title: label + ": " + durationText(value) + " · " + (pct == null ? "—" : pct + " %") + " del objetivo de " + durationText(target) + " (prioridad media)"
     });
   }
 
-  // Barra pequeña con su cifra, para celdas de tablas.
-  function cellMeter(text, ratio, level, aria) {
-    return el("span", { class: "cell-meter" }, [G.meter(ratio, level, aria), el("span", { text: String(text) })]);
+  // Círculo pequeño con su cifra, para celdas de tablas.
+  function cellMeter(text, ratio, level, aria, key) {
+    return G.miniRing(ratio, level, String(text), aria, key);
   }
 
   function startOfToday() {
@@ -636,12 +643,12 @@
     ]));
 
     app.appendChild(el("div", { class: "kpis" }, [
-      G.meterTile({ label: "Asignados", value: today.length + " hoy", ratio: share(today.length, thisMonth.length), scale: ["0", thisMonth.length + " en el mes"], detail: "la barra es la parte de hoy en el mes" }),
-      G.ringTile({ label: "Efectividad del mes", percent: s.effectiveness, detail: s.solved + " de " + s.total + " solucionados" }),
-      G.meterTile({ label: "Solucionados", value: String(s.solved), ratio: share(s.solved, s.total), level: "ok", scale: ["0", s.total + " asignados"], detail: "en el mes" }),
-      G.meterTile({ label: "Vencidos", value: String(s.late), ratio: share(s.late, s.total), level: s.late ? "late" : "ok", scale: ["0", s.total + " asignados"], detail: s.late ? "fuera del tiempo objetivo en el mes" : "ninguno fuera de tiempo en el mes" }),
-      timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas"),
-      G.meterTile({ label: "Tiempo en sitio", value: s.onSiteTotal ? durationText(s.onSiteTotal) : "—", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), scale: ["0", "tiempo de solución"], detail: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución fue en sitio" : "suma del mes" })
+      G.ringTile({ key: "mis/asignados", label: "Asignados hoy", ratio: share(today.length, thisMonth.length), value: String(today.length), note: today.length + " de " + thisMonth.length + " en el mes" }),
+      G.ringTile({ key: "mis/efectividad", label: "Efectividad del mes", percent: s.effectiveness, detail: s.solved + " de " + s.total + " solucionados" }),
+      G.ringTile({ key: "mis/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " asignados", detail: "en el mes" }),
+      G.ringTile({ key: "mis/vencidos", label: "Vencidos", ratio: share(s.late, s.total), value: String(s.late), level: s.late ? "late" : "ok", note: s.late + " de " + s.total + " asignados", detail: s.late ? "fuera de tiempo en el mes" : "ninguno fuera de tiempo" }),
+      timeTile("Promedio de solución", s.avgResolution, "resolver", "sin contar pausas", "mis/solucion"),
+      G.ringTile({ key: "mis/sitio", label: "Tiempo en sitio", ratio: share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)), value: s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h", note: s.workTotal ? Math.round(share(s.onSiteTotal, Math.max(s.workTotal, s.onSiteTotal)) * 100) + " % del tiempo de solución" : "en el mes", detail: "horas reales en el sitio este mes" })
     ]));
 
     var filters = [["activos", "Activos"], ["solucionados", "Solucionados"], ["todos", "Todos"]];
@@ -681,15 +688,15 @@
     var inProgress = open.filter(function (r) { return WORKING.indexOf(r.status) !== -1; }).length;
 
     app.appendChild(el("section", { class: "page-head" }, [
-      el("div", {}, [el("h1", { text: "Supervisión" }), el("p", { class: "muted", text: "Toda la operación en tiempo real. Los relojes avanzan cada segundo y los datos se actualizan cada minuto." })])
+      el("div", {}, [el("h1", { text: "Supervisión" }), el("p", { class: "muted", text: "Toda la operación en tiempo real: los relojes avanzan cada segundo y los cambios llegan en vivo." })])
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
-      G.meterTile({ label: "Sin técnico", value: String(pending.length), ratio: share(pending.length, open.length), level: pending.length ? "risk" : "ok", scale: ["0", open.length + " abiertos"], detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }),
-      G.meterTile({ label: "Abiertos", value: String(open.length), ratio: share(waitingCount, open.length), scale: ["0", open.length + " abiertos"], detail: waitingCount + " esperando aceptación (la barra)" }),
-      G.meterTile({ label: "En progreso", value: String(inProgress), ratio: share(inProgress, open.length), scale: ["0", open.length + " abiertos"], detail: "aceptados, en camino, en sitio o en proceso" }),
-      G.meterTile({ label: "Solucionados", value: String(s.solved), ratio: share(s.solved, s.total), level: "ok", scale: ["0", s.total + " del mes"], detail: "en el mes" }),
-      G.meterTile({ label: "Vencidos ahora", value: String(overdue.length), ratio: share(overdue.length, open.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", scale: ["0", open.length + " abiertos"], detail: risk.length + " en riesgo" }),
-      G.ringTile({ label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? durationText(s.onSiteTotal) : "—") })
+      G.ringTile({ key: "sup/sin", label: "Sin técnico", ratio: share(pending.length, open.length), value: String(pending.length), level: pending.length ? "risk" : "ok", note: pending.length + " de " + open.length + " abiertos", detail: pending.length ? "pendientes de asignar" : "todos tienen técnico" }),
+      G.ringTile({ key: "sup/abiertos", label: "Abiertos", ratio: share(waitingCount, open.length), value: String(open.length), note: waitingCount + " esperando aceptación" }),
+      G.ringTile({ key: "sup/progreso", label: "En progreso", ratio: share(inProgress, open.length), value: String(inProgress), note: inProgress + " de " + open.length + " abiertos", detail: "aceptados, en camino o trabajando" }),
+      G.ringTile({ key: "sup/solucionados", label: "Solucionados", ratio: share(s.solved, s.total), value: String(s.solved), level: "ok", note: s.solved + " de " + s.total + " del mes", detail: "en el mes" }),
+      G.ringTile({ key: "sup/vencidos", label: "Vencidos ahora", ratio: share(overdue.length, open.length), value: String(overdue.length), level: overdue.length ? "late" : risk.length ? "risk" : "ok", note: overdue.length + " de " + open.length + " abiertos", detail: risk.length + " en riesgo" }),
+      G.ringTile({ key: "sup/cumplimiento", label: "Cumplimiento del mes", percent: s.compliance, detail: "tiempo en sitio del equipo: " + (s.onSiteTotal ? G.hoursText(s.onSiteTotal) : "0 h") })
     ]));
 
     // Rendimiento por técnico.
@@ -711,9 +718,9 @@
               el("td", { "data-label": "Técnico" }, [el("strong", { text: p.m.display_name }), p.m.role === "admin" ? el("span", { class: "muted small", text: " (admin)" }) : null]),
               el("td", { "data-label": "Ciudades", text: (p.m.cities || []).join(", ") || "—" }),
               el("td", { "data-label": "Disponible", text: p.m.available ? "● Sí" : "○ No" }),
-              el("td", { "data-label": "Carga actual" }, [cellMeter(p.load, share(p.load, maxLoad), null, p.m.display_name + ": " + p.load + " servicios abiertos")]),
+              el("td", { "data-label": "Carga actual" }, [cellMeter(p.load, share(p.load, maxLoad), null, p.m.display_name + ": " + p.load + " servicios abiertos", "carga/" + p.m.user_id)]),
               el("td", { "data-label": "Asignados", text: String(p.t.total) }),
-              el("td", { "data-label": "% cierre" }, [p.t.effectiveness == null ? el("span", { text: "—" }) : cellMeter(p.t.effectiveness + " %", p.t.effectiveness / 100, G.levelForPercent(p.t.effectiveness), p.m.display_name + ": " + p.t.effectiveness + " % de cierre")]),
+              el("td", { "data-label": "% cierre" }, [p.t.effectiveness == null ? el("span", { text: "—" }) : cellMeter(p.t.effectiveness + " %", p.t.effectiveness / 100, G.levelForPercent(p.t.effectiveness), p.m.display_name + ": " + p.t.effectiveness + " % de cierre", "cierre/" + p.m.user_id)]),
               el("td", { "data-label": "Vencidos", class: p.t.late ? "is-late-text" : "", text: (p.t.late ? "✕ " : "") + p.t.late }),
               el("td", { "data-label": "Rechazos", text: String(p.rejected) }),
               el("td", { "data-label": "Tiempo en sitio", text: p.t.onSiteTotal ? durationText(p.t.onSiteTotal) : "—" })
@@ -759,7 +766,7 @@
         el("span", { class: "stage-name", text: STATUS_LABELS[k] }),
         el("span", { class: "stage-count", text: String(inStage.length) }),
         el("span", { class: "muted small", text: inStage.length ? "máx. " + durationText(Math.max.apply(null, waits)) : "—" }),
-        G.meter(share(inStage.length, open.length), null, STATUS_LABELS[k] + ": " + inStage.length + " de " + open.length + " abiertos")
+        G.ring(share(inStage.length, open.length), null, "", STATUS_LABELS[k] + ": " + inStage.length + " de " + open.length + " abiertos", "etapa/" + k, true)
       ]);
     }));
 
@@ -1045,12 +1052,12 @@
       el("div", { class: "row-actions" }, [monthInput, el("button", { type: "button", class: "btn ghost", text: "Descargar informe (Excel)", onclick: function () { downloadCsv(key, s); } })])
     ]));
     app.appendChild(el("div", { class: "kpis" }, [
-      G.meterTile({ label: "Servicios", value: String(s.total), ratio: share(s.total, Math.max(s.total, p.total)), scale: ["0", "mes anterior: " + p.total], detail: deltaText(s.total, p.total, prevKey, "", true) }),
-      G.ringTile({ label: "Solucionados", percent: s.effectiveness, detail: s.solved + " de " + s.total + " servicios" }),
-      G.ringTile({ label: "Aceptados a tiempo", percent: s.acceptPct, detail: deltaText(s.acceptPct, p.acceptPct, prevKey, " pts") }),
-      G.ringTile({ label: "Solucionados a tiempo", percent: s.compliance, detail: deltaText(s.compliance, p.compliance, prevKey, " pts") }),
-      timeTile("Promedio para aceptar", s.avgAccept, "aceptar", p.avgAccept == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgAccept)),
-      timeTile("Promedio de solución", s.avgResolution, "resolver", p.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgResolution))
+      G.ringTile({ key: "res/servicios", label: "Servicios", ratio: share(s.total, Math.max(s.total, p.total)), value: String(s.total), note: "mes anterior: " + p.total, detail: deltaText(s.total, p.total, prevKey, "", true) }),
+      G.ringTile({ key: "res/solucionados", label: "Solucionados", percent: s.effectiveness, detail: s.solved + " de " + s.total + " servicios" }),
+      G.ringTile({ key: "res/aceptados", label: "Aceptados a tiempo", percent: s.acceptPct, detail: deltaText(s.acceptPct, p.acceptPct, prevKey, " pts") }),
+      G.ringTile({ key: "res/atiempo", label: "Solucionados a tiempo", percent: s.compliance, detail: deltaText(s.compliance, p.compliance, prevKey, " pts") }),
+      timeTile("Promedio para aceptar", s.avgAccept, "aceptar", p.avgAccept == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgAccept), "res/aceptar"),
+      timeTile("Promedio de solución", s.avgResolution, "resolver", p.avgResolution == null ? "Sin datos del mes anterior" : "Mes anterior: " + durationText(p.avgResolution), "res/solucion")
     ]));
     var statusColors = { pendiente: "#C5E8FF", asignado: "#C5E8FF", aceptada: "#58AFDB", en_camino: "#58AFDB", en_sitio: "#1E9BFF", en_proceso: "#1E9BFF", solucionado: "#8BDB8B", cerrado: "#9BA699" };
     app.appendChild(el("div", { class: "charts" }, [
