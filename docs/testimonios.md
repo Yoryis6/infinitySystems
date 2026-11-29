@@ -39,13 +39,18 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 | 3 | María Cervantes | Bogotá | 5/5 (indicada por Diomedes) | WhatsApp; autorización y texto confirmados a Diomedes el 28/11/2026 | ✅ Publicado (primera de la lista) |
 | 4 | Guillermo C. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 20:52 | ✅ Publicado en `public/data/testimonios.json` |
 | 5 | Carlos David Soto Camacho | Medellín | 5/5 | Formulario, 28/11/2026 21:33 | ✅ Publicado en `public/data/testimonios.json` |
-| 6 | Yesid Navas | Barranquilla | 5/5 | Formulario, 29/11/2026 9:00 | ⏸ **En espera, no publicar**: el texto de «problema» y «recomendación» es copia literal del testimonio publicado de María I., y en «Empresa y cargo» puso «Técnico». Diomedes debe confirmar si es cliente real (que lo vuelva a llenar con sus palabras) o una prueba (borrar). La tarea programada **no** debe publicarlo mientras diga «En espera». |
+| 6 | Yesid Navas | Barranquilla | 5/5 | Formulario, 29/11/2026 9:00 | ✅ Publicado (aprobado por Diomedes el 29/11/2026). Se usaron solo sus frases propias: las de «problema» y «recomendación» eran copia literal del testimonio de María I. y se dejaron fuera para no repetir texto |
 
 Respuesta de «Luis Camacho Cano» (28/11/2026 21:38): **borrada de la hoja a pedido de Diomedes** (le pidió volver a llenar el formulario); no se publicó. Si llega una nueva, se revisa como cualquier otra.
 
 No publicar (solo conteo): 1
 
 ### Textos listos
+
+**Yesid Navas — Barranquilla — 5/5**
+
+> Excelente servicio, muy bueno y con rápida solución. Mi equipo quedó funcionando a la
+> perfección. Por supuesto los recomendaría.
 
 **Guillermo C. — Bogotá — 5/5** (en el formulario: «Guillermo Cervantes Vargas», eligió «Solo nombre e inicial del apellido»)
 

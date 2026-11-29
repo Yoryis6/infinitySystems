@@ -31,6 +31,12 @@
       "ciudad": "Medellín",
       "calificacion": 5,
       "texto": "Tenía el PC lento, sin espacio y sin memoria. La atención fue excelente, inmediata y personalizada. El computador quedó excelente, trabajando como nuevo. Sí los recomiendo: excelente servicio."
+    },
+    {
+      "nombre": "Yesid Navas",
+      "ciudad": "Barranquilla",
+      "calificacion": 5,
+      "texto": "Excelente servicio, muy bueno y con rápida solución. Mi equipo quedó funcionando a la perfección. Por supuesto los recomendaría."
     }
   ]
 }
