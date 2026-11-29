@@ -857,7 +857,9 @@
     var values = {
       Nombre: meta.given_name || parts[0] || "",
       Apellido: meta.family_name || parts.slice(1).join(" ") || "",
-      Email: currentUser.email || ""
+      Email: currentUser.email || "",
+      // infinity.js cambia «Email» por «Correo electrónico» en este formulario.
+      "Correo electrónico": currentUser.email || ""
     };
     Array.prototype.forEach.call(form.querySelectorAll("input"), function (input) {
       var label = form.querySelector('label[for="' + input.id + '"]');
@@ -875,7 +877,8 @@
   }
 
   // La llama infinity.js al enviar el formulario de soporte. Si hay sesión, guarda
-  // la solicitud en Supabase; si no, no hace nada (el correo se envía igual).
+  // la solicitud en Supabase y devuelve su número; si no, devuelve false (el correo
+  // se envía igual).
   function saveSupportRequest(payload) {
     if (!client || !currentUser) return Promise.resolve(false);
     var phone = payload.Celular || payload["Teléfono"] || null; // «Celular» desde el 28/11/2026
@@ -884,7 +887,7 @@
       .insert({
         first_name: payload.Nombre || "",
         last_name: payload.Apellido || "",
-        email: payload.Email || currentUser.email,
+        email: payload["Correo electrónico"] || payload.Email || currentUser.email,
         phone: phone,
         city: payload.Ciudad || "",
         neighborhood: payload.Barrio || null,
@@ -893,8 +896,14 @@
         // El fijo (opcional) no tiene columna propia: va al final del mensaje.
         message: (payload.Mensaje || "") + (payload["Teléfono fijo"] ? "\n\nTeléfono fijo: " + payload["Teléfono fijo"] : "")
       })
+      .select("ticket_number")
+      .single()
       .then(function (result) {
-        return !result.error;
+        // Devuelve el número de la solicitud («#INF-0012») para mostrarlo al cliente.
+        if (result.error || !result.data) return false;
+        var number = String(result.data.ticket_number || "");
+        while (number.length < 4) number = "0" + number;
+        return "#INF-" + number;
       });
   }
 

@@ -375,6 +375,19 @@
       if (star && !label.querySelector("span[aria-hidden]")) label.appendChild(star.cloneNode(true));
     }
 
+    // «Email» es palabra en inglés: en este formulario se dice «Correo electrónico».
+    var email = form.querySelector('input[type="email"]');
+    var emailLabel = email && email.id && form.querySelector('label[for="' + email.id + '"]');
+    if (emailLabel && emailLabel.firstChild) {
+      emailLabel.firstChild.textContent = "Correo electrónico";
+      email.setAttribute("aria-label", "Correo electrónico");
+    }
+    // Ayuda para describir la falla: con estos datos el técnico llega preparado.
+    var message = form.querySelector("textarea");
+    if (message && !message.placeholder) {
+      message.placeholder = "Cuéntanos qué pasa, desde cuándo y en qué equipo (por ejemplo: el portátil no enciende desde ayer).";
+    }
+
     // Lista de países en lugar del botón de Wix. Se ve solo el código corto («CO»,
     // «+1»); al tocarlo se abre la lista con los nombres completos.
     var picker = document.createElement("span");
@@ -784,12 +797,33 @@
         if (replyTo) payload._replyto = replyTo;
 
         form.setAttribute("data-sending", "");
-        showStatus(form, "sending", "Enviando…");
+        var isSupport = formName === "Solicitud de soporte de TI";
+        // FormSubmit a veces tarda hasta medio minuto; se avisa para que no se envíe dos veces.
+        showStatus(form, "sending", isSupport ? "Enviando tu solicitud… puede tardar unos segundos, no cierres la página." : "Enviando…");
         // Si el cliente inició sesión, la solicitud de soporte también se guarda en
-        // su cuenta ("Mis solicitudes"). Si falla, el correo se envía igual.
-        if (formName === "Solicitud de soporte de TI" && window.InfinityAuth) {
-          window.InfinityAuth.saveSupportRequest(payload).catch(function () {});
+        // su cuenta («Mis solicitudes») y devuelve su número («#INF-0012»).
+        var saved = Promise.resolve(false);
+        if (isSupport && window.InfinityAuth) {
+          saved = window.InfinityAuth.saveSupportRequest(payload).catch(function () {
+            return false;
+          });
         }
+        var finish = function (ticket) {
+          form.reset();
+          Array.prototype.forEach.call(form.elements, function (field) {
+            if (/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) syncFieldState(field);
+          });
+          // Vuelve a Colombia en el país del celular (y a su ejemplo).
+          var country = form.querySelector(".cel-pais select");
+          if (country) country.dispatchEvent(new Event("change"));
+          var text = "¡Gracias! Recibimos tu mensaje y te responderemos pronto.";
+          if (isSupport) {
+            text = ticket
+              ? "¡Listo! Recibimos tu solicitud " + ticket + ". Un técnico te contactará pronto y puedes seguir el avance en «Mis solicitudes»."
+              : "¡Listo! Recibimos tu solicitud. Un técnico te contactará pronto por celular o por correo.";
+          }
+          showStatus(form, "ok", text);
+        };
         fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -803,21 +837,19 @@
             });
           })
           .then(function () {
-            form.reset();
-            Array.prototype.forEach.call(form.elements, function (field) {
-              if (/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) syncFieldState(field);
-            });
-            // Vuelve a Colombia en el país del celular (y a su ejemplo).
-            var country = form.querySelector(".cel-pais select");
-            if (country) country.dispatchEvent(new Event("change"));
-            showStatus(form, "ok", "¡Gracias! Recibimos tu mensaje y te responderemos pronto.");
+            return saved.then(finish);
           })
           .catch(function () {
-            showStatus(
-              form,
-              "error",
-              "No pudimos enviar el formulario. Inténtalo de nuevo o escríbenos a diomedesjpp@hotmail.com."
-            );
+            // Si el correo falló pero la solicitud quedó guardada en la cuenta, el
+            // equipo ya la ve en el Panel: se confirma para que no la repita.
+            return saved.then(function (ticket) {
+              if (ticket) return finish(ticket);
+              showStatus(
+                form,
+                "error",
+                "No pudimos enviar tu solicitud. Revisa tu conexión a internet e inténtalo de nuevo, o escríbenos a diomedesjpp@hotmail.com."
+              );
+            });
           })
           .then(function () {
             form.removeAttribute("data-sending");
