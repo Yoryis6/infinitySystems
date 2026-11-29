@@ -30,6 +30,14 @@
   var WORKING = ["aceptada", "en_camino", "en_sitio", "en_proceso"]; // corre el tiempo para resolver
   var OPEN = WAITING.concat(WORKING);
   var DONE = ["solucionado", "cerrado"];
+  var ALERT_LABELS = {
+    asignado: "📩 Servicio asignado",
+    espera: "⏳ Sigue en espera",
+    por_vencer_aceptar: "▲ Próximo a vencer (aceptar)",
+    por_vencer_resolver: "▲ Próximo a vencer (solucionar)",
+    vencido_aceptar: "✕ Vencido sin aceptar",
+    vencido_resolver: "✕ Vencido sin solucionar"
+  };
   var PRIORITY_LABELS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
   var PRIORITY_ORDER = ["critica", "alta", "media", "baja"];
   var FAULT_LABELS = {
@@ -316,7 +324,15 @@
     ];
     queries.push(client.from("support_ratings").select("request_id, technician_id, tech_score, service_score, comment, created_at, updated_at"));
     if (isAdmin()) queries.push(client.from("support_rejections").select("request_id, user_id, reason, created_at"));
+    // Avisos por correo enviados al técnico (función notify-tech); siempre va de último.
+    queries.push(client.from("tech_alerts").select("request_id, user_id, kind, sent, sent_at").order("sent_at"));
     return Promise.all(queries).then(function (results) {
+      var alerts = results[results.length - 1];
+      state.alerts = {};
+      (alerts && !alerts.error ? alerts.data : []).forEach(function (a) {
+        (state.alerts[a.request_id] = state.alerts[a.request_id] || []).push(a);
+      });
+      if (!isAdmin()) results = results.slice(0, -1);
       var error = results[0].error || results[1].error || results[2].error;
       if (error) throw error;
       state.rows = results[0].data;
@@ -1150,6 +1166,20 @@
         el("p", { class: "small", text: "Tiempo en sitio: " + durationText(times.onSiteMs) }),
         times.resolved ? el("p", { class: "small", text: "Solucionado en " + durationText(times.workMs) + " (sin pausas) " + (times.resolutionMet ? "✓ a tiempo" : "✕ fuera de tiempo") }) : null
       ]),
+      (function () {
+        // Avisos por correo que recibió el técnico (asignado, en espera, por vencer, vencido).
+        var list = (state.alerts && state.alerts[row.id]) || [];
+        if (!list.length) return null;
+        return el("section", { class: "drawer-block" }, [
+          el("h3", { text: "Avisos al técnico" }),
+          el("ol", { class: "timeline" }, list.map(function (a) {
+            return el("li", {}, [
+              el("span", { class: "muted small", text: formatShort(a.sent_at) }),
+              el("span", { text: (ALERT_LABELS[a.kind] || a.kind) + " · " + staffName(a.user_id) + (a.sent === true ? " · correo enviado" : a.sent === false ? " · no se pudo enviar" : " · incluido en otro aviso") })
+            ]);
+          }))
+        ]);
+      })(),
       el("section", { class: "drawer-block" }, [
         el("h3", { text: "Historial" }),
         el("ol", { class: "timeline" }, events.map(function (e) {
