@@ -260,20 +260,77 @@
     return { kind: target.kind, left: target.total - elapsed, ratio: ratio, level: level, overdue: ratio >= 1 };
   }
 
+  /* Reloj redondo del tiempo objetivo (pedido del usuario, 28/11/2026). El anillo se
+     llena en el sentido de las agujas del reloj a medida que pasa el tiempo y su color
+     cambia poco a poco: verde al comenzar, amarillo al llegar al 75 % («En riesgo») y
+     rojo al 100 % («Vencido»). Por fuera, una línea delgada marca las zonas (verde
+     hasta el 75 %, amarilla hasta el 100 %). Si se vence, el anillo queda rojo tenue y
+     empieza una segunda vuelta roja con el tiempo de retraso. En pausa se pone celeste
+     y punteado. En la tabla el reloj es pequeño (muestra el %); en el detalle, grande
+     (muestra el tiempo que falta). */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var CLOCK_COLORS = { ok: [139, 219, 139], risk: [245, 196, 81], late: [255, 77, 106], paused: [197, 232, 255] };
+
+  function svg(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  function mix(a, b, t) {
+    return a.map(function (value, i) { return Math.round(value + (b[i] - value) * t); });
+  }
+
+  // Color según el tiempo transcurrido: verde → amarillo (0–75 %) → rojo (75–100 %).
+  function clockColor(ratio, level) {
+    var rgb;
+    if (level === "paused") rgb = CLOCK_COLORS.paused;
+    else if (ratio >= 1) rgb = CLOCK_COLORS.late;
+    else if (ratio <= RISK_RATIO) rgb = mix(CLOCK_COLORS.ok, CLOCK_COLORS.risk, Math.max(0, ratio) / RISK_RATIO);
+    else rgb = mix(CLOCK_COLORS.risk, CLOCK_COLORS.late, (ratio - RISK_RATIO) / (1 - RISK_RATIO));
+    return "rgb(" + rgb.join(",") + ")";
+  }
+
+  function clockRing(center) {
+    var ring = svg("svg", { class: "clock-svg", viewBox: "0 0 100 100", "aria-hidden": "true" });
+    var group = svg("g", { transform: "rotate(-90 50 50)" });
+    var zone = RISK_RATIO * 100;
+    // Zonas por fuera: verde hasta el 75 %, amarilla hasta el 100 %.
+    group.appendChild(svg("circle", { class: "clock-zone", cx: 50, cy: 50, r: 47, pathLength: 100, stroke: "rgb(" + CLOCK_COLORS.ok.join(",") + ")", "stroke-dasharray": zone + " " + (100 - zone) }));
+    group.appendChild(svg("circle", { class: "clock-zone", cx: 50, cy: 50, r: 47, pathLength: 100, stroke: "rgb(" + CLOCK_COLORS.risk.join(",") + ")", "stroke-dasharray": "0 " + zone + " " + (100 - zone) + " 0" }));
+    group.appendChild(svg("circle", { class: "clock-track", cx: 50, cy: 50, r: 39, pathLength: 100 }));
+    group.appendChild(svg("circle", { class: "clock-arc", cx: 50, cy: 50, r: 39, pathLength: 100, "stroke-dasharray": "0 100" }));
+    group.appendChild(svg("circle", { class: "clock-extra", cx: 50, cy: 50, r: 39, pathLength: 100, "stroke-dasharray": "0 100", style: "visibility: hidden" }));
+    ring.appendChild(group);
+    return el("span", { class: "clock-ring" }, [ring, el("span", { class: "clock-center" }, [center])]);
+  }
+
   function clockNode(row, compact) {
     var times = ticketTimes(row);
+    var kind = compact ? " is-compact" : "";
     if (DONE.indexOf(row.status) !== -1) {
       var met = times.resolutionMet;
-      return el("div", { class: "clock is-done" + (met ? " is-ok" : " is-late") }, [
-        el("span", { class: "clock-badge", text: met ? "✓ A tiempo" : "✕ Fuera de tiempo" }),
-        el("span", { class: "clock-time small", text: durationText(times.workMs) })
+      var doneNode = el("div", { class: "clock is-done" + kind + (met ? " is-ok" : " is-late") }, [
+        clockRing(el("span", { class: "clock-mark", text: met ? "✓" : "✕" })),
+        el("span", { class: "clock-info" }, [
+          el("span", { class: "clock-badge", text: met ? "✓ A tiempo" : "✕ Fuera de tiempo" }),
+          el("span", { class: "clock-label", text: "Resuelto en" }),
+          el("span", { class: "clock-time small", text: durationText(times.workMs) })
+        ])
       ]);
+      var arc = doneNode.querySelector(".clock-arc");
+      arc.setAttribute("stroke-dasharray", "100 0");
+      arc.style.stroke = met ? "rgb(" + CLOCK_COLORS.ok.join(",") + ")" : "rgb(" + CLOCK_COLORS.late.join(",") + ")";
+      return doneNode;
     }
-    var node = el("div", { class: "clock" + (compact ? " is-compact" : ""), "data-clock": row.id }, [
-      el("span", { class: "clock-badge" }),
-      el("span", { class: "clock-label" }),
-      el("span", { class: "clock-time" }),
-      el("span", { class: "clock-bar", "aria-hidden": "true" }, [el("span", { class: "clock-fill" })])
+    var center = el("span", { class: "clock-center-text" });
+    var node = el("div", { class: "clock" + kind, "data-clock": row.id }, [
+      clockRing(center),
+      el("span", { class: "clock-info" }, [
+        el("span", { class: "clock-badge" }),
+        el("span", { class: "clock-label" }),
+        el("span", { class: "clock-time" })
+      ])
     ]);
     paintClock(node, row, Date.now());
     return node;
@@ -282,11 +339,28 @@
   function paintClock(node, row, now) {
     var c = clockState(row, ticketTimes(row), now);
     if (!c) return;
-    node.className = node.className.replace(/\bis-(ok|risk|late|paused)\b/g, "").trim() + " is-" + c.level;
+    var compact = /\bis-compact\b/.test(node.className);
+    node.className = node.className.replace(/\bis-(ok|risk|late|paused)\b/g, "").replace(/\s+/g, " ").trim() + " is-" + c.level;
+    var color = clockColor(c.ratio, c.level);
+    node.style.setProperty("--c", color);
+    var label = c.level === "paused" ? (row.pause_reason || "Reloj detenido") : c.left >= 0 ? c.kind + " en" : "Vencido hace";
+    var time = clockText(c.left);
+    var percent = Math.max(0, Math.round(c.ratio * 100));
     node.querySelector(".clock-badge").textContent = SLA_LEVELS[c.level].icon + " " + SLA_LEVELS[c.level].label;
-    node.querySelector(".clock-label").textContent = c.level === "paused" ? (row.pause_reason || "") : c.left >= 0 ? c.kind + " en" : "Vencido hace";
-    node.querySelector(".clock-time").textContent = clockText(c.left);
-    node.querySelector(".clock-fill").style.width = Math.min(100, Math.max(0, c.ratio * 100)) + "%";
+    node.querySelector(".clock-label").textContent = label;
+    node.querySelector(".clock-time").textContent = time;
+    node.querySelector(".clock-center-text").textContent = compact ? (c.level === "paused" ? "⏸" : percent + "%") : time;
+    var progress = Math.min(1, Math.max(0, c.ratio)) * 100;
+    var arc = node.querySelector(".clock-arc");
+    arc.setAttribute("stroke-dasharray", progress + " " + (100 - progress));
+    arc.style.stroke = color;
+    // Vencido: segunda vuelta con el retraso (una vuelta = otro tiempo objetivo completo).
+    var extra = c.ratio > 1 ? ((c.ratio - 1) % 1) * 100 : 0;
+    var extraArc = node.querySelector(".clock-extra");
+    extraArc.setAttribute("stroke-dasharray", extra + " " + (100 - extra));
+    // Sin retraso no se dibuja (la punta redonda dejaba un punto rojo arriba).
+    extraArc.style.visibility = extra > 0 ? "visible" : "hidden";
+    node.setAttribute("title", SLA_LEVELS[c.level].label + " · " + label + " " + time + " · " + percent + " % del tiempo objetivo");
   }
 
   function tick() {
