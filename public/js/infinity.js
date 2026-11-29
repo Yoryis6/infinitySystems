@@ -808,7 +808,12 @@
             return false;
           });
         }
+        var finished = false;
         var finish = function (ticket) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(slowTimer);
+          form.removeAttribute("data-sending");
           form.reset();
           Array.prototype.forEach.call(form.elements, function (field) {
             if (/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) syncFieldState(field);
@@ -824,6 +829,31 @@
           }
           showStatus(form, "ok", text);
         };
+        var fail = function () {
+          if (finished) return;
+          finished = true;
+          clearTimeout(slowTimer);
+          form.removeAttribute("data-sending");
+          showStatus(
+            form,
+            "error",
+            "No pudimos enviar tu solicitud. Revisa tu conexión a internet e inténtalo de nuevo, o escríbenos a diomedesjpp@hotmail.com."
+          );
+        };
+        // FormSubmit (el aviso por correo al equipo) a veces tarda hasta ~45 s. Si en
+        // 8 s no ha respondido, se avisa que sigue en proceso para que no lo envíen
+        // de nuevo.
+        var slowTimer = setTimeout(function () {
+          if (!finished) showStatus(form, "sending", "Seguimos enviando tu solicitud… el correo a veces tarda hasta un minuto. No cierres la página ni la envíes de nuevo.");
+        }, 8000);
+
+        // Con sesión: la solicitud se guarda en la cuenta en 1–2 s; apenas tiene su
+        // número se confirma al cliente y el correo sigue enviándose por detrás
+        // (pedido del usuario, 29/11/2026: «se demora mucho en enviar la solicitud»).
+        saved.then(function (ticket) {
+          if (ticket) finish(ticket);
+        });
+
         fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -843,16 +873,9 @@
             // Si el correo falló pero la solicitud quedó guardada en la cuenta, el
             // equipo ya la ve en el Panel: se confirma para que no la repita.
             return saved.then(function (ticket) {
-              if (ticket) return finish(ticket);
-              showStatus(
-                form,
-                "error",
-                "No pudimos enviar tu solicitud. Revisa tu conexión a internet e inténtalo de nuevo, o escríbenos a diomedesjpp@hotmail.com."
-              );
+              if (ticket) finish(ticket);
+              else fail();
             });
-          })
-          .then(function () {
-            form.removeAttribute("data-sending");
           });
       });
     });
