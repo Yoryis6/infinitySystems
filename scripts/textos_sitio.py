@@ -188,6 +188,10 @@ NOTICIAS_CIERRE_TITULO_DESPUES = texto_wix("comp-mwxu1rvf", "<p>Información que
 NOTICIAS_CIERRE_TEXTO_ANTES = texto_wix("comp-mwxu1rvh12", "<p>En Infinity Systems integramos conocimientos, servicios y soluciones tecnológicas para ayudar a personas y empresas a aprovechar mejor sus recursos informáticos.</p>\n\n<p>\xa0</p>\n\n<p>Nuestro enfoque se basa en comprender las necesidades de cada cliente y ofrecer alternativas tecnológicas funcionales, confiables y adaptadas a sus objetivos.</p>")
 NOTICIAS_CIERRE_TEXTO_DESPUES = texto_wix("comp-mwxu1rvh12", "<p>Cada día revisamos medios especializados en español y ordenamos sus noticias por tema, para que estés al tanto de lo que puede afectar tus equipos, tu red y tu información.</p>\n\n<p>\xa0</p>\n\n<p>Cada titular te lleva a la nota completa en su medio original. Si una noticia te genera dudas sobre tu caso, cuéntanos y te orientamos.</p>")
 
+# Portafolio (aprobado por el usuario, 29/11/2026).
+PORTAFOLIO_TITULO_ANTES = texto_wix("comp-ml9whh6r", "<p>Infinity Systems contempla cinco líneas principales de negocio</p>")
+PORTAFOLIO_TITULO_DESPUES = texto_wix("comp-ml9whh6r", "<p>Cinco formas de cuidar tu tecnología</p>")
+
 CAMBIOS = [
     ("index.html", PORTADA_FRASE_ANTES, PORTADA_FRASE_DESPUES),
     ("index.html", PORTADA_BOTON_ANTES, PORTADA_BOTON_DESPUES),
@@ -198,6 +202,7 @@ CAMBIOS = [
     ("index.html", NEGOCIO_BOTON_ANTES, NEGOCIO_BOTON_DESPUES),
     ("soporte.html", SOPORTE_TITULO_ANTES, SOPORTE_TITULO_DESPUES),
     ("soporte.html", SOPORTE_SUBTITULO_ANTES, SOPORTE_SUBTITULO_DESPUES),
+    ("soluciones.html", PORTAFOLIO_TITULO_ANTES, PORTAFOLIO_TITULO_DESPUES),
     ("noticias.html", NOTICIAS_ETIQUETA_ANTES, NOTICIAS_ETIQUETA_DESPUES),
     ("noticias.html", NOTICIAS_TITULO_ANTES, NOTICIAS_TITULO_DESPUES),
     ("noticias.html", NOTICIAS_CIERRE_TITULO_ANTES, NOTICIAS_CIERRE_TITULO_DESPUES),
@@ -217,6 +222,10 @@ MENU_RENOMBRAR = [
     ("<title>Soluciones | Infinity Systems", "<title>Portafolio | Infinity Systems"),
     ('content="Soluciones | Infinity Systems"', 'content="Portafolio | Infinity Systems"'),
     ('content="Soluciones de Infinity Systems:', 'content="Portafolio de Infinity Systems:'),
+    # Pie de página (boletín), sin palabras en inglés (aprobado por el usuario, 29/11/2026).
+    ('>Dirección de email<span', '>Correo electrónico<span'),
+    ('aria-label="Dirección de email"', 'aria-label="Correo electrónico"'),
+    ("<span>Sí, acepto recibir emails promocionales.</span>", "<span>Sí, acepto recibir novedades por correo.</span>"),
 ]
 
 

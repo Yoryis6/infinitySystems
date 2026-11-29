@@ -1244,3 +1244,56 @@ form :has(> textarea):focus-within {
     line-height: 1.25 !important;
   }
 }
+
+/* ------------------------------------------------------------ Portafolio: viñetas, enlaces y cierre
+   Aprobado por el usuario (29/11/2026). Cada servicio de las tarjetas lleva «•» y
+   algo más de aire; al final de cada tarjeta, «Solicitar este servicio →» en azul
+   tecnología (initPortafolio en infinity.js). Al final de la página, una frase y el
+   botón naranja «Solicitar soporte», con el mismo estilo de los botones del sitio. */
+#main_MF .servicio-lista p {
+  position: relative;
+  padding-left: 1em;
+  margin-bottom: 4px !important;
+  text-align: left !important;
+}
+#main_MF .servicio-lista p::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #FF6044;
+}
+#main_MF .servicio-lista .servicio-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1E9BFF;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+}
+#main_MF .servicio-lista .servicio-link:hover,
+#main_MF .servicio-lista .servicio-link:focus-visible {
+  text-decoration: underline;
+}
+#main_MF .portafolio-cierre {
+  margin-top: 28px;
+}
+#main_MF .portafolio-cierre p {
+  margin: 0 0 14px !important;
+  font-size: 16px !important;
+  color: #EFFFEB;
+}
+#main_MF .portafolio-boton {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #FF6044;
+  color: #000 !important;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#main_MF .portafolio-boton:hover,
+#main_MF .portafolio-boton:focus-visible {
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 14px rgba(30, 155, 255, 0.35);
+}

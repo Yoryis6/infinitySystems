@@ -1572,6 +1572,75 @@
       .catch(function () {});
   }
 
+  /* ----------------------------------------------------- Portafolio: pedir un servicio
+     Aprobado por el usuario (29/11/2026): cada tarjeta del Portafolio termina con
+     «Solicitar este servicio →», que abre Soporte con el tipo de falla ya elegido
+     (o «Otro») y el servicio escrito al comienzo del mensaje; y la página cierra con
+     «¿No sabes cuál necesitas?…» y el botón «Solicitar soporte». */
+  var PORTAFOLIO_TARJETAS = [
+    ["comp-ml9wcev7", "Soporte técnico y mantenimiento", "hardware"],
+    ["comp-ml9wcet12", "Redes e infraestructura informática", "red"],
+    ["comp-mwxlnr37", "Consultoría tecnológica", "otro"],
+    ["comp-mwxlwzhe", "Desarrollo de software y aplicaciones", "otro"],
+    ["comp-mwxlzgxp1", "Ciberseguridad", "otro"]
+  ];
+  var FALLA_DESDE_ENLACE = {
+    hardware: "Computador / hardware",
+    red: "Red / internet",
+    otro: "Otro"
+  };
+
+  function initPortafolio() {
+    PORTAFOLIO_TARJETAS.forEach(function (item) {
+      var box = document.getElementById(item[0]);
+      if (!box || box.querySelector(".servicio-link")) return;
+      box.classList.add("servicio-lista");
+      var link = document.createElement("a");
+      link.className = "servicio-link";
+      link.href = "soporte.html?falla=" + item[2] + "&servicio=" + encodeURIComponent(item[1]);
+      link.textContent = "Solicitar este servicio →";
+      box.appendChild(link);
+    });
+    var closing = document.getElementById("comp-ml9wu61d");
+    if (closing && !closing.querySelector(".portafolio-cierre")) {
+      var block = document.createElement("div");
+      block.className = "portafolio-cierre";
+      var text = document.createElement("p");
+      text.textContent = "¿No sabes cuál necesitas? Cuéntanos qué pasa y te orientamos.";
+      var button = document.createElement("a");
+      button.className = "portafolio-boton";
+      button.href = "soporte.html";
+      button.textContent = "Solicitar soporte";
+      block.appendChild(text);
+      block.appendChild(button);
+      closing.appendChild(block);
+    }
+  }
+
+  // En Soporte: si llega desde el Portafolio, deja elegido el tipo de falla y
+  // escribe el servicio al comienzo del mensaje (el cliente puede cambiar ambos).
+  function initSoporteDesdePortafolio(intento) {
+    if (!/soporte\.html|\/soporte(\/|$)/.test(location.pathname) || !window.URLSearchParams) return;
+    var params = new URLSearchParams(location.search);
+    var falla = FALLA_DESDE_ENLACE[params.get("falla")];
+    var servicio = (params.get("servicio") || "").slice(0, 80);
+    if (!falla && !servicio) return;
+    var select = document.getElementById("form-field-input-tipo_falla");
+    if (!select) {
+      if ((intento || 0) < 20) setTimeout(function () { initSoporteDesdePortafolio((intento || 0) + 1); }, 250);
+      return;
+    }
+    if (falla && !select.value) {
+      select.value = falla;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    var message = select.form && select.form.querySelector("textarea");
+    if (servicio && message && !message.value) {
+      message.value = "Me interesa el servicio de " + servicio + ". ";
+      message.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+
   /* ----------------------------------------------------- Soporte: nota bajo el botón
      Texto del usuario (28/11/2026) que va como nota al pie debajo de «Enviar
      solicitud», en la página de Soporte. La pregunta «¿Qué está fallando en tu
@@ -1607,6 +1676,8 @@
     initTestimonios();
     initSoporteNota();
     initNoticias();
+    initPortafolio();
+    initSoporteDesdePortafolio(0);
     initPhoneCountry();
     initRequiredPhone();
     initSupportExtraFields();
