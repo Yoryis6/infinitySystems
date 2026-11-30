@@ -110,7 +110,7 @@ MAIN = """<main id="trabaja-main" class="jobs-page" data-main-content-parent="tr
       <ul>
         <li>Recibes un <strong>porcentaje del valor de cada servicio realizado</strong>. El porcentaje se acuerda por escrito en tu contrato antes de empezar.</li>
         <li>Al cerrar cada servicio registras el valor cobrado. Los materiales o repuestos que compres para el servicio se reconocen aparte, con su soporte de compra.</li>
-        <li><strong>Liquidación mensual:</strong> el corte es el último día de cada mes y el pago se hace dentro de los 10 días hábiles siguientes.</li>
+        <li><strong>Liquidación mensual:</strong> el corte es el último día de cada mes y el pago se hace dentro de los primeros 5 días hábiles siguientes.</li>
         <li>Para liquidar el mes debes presentar tu cuenta de cobro (o factura, si estás obligado a facturar) y tu <strong>planilla de seguridad social (PILA) al día</strong>.</li>
         <li>Se aplican las retenciones que ordene la ley.</li>
         <li>No puedes cobrarle al cliente valores adicionales que no estén autorizados por Infinity Systems.</li>
