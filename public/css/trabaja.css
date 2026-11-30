@@ -363,12 +363,25 @@
 @media screen and (max-width: 640px) {
   .jobs-page .cf-pasos { grid-template-columns: 1fr; }
 }
-/* Tarjetas uniformes (pedido del usuario, 29/11/2026): todos los títulos reservan
-   dos líneas, así el texto de las cuatro tarjetas empieza a la misma altura y todas
-   miden lo mismo. */
-.jobs-page .cf-paso h3 { min-height: 2.4em; }
+/* Las tarjetas de una misma fila miden lo mismo (como en Inicio). */
 .jobs-page .cf-pasos > interact-element { display: flex; }
 .jobs-page .cf-pasos .cf-paso { flex: 1; }
-@media screen and (max-width: 640px) {
-  .jobs-page .cf-paso h3 { min-height: 0; }
+/* Mismo ancho que «Cómo funciona» de Inicio (corrección del usuario, 29/11/2026: en
+   pantallas grandes las tarjetas quedaban delgadas porque esta página mide máximo
+   1080px). En computador la fila de tarjetas ocupa el 80 % del ancho de la ventana,
+   centrada, como en Inicio, con el mismo espacio entre tarjetas. */
+@media screen and (min-width: 1024px) {
+  #main_MF .jobs-page .cf-pasos {
+    width: 80vw;
+    margin-left: calc(50% - 40vw);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(0.0139 * var(--sf));
+  }
+  /* El título «Cómo funciona» arranca donde arrancan sus tarjetas. */
+  #main_MF .jobs-page .jobs-steps > h2 {
+    margin-left: calc(50% - 40vw);
+  }
+}
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  #main_MF .jobs-page .cf-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
