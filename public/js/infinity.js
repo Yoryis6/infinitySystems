@@ -1641,6 +1641,37 @@
     }
   }
 
+  /* ----------------------------------------------------- Nosotros: datos reales y cierre
+     Aprobado por el usuario (29/11/2026): «¿Quiénes somos?» suma un párrafo con las
+     cifras reales que ya se publican en Inicio y la página cierra con una invitación,
+     el botón «Solicitar soporte» y el enlace «¿Eres técnico? Trabaja con nosotros →». */
+  var NOSOTROS_PARRAFO = "Detrás de Infinity Systems hay 28 años de experiencia en soporte técnico y más de 260 clientes atendidos. Trabajamos con técnicos verificados en tu ciudad, medimos el tiempo de respuesta de cada caso y te dejamos seguir el avance de tu solicitud en línea.";
+
+  function initNosotros() {
+    var box = document.getElementById("comp-ml9wwgii3");
+    if (!box || box.querySelector(".nosotros-cierre")) return;
+    var extra = document.createElement("p");
+    extra.className = "nosotros-datos";
+    extra.textContent = NOSOTROS_PARRAFO;
+    box.appendChild(extra);
+    var block = document.createElement("div");
+    block.className = "nosotros-cierre portafolio-cierre";
+    var text = document.createElement("p");
+    text.textContent = "¿Quieres conocernos en la práctica? Cuéntanos qué necesitas.";
+    var button = document.createElement("a");
+    button.className = "portafolio-boton";
+    button.href = "soporte.html";
+    button.textContent = "Solicitar soporte";
+    var work = document.createElement("a");
+    work.className = "nosotros-trabaja";
+    work.href = "trabaja-con-nosotros.html";
+    work.textContent = "¿Eres técnico? Trabaja con nosotros →";
+    block.appendChild(text);
+    block.appendChild(button);
+    block.appendChild(work);
+    box.appendChild(block);
+  }
+
   /* ----------------------------------------------------- Soporte: nota bajo el botón
      Texto del usuario (28/11/2026) que va como nota al pie debajo de «Enviar
      solicitud», en la página de Soporte. La pregunta «¿Qué está fallando en tu
@@ -1677,6 +1708,7 @@
     initSoporteNota();
     initNoticias();
     initPortafolio();
+    initNosotros();
     initSoporteDesdePortafolio(0);
     initPhoneCountry();
     initRequiredPhone();

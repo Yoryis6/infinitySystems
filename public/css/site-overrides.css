@@ -1297,3 +1297,59 @@ form :has(> textarea):focus-within {
 #main_MF .portafolio-boton:focus-visible {
   box-shadow: 0 0 0 1px #1E9BFF, 0 0 14px rgba(30, 155, 255, 0.35);
 }
+
+/* ------------------------------------------------------------ Nosotros: datos reales y cierre
+   Párrafo con las cifras reales al final de «¿Quiénes somos?» y cierre con botón
+   (initNosotros en infinity.js; el botón usa los estilos de .portafolio-boton). */
+#main_MF .nosotros-datos {
+  margin-top: 1em !important;
+}
+#main_MF .nosotros-cierre {
+  text-align: center;
+}
+#main_MF .nosotros-trabaja {
+  display: block;
+  margin-top: 16px;
+  color: #1E9BFF;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+}
+#main_MF .nosotros-trabaja:hover,
+#main_MF .nosotros-trabaja:focus-visible {
+  text-decoration: underline;
+}
+
+/* Nosotros en celular: la cuadrícula móvil de Wix ponía los títulos «Misión» y
+   «Visión» juntos arriba (el primero debajo de la barra del celular) y «¿Quiénes
+   somos?» después de su texto. En columna, cada título queda sobre su texto. */
+@media screen and (max-width: 1023px) {
+  #main_MF .comp-ml9wwgkn6-container,
+  #main_MF .comp-ml9wwgia11-container {
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px;
+    padding: 84px 24px 40px !important;
+  }
+  #main_MF .comp-ml9wwgia11-container {
+    padding-top: 40px !important;
+  }
+  #main_MF .comp-ml9wwgkn6-container > * > *,
+  #main_MF .comp-ml9wwgia11-container > * > * {
+    margin: 0 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+  }
+  /* Antes de Visión, un poco más de aire. */
+  #main_MF #comp-ml9wz1l1 { margin-top: 32px !important; }
+  #main_MF #comp-ml9wwgko3 h2,
+  #main_MF #comp-ml9wz1l1 h2,
+  #main_MF #comp-mwxniibf p {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+    color: #EFFFEB !important;
+  }
+  #main_MF #comp-mwxniibf { order: 1; text-align: center; }
+  #main_MF #comp-ml9wwgii3 { order: 2; }
+}
