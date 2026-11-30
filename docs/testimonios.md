@@ -30,7 +30,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 
 ## Estado
 
-Última revisión: 29/11/2026, 9:05 a. m. (Bogotá) · Filas revisadas en la hoja: 6
+Última revisión: 29/11/2026, 7:31 p. m. (Bogotá) · Filas revisadas en la hoja: 7
 
 | # | Cliente | Ciudad | Calificación | Fuente | Estado |
 |---|---|---|---|---|---|
@@ -40,12 +40,19 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 | 4 | Guillermo C. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 28/11/2026 20:52 | ✅ Publicado en `public/data/testimonios.json` |
 | 5 | Carlos David Soto Camacho | Medellín | 5/5 | Formulario, 28/11/2026 21:33 | ✅ Publicado en `public/data/testimonios.json` |
 | 6 | Yesid Navas | Barranquilla | 5/5 | Formulario, 29/11/2026 9:00 | ✅ Publicado (aprobado por Diomedes el 29/11/2026). Se usaron solo sus frases propias: las de «problema» y «recomendación» eran copia literal del testimonio de María I. y se dejaron fuera para no repetir texto |
+| 7 | Karen B. (eligió nombre e inicial) | Barranquilla | 5/5 | Formulario, 29/11/2026 18:25 | ✅ Publicado en `public/data/testimonios.json` |
 
 Respuesta de «Luis Camacho Cano» (28/11/2026 21:38): **borrada de la hoja a pedido de Diomedes** (le pidió volver a llenar el formulario); no se publicó. Si llega una nueva, se revisa como cualquier otra.
 
 No publicar (solo conteo): 1
 
 ### Textos listos
+
+**Karen B. — Barranquilla — 5/5** (en el formulario: «karen barrioas», eligió «Solo nombre e inicial del apellido»)
+
+> Mi PC está lento y se quedaba a la hora de pasar de una página a la otra. La atención
+> fue excelente: muy atento. Quedó funcionando a la perfección. Sí, claro, los
+> recomendaría por su pronta respuesta y buen servicio.
 
 **Yesid Navas — Barranquilla — 5/5**
 
