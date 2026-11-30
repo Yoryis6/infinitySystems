@@ -1403,7 +1403,28 @@
     return card;
   }
 
-  function renderTestimoniosHome(host, items, minimum) {
+  /* Rotación semanal (pedido del usuario, 29/11/2026): Inicio muestra cada semana un
+     grupo distinto de testimonios, tomados en orden de la lista publicada y dando la
+     vuelta al llegar al final. La semana empieza el lunes a las 00:00 de Colombia
+     (UTC-5), así todos los visitantes ven el mismo grupo durante la semana. Los
+     testimonios nuevos que la tarea programada publica entran solos a la rotación. */
+  var TESTIMONIOS_POR_SEMANA = 3;
+
+  function semanaActual() {
+    var colombia = Date.now() - 5 * 3600000;
+    // El 1 de enero de 1970 fue jueves: se corre 3 días para que la semana empiece el lunes.
+    return Math.floor((colombia + 3 * 86400000) / (7 * 86400000));
+  }
+
+  function testimoniosDeLaSemana(items, count) {
+    if (items.length <= count) return items.slice();
+    var start = (semanaActual() * count) % items.length;
+    var chosen = [];
+    for (var i = 0; i < count; i++) chosen.push(items[(start + i) % items.length]);
+    return chosen;
+  }
+
+  function renderTestimoniosHome(host, items, minimum, perWeek) {
     if (items.length < minimum) return;
     var block = document.createElement("section");
     block.className = "testimonios";
@@ -1417,7 +1438,7 @@
 
     var list = document.createElement("div");
     list.className = "testimonios-lista";
-    items.slice(0, 6).forEach(function (item) {
+    testimoniosDeLaSemana(items, perWeek || TESTIMONIOS_POR_SEMANA).forEach(function (item) {
       list.appendChild(testimonioCard(item));
     });
     block.appendChild(list);
@@ -1488,7 +1509,7 @@
               return item && item.nombre && item.texto;
             })
           : [];
-        if (host) renderTestimoniosHome(host, items, Number(data && data.minimo_para_mostrar) || 3);
+        if (host) renderTestimoniosHome(host, items, Number(data && data.minimo_para_mostrar) || 3, Number(data && data.por_semana) || TESTIMONIOS_POR_SEMANA);
         if (pageList) renderTestimoniosPage(pageList, document.getElementById("testimonios-resumen"), items);
       })
       .catch(function () {
