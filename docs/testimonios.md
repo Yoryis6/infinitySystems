@@ -93,4 +93,4 @@ confirmó el 28/11/2026. Va primera en la lista porque fue el primer testimonio)
 
 ## Rotación en Inicio
 
-Desde el 29/11/2026 Inicio muestra 3 testimonios por semana y los va rotando (cambia el lunes a las 00:00 de Colombia). Todo testimonio que se publique en `public/data/testimonios.json` entra solo a la rotación; la página Testimonios muestra siempre todos.
+Desde el 29/11/2026 Inicio muestra 3 testimonios por semana, revueltos al azar (cambia el lunes a las 00:00 de Colombia). Ninguno se repite hasta que hayan salido todos; luego empieza otra vuelta con otro orden. Todo testimonio que se publique en `public/data/testimonios.json` entra solo a la rotación; la página Testimonios muestra siempre todos.

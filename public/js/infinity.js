@@ -1403,11 +1403,13 @@
     return card;
   }
 
-  /* Rotación semanal (pedido del usuario, 29/11/2026): Inicio muestra cada semana un
-     grupo distinto de testimonios, tomados en orden de la lista publicada y dando la
-     vuelta al llegar al final. La semana empieza el lunes a las 00:00 de Colombia
-     (UTC-5), así todos los visitantes ven el mismo grupo durante la semana. Los
-     testimonios nuevos que la tarea programada publica entran solos a la rotación. */
+  /* Rotación semanal y revuelta (pedido del usuario, 29/11/2026): Inicio muestra cada
+     semana 3 testimonios distintos, en orden aleatorio. Se arman «vueltas»: en cada
+     vuelta la lista se revuelve (con una semilla fija por vuelta, así todos los
+     visitantes ven lo mismo durante la semana) y se reparte de a 3 por semana; cuando
+     ya salieron todos, empieza otra vuelta con otro orden. Así ninguno se repite antes
+     de que hayan salido los demás. La semana empieza el lunes a las 00:00 de Colombia
+     (UTC-5). Los testimonios nuevos que publica la tarea programada entran solos. */
   var TESTIMONIOS_POR_SEMANA = 3;
 
   function semanaActual() {
@@ -1416,11 +1418,38 @@
     return Math.floor((colombia + 3 * 86400000) / (7 * 86400000));
   }
 
+  // Generador de números «al azar» que da siempre la misma serie para la misma semilla.
+  function azarConSemilla(seed) {
+    var state = seed >>> 0;
+    return function () {
+      state = (state + 0x6D2B79F5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function revolver(items, seed) {
+    var list = items.slice();
+    var random = azarConSemilla(seed);
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(random() * (i + 1));
+      var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    return list;
+  }
+
   function testimoniosDeLaSemana(items, count) {
-    if (items.length <= count) return items.slice();
-    var start = (semanaActual() * count) % items.length;
-    var chosen = [];
-    for (var i = 0; i < count; i++) chosen.push(items[(start + i) % items.length]);
+    if (items.length <= count) return revolver(items, semanaActual());
+    var weeksPerRound = Math.ceil(items.length / count);
+    var week = semanaActual();
+    var round = Math.floor(week / weeksPerRound);
+    var shuffled = revolver(items, round * 7919 + items.length);
+    var start = (week % weeksPerRound) * count;
+    var chosen = shuffled.slice(start, start + count);
+    // La última semana de la vuelta se completa con los primeros de la vuelta.
+    for (var k = 0; chosen.length < count; k++) chosen.push(shuffled[k]);
     return chosen;
   }
 
