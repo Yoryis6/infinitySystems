@@ -230,14 +230,23 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
 /* Soluciones y Noticias: al entrar, de las tarjetas de servicios solo deben asomar
    los íconos, y el resto aparece al bajar. Se agranda el espacio bajo el título
    "Infinity Systems contempla cinco líneas…" según la ALTURA visible:
-   100svh − (fin del título ≈31,6vw + franja de íconos ≈6,6vw − inclinación de las
-   tarjetas ≈3,3vw). Nunca menor que el margen original de Wix (≈10,3 % del ancho). */
+   100svh − (fin del título + franja de íconos ≈6,6vw − inclinación de las tarjetas
+   ≈3,3vw). Nunca menor que el margen original de Wix (≈10,3 % del ancho).
+   El fin del título cambia por página (29/11/2026, corrección del usuario: al acortar
+   el título de Portafolio las tarjetas subieron): Portafolio «Cinco formas de cuidar
+   tu tecnología» (2 líneas) termina en ≈27,5vw; Noticias (3 líneas + «Actualizado…»)
+   en ≈33,9vw. Si cambia un título, medir de nuevo su borde inferior. */
 @media screen and (min-width: 1024px) {
-  #main_MF #comp-ml9whh6r,
+  #main_MF #comp-ml9whh6r {
+    margin-bottom: max(
+      calc(0.1035 * (var(--scaling-factor) - var(--scrollbar-width))),
+      calc(100svh - 30.8vw)
+    );
+  }
   #main_MF #comp-mwxu1rta2 {
     margin-bottom: max(
       calc(0.1035 * (var(--scaling-factor) - var(--scrollbar-width))),
-      calc(100svh - 34.9vw)
+      calc(100svh - 36vw)
     );
   }
 }
