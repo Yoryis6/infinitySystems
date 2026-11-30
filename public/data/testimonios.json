@@ -43,6 +43,12 @@
       "ciudad": "Barranquilla",
       "calificacion": 5,
       "texto": "Mi PC está lento y se quedaba a la hora de pasar de una página a la otra. La atención fue excelente: muy atento. Quedó funcionando a la perfección. Sí, claro, los recomendaría por su pronta respuesta y buen servicio."
+    },
+    {
+      "nombre": "Sabina R.",
+      "ciudad": "Boston, MA",
+      "calificacion": 5,
+      "texto": "Requería reseteo y actualizar el sistema operativo. Súper bien, muy profesional: revisó e hizo su diagnóstico, asesoró y pronta respuesta. Me quedaron funcionando mis portátiles muy bien. Claro que sí, se ve que tiene mucha experiencia y es muy profesional."
     }
   ]
 }
