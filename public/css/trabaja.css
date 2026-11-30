@@ -363,3 +363,12 @@
 @media screen and (max-width: 640px) {
   .jobs-page .cf-pasos { grid-template-columns: 1fr; }
 }
+/* Tarjetas uniformes (pedido del usuario, 29/11/2026): todos los títulos reservan
+   dos líneas, así el texto de las cuatro tarjetas empieza a la misma altura y todas
+   miden lo mismo. */
+.jobs-page .cf-paso h3 { min-height: 2.4em; }
+.jobs-page .cf-pasos > interact-element { display: flex; }
+.jobs-page .cf-pasos .cf-paso { flex: 1; }
+@media screen and (max-width: 640px) {
+  .jobs-page .cf-paso h3 { min-height: 0; }
+}
