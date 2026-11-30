@@ -34,33 +34,26 @@ MAIN = """<main id="trabaja-main" class="jobs-page" data-main-content-parent="tr
     </div>
   </section>
 
+  <!-- Tarjetas con el mismo diseño y efecto de las de Inicio (pedido del usuario,
+       29/11/2026): clases .cf-paso de site-overrides.css y la inclinación al entrar
+       que interactions.js da a los <interact-element> «propio/tilt/…». -->
   <section class="jobs-benefits" aria-label="Beneficios">
-    <article>
-      <h2>Trabaja en tu ciudad</h2>
-      <p>Te llegan servicios de clientes cerca de ti, según la ciudad y las zonas que cubres.</p>
-    </article>
-    <article>
-      <h2>Tú eliges</h2>
-      <p>Aceptas o rechazas cada servicio. Sin horarios fijos ni turnos: manejas tu tiempo.</p>
-    </article>
-    <article>
-      <h2>Ganas por servicio</h2>
-      <p>Recibes un porcentaje de cada servicio que realizas, con liquidación clara cada mes.</p>
-    </article>
-    <article>
-      <h2>Todo desde tu celular</h2>
-      <p>Desde el Panel Técnico ves tus servicios, avisas «en camino» o «en sitio» y llevas tus resultados.</p>
-    </article>
+    <div class="cf-pasos" role="list">
+      <interact-element data-interact-key="propio/tilt/tb-ben-1"><div class="cf-paso" id="tb-ben-1" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43s-13-12.5-13-22a13 13 0 0 1 26 0c0 9.5-13 22-13 22z"/><circle cx="24" cy="21" r="5"/></svg></span><h3>Trabaja en tu ciudad</h3><p>Te llegan servicios de clientes cerca de ti, según la ciudad y las zonas que cubres.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-ben-2"><div class="cf-paso" id="tb-ben-2" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg></span><h3>Tú eliges</h3><p>Aceptas o rechazas cada servicio. Sin horarios fijos ni turnos: manejas tu tiempo.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-ben-3"><div class="cf-paso" id="tb-ben-3" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><path d="M28.5 17.5c-1-1.6-2.7-2.5-4.5-2.5-3 0-5 1.8-5 4s2 3.4 5 4 5 1.8 5 4-2 4-5 4c-2 0-3.8-1-4.8-2.6M24 12v3M24 33v3"/></svg></span><h3>Ganas por servicio</h3><p>Recibes un porcentaje de cada servicio que realizas, con liquidación clara cada mes.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-ben-4"><div class="cf-paso" id="tb-ben-4" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="14" y="5" width="20" height="38" rx="3"/><path d="M21 37h6"/></svg></span><h3>Todo desde tu celular</h3><p>Desde el Panel Técnico ves tus servicios, avisas «en camino» o «en sitio» y llevas tus resultados.</p></div></interact-element>
+    </div>
   </section>
 
   <section class="jobs-steps" aria-label="Cómo funciona">
     <h2>Cómo funciona</h2>
-    <ol>
-      <li><strong>Crea tu cuenta</strong><span>Con tu correo personal y verifícalo.</span></li>
-      <li><strong>Postúlate</strong><span>Llena el formulario y adjunta tu hoja de vida en PDF.</span></li>
-      <li><strong>Te contactamos</strong><span>Revisamos tu perfil y te escribimos por WhatsApp o correo.</span></li>
-      <li><strong>Recibe servicios</strong><span>Si quedas, entras al Panel Técnico y empiezas a recibir servicios de tu ciudad.</span></li>
-    </ol>
+    <div class="cf-pasos" role="list">
+      <interact-element data-interact-key="propio/tilt/tb-paso-1"><div class="cf-paso" id="tb-paso-1" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="16" r="7"/><path d="M6 41c1.5-8 7-12 14-12 4 0 7.4 1.3 9.8 3.6M36 28v12M30 34h12"/></svg></span><span class="cf-numero">01</span><h3>Crea tu cuenta</h3><p>Con tu correo personal y verifícalo.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-paso-2"><div class="cf-paso" id="tb-paso-2" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/></svg></span><span class="cf-numero">02</span><h3>Postúlate</h3><p>Llena el formulario y adjunta tu hoja de vida en PDF.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-paso-3"><div class="cf-paso" id="tb-paso-3" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M15 19h18M15 25h12"/></svg></span><span class="cf-numero">03</span><h3>Te contactamos</h3><p>Revisamos tu perfil y te escribimos por WhatsApp o correo.</p></div></interact-element>
+      <interact-element data-interact-key="propio/tilt/tb-paso-4"><div class="cf-paso" id="tb-paso-4" role="listitem"><span class="cf-icono"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 25l10 10 22-22"/></svg></span><span class="cf-numero">04</span><h3>Recibe servicios</h3><p>Si quedas, entras al Panel Técnico y empiezas a recibir servicios de tu ciudad.</p></div></interact-element>
+    </div>
   </section>
 
   <section class="jobs-requirements" aria-label="Requisitos">

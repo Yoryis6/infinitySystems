@@ -345,3 +345,21 @@
   border-color: #1E9BFF;
   box-shadow: 0 0 0 1px #1E9BFF, 0 0 16px rgba(30, 155, 255, 0.3);
 }
+
+/* Beneficios y «Cómo funciona»: tarjetas iguales a las de Inicio (.cf-paso en
+   site-overrides.css, con la inclinación al entrar de interactions.js). Aquí solo se
+   ajusta la cuadrícula al ancho de esta página. */
+.jobs-page .cf-pasos {
+  --sf: calc(var(--scaling-factor, 100vw) - var(--scrollbar-width, 0px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+.jobs-page .cf-paso h3 { text-transform: none; }
+@media screen and (max-width: 1023px) {
+  .jobs-page .cf-pasos { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 640px) {
+  .jobs-page .cf-pasos { grid-template-columns: 1fr; }
+}
