@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:32:29Z",
+  "updatedAt": "2026-12-01T02:00:00Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,25 +11,26 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 13
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 7
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": true,
-      "itemCount": 2
+      "ok": false,
+      "itemCount": 0,
+      "error": "Feed contained no usable articles"
     },
     {
       "name": "Hipertextual",
@@ -39,6 +40,118 @@
     }
   ],
   "articles": [
+    {
+      "title": "Irán amenaza con atacar los Data Centers de IA de EE. UU.",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/iran-amenaza-data-centers-ia-ee-uu/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T01:51:05Z",
+      "summary": "Irán amenazó este lunes con atacar los data centers de IA que las empresas de Estados Unidos construyen en Oriente Próximo si el presidente Donald Trump reanuda la guerra contra la República Islámica. La advertencia la hizo Mohsen Rezaei, secretario del Consejo Supremo de Seguridad Nacional de Irán, en una entrevista exclusiva con CNN. “El […]"
+    },
+    {
+      "title": "SAP confirma un incidente de seguridad en medio de reportes sobre un acceso a su código en GitHub",
+      "url": "https://www.enter.co/empresas/seguridad/sap-incidente-seguridad-github-codigo/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T21:48:29Z",
+      "summary": "SAP, el gigante alemán del software empresarial, confirmó que detectó actividad sospechosa en su entorno. La empresa adoptó medidas para proteger a sus clientes y asegurar sus servicios. La compañía afirmó que, con base en su investigación hasta la fecha, no ha encontrado evidencia de acceso no autorizado a los datos de negocio de sus […]"
+    },
+    {
+      "title": "Criptografía en alerta: 21 expertos crean un comité ante los rumores de un avance de la IA",
+      "url": "https://www.enter.co/especiales/dev/comite-criptografia-rumores-avance-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T21:47:39Z",
+      "summary": "Un grupo de 21 expertos en criptografía creó el Cryptography Incident Review Group (CIRG). El comité nace en medio de los crecientes rumores sobre un posible avance de los laboratorios de inteligencia artificial en criptoanálisis teórico. Sus miembros vienen de instituciones como Stanford, el MIT y Johns Hopkins. ¿Qué hará este comité de criptografía? Según […]"
+    },
+    {
+      "title": "Microsoft y Google llevan años dominando la ofimática. Amazon acaba de presentar sus propias alternativas con una gran apuesta por la IA",
+      "url": "https://www.xataka.com/aplicaciones/microsoft-google-llevan-anos-dominando-ofimatica-amazon-acaba-presentar-sus-propias-alternativas-gran-apuesta-ia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T21:00:25Z",
+      "summary": "En 2006, Google se propuso competir en un terreno en el que Microsoft llevaba mucho tiempo marcando el ritmo: el de la ofimática. Recuerdo que aquella propuesta de trabajar con documentos desde el navegador, sin instalar nada en el ordenador, despertó tanto mi curiosidad como mis dudas. Hoy resulta difícil imaginar el panorama de las aplicaciones de productividad sin Google , aunque Microsoft Office sigue conservando un peso enorme. Hemos visto cómo la llegada de la nube cambió nuestra forma de "
+    },
+    {
+      "title": "Las ambiciones de Amazon con sus chips de IA la ponen rumbo a competir con Nvidia",
+      "url": "https://www.xataka.com/empresas-y-economia/ambiciones-amazon-sus-chips-ia-ponen-rumbo-a-competir-nvidia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T20:30:23Z",
+      "summary": "Si hay una compañía que ha sabido aprovechar el auge de la inteligencia artificial generativa, esa es Nvidia. La firma de Jensen Huang llegó a alcanzar una capitalización bursátil de cinco billones de dólares y ha consolidado su liderazgo en el mercado de los aceleradores que permiten entrenar y ejecutar modelos de IA, respaldada por un ecosistema de software que lleva años construyendo. Pero el escenario en el que se mueve es cada vez más complejo . A las turbulencias en su dirección , las rest"
+    },
+    {
+      "title": "Viajas en diciembre: ¿es más barato el roaming, una eSIM o el nuevo internet de WhatsApp?",
+      "url": "https://www.enter.co/cultura-digital/el-popurri/viajas-en-diciembre-es-mas-barato-el-roaming-una-esim-o-el-nuevo-internet-de-whatsapp/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-11-30T18:15:48Z",
+      "summary": "Quienes tienen previsto viajar fuera de Colombia durante diciembre deben resolver una pregunta antes de subir al avión: ¿cómo tener internet en el extranjero sin pagar de más? Las alternativas incluyen activar el roaming del operador colombiano, comprar una eSIM internacional o esperar la nueva herramienta que anunció WhatsApp para contratar datos desde su aplicación. […]"
+    },
+    {
+      "title": "La revista Nature recoge una inquietud que va más allá de las matemáticas: la IA podría tener la llave del candado de Internet",
+      "url": "https://www.xataka.com/robotica-e-ia/revista-nature-recoge-inquietud-que-va-alla-matematicas-ia-podria-tener-llave-candado-internet",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T18:11:26Z",
+      "summary": "Cada vez que entras en la web de tu banco o envías un mensaje privado, confías en unas matemáticas que impiden a otros leerlo. Esa protección se basa en un cifrado que lleva décadas funcionando sin que la mayoría tengamos que pensar en él. Ahora Nature , una de las revistas científicas más importantes del mundo, se pregunta si la IA está a punto de tirar por tierra esa protección tras las investigaciones presentadas, con horas de diferencia, por OpenAI y Anthropic en las que se planteaban nuevas"
+    },
+    {
+      "title": "AWS presenta nuevas herramientas de IA para crear documentos, hojas de cálculo y presentaciones",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/aws-presenta-nuevas-herramientas-de-ia-para-crear-documentos-hojas-de-calculo-y-presentaciones/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T18:07:12Z",
+      "summary": "Amazon Web Services (AWS) anunció una actualización de Quick, su espacio de trabajo con inteligencia artificial que permite conectar información de correos electrónicos, aplicaciones, chats y bases de datos para ejecutar tareas empresariales con ayuda de agentes de IA. La propuesta busca que los empleados puedan realizar diferentes actividades desde un mismo entorno, sin tener […]"
+    },
+    {
+      "title": "La SIC adopta estándares que limitan el uso de datos públicos en IA",
+      "url": "https://impactotic.co/formatos/noticias-tic/datos-personales-e-ia-sic/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T16:51:24Z",
+      "summary": "La Superintendencia de Industria y Comercio acogió los estándares de la Red Iberoamericana de Protección de Datos sobre Inteligencia Artificial. Las empresas que entrenen modelos con información de Internet deberán demostrar una base legal para hacerlo."
+    },
+    {
+      "title": "Aún puedes conseguir este SSD NVMe PCIe 5.0 a un precio que cuesta creer a las puertas de 2027: casi a mínimo histórico",
+      "url": "https://www.xataka.com/seleccion/puedes-conseguir-este-ssd-nvme-pcie-5-0-a-precio-que-cuesta-creer-a-puertas-2027-casi-a-minimo-historico",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-11-30T15:16:20Z",
+      "summary": "Aunque el 2026 no está siendo ni de lejos un buen año para comprar hardware, el Black Friday que comenzó en multitud de tiendas hace semanas , se celebró oficialmente el pasado viernes y que acaba esta semana con el Cyber Monday , está siendo una buena forma de darle un respiro a nuestras carteras al mismo tiempo que renovamos componentes . Kioxia Exceria G3 1TB M.2 PCIe 5.0 NVMe PVP en PcComponentes — 159,95 € Coolmod — 199,95 € El precio podría variar. Obtenemos comisión por estos enlaces Aunq"
+    },
+    {
+      "title": "Christopher Nolan reconoce que es imposible parodiar la IA:\"No puedes ir por delante de la locura\"",
+      "url": "https://www.xataka.com/cine-y-tv/christopher-nolan-reconoce-que-imposible-criticar-ia-no-puedes-ir-delante-locura",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T15:02:20Z",
+      "summary": "Christopher Nolan ha visto 'Digger' dos veces. La primera salió pensando en la catástrofe climática. La segunda, en un documento registrado en la SEC (la Comisión de Bolsa y Valores estadounidense) en el que Anthropic avisa a sus futuros accionistas de que su producto podría suponer un riesgo existencial para la humanidad. Nolan loves 'Digger'. Nolan lo contó en un coloquio con Alejandro G. Iñárritu en un evento del Sindicato de Directores de Estados Unidos (DGA), que él mismo preside. Cuando vi"
+    },
+    {
+      "title": "Obsidian no quería meter una IA nativa en su app de notas. En su lugar, ahora deja conectar agentes para que cada usuario decida",
+      "url": "https://www.xataka.com/robotica-e-ia/obsidian-no-queria-meter-a-ia-su-app-asi-que-encontro-solucion-que-sean-agentes-quienes-aprendan-a-usar-obsidian",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T14:30:22Z",
+      "summary": "Empiezas guardando notas en una app de ese estilo y al final terminas en un Notion, con múltiples documentos, índices y hasta bases de datos. Más versátil, sí, pero también más complejo. Por eso la conexión con los agentes es el paso siguiente para las aplicaciones de este tipo: puede simplificar la gestión de lo que se llama un segundo cerebro . Obsidian acaba de darlo. Puerta abierta a los agentes . Notion y Obsidian, dos de los representantes más populares de las apps de notas vitaminadas, ya"
+    },
+    {
+      "title": "Varios de los criptógrafos más destacados del mundo crean un comité de crisis para estar preparados ante un posible avance de IA contra RSA",
+      "url": "https://www.xataka.com/seguridad/varios-criptografos-destacados-mundo-crean-comite-crisis-para-dia-que-ia-rompa-cifrado-rsa-hay-quien-dice-que-ha-pasado",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T13:39:00Z",
+      "summary": "Veintiuno de los principales criptógrafos del mundo han formado el Cryptography Incident Review Group (CIRG, por sus siglas). El objetivo de este grupo independiente es evaluar y coordinar la respuesta ante un posible avance en criptoanálisis impulsado o facilitado por la IA. De confirmarse, podría tener consecuencias importantes para la seguridad digital. El grupo se ha creado en un contexto de mucho rumor y especulación: diversas publicaciones y voces del sector han sugerido que un laboratorio"
+    },
+    {
+      "title": "Colombia cae al puesto 62 en el ranking digital y de IA del IMD",
+      "url": "https://impactotic.co/empresas/ranking-digital-y-de-ia-del-imd-colombia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-11-30T11:45:00Z",
+      "summary": "El nuevo ranking del IMD ubica a Colombia en el lugar 62 entre 70 economías. El país retrocede en eficiencia empresarial, gobernanza y formación de talento, aunque mejora en confianza y ciberseguridad."
+    },
     {
       "title": "OPPO y OnePlus cobrarían por la IA avanzada: planes y precios",
       "url": "https://www.enter.co/smartphones/ia-oppo-oneplus-planes-precios/",
@@ -56,46 +169,6 @@
       "summary": "Si llevas el tiempo suficiente cerca de un PC, sabes que incluye un sinfín de funciones que nunca usaste y que no piensas utilizar. Algunas de estas características llevan décadas enterradas en el software por motivos que no quedan del todo claro, a la espera de una decisión que las saque del olvido o que […] Seguir leyendo: Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas"
     },
     {
-      "title": "La IA necesita tanta electricidad que Noruega ha decidido ponerle freno: ni siquiera tener energía barata garantiza poder construir más centros de datos",
-      "url": "https://www.xataka.com/energia/ia-necesita-tanta-electricidad-que-noruega-ha-decidido-ponerle-freno-siquiera-tener-energia-barata-garantiza-poder-construir-centros-datos",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T17:30:27Z",
-      "summary": "Noruega genera casi toda su electricidad (99%) con fuentes bajas en carbono y es un exportador neto de energía . Y a pesar de eso, ha suspendido temporalmente las nuevas reservas de capacidad de centros de datos al ver superada la de su sistema eléctrico. No se trata de un cierre de los centros existentes ni tampoco una prohibición general de las de construir nuevas instalaciones, pero sí da una idea de un problema que empieza a afectar a los países que quieren atraer a la industria de la inteli"
-    },
-    {
-      "title": "China convierte la IA en material escolar: ya reparte tokens gratis en la universidad",
-      "url": "https://www.xataka.com/robotica-e-ia/china-convierte-ia-material-escolar-reparte-tokens-gratis-universidad",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T17:00:25Z",
-      "summary": "Cuando pensamos en infraestructura universitaria, se nos vienen a la cabeza en tangibles como una buena biblioteca, salas de estudio o gimnasio, pero en tiempos de inteligencia artificial y la nube, la capacidad de computación puede ser un elemento diferencial. Y aquí, China ya ha dado un paso adelante: la Universidad de Finanzas y Economía de Shanghái (SUFE) ha empezado a repartir tokens como si fuera un recurso básico porque bueno, en realidad cada vez más, lo es. Repartiendo tokens . Más conc"
-    },
-    {
-      "title": "El INE ya permite conectar agentes de IA con su MCP oficial. Acabo de probarlo y me ha creado una gráfica del paro en minutos",
-      "url": "https://www.xataka.com/robotica-e-ia/ine-permite-conectar-agentes-ia-su-mcp-oficial-acabo-probarlo-me-ha-creado-grafica-paro-minutos",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T13:00:27Z",
-      "summary": "El Instituto Nacional de Estadística acumula una ingente cantidad de datos públicos que ofrece a través de su web. Como muchas páginas de la administración española, la del INE no es precisamente moderna: pese a dar acceso a la información completa, encontrarla es una tortura. Aunque esta vez se han subido al carro de la IA: acaban de estrenar un servidor MCP propio . El INE abre la puerta a la IA . A sabiendas de que la inteligencia artificial allana el camino para las tareas más tediosas, en e"
-    },
-    {
-      "title": "Llevo años usando KeePassXC como gestor de contraseñas. El hackeo de 1Password me recuerda las ventajas (y los riesgos) de hacerlo",
-      "url": "https://www.xataka.com/aplicaciones/llevo-anos-usando-keepassxc-como-gestor-contrasenas-hackeo-1password-me-recuerda-ventajas-riesgos-hacerlo",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-29T11:02:22Z",
-      "summary": "Hace unas horas nos enterábamos de que 1Password, uno de los gestores de contraseñas más populares del mundo, había sido hackeado . El alcance del problema parece que no ha sido trágico, pero aun así nos recuerda una vez más que la seguridad perfecta no existe. Es una buena ocasión de que existen alternativas que evitan esos riesgos, pero también de recordar que todas ellas tienen sus pegas. En mi caso esa alternativa se llama KeePassXC . Todas mis contraseñas en un fichero . KeePassXC es una ap"
-    },
-    {
-      "title": "Sanitas confirma un ciberataque y advierte de un \"riesgo alto\" de fraude: el DNI y datos médicos, al descubierto",
-      "url": "https://www.xataka.com/seguridad/sanitas-confirma-ciberataque-a-su-app-advierte-riesgo-alto-fraude-estafas",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-29T10:06:00Z",
-      "summary": "Si eres cliente de Sanitas, ándate con mil ojos porque la empresa de salud ha sufrido un incidente de seguridad bastante grave en el que información tan importante como el nombre y apellidos, DNI y datos de salud se han visto afectados. Sanitas ha comenzado a informar a sus clientes mediante mail de este acceso no autorizado de información tan sensible. Esto es lo que sabemos (y lo que no) de la brecha de MiSanitas. El incidente . Xataka ha tenido acceso al mail enviado por Sanitas a sus cliente"
-    },
-    {
       "title": "Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido",
       "url": "https://hipertextual.com/inteligencia-artificial/cambio-gpt-6-2-agota-limite-mas-rapido/",
       "source": "Hipertextual",
@@ -104,20 +177,13 @@
       "summary": "Si eres un ávido usuario de ChatGPT, esto te va a interesar (y enojar). Desde OpenAI han implementado un cambio que hace que GPT-6.2 Astra y Sol agoten tus límites mucho más rápido. Lo más curioso de todo es que la modificación no responde a la finalización de un período promocional, o algo por el […] Seguir leyendo: Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido"
     },
     {
-      "title": "Liquidación en el outlet online de MediaMarkt tras el Black Friday con iPhone, MacBook y más de oferta",
-      "url": "https://www.xataka.com/seleccion/liquidacion-outlet-online-mediamarkt-black-friday-iphone-macbook-oferta",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T09:16:20Z",
-      "summary": "El Black Friday ha finalizado, pero eso no significa que no podamos encontrar buenas ofertas en algunas tiendas. MediaMarkt, por ejemplo, tiene un enorme surtido de dispositivos rebajados en el outlet online de eBay, con ofertas en móviles, ordenadores y mucho más . En este artículo vamos a repasar los cinco mejores chollos que hemos encontrado. iPhone 17 por 899,10 euros , un precio mucho más ajustado que el que vimos durante el Black Friday. MacBook Neo por 636,65 euros , el ordenador económic"
-    },
-    {
       "title": "Christian Sarcuni, el inventor de PizzaBo: \"Millonario gracias a la aplicación para ordenar pizzas, me he arrepentido de haberla vendido. La idea nació de los volantes en el correo y del préstamo de un tío\"",
       "url": "https://www.genbeta.com/internacional/christian-sarcuni-inventor-pizzabo-millonario-gracias-a-aplicacion-para-ordenar-pizzas-me-he-arrepentido-haberla-vendido-idea-nacio-volantes-correo-prestamo-tio",
       "source": "Genbeta",
       "category": "desarrollo",
       "publishedAt": "2026-11-29T09:00:31Z",
-      "summary": "Christian Sarcuni fundó en Bolonia PizzaBo, una plataforma para pedir pizzas a domicilio que acabó vendida por más de 50 millones de euros, y diez años después de aquella operación reconoce que no la repetiría. Tal y como cuenta en una entrevista con el Corriere di Bologna publicada el 15 de noviembre de 2026, nunca le ha atraído el lujo, ni siquiera se ha comprado un coche y hoy se presenta como inversor, pero de lo que todos consideran su gran fortuna, admite, se ha “arrepentido un poco”. Un b"
+      "summary": "Christian Sarcuni fundó en Bolonia PizzaBo, una plataforma para pedir pizzas a domicilio que acabó vendida por más de 50 millones de euros, y diez años después de aquella operación reconoce que no la repetiría. Tal y como cuenta en una entrevista con el Corriere di Bologna publicada el 15 de noviembre de 2026, nunca le ha atraído el lujo, ni siquiera se ha comprado un coche y hoy se presenta como inversor, pero de lo que todos consideran su gran fortuna, admite, se ha “arrepentido un poco”. Un b",
+      "stale": true
     },
     {
       "title": "Este usuario convirtió una Sega Mega Drive en un PC: tiene escritorio, multitarea y hasta Python",
@@ -173,7 +239,8 @@
       "source": "Genbeta",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-28T09:00:22Z",
-      "summary": "Maileva, una filial del grupo La Poste que se encarga de enviar correspondencia profesional por cuenta de otras empresas, sufrió un ciberataque a mediados de septiembre de 2026 que ha acabado con el robo de los datos personales de 22 millones de personas. El grupo postal francés lo confirmó el 14 de noviembre , dando por buenas las informaciones que habían adelantado sitios especializados. Qué se han llevado . Según esa declaración, el ataque expuso el nombre, el apellido y la dirección postal d"
+      "summary": "Maileva, una filial del grupo La Poste que se encarga de enviar correspondencia profesional por cuenta de otras empresas, sufrió un ciberataque a mediados de septiembre de 2026 que ha acabado con el robo de los datos personales de 22 millones de personas. El grupo postal francés lo confirmó el 14 de noviembre , dando por buenas las informaciones que habían adelantado sitios especializados. Qué se han llevado . Según esa declaración, el ataque expuso el nombre, el apellido y la dirección postal d",
+      "stale": true
     },
     {
       "title": "Dos apps llevan el control del Mac al iPhone Duo",
@@ -200,44 +267,12 @@
       "summary": "Una suscripción de inteligencia artificial puede ser un regalo de Navidad útil para alguien que estudia, trabaja con documentos, programa o crea contenido visual. Cada tarea apunta a un servicio distinto y, en algunos casos, la modalidad sin costo ya es suficiente. Para quien no tiene una preferencia definida, ChatGPT Plus reúne en una sola […]"
     },
     {
-      "title": "¿Quieres trabajar en ciberseguridad? Estos son los roles y conocimientos que debes aprender",
-      "url": "https://www.enter.co/especiales/dev/quieres-trabajar-en-ciberseguridad-estos-son-los-roles-y-conocimientos-que-debes-aprender/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-27T15:52:05Z",
-      "summary": "La ciberseguridad es un campo que va mucho más allá de encontrar vulnerabilidades o realizar ataques informáticos. Detrás de la protección de los sistemas de una empresa hay profesionales con distintas responsabilidades, desde diseñar controles de seguridad hasta monitorear amenazas y evaluar riesgos. Así lo explicó Martín Figueroa, ingeniero en telecomunicaciones y especialista en ciberseguridad, […]"
-    },
-    {
-      "title": "¿Puede un bot llevar las cuentas de una empresa? La apuesta de la colombiana Alegra",
-      "url": "https://www.enter.co/empresas/alegra-bot-inteligencia-artificial-contabilidad-pymes/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-11-27T14:59:32Z",
-      "summary": "Una empresa puede preguntarle a un asistente de inteligencia artificial cuánto vendió durante el mes, qué clientes tienen facturas pendientes, cuánto gastó en proveedores o cuáles son los productos que están por agotarse. También puede pedirle que prepare un informe financiero, organice información y programe el envío de reportes. Estas son algunas de las tareas […]"
-    },
-    {
       "title": "Así operan las estafas en Black Friday Colombia y cómo proteger sus compras",
       "url": "https://impactotic.co/formatos/noticias-tic/estafas-en-black-friday-colombia-recomendaciones/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-27T14:34:00Z",
       "summary": "Las estafas en Black Friday Colombia concentran el 52,34 % de la cobertura noticiosa en el país, mientras los ataques de phishing subieron un 82 % en noviembre. Conozca las señales de alerta y las recomendaciones para proteger sus compras en línea."
-    },
-    {
-      "title": "Binance levanta por completo la suspensión de retiros tras el hackeo de US$6.340 millones",
-      "url": "https://www.enter.co/fintech/binance-levanta-suspension-retiros-hackeo-6340-millones/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-27T14:15:13Z",
-      "summary": "Binance anunció este jueves que completó la recuperación de los retiros y levantó por completo la suspensión impuesta tras el hackeo de octubre, en el que se robaron US$6.340 millones, el mayor robo de criptomonedas de la historia. El cierre del proceso llega 25 días después de que la plataforma empezara a reabrir retiros por […]"
-    },
-    {
-      "title": "La IA china MiniMax abrió enlaces privados enviados en prompts, aunque los usuarios pidieran no guardar datos",
-      "url": "https://www.enter.co/especiales/dev/minimax-enlaces-privados-prompts-dragos-reuters/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T14:14:35Z",
-      "summary": "Durante semanas fue “una startup china de IA” sin nombre. Ya lo tiene: Reuters identificó a MiniMax como la desarrolladora señalada en una investigación de seguridad que encontró que enlaces privados enviados dentro de prompts a servicios de inteligencia artificial terminaron abiertos por terceros no autorizados, incluso cuando los usuarios habían pedido que sus datos […]"
     },
     {
       "title": "Colombia Compra Eficiente propone reglas para comprar y usar IA",
@@ -254,22 +289,6 @@
       "category": "redes",
       "publishedAt": "2026-11-27T13:50:44Z",
       "summary": "Un estudio del Banco de la República encontró que la apropiación digital creció 32,8 % entre 2018 y 2025. Los usos que generan valor económico siguen concentrados en las personas con más educación e ingresos."
-    },
-    {
-      "title": "Hackearon Cloud One, la plataforma en la nube más importante de la Fuerza Aérea de Estados Unidos",
-      "url": "https://www.enter.co/especiales/dev/cloud-one-hackeo-fuerza-aerea-estados-unidos/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-11-27T12:27:06Z",
-      "summary": "Hackers lograron entrar a Cloud One, la principal plataforma en la nube de la Fuerza Aérea de Estados Unidos. Así lo informó Reuters este viernes, citando a tres personas familiarizadas con el asunto. La intrusión podría poner en riesgo una gran cantidad de datos sensibles: tácticos, de personal y de logística. Dos de las fuentes […]"
-    },
-    {
-      "title": "OPPO Find X10 Pro Max estrena video 4K Dolby Vision en una app",
-      "url": "https://www.enter.co/smartphones/oppo-find-x10-pro-max-estrena-video-4k-dolby-vision-en-una-app/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T11:30:23Z",
-      "summary": "Ahora Blackmagic Camera ya permite aprovechar las funciones avanzadas de video del OPPO Find X10 Pro Max. La aplicación incorpora opciones para controlar manualmente la captura, trabajar con imágenes de alto rango dinámico y preparar el material para su posterior edición sin depender de la cámara de fábrica. La app permite grabar en resolución 4K […]"
     },
     {
       "title": "En su celebración de 15 años Google Colombia anuncia más de un millón de dólares para IA",
@@ -334,30 +353,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-11-24T21:40:11Z",
       "summary": "Los agentes de IA en 2027 pasarían de las pruebas a la operación diaria. SAP, SAS y Trycore advierten que el reto será gobernarlos con datos de calidad y control humano."
-    },
-    {
-      "title": "La ONU aplaza hasta 2028 las reglas sobre armas autónomas con IA",
-      "url": "https://impactotic.co/tecnologia/onu-armas-autonomas-2028-ginebra/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-24T20:28:22Z",
-      "summary": "Los Estados de la Convención sobre Ciertas Armas Convencionales acordaron elaborar un instrumento sobre armas que eligen y atacan objetivos sin control humano, pero no definieron si será obligatorio. Colombia está entre los países que piden normas vinculantes."
-    },
-    {
-      "title": "Zoho lanza One Free, suite gratuita de 18 apps para pymes",
-      "url": "https://impactotic.co/micrositios-tic/zoho/zoho-one-free/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-24T12:48:00Z",
-      "summary": "Zoho One Free reúne 18 aplicaciones empresariales gratuitas para pymes y personas emprendedoras de América Latina. Incluye CRM, recursos humanos y gestión de proyectos, con un límite de 3 usuarios y sin publicidad,"
-    },
-    {
-      "title": "IA para anticipar incendios forestales ante El Niño en Colombia",
-      "url": "https://impactotic.co/micrositios-tic/impacto-eco/inteligencia-artificial-contra-incendios-forestales/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-24T12:11:00Z",
-      "summary": "La Inteligencia Artificial permite estimar qué zonas reúnen condiciones para incendios forestales. Con El Niño declarado hasta 2027, Colombia necesita que esas alertas se conviertan en decisiones oportunas."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
