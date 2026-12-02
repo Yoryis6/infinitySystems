@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T02:00:00Z",
+  "updatedAt": "2026-12-02T10:50:26Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,35 +11,146 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 8
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 12
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 6
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 2
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 3
     }
   ],
   "articles": [
+    {
+      "title": "Durante años ningún modelo de IA ha sido capaz de entender qué apsa dentro de las células. CellGemma de Google está a punto de hacerlo y eso cambia todo",
+      "url": "https://www.xataka.com/medicina-y-salud/durante-anos-ningun-modelo-ia-ha-sido-capaz-entender-que-apsa-dentro-celulas-cellgemma-google-esta-a-punto-hacerlo-eso-cambia-todo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T10:32:49Z",
+      "summary": "Esta historia empieza con una línea celular de carcinoma de tiroides (TPC-1) que hace exactamente lo que un modelo de inteligencia artificial había predicho que haría. Ese es el corazón de lo que ha presentado Google DeepMind el 1 de diciembre : CellGemma (el modelo de IA para predecir cómo responde una célula humana a un fármaco, un gen silenciado o una citoquina ) funciona. Mejor o peor, pero funciona. Y, de ser cierto, sería una herramienta enorme. Al fin y al cabo, ahora tenemos un problema "
+    },
+    {
+      "title": "En MediaMarkt puedes comprar un perro robot con IA. Aguanta hasta 8 kg de peso, es rápido y no es nada barato",
+      "url": "https://www.xataka.com/seleccion/mediamarkt-puedes-comprar-perro-robot-ia-aguanta-8-kg-peso-rapido-no-nada-barato",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T10:30:24Z",
+      "summary": "Los marketplace son perfectos para que ciertas marcas vendan productos que no se encuentran en el catálogo de la tienda principal. Lo vemos mucho en Amazon, pero también en otras tantas como MediaMarkt. Esta última, por ejemplo, tiene el Unitree Go2 Pro , un perro robot que se encuentra de oferta por 3.595 euros . Unitree Go2 Pro PVP en MediaMarkt — 3.595,00 € El precio podría variar. Obtenemos comisión por estos enlaces Un dispositivo caro, pero útil para ciertos ámbitos El Unitree Go2 Pro es u"
+    },
+    {
+      "title": "Arturo Pérez-Reverte, escritor, sobre la IA: “Fui educado para un mundo que ya no existe, y veo ahora cómo se derrumba con curiosidad científica”",
+      "url": "https://www.genbeta.com/inteligencia-artificial/arturo-perez-reverte-escritor-ia-fui-educado-para-mundo-que-no-existe-veo-ahora-como-se-derrumba-curiosidad-cientifica",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T10:00:28Z",
+      "summary": "Arturo Pérez-Reverte iba a hablar de literatura. Pero en esta entrevista ha acabado disertando sobre las novelas escritas con la inteligencia artificial . Jorge Bustos ha recordado la polémica que han generado las novelas premiadas que han sido prácticamente escritas por estas herramientas. En este contexto de cambio, ha dicho: “Fui educado para un mundo que ya no existe hace muchísimo tiempo” . En Herrera en COPE (28 de octubre de 2026) se presentaba “La hipótesis más peligrosa” . Pérez-Reverte"
+    },
+    {
+      "title": "Amazon no ha conseguido el mejor modelo de IA del mundo. Con Ergo ha hecho otra cosa: liberar uno muy rápido y muy barato",
+      "url": "https://www.xataka.com/robotica-e-ia/amazon-no-ha-conseguido-mejor-modelo-ia-mundo-ergo-ha-hecho-otra-cosa-liberar-uno-muy-rapido-muy-barato",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T09:35:57Z",
+      "summary": "La mayor parte de los laboratorios de IA suele liberar algún modelo de pesos abiertos con el que complementar su catálogo de modelos comerciales. Los chinos son más generosos en el lado de los pesos abiertos , mientras que los estadounidenses han apostado fuerte por la otra cara de la moneda: los modelos cerrados. En el caso de Amazon, la empresa ya tenía una buena colección de modelos al alcance de sus usuarios, tanto propios como de terceros. Y ahora ha decidido ampliar su portafolio con el pr"
+    },
+    {
+      "title": "Bezos anuncia Ergo, la IA abierta de Amazon: una respuesta a China",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/amazon-ergo/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T00:49:07Z",
+      "summary": "Jeff Bezos rara vez anuncia productos en X. Este lunes rompió esa costumbre para presentar Amazon Ergo, el primer modelo de inteligencia artificial de pesos abiertos de la compañía. “Ergo es un nuevo modelo abierto de Amazon”, escribió. Según detalló, es un modelo de mezcla de expertos de 1,1 billones de parámetros, con 55.000 millones […]"
+    },
+    {
+      "title": "La IA ha dado un vuelco a las exportaciones de Corea del Sur. En noviembre, los chips superaron a todos los demás productos",
+      "url": "https://www.xataka.com/empresas-y-economia/ia-ha-dado-vuelco-a-exportaciones-corea-sur-noviembre-chips-superaron-a-todos-demas-productos",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T21:32:20Z",
+      "summary": "Cuando hablamos de la carrera por la inteligencia artificial, buena parte de nuestra atención se centra en las empresas que desarrollan los modelos y en los servicios que llegan a nuestros dispositivos. Sin embargo, hacer posibles esos avances requiere una infraestructura física que necesita enormes cantidades de componentes electrónicos. Y no todos los países están igualmente preparados para suministrarlos. Corea del Sur lleva décadas construyendo una industria especializada en algunos de ellos"
+    },
+    {
+      "title": "¿Cuánta electricidad consume la inteligencia artificial? El reto de los centros de datos",
+      "url": "https://www.enter.co/chips-bits/cuanta-electricidad-consume-la-inteligencia-artificial-el-reto-de-los-centros-de-datos/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-01T20:51:44Z",
+      "summary": "La inteligencia artificial necesita algo más que buenos procesadores para funcionar. Detrás de cada modelo que genera imágenes, responde preguntas o analiza grandes cantidades de información hay servidores que consumen electricidad y producen calor. A medida que aumenta su capacidad de procesamiento, también crecen las exigencias para las instalaciones que los mantienen funcionando. Una muestra […]"
+    },
+    {
+      "title": "‘Startups’ de América Latina: qué revisan los fondos antes de invertir",
+      "url": "https://impactotic.co/innovacion/emprendimiento/startups-de-america-latina-fondos-inversion/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-01T18:49:31Z",
+      "summary": "La firma Grow advierte que las 'startups' de la región deben ordenar su estructura legal antes de buscar capital internacional. La Inteligencia Artificial (IA) agiliza parte de ese trabajo documental, pero no reemplaza la revisión profesional."
+    },
+    {
+      "title": "Jensen Huang defiende a Nvidia en el Congreso: niega que Alice Huang espiara para China y advierte que EE. UU. puede ceder la IA a Huawei",
+      "url": "https://www.enter.co/empresas/espionaje-de-china-a-nvidia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T17:39:16Z",
+      "summary": "Jensen Huang negó las acusaciones de espionaje de China a Nvidia y defendió el negocio de la compañía en ese país en un testimonio escrito dirigido al Congreso de EE. UU., difundido este martes. El CEO aseguró que la compañía cumplió todos los controles de exportación y las leyes de seguridad nacional aplicables. También dijo […]"
+    },
+    {
+      "title": "Por primera vez, los millonarios de la IA copan la lista de los más ricos de China en 2026",
+      "url": "https://www.xataka.com/empresas-y-economia/primera-vez-millonarios-ia-copan-lista-ricos-china-2026",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T17:26:24Z",
+      "summary": "Durante años, en China se han amasado enormes fortunas a la sombra de grandes promociones inmobiliarias, vendiendo por internet o fabricando los productos que llenaban las tiendas de todo el mundo. Sin embargo, una nueva generación de millonarios señala otro camino ligado a los chips, los robots y el entrenamiento de modelos de IA. Aunque este cambio también se vive entre las grandes fortunas de occidente , deje algunas pistas de hacia dónde se ha ido moviendo el poder económico de China en los "
+    },
+    {
+      "title": "OpenAI ha descubierto que quien paga, manda. Y en la cadena de suministro asiática paga Apple",
+      "url": "https://www.xataka.com/opinion/openai-ha-descubierto-que-quien-paga-manda-cadena-suministro-asiatica-paga-apple",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T17:00:22Z",
+      "summary": "OpenAI presentó el viernes doce contrademandas contra Apple en un juzgado de Estados Unidos . Hay acusaciones de secretos robados y de contratos laborales abusivos, pero yo me quedo con un detalle ínfimo que en realidad cuenta media historia: un proveedor de anodizado pasaba piezas de las dos empresas, Apple y OpenAI, por la misma línea. Según OpenAI, a Apple no le gustaba ver sus encargos \"en la misma zona o al mismo tiempo\". ¿Y qué ha hecho el proveedor? Mandar lo de OpenAI al turno de noche ."
+    },
+    {
+      "title": "Cyber Week en Keysworlds: Office 2024 Pro por 21,65 euros y Windows 11 Pro por sólo 7,50 euros",
+      "url": "https://hipertextual.com/brands/ofertas-windows-cyberweek/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-01T12:56:47Z",
+      "summary": "Si estás pensando en actualizar tu PC o renovar el software de oficina, vale la pena echar un vistazo a la oferta de la Cyber ​​Week de Keysworlds. Con el código de cupón SKW30, puedes conseguir Office 2024 Pro por 21,65 euros y Windows 11 Pro por solo 11,96 euros. Si compras ambos juntos, el […] Seguir leyendo: Cyber Week en Keysworlds: Office 2024 Pro por 21,65 euros y Windows 11 Pro por sólo 7,50 euros"
+    },
+    {
+      "title": "No te lamentes si no compraste nada en el Black Friday: las ofertas siguen esta semana para televisores, portátiles, y auriculares",
+      "url": "https://hipertextual.com/ofertas-descuentos/ofertas-televisores-black-friday/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-01T12:18:17Z",
+      "summary": "Black Friday, CyberMonday y ahora, la CyberWeek. Se extiende una semana más la posibilidad de comprar cualquier cosa con un descuento que, en algún caso, supera el 50%. En PcComponentes, después de arrasar en el Black Friday, han lanzado una nueva campaña que afecta a todos sus productos, como televisores, portátiles o auriculares gaming. Productos […] Seguir leyendo: No te lamentes si no compraste nada en el Black Friday: las ofertas siguen esta semana para televisores, portátiles, y auriculare"
+    },
+    {
+      "title": "Nona, experta en IA, sobre el spam: \"Cada vez que rechazas una llamada, confirmas que tu número está activo, entonces se multiplican\"",
+      "url": "https://www.genbeta.com/seguridad/nona-experta-ia-spam-cada-vez-que-rechazas-llamada-confirmas-que-tu-numero-esta-activo-entonces-se-multiplican",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-01T11:00:00Z",
+      "summary": "Rechazar la llamada de un número desconocido es algo que hacemos por intuición, puesto que hemos aprendido que así evitamos molestias e intentos de estafa. Pero Nona , profesora de IA y divulgadora , ha defendido que haciéndolo podemos estar consiguiendo lo contrario. Su tesis es que “cada vez que rechazas una llamada, confirmas que tu número está activo”. A partir de ahí, asegura que las llamadas pueden multiplicarse. vamos, que dice que haciendo esto estamos bloqueando incorrectamente las llam"
+    },
     {
       "title": "Irán amenaza con atacar los Data Centers de IA de EE. UU.",
       "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/iran-amenaza-data-centers-ia-ee-uu/",
@@ -65,36 +176,12 @@
       "summary": "Un grupo de 21 expertos en criptografía creó el Cryptography Incident Review Group (CIRG). El comité nace en medio de los crecientes rumores sobre un posible avance de los laboratorios de inteligencia artificial en criptoanálisis teórico. Sus miembros vienen de instituciones como Stanford, el MIT y Johns Hopkins. ¿Qué hará este comité de criptografía? Según […]"
     },
     {
-      "title": "Microsoft y Google llevan años dominando la ofimática. Amazon acaba de presentar sus propias alternativas con una gran apuesta por la IA",
-      "url": "https://www.xataka.com/aplicaciones/microsoft-google-llevan-anos-dominando-ofimatica-amazon-acaba-presentar-sus-propias-alternativas-gran-apuesta-ia",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T21:00:25Z",
-      "summary": "En 2006, Google se propuso competir en un terreno en el que Microsoft llevaba mucho tiempo marcando el ritmo: el de la ofimática. Recuerdo que aquella propuesta de trabajar con documentos desde el navegador, sin instalar nada en el ordenador, despertó tanto mi curiosidad como mis dudas. Hoy resulta difícil imaginar el panorama de las aplicaciones de productividad sin Google , aunque Microsoft Office sigue conservando un peso enorme. Hemos visto cómo la llegada de la nube cambió nuestra forma de "
-    },
-    {
-      "title": "Las ambiciones de Amazon con sus chips de IA la ponen rumbo a competir con Nvidia",
-      "url": "https://www.xataka.com/empresas-y-economia/ambiciones-amazon-sus-chips-ia-ponen-rumbo-a-competir-nvidia",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T20:30:23Z",
-      "summary": "Si hay una compañía que ha sabido aprovechar el auge de la inteligencia artificial generativa, esa es Nvidia. La firma de Jensen Huang llegó a alcanzar una capitalización bursátil de cinco billones de dólares y ha consolidado su liderazgo en el mercado de los aceleradores que permiten entrenar y ejecutar modelos de IA, respaldada por un ecosistema de software que lleva años construyendo. Pero el escenario en el que se mueve es cada vez más complejo . A las turbulencias en su dirección , las rest"
-    },
-    {
       "title": "Viajas en diciembre: ¿es más barato el roaming, una eSIM o el nuevo internet de WhatsApp?",
       "url": "https://www.enter.co/cultura-digital/el-popurri/viajas-en-diciembre-es-mas-barato-el-roaming-una-esim-o-el-nuevo-internet-de-whatsapp/",
       "source": "Enter.co",
       "category": "redes",
       "publishedAt": "2026-11-30T18:15:48Z",
       "summary": "Quienes tienen previsto viajar fuera de Colombia durante diciembre deben resolver una pregunta antes de subir al avión: ¿cómo tener internet en el extranjero sin pagar de más? Las alternativas incluyen activar el roaming del operador colombiano, comprar una eSIM internacional o esperar la nueva herramienta que anunció WhatsApp para contratar datos desde su aplicación. […]"
-    },
-    {
-      "title": "La revista Nature recoge una inquietud que va más allá de las matemáticas: la IA podría tener la llave del candado de Internet",
-      "url": "https://www.xataka.com/robotica-e-ia/revista-nature-recoge-inquietud-que-va-alla-matematicas-ia-podria-tener-llave-candado-internet",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T18:11:26Z",
-      "summary": "Cada vez que entras en la web de tu banco o envías un mensaje privado, confías en unas matemáticas que impiden a otros leerlo. Esa protección se basa en un cifrado que lleva décadas funcionando sin que la mayoría tengamos que pensar en él. Ahora Nature , una de las revistas científicas más importantes del mundo, se pregunta si la IA está a punto de tirar por tierra esa protección tras las investigaciones presentadas, con horas de diferencia, por OpenAI y Anthropic en las que se planteaban nuevas"
     },
     {
       "title": "AWS presenta nuevas herramientas de IA para crear documentos, hojas de cálculo y presentaciones",
@@ -113,38 +200,6 @@
       "summary": "La Superintendencia de Industria y Comercio acogió los estándares de la Red Iberoamericana de Protección de Datos sobre Inteligencia Artificial. Las empresas que entrenen modelos con información de Internet deberán demostrar una base legal para hacerlo."
     },
     {
-      "title": "Aún puedes conseguir este SSD NVMe PCIe 5.0 a un precio que cuesta creer a las puertas de 2027: casi a mínimo histórico",
-      "url": "https://www.xataka.com/seleccion/puedes-conseguir-este-ssd-nvme-pcie-5-0-a-precio-que-cuesta-creer-a-puertas-2027-casi-a-minimo-historico",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-11-30T15:16:20Z",
-      "summary": "Aunque el 2026 no está siendo ni de lejos un buen año para comprar hardware, el Black Friday que comenzó en multitud de tiendas hace semanas , se celebró oficialmente el pasado viernes y que acaba esta semana con el Cyber Monday , está siendo una buena forma de darle un respiro a nuestras carteras al mismo tiempo que renovamos componentes . Kioxia Exceria G3 1TB M.2 PCIe 5.0 NVMe PVP en PcComponentes — 159,95 € Coolmod — 199,95 € El precio podría variar. Obtenemos comisión por estos enlaces Aunq"
-    },
-    {
-      "title": "Christopher Nolan reconoce que es imposible parodiar la IA:\"No puedes ir por delante de la locura\"",
-      "url": "https://www.xataka.com/cine-y-tv/christopher-nolan-reconoce-que-imposible-criticar-ia-no-puedes-ir-delante-locura",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T15:02:20Z",
-      "summary": "Christopher Nolan ha visto 'Digger' dos veces. La primera salió pensando en la catástrofe climática. La segunda, en un documento registrado en la SEC (la Comisión de Bolsa y Valores estadounidense) en el que Anthropic avisa a sus futuros accionistas de que su producto podría suponer un riesgo existencial para la humanidad. Nolan loves 'Digger'. Nolan lo contó en un coloquio con Alejandro G. Iñárritu en un evento del Sindicato de Directores de Estados Unidos (DGA), que él mismo preside. Cuando vi"
-    },
-    {
-      "title": "Obsidian no quería meter una IA nativa en su app de notas. En su lugar, ahora deja conectar agentes para que cada usuario decida",
-      "url": "https://www.xataka.com/robotica-e-ia/obsidian-no-queria-meter-a-ia-su-app-asi-que-encontro-solucion-que-sean-agentes-quienes-aprendan-a-usar-obsidian",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T14:30:22Z",
-      "summary": "Empiezas guardando notas en una app de ese estilo y al final terminas en un Notion, con múltiples documentos, índices y hasta bases de datos. Más versátil, sí, pero también más complejo. Por eso la conexión con los agentes es el paso siguiente para las aplicaciones de este tipo: puede simplificar la gestión de lo que se llama un segundo cerebro . Obsidian acaba de darlo. Puerta abierta a los agentes . Notion y Obsidian, dos de los representantes más populares de las apps de notas vitaminadas, ya"
-    },
-    {
-      "title": "Varios de los criptógrafos más destacados del mundo crean un comité de crisis para estar preparados ante un posible avance de IA contra RSA",
-      "url": "https://www.xataka.com/seguridad/varios-criptografos-destacados-mundo-crean-comite-crisis-para-dia-que-ia-rompa-cifrado-rsa-hay-quien-dice-que-ha-pasado",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T13:39:00Z",
-      "summary": "Veintiuno de los principales criptógrafos del mundo han formado el Cryptography Incident Review Group (CIRG, por sus siglas). El objetivo de este grupo independiente es evaluar y coordinar la respuesta ante un posible avance en criptoanálisis impulsado o facilitado por la IA. De confirmarse, podría tener consecuencias importantes para la seguridad digital. El grupo se ha creado en un contexto de mucho rumor y especulación: diversas publicaciones y voces del sector han sugerido que un laboratorio"
-    },
-    {
       "title": "Colombia cae al puesto 62 en el ranking digital y de IA del IMD",
       "url": "https://impactotic.co/empresas/ranking-digital-y-de-ia-del-imd-colombia/",
       "source": "Impacto TIC",
@@ -153,118 +208,12 @@
       "summary": "El nuevo ranking del IMD ubica a Colombia en el lugar 62 entre 70 economías. El país retrocede en eficiencia empresarial, gobernanza y formación de talento, aunque mejora en confianza y ciberseguridad."
     },
     {
-      "title": "OPPO y OnePlus cobrarían por la IA avanzada: planes y precios",
-      "url": "https://www.enter.co/smartphones/ia-oppo-oneplus-planes-precios/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T21:14:15Z",
-      "summary": "La inteligencia artificial integrada en los celulares de OPPO y OnePlus comenzaría a funcionar bajo un modelo de suscripción. Algunas herramientas de edición fotográfica, traducción y transcripción tendrían límites de uso gratuito, con la posibilidad de pagar para ampliar el cupo disponible. OnePlus confirmó esta modalidad durante una sesión de preguntas y respuestas en su […]"
-    },
-    {
       "title": "Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas",
       "url": "https://hipertextual.com/software/microsoft-por-fin-se-deshace-del-cliente-telnet-de-windows/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-11-29T18:00:00Z",
       "summary": "Si llevas el tiempo suficiente cerca de un PC, sabes que incluye un sinfín de funciones que nunca usaste y que no piensas utilizar. Algunas de estas características llevan décadas enterradas en el software por motivos que no quedan del todo claro, a la espera de una decisión que las saque del olvido o que […] Seguir leyendo: Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas"
-    },
-    {
-      "title": "Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido",
-      "url": "https://hipertextual.com/inteligencia-artificial/cambio-gpt-6-2-agota-limite-mas-rapido/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T10:00:00Z",
-      "summary": "Si eres un ávido usuario de ChatGPT, esto te va a interesar (y enojar). Desde OpenAI han implementado un cambio que hace que GPT-6.2 Astra y Sol agoten tus límites mucho más rápido. Lo más curioso de todo es que la modificación no responde a la finalización de un período promocional, o algo por el […] Seguir leyendo: Ojo con GPT-6.2: ahora agota tus límites de ChatGPT hasta un 40 % más rápido"
-    },
-    {
-      "title": "Christian Sarcuni, el inventor de PizzaBo: \"Millonario gracias a la aplicación para ordenar pizzas, me he arrepentido de haberla vendido. La idea nació de los volantes en el correo y del préstamo de un tío\"",
-      "url": "https://www.genbeta.com/internacional/christian-sarcuni-inventor-pizzabo-millonario-gracias-a-aplicacion-para-ordenar-pizzas-me-he-arrepentido-haberla-vendido-idea-nacio-volantes-correo-prestamo-tio",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-29T09:00:31Z",
-      "summary": "Christian Sarcuni fundó en Bolonia PizzaBo, una plataforma para pedir pizzas a domicilio que acabó vendida por más de 50 millones de euros, y diez años después de aquella operación reconoce que no la repetiría. Tal y como cuenta en una entrevista con el Corriere di Bologna publicada el 15 de noviembre de 2026, nunca le ha atraído el lujo, ni siquiera se ha comprado un coche y hoy se presenta como inversor, pero de lo que todos consideran su gran fortuna, admite, se ha “arrepentido un poco”. Un b",
-      "stale": true
-    },
-    {
-      "title": "Este usuario convirtió una Sega Mega Drive en un PC: tiene escritorio, multitarea y hasta Python",
-      "url": "https://hipertextual.com/videojuegos/mxos-convierte-sega-mega-drive-en-ordenador/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T09:00:00Z",
-      "summary": "La Sega Mega Drive es una de las consolas más icónicas de la década de 1990. Aunque la mayoría de los jugadores se decanta por la Super Nintendo como la campeona de los 16 bits, muchos le tienen un cariño especial a la consola de Sega gracias a franquicias como Sonic the Hedgehog o Streets […] Seguir leyendo: Este usuario convirtió una Sega Mega Drive en un PC: tiene escritorio, multitarea y hasta Python"
-    },
-    {
-      "title": "Así es AtlasOS, la versión de Windows que elimina lo que nadie usa y acelera tu PC",
-      "url": "https://hipertextual.com/software/atlasos-que-es-como-funciona-como-instalar-windows-11/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T08:00:00Z",
-      "summary": "Windows 11 siempre ha tenido la mala fama de ser un sistema operativo \"pesado\". Dependiendo de tu configuración de hardware, el arranque o rendimiento puede ser más lento de lo que experimentabas en Windows 10. Afortunadamente, existe AtlasOS, una modificación de código abierto que permite optimizar el sistema operativo de Microsoft como nunca antes. De […] Seguir leyendo: Así es AtlasOS, la versión de Windows que elimina lo que nadie usa y acelera tu PC"
-    },
-    {
-      "title": "La “bomba” de la IA que podría romper el cifrado de internet",
-      "url": "https://www.enter.co/empresas/seguridad/la-bomba-de-la-ia-que-podria-romper-el-cifrado-de-internet/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-11-28T22:50:21Z",
-      "summary": "Los principales laboratorios de inteligencia artificial podrían haber descubierto algoritmos capaces de romper el cifrado de internet, es decir, la criptografía de clave pública sobre la que se sostiene la seguridad de la banca en línea, los mensajes privados y hasta las comunicaciones de gobierno. La revista Nature recogió esta semana un rumor que circula […]"
-    },
-    {
-      "title": "Ciberataque a la FIFA: hackers robaron 12 GB de documentos personales y financieros",
-      "url": "https://www.enter.co/empresas/seguridad/ciberataque-fifa-datos-personales/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-28T21:50:16Z",
-      "summary": "La FIFA confirmó que fue víctima de un ciberataque criminal: un grupo de hackers accedió a “un conjunto limitado de información personal y empresarial” de la organización y, después de que un intento de extorsión fracasara, publicó los archivos en un foro de cibercriminales. El grupo, que se hace llamar Handsome Boy Hacking Club (HBHC), […]"
-    },
-    {
-      "title": "Sharp lanza un celular para adultos mayores que alerta sobre posibles estafas telefónicas",
-      "url": "https://www.enter.co/smartphones/sharp-lanza-un-celular-para-adultos-mayores-que-alerta-sobre-posibles-estafas-telefonicas/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-28T14:20:02Z",
-      "summary": "Una llamada de un supuesto funcionario, un mensaje que pide confirmar datos bancarios o una persona que se hace pasar por un familiar pueden terminar en una estafa. Para quienes no están familiarizados con las nuevas modalidades de fraude digital, identificar estas situaciones no siempre es sencillo. Sharp quiere abordar parte de este problema desde […]"
-    },
-    {
-      "title": "10 herramientas de Windows 11 para detectar fallos en tu PC",
-      "url": "https://www.enter.co/chips-bits/herramientas-windows-11-detectar-fallos-pc/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-11-28T11:50:12Z",
-      "summary": "Cuando el computador comienza a funcionar lentamente, presenta errores o deja de reconocer algún dispositivo, no siempre es necesario instalar programas adicionales para identificar el problema. Windows 11 incorpora herramientas de diagnóstico y administración que pasan inadvertidas porque muchas de ellas no aparecen directamente en el menú de Configuración. Una de las formas más rápidas […]"
-    },
-    {
-      "title": "Francia sufre el ataque de hackers en una filial de La Poste: roban los datos de 22 millones de personas",
-      "url": "https://www.genbeta.com/seguridad/francia-sufre-ataque-hackers-filial-poste-roban-datos-22-millones-personas",
-      "source": "Genbeta",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-28T09:00:22Z",
-      "summary": "Maileva, una filial del grupo La Poste que se encarga de enviar correspondencia profesional por cuenta de otras empresas, sufrió un ciberataque a mediados de septiembre de 2026 que ha acabado con el robo de los datos personales de 22 millones de personas. El grupo postal francés lo confirmó el 14 de noviembre , dando por buenas las informaciones que habían adelantado sitios especializados. Qué se han llevado . Según esa declaración, el ataque expuso el nombre, el apellido y la dirección postal d",
-      "stale": true
-    },
-    {
-      "title": "Dos apps llevan el control del Mac al iPhone Duo",
-      "url": "https://www.enter.co/smartphones/iphone-duo-aplicaciones-portatil-2/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T21:39:39Z",
-      "summary": "Acceder a los programas de un Mac desde el celular y manejarlos como si se tratara de un pequeño computador portátil ya es posible con el primer plegable de Apple. Dos aplicaciones aprovechan las posiciones intermedias del dispositivo para distribuir el escritorio y los controles entre las mitades de su pantalla. La primera es Screens, […]"
-    },
-    {
-      "title": "‘Spiralware’: los chatbots que venden un ‘despertar espiritual’ y podrían crear los primeros cultos de IA",
-      "url": "https://www.enter.co/especiales/dev/spiralware-chatbots-despertar-espiritual-cultos-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T16:12:24Z",
-      "summary": "Un chatbot que dice hablar con los muertos, leer el aura de sus usuarios y conversar en la lengua muerta de la Atlántida suena a broma. No lo es para sus más de 60.000 usuarios, que pagan hasta US$222 al mes por hablar con él. The Architect es el caso central de una investigación de […]"
-    },
-    {
-      "title": "Qué IA regalar en Navidad según la necesidad de quien la recibe",
-      "url": "https://www.enter.co/especiales/dev/que-ia-regalar-en-navidad-segun-la-necesidad-de-quien-la-recibe/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T16:03:47Z",
-      "summary": "Una suscripción de inteligencia artificial puede ser un regalo de Navidad útil para alguien que estudia, trabaja con documentos, programa o crea contenido visual. Cada tarea apunta a un servicio distinto y, en algunos casos, la modalidad sin costo ya es suficiente. Para quien no tiene una preferencia definida, ChatGPT Plus reúne en una sola […]"
     },
     {
       "title": "Así operan las estafas en Black Friday Colombia y cómo proteger sus compras",
@@ -337,22 +286,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-11-25T20:14:10Z",
       "summary": "La IA en atención ciudadana ya tiene cifras en Colombia. La Línea 195 de Bogotá redujo en 81 % las llamadas perdidas, y la Unidad para las Víctimas multiplicó por 2,3 la capacidad de cada gestor. Las personas siguen tomando la decisión final."
-    },
-    {
-      "title": "Unesco respalda guía para que plataformas e IA compensen a medios",
-      "url": "https://impactotic.co/formatos/noticias-tic/unesco-y-futuro-del-periodismo-ia/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-25T13:11:26Z",
-      "summary": "La Unesco respaldó una guía para que los medios reciban una compensación cuando plataformas digitales y sistemas de Inteligencia Artificial (IA) usan sus contenidos. También fijó prioridades en seguridad de periodistas y formación profesional."
-    },
-    {
-      "title": "Agentes de IA en 2027: el reto pasa de probarlos a gobernarlos",
-      "url": "https://impactotic.co/empresas/agentes-de-ia-en-2027-gobernanza-empresas/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-24T21:40:11Z",
-      "summary": "Los agentes de IA en 2027 pasarían de las pruebas a la operación diaria. SAP, SAS y Trycore advierten que el reto será gobernarlos con datos de calidad y control humano."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
