@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T18:41:36Z",
+  "updatedAt": "2026-12-03T19:21:15Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -17,13 +17,13 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 9
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 10
     },
     {
       "name": "Genbeta",
@@ -185,14 +185,6 @@
       "summary": "Matthew Prince, CEO de Cloudflare, ha pedido urgencia a la industria tecnológica para avanzar más rápido en el cifrado. Sin haber podido dar todos los detalles ni aportar pruebas públicas, sus publicaciones en X han desatado un debate sobre si la IA ya es una amenaza para la criptografía que protege internet. Lo que dijo. Prince escribía en X a última hora del miércoles 2 de diciembre que la gente no debería ignorar ni subestimar la situación, que Cloudflare había recibido una sesión informativa"
     },
     {
-      "title": "Casi todo Internet ya cifra para la era cuántica. Si lo que se ha roto son las firmas, eso no nos protege",
-      "url": "https://www.xataka.com/seguridad/casi-todo-internet-cifra-para-era-cuantica-que-se-ha-roto-firmas-eso-no-nos-protege",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-03T10:39:00Z",
-      "summary": "La NSA ha pedido una transición \"inmediata\" a la criptografía postcuántica después de que varias empresas de IA le hayan comunicado descubrimientos que afectan a algunos sistemas criptográficos actuales. No ha dicho quién los ha hecho, en qué consisten ni qué algoritmos afectan. Pero la alerta está en rojo y a todo volumen. Esta noticia se está leyendo como un problema de espionaje, de alguien que en algún momento va a ser capaz de leer lo que mandamos online. Pero la lectura mejor argumentada h"
-    },
-    {
       "title": "Criptografía poscuántica: la NSA pide migrar ya ante el avance de la IA",
       "url": "https://www.enter.co/chips-bits/criptografia-poscuantica-nsa/",
       "source": "Enter.co",
@@ -320,14 +312,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-11-27T14:34:00Z",
       "summary": "Las estafas en Black Friday Colombia concentran el 52,34 % de la cobertura noticiosa en el país, mientras los ataques de phishing subieron un 82 % en noviembre. Conozca las señales de alerta y las recomendaciones para proteger sus compras en línea."
-    },
-    {
-      "title": "Colombia Compra Eficiente propone reglas para comprar y usar IA",
-      "url": "https://impactotic.co/formatos/noticias-tic/colombia-compra-eficiente-ia-contratacion-estatal/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-27T14:04:42Z",
-      "summary": "La Agencia Nacional de Contratación Pública publicó el borrador de una guía sobre Inteligencia Artificial (IA) en la contratación estatal. Recibe comentarios hasta el 10 de diciembre de 2026."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
