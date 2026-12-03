@@ -37,7 +37,7 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 | Rendimiento | Lunes | Lighthouse en 5 páginas, 3 veces cada una. Mínimo 90 velocidad y 95 en lo demás |
 | Cabeceras (sombrero gris) | Lunes | CSP, HSTS, marcos, `no-store` y `noindex` del panel, security.txt, redirecciones a https://www |
 | TLS | Lunes | Informe del cifrado (no bloquea) |
-| Intrusión pasiva | Lunes | OWASP ZAP observa el sitio sin atacarlo |
+| Intrusión pasiva | Lunes | OWASP ZAP observa el sitio sin atacarlo. Las advertencias quedan en el informe; solo detienen el proceso las reglas marcadas FAIL en `.zap/reglas.tsv` |
 | Permisos (sombrero negro) | Lunes | Ejecuta `supabase/tests/permisos.sql` contra la base real; se deshace solo |
 | Respaldo | Lunes | Esquema y datos de Supabase, cifrados, guardados 30 días |
 | Intrusión activa | Solo a mano | OWASP ZAP ataca el sitio (llena formularios con datos de prueba) |
@@ -103,8 +103,36 @@ Después de un ataque simulado, borra en Supabase los registros de prueba que ha
 | Anual | Cambiar la fecha `Expires` de `.well-known/security.txt` (vence el 1/12/2027) |
 | Anual | Revisar política de privacidad y tratamiento de datos (Ley 1581 de 2012) |
 
-## 7. Bitácora
+## 7. Falsos positivos revisados
+
+Una revisión estricta también marca cosas que no son problemas. Cada excepción se revisa a mano,
+se anota aquí y se configura en el archivo indicado. **Nunca se agrega una excepción sin revisarla.**
+
+| Herramienta | Qué marca | Por qué no es un problema | Dónde se excluye |
+|---|---|---|---|
+| Gitleaks | Archivos `Inicio _ Prueba_files/` (50 avisos) | Prueba antigua de exportación de Wix; son identificadores internos de Wix, no claves. Ya no existen, solo en el historial | `.gitleaks.toml` |
+| Gitleaks | `sb_publishable_…` en `auth.js`, `panel.js` y `cliente.js` | Es la clave **pública** de Supabase, hecha para el navegador. La clave secreta sí se sigue detectando | `.gitleaks.toml` |
+| Semgrep | «missing-integrity» en `<link rel="canonical">` | La etiqueta canonical no carga ningún archivo; además la CSP solo permite scripts propios | `mantenimiento.yml` |
+| Semgrep | «dynamic-urllib» en `update_news.py` | Solo abre las direcciones fijas de `SOURCES`; nadie de afuera las elige | `mantenimiento.yml` |
+| Semgrep | `scripts/wix_export.py` | Herramienta que solo corre en el PC; no se publica | `mantenimiento.yml` |
+| Lychee | `https://www.sic.gov.co/` | El sitio del Gobierno tiene la cadena de certificados incompleta; el enlace es correcto | `mantenimiento.yml` |
+
+## 8. Primera auditoría (3/12/2026)
+
+Corregido el mismo día:
+- Acciones de GitHub fijadas por su huella (SHA) en vez de etiquetas (`@v4`): evita que un tercero cambie el código de una acción sin que nos demos cuenta. Dependabot espera 7 días antes de proponer versiones nuevas.
+- `tests/test_update_news.py`: la prueba usaba un titular en inglés que desde el 29/11 ya no tiene tema y se descarta. Se cambió por uno en español y se agregó una prueba de ese descarte.
+- `supabase/tests/permisos.sql`: la prueba «Cliente no ve los tiempos objetivo» quedó vieja desde el 28/11 (el cliente los lee para su reloj, a propósito). Ahora comprueba que sí los lee; que no los cambie lo sigue probando otra prueba.
+- Informe TLS: la imagen de Docker ya no existía; ahora se descarga testssl.sh 3.2.3.
+
+Pendiente (para trabajar paso a paso):
+- Rendimiento por debajo de 90: Inicio 86, Soporte 81, Portafolio 85, Nosotros 86. SEO de Inicio: 92 (meta 95).
+- Advertencias de ZAP para revisar: comodín `https:` en `img-src` de la CSP, falta de `Cross-Origin-Embedder-Policy` y `Access-Control-Allow-Origin` en las páginas.
+- Páginas de Wix con HTML inválido (ID duplicados, `<div>` dentro de `<button>`): informe sin bloquear, porque esas páginas no se editan a mano.
+
+## 9. Bitácora
 
 | Fecha | Tarea | Resultado | Acción tomada |
 |---|---|---|---|
+| 3/12/2026 | Primera ejecución completa | 8 revisiones con fallos | Corregidos los fallos del proceso y las pruebas viejas; quedan rendimiento y advertencias de ZAP (sección 8) |
 | | | | |

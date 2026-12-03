@@ -113,7 +113,9 @@ begin
   select count(*) into n from public.job_applications where email <> 'cliente.a@prueba.co';
   insert into r (prueba, resultado, detalle) values ('Cliente no ve postulaciones ajenas', case when n = 0 then 'OK' else 'FALLA' end, n || ' filas');
   select count(*) into n from public.support_sla_policies;
-  insert into r (prueba, resultado, detalle) values ('Cliente no ve los tiempos objetivo', case when n = 0 then 'OK' else 'FALLA' end, n || ' filas');
+  -- Desde el 28/11/2026 (migración 20261128_client_panel.sql) el cliente SÍ lee los tiempos objetivo,
+  -- porque su reloj los necesita. Cambiarlos sigue prohibido (prueba «Cliente no cambia los tiempos objetivo»).
+  insert into r (prueba, resultado, detalle) values ('Cliente lee los tiempos objetivo (para su reloj)', case when n > 0 then 'OK' else 'FALLA' end, n || ' filas');
 end $$;
 do $$
 declare n int;

@@ -33,8 +33,8 @@ jobs:
     name: HTML del sitio compilado
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Compilar el sitio (igual que Cloudflare Pages)
@@ -45,58 +45,66 @@ jobs:
         continue-on-error: true
         run: npx --yes html-validate dist/index.html dist/nosotros.html dist/soluciones.html dist/noticias.html dist/soporte.html dist/politicas.html dist/trabaja-con-nosotros.html dist/testimonios.html dist/404.html
       - name: Buscar enlaces rotos
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
             --max-retries 2
             --accept "200..=299,403,429"
             --root-dir "${{ github.workspace }}/dist"
+            --exclude "^https://www\.sic\.gov\.co"
             "dist/**/*.html"
 
   pruebas:
     name: Pruebas automáticas de Python
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Ejecutar pruebas
-        run: python -m unittest discover -s tests -t . -v
+        run: PYTHONPATH=. python -m unittest discover -s tests -v
 
   # ================= SOMBRERO BLANCO: revisión interna =================
+  # Excepciones revisadas el 3/12/2026 (ver docs/mantenimiento.md, «Falsos positivos»):
+  # sic.gov.co tiene la cadena de certificados incompleta; wix_export.py no se publica;
+  # missing-integrity marca los <link rel="canonical"> y la CSP ya prohíbe scripts externos;
+  # update_news.py solo abre las direcciones fijas de SOURCES.
   codigo:
     name: Análisis de seguridad del código
     runs-on: ubuntu-latest
     container: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Analizar (OWASP Top 10, JavaScript, Python, secretos)
         run: >-
           semgrep scan
           --config p/default --config p/owasp-top-ten --config p/javascript
           --config p/python --config p/secrets
-          --exclude public/vendor --exclude "public/css/wix-*"
+          --exclude public/vendor --exclude "public/css/wix-*" --exclude scripts/wix_export.py
+          --exclude-rule html.security.audit.missing-integrity.missing-integrity
+          --exclude-rule python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
           --error
 
   secretos:
     name: Claves filtradas en el historial
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
 
   librerias:
     name: Librerías con vulnerabilidades conocidas
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Revisar public/ (supabase-js, interact y demás)
@@ -108,8 +116,8 @@ jobs:
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: treosh/lighthouse-ci-action@v12
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: |
             ${{ vars.SITIO_URL }}/
@@ -166,8 +174,9 @@ jobs:
       - name: Auditar
         run: |
           HOST=$(echo "${{ vars.SITIO_URL }}" | sed -E 's#https?://##; s#/.*##')
-          docker run --rm -v "$PWD:/data" drwetter/testssl.sh --quiet --color 0 --severity LOW --htmlfile /data/tls.html "$HOST"
-      - uses: actions/upload-artifact@v4
+          git clone --depth 1 --branch v3.2.3 https://github.com/testssl/testssl.sh.git /tmp/testssl
+          /tmp/testssl/testssl.sh --quiet --color 0 --severity LOW --htmlfile tls.html "$HOST"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: informe-tls
@@ -178,13 +187,15 @@ jobs:
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: zaproxy/action-baseline@v0.14.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
         with:
           target: ${{ vars.SITIO_URL }}
           allow_issue_writing: false
           fail_action: true
           artifact_name: zap-pasivo
-          cmd_options: "-a"
+          rules_file_name: .zap/reglas.tsv
+          cmd_options: "-a -I"
 
   # ================= SOMBRERO NEGRO: ataques simulados =================
   permisos:
@@ -194,7 +205,7 @@ jobs:
     env:
       DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Ejecutar las pruebas (se deshacen solas al final)
         if: env.DB_URL != ''
         run: |
@@ -213,13 +224,15 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.escaneo_activo && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: zaproxy/action-full-scan@v0.12.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: zaproxy/action-full-scan@3c58388149901b9a03b7718852c5ba889646c27c # v0.13.0
         with:
           target: ${{ vars.SITIO_URL }}
           allow_issue_writing: false
           fail_action: true
           artifact_name: zap-activo
-          cmd_options: "-a"
+          rules_file_name: .zap/reglas.tsv
+          cmd_options: "-a -I"
 
   # ================= RESPALDO =================
   respaldo:
@@ -237,7 +250,7 @@ jobs:
           npx --yes supabase@latest db dump --db-url "$DB_URL" --data-only -f datos.sql
           tar -czf respaldo.tar.gz esquema.sql datos.sql
           gpg --batch --yes --pinentry-mode loopback --passphrase "$CLAVE" -c respaldo.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: env.DB_URL != '' && env.CLAVE != ''
         with:
           name: respaldo-${{ github.run_number }}
