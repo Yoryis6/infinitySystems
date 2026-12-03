@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T15:03:23Z",
+  "updatedAt": "2026-12-03T18:41:36Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -23,13 +23,14 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 11
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": true,
-      "itemCount": 1
+      "ok": false,
+      "itemCount": 0,
+      "error": "Feed contained no usable articles"
     },
     {
       "name": "Hipertextual",
@@ -39,6 +40,78 @@
     }
   ],
   "articles": [
+    {
+      "title": "Dos satélites chinos llevan semanas volando en formación en mitad de los Starlink, justo después de que China probara un arma en órbita",
+      "url": "https://www.xataka.com/espacio/dos-satelites-chinos-llevan-semanas-volando-formacion-mitad-starlink-justo-despues-que-china-probara-arma-orbita",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-03T18:10:44Z",
+      "summary": "La Guerra de las Galaxias real aún no ha comenzado del todo, pero muchos países ya se están preparando. ¿Y qué es lo primero que hay que aprender a hacer para plantarle cara a los adversarios en el espacio? Básicamente, acercarse a ellos. Por eso, algunas naciones ya están ensayando cómo acercar sus naves a las de otros países. Es el caso de Rusia . Sus satélites se han pillado in fraganti en más de una ocasión acercándose con una precisión sospechosa a satélites propios o extranjeros. China tam"
+    },
+    {
+      "title": "El ordenador más vendido en Amazon es de Apple. Por este precio, lo compraría sin pensármelo dos veces",
+      "url": "https://www.xataka.com/seleccion/ordenador-vendido-amazon-apple-este-precio-compraria-pensarmelo-dos-veces",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T17:18:59Z",
+      "summary": "Durante muchos años he sido un usuario de Windows, pero decidí decantarme por el Mac mini M4 y hoy en día no lo cambiaría por nada, siempre y cuando hablemos de un ordenador para trabajar. El Mac mini M6 no tiene esa relación calidad-precio de la generación anterior, pero por los 957 euros que cuesta ahora mismo en Amazon tengo claro que lo compraría sin dudarlo. Apple Mac mini con Chip M6 de Apple - Plata | CPU de 12 núcleos y GPU de 12 núcleos, 16GB Memoria unificada, 256 GB PVP en MediaMarkt "
+    },
+    {
+      "title": "Meta Muse Charm ya está a la venta: ¿cuánto cuesta y cómo comprar el dispositivo de IA?",
+      "url": "https://www.enter.co/chips-bits/gadgets/meta-muse-charm-ya-esta-a-la-venta-cuanto-cuesta-y-como-comprar-el-dispositivo-de-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T17:16:04Z",
+      "summary": "Meta comenzó a vender Muse Charm, un pequeño dispositivo portátil diseñado para interactuar con su agente de inteligencia artificial Muse sin tener que sacar el celular. El producto cuesta 299 dólares en Estados Unidos y empezó a recibir pedidos el 1 de diciembre. Su llegada a las tiendas físicas Meta Lab está prevista para este […]"
+    },
+    {
+      "title": "Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026",
+      "url": "https://hipertextual.com/apple/app-store-awards-2026-estos-son-todos-los-ganadores/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T17:07:28Z",
+      "summary": "Como ya es costumbre de cada cierre de calendario, Apple ha anunciado los ganadores de los App Store Awards 2026. De esta manera, los de Cupertino han coronado a las mejores aplicaciones del año para iPhone, iPad, Mac y demás plataformas de hardware de la marca. Apple menciona que los ganadores de cada categoría de […] Seguir leyendo: Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026"
+    },
+    {
+      "title": "Europa no quiere dejarle la órbita a SpaceX: Thales Alenia y Cisco preparan sus propios centros de datos en el espacio",
+      "url": "https://www.xataka.com/espacio/europa-no-quiere-dejarle-orbita-a-spacex-thales-alenia-cisco-preparan-sus-propios-centros-datos-espacio",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-03T16:46:42Z",
+      "summary": "El pasado 25 de noviembre, SpaceX recibió una autorización para el lanzamiento de ni más ni menos que un millón de satélites Starmind. Así se llama la constelación concebida por la compañía de Elon Musk para operar como centro de datos en órbita. Por su parte, las compañías chinas ADA Space y Zhejiang Lab lanzaron en 2025 los primeros satélites de la que será su “Three-Body Computing Constellation” , una flota con igual intención que Starmind. Está claro el liderazgo de China y Estados Unidos en"
+    },
+    {
+      "title": "Telefonía inteligente: cómo automatizar llamadas con IA",
+      "url": "https://www.enter.co/especiales/dev/telefonia-inteligente-automatizar-llamadas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T16:31:51Z",
+      "summary": "Un taller mecánico puede perder varias reservas durante la tarde porque sus trabajadores están ocupados reparando vehículos. Si nadie responde el teléfono, el cliente podría terminar contactando a la competencia. Para situaciones como esta, un agente de voz con IA permite automatizar la atención telefónica y realizar llamadas comerciales desde una misma plataforma. Las llamadas […]"
+    },
+    {
+      "title": "Internxt es una alternativa europea a Google Drive ideal para hacer una copia de seguridad de tu galería. Y más con su 90 % de descuento",
+      "url": "https://www.xataka.com/seleccion/internxt-alternativa-europea-a-google-drive-ideal-para-hacer-copia-seguridad-tu-galeria-su-90-descuento",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T16:16:20Z",
+      "summary": "Muchos usuarios tienen en sus teléfonos móviles años enteros de recuerdos en forma de fotos y vídeos. Esto, además de ocupar la gran parte de su almacenamiento, puede provocar que lo perdamos todo en caso de que el móvil se rompa. Por eso mismo, tener una copia de seguridad es siempre una buena idea y, para ello, el almacenamiento en la nube es una de las alternativas que tenemos. Nuestros compañeros de TikTok nos proponen una buena alternativa para ello: se trata de Internxt, nube europea que t"
+    },
+    {
+      "title": "Más problemas para el iPhone Duo: los fallos de pantalla no cesan y las piezas de reparación escasean",
+      "url": "https://hipertextual.com/apple/mas-problemas-pantalla-iphone-duo-escasez-repuestos/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T15:31:45Z",
+      "summary": "Los problemas de pantalla del iPhone Duo no cesan y las piezas de reparación disponibles en las Apple Store están escaseando. Así lo sostiene el más reciente reporte de Mark Gurman, de Bloomberg. Según se publica, la situación está generando complicaciones en los planes de Apple de ampliar el despliegue de su primer móvil plegable. […] Seguir leyendo: Más problemas para el iPhone Duo: los fallos de pantalla no cesan y las piezas de reparación escasean"
+    },
+    {
+      "title": "He probado Dictator, el nuevo agente IA de Telegram: resume tus grupos, ordena tus chats y escribe lo que le dictas",
+      "url": "https://www.xataka.com/robotica-e-ia/he-probado-dictator-nuevo-agente-ia-telegram-resume-tus-grupos-ordena-tus-chats-escribe-que-le-dictas",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T15:02:23Z",
+      "summary": "Ayer Pavel Durov salió a un escenario en Dubái a lo Chuck Norris y dispuesto a presentar una novedad para Telegram con la que cambiar por completo el uso de la mensajería instantánea: Dictator. Es una aplicación de IA, de momento para ordenadores con macOS, que une Telegram con un agente que tiene su propio ordenador virtual. Está basado en Hermes y ya está disponible para probar. No tardé en hacerlo. Se llama Dictator, utiliza como cerebro las suscripciones de IA que ya estemos pagando (también"
+    },
     {
       "title": "América Latina adopta la agenda eLAC2028 para impulsar la IA",
       "url": "https://impactotic.co/tecnologia/agenda-elac2028-cepal-inteligencia-artificial-america-latina/",
@@ -96,11 +169,11 @@
       "summary": "Si tienes una familia grande o buscas secar prendas voluminosas (como mantas, edredones nórdicos, mantas gruesas o varias tandas de ropa de cama) seguro que la principal limitación que te encuentras al buscar una secadora para comprar es que sus tambores de 8 o 9 kg obligan a dividir las cargas o a seguir recurriendo a lavanderías de autoservicio. Para este tipo de público, la Samsung Bespoke AI DV16DG8600BWU3 es un modelo de secadora de libre instalación que eleva la capacidad hasta los 16 kg y"
     },
     {
-      "title": "Mi ChatGPT ahora edita los vídeos en CapCut. El problema: los edita solo cuando quiere",
+      "title": "Pedirle a la IA que edite fotos y texto ya está muy visto, yo quería editar vídeo a golpe de prompt: mi ChatGPT ahora se conecta con CapCut",
       "url": "https://www.xataka.com/robotica-e-ia/mi-chatgpt-ahora-edita-videos-capcut-problema-edita-solo-cuando-quiere",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-03T11:00:23Z",
+      "publishedAt": "2026-12-03T11:00:00Z",
       "summary": "Grabar un vídeo solo es el primer paso, como escribir un borrador con lo que te va dictando la musa: el verdadero trabajo es editarlo todo hasta armar algo que valga la pena consumir. El contenido multimedia me cuesta bastante más que el escrito, por eso me atrae la idea de hacer lo primero con lo segundo. ¿Por qué no subirle los cortes a ChatGPT y decirle cómo quiero el resultado? CapCut ha abierto la puerta justo a esto. El plugin . Tener soltura para escribir, y saber cómo hacerlo para expres"
     },
     {
@@ -118,30 +191,6 @@
       "category": "redes",
       "publishedAt": "2026-12-03T10:39:00Z",
       "summary": "La NSA ha pedido una transición \"inmediata\" a la criptografía postcuántica después de que varias empresas de IA le hayan comunicado descubrimientos que afectan a algunos sistemas criptográficos actuales. No ha dicho quién los ha hecho, en qué consisten ni qué algoritmos afectan. Pero la alerta está en rojo y a todo volumen. Esta noticia se está leyendo como un problema de espionaje, de alguien que en algún momento va a ser capaz de leer lo que mandamos online. Pero la lectura mejor argumentada h"
-    },
-    {
-      "title": "Qué es la criptografía post-cuántica y por qué la IA está acelerando el cambio hacia ella",
-      "url": "https://www.xataka.com/empresas-y-economia/que-criptografia-post-cuantica-que-ia-esta-acelerando-cambio-ella",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T10:24:00Z",
-      "summary": "Durante casi medio siglo, la privacidad en internet se ha apoyado en una idea brillante: usar problemas matemáticos muy fáciles de calcular en un sentido, pero prácticamente imposibles de deshacer en sentido contrario. De ello dependen gestos tan cotidianos como pagar con tarjeta, consultar los resultados de una analítica médica o enviar un mensaje por WhatsApp. Esos candados digitales siguen funcionando hoy y no hay ninguna prueba de que nuestros datos corran un peligro repentino ahora mismo, a"
-    },
-    {
-      "title": "Convierte tu móvil, tablet o Nintendo Switch en consola portátil con este mando GameSir rebajado",
-      "url": "https://www.xataka.com/seleccion/convierte-tu-movil-tablet-nintendo-switch-consola-portatil-este-mando-gamesir-rebajado",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-03T10:00:25Z",
-      "summary": "Quienes juegan habitualmente desde el móvil (ya sea a títulos nativos como ' Call of Duty Mobile ', ' Genshin Impact ' o servicios en la nube como Xbox Cloud Gaming y GeForce NOW, suelen toparse con el mismo límite en la mayoría de mandos telescópicos: se quedan pequeños en cuanto intentas encajar un teléfono con funda gruesa, una tablet compacta o una Nintendo Switch. El GameSir G8 Plus es uno de los mandos para móviles que sí sirven para los dispositivos más grandes (concretamente hasta de 21,"
-    },
-    {
-      "title": "La NSA pide migrar \"inmediatamente\" a una criptografía poscuántica. Apple, OpenAI, Anthropic y otras tecnológicas están de acuerdo",
-      "url": "https://www.xataka.com/seguridad/nsa-pide-migrar-inmediatamente-a-criptografia-poscuantica-apple-openai-anthropic-otras-tecnologicas-estan-acuerdo",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T09:20:12Z",
-      "summary": "Establecer un estándar de cifrado no es algo que se consiga de la noche a la mañana. Sin embargo, la IA está imponiendo su ritmo frenético y, ahora, ha puesto el foco en la criptografía y está haciendo tambalear los cimientos sobre los que se asienta todo el cifrado de internet: desde el que protege tus mensajes a tu banca online. A raíz de los últimos descubrimientos en materia de criptografía publicados por Anthropic y OpenAI , la Agencia Nacional de Seguridad de EEUU y su división de ciberseg"
     },
     {
       "title": "Criptografía poscuántica: la NSA pide migrar ya ante el avance de la IA",
@@ -237,23 +286,8 @@
       "source": "Genbeta",
       "category": "desarrollo",
       "publishedAt": "2026-12-02T10:00:28Z",
-      "summary": "Arturo Pérez-Reverte iba a hablar de literatura. Pero en esta entrevista ha acabado disertando sobre las novelas escritas con la inteligencia artificial . Jorge Bustos ha recordado la polémica que han generado las novelas premiadas que han sido prácticamente escritas por estas herramientas. En este contexto de cambio, ha dicho: “Fui educado para un mundo que ya no existe hace muchísimo tiempo” . En Herrera en COPE (28 de octubre de 2026) se presentaba “La hipótesis más peligrosa” . Pérez-Reverte"
-    },
-    {
-      "title": "Bezos anuncia Ergo, la IA abierta de Amazon: una respuesta a China",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/amazon-ergo/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T00:49:07Z",
-      "summary": "Jeff Bezos rara vez anuncia productos en X. Este lunes rompió esa costumbre para presentar Amazon Ergo, el primer modelo de inteligencia artificial de pesos abiertos de la compañía. “Ergo es un nuevo modelo abierto de Amazon”, escribió. Según detalló, es un modelo de mezcla de expertos de 1,1 billones de parámetros, con 55.000 millones […]"
-    },
-    {
-      "title": "¿Cuánta electricidad consume la inteligencia artificial? El reto de los centros de datos",
-      "url": "https://www.enter.co/chips-bits/cuanta-electricidad-consume-la-inteligencia-artificial-el-reto-de-los-centros-de-datos/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-01T20:51:44Z",
-      "summary": "La inteligencia artificial necesita algo más que buenos procesadores para funcionar. Detrás de cada modelo que genera imágenes, responde preguntas o analiza grandes cantidades de información hay servidores que consumen electricidad y producen calor. A medida que aumenta su capacidad de procesamiento, también crecen las exigencias para las instalaciones que los mantienen funcionando. Una muestra […]"
+      "summary": "Arturo Pérez-Reverte iba a hablar de literatura. Pero en esta entrevista ha acabado disertando sobre las novelas escritas con la inteligencia artificial . Jorge Bustos ha recordado la polémica que han generado las novelas premiadas que han sido prácticamente escritas por estas herramientas. En este contexto de cambio, ha dicho: “Fui educado para un mundo que ya no existe hace muchísimo tiempo” . En Herrera en COPE (28 de octubre de 2026) se presentaba “La hipótesis más peligrosa” . Pérez-Reverte",
+      "stale": true
     },
     {
       "title": "‘Startups’ de América Latina: qué revisan los fondos antes de invertir",
@@ -262,22 +296,6 @@
       "category": "consultoria",
       "publishedAt": "2026-12-01T18:49:31Z",
       "summary": "La firma Grow advierte que las 'startups' de la región deben ordenar su estructura legal antes de buscar capital internacional. La Inteligencia Artificial (IA) agiliza parte de ese trabajo documental, pero no reemplaza la revisión profesional."
-    },
-    {
-      "title": "Cyber Week en Keysworlds: Office 2024 Pro por 21,65 euros y Windows 11 Pro por sólo 7,50 euros",
-      "url": "https://hipertextual.com/brands/ofertas-windows-cyberweek/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-01T12:56:47Z",
-      "summary": "Si estás pensando en actualizar tu PC o renovar el software de oficina, vale la pena echar un vistazo a la oferta de la Cyber ​​Week de Keysworlds. Con el código de cupón SKW30, puedes conseguir Office 2024 Pro por 21,65 euros y Windows 11 Pro por solo 11,96 euros. Si compras ambos juntos, el […] Seguir leyendo: Cyber Week en Keysworlds: Office 2024 Pro por 21,65 euros y Windows 11 Pro por sólo 7,50 euros"
-    },
-    {
-      "title": "No te lamentes si no compraste nada en el Black Friday: las ofertas siguen esta semana para televisores, portátiles, y auriculares",
-      "url": "https://hipertextual.com/ofertas-descuentos/ofertas-televisores-black-friday/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-01T12:18:17Z",
-      "summary": "Black Friday, CyberMonday y ahora, la CyberWeek. Se extiende una semana más la posibilidad de comprar cualquier cosa con un descuento que, en algún caso, supera el 50%. En PcComponentes, después de arrasar en el Black Friday, han lanzado una nueva campaña que afecta a todos sus productos, como televisores, portátiles o auriculares gaming. Productos […] Seguir leyendo: No te lamentes si no compraste nada en el Black Friday: las ofertas siguen esta semana para televisores, portátiles, y auriculare"
     },
     {
       "title": "La SIC adopta estándares que limitan el uso de datos públicos en IA",
