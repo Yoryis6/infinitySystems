@@ -167,7 +167,7 @@ jobs:
         run: |
           HOST=$(echo "${{ vars.SITIO_URL }}" | sed -E 's#https?://##; s#/.*##')
           docker run --rm -v "$PWD:/data" drwetter/testssl.sh --quiet --color 0 --severity LOW --htmlfile /data/tls.html "$HOST"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: informe-tls
@@ -237,7 +237,7 @@ jobs:
           npx --yes supabase@latest db dump --db-url "$DB_URL" --data-only -f datos.sql
           tar -czf respaldo.tar.gz esquema.sql datos.sql
           gpg --batch --yes --pinentry-mode loopback --passphrase "$CLAVE" -c respaldo.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.DB_URL != '' && env.CLAVE != ''
         with:
           name: respaldo-${{ github.run_number }}
