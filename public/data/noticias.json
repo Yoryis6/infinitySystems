@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:50:26Z",
+  "updatedAt": "2026-12-03T15:03:23Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,25 +11,25 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 11
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 10
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 9
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
       "ok": true,
-      "itemCount": 2
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
@@ -40,20 +40,196 @@
   ],
   "articles": [
     {
-      "title": "Durante años ningún modelo de IA ha sido capaz de entender qué apsa dentro de las células. CellGemma de Google está a punto de hacerlo y eso cambia todo",
-      "url": "https://www.xataka.com/medicina-y-salud/durante-anos-ningun-modelo-ia-ha-sido-capaz-entender-que-apsa-dentro-celulas-cellgemma-google-esta-a-punto-hacerlo-eso-cambia-todo",
-      "source": "Xataka",
+      "title": "América Latina adopta la agenda eLAC2028 para impulsar la IA",
+      "url": "https://impactotic.co/tecnologia/agenda-elac2028-cepal-inteligencia-artificial-america-latina/",
+      "source": "Impacto TIC",
       "category": "desarrollo",
-      "publishedAt": "2026-12-02T10:32:49Z",
-      "summary": "Esta historia empieza con una línea celular de carcinoma de tiroides (TPC-1) que hace exactamente lo que un modelo de inteligencia artificial había predicho que haría. Ese es el corazón de lo que ha presentado Google DeepMind el 1 de diciembre : CellGemma (el modelo de IA para predecir cómo responde una célula humana a un fármaco, un gen silenciado o una citoquina ) funciona. Mejor o peor, pero funciona. Y, de ser cierto, sería una herramienta enorme. Al fin y al cabo, ahora tenemos un problema "
+      "publishedAt": "2026-12-03T14:07:37Z",
+      "summary": "Los países de la región, salvo Costa Rica, firmaron en São Paulo la nueva agenda digital que coordina la Cepal. El diagnóstico de fondo es que la región usa Inteligencia Artificial, pero captura poco de su valor."
     },
     {
-      "title": "En MediaMarkt puedes comprar un perro robot con IA. Aguanta hasta 8 kg de peso, es rápido y no es nada barato",
-      "url": "https://www.xataka.com/seleccion/mediamarkt-puedes-comprar-perro-robot-ia-aguanta-8-kg-peso-rapido-no-nada-barato",
+      "title": "La simplificación será clave para escalar la Inteligencia Artificial en 2027",
+      "url": "https://impactotic.co/opinion/inteligencia-artificial-en-2027-simplificacion/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T13:30:17Z",
+      "summary": "La expansión de los agentes y el avance de la IA exigirán infraestructuras más simples, seguras y flexibles para transformar la innovación en resultados de negocio. Dentro del panorama, la soberanía digital, también debe ser prioridad"
+    },
+    {
+      "title": "Gemini 4 Live: la voz de Google ahora responde tres veces más rápido",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/gemini-4-live/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T13:25:24Z",
+      "summary": "Google anunció este martes Gemini 4 Live y Gemini 4 Live Translate, sus nuevos modelos de audio en tiempo real. La promesa central es la velocidad. Según la empresa, Gemini 4 Live reduce el tiempo hasta el primer audio más de tres veces frente a Gemini 3.8 Live, con una latencia inicial de 0,39 segundos. […]"
+    },
+    {
+      "title": "PcComponentes deja a precio de outlet el regalo perfecto para un jugón de PC: un mando 8BitDo con buena batería y botones programables",
+      "url": "https://www.xataka.com/seleccion/pccomponentes-deja-a-precio-outlet-regalo-perfecto-para-jugon-pc-mando-8bitdo-buena-bateria-botones-programables",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T13:00:24Z",
+      "summary": "¿Qué mando me compro para el PC? Esta es una pregunta que me he hecho en muchas ocasiones. Y aunque siento predilección por la gama Pro de 8BitDo, ahora mismo mi elección sería diferente. Con la nueva oferta de PcComponentes, elegiría el 8BitDo Ultimate 2C que ha bajado hasta los 26,99 euros . 8BitDo Ultimate 2C PVP en PcComponentes — 26,99 € Amazon — 33,43 € El precio podría variar. Obtenemos comisión por estos enlaces Un mando bueno, bonito y barato El 8BitDo Ultimate 2C es un mando que cuenta"
+    },
+    {
+      "title": "Dots de ChatGPT llegan a España con Plus y Pro: cómo activarlos",
+      "url": "https://www.enter.co/especiales/dev/dots-de-chatgpt-espana-plus-pro/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T12:56:54Z",
+      "summary": "Los Dots de ChatGPT, asistentes personales de inteligencia artificial capaces de trabajar incluso después de cerrar una conversación, comenzaron a desplegarse en España. OpenAI también amplió su disponibilidad a los suscriptores del plan Plus en todo el mundo, lo que incluye a países como Colombia. La expansión, confirmada por OpenAI el 2 de diciembre, abarca […]"
+    },
+    {
+      "title": "Action tiene de oferta una mini impresora portátil para capturar los mejores momentos en familia durante la Navidad",
+      "url": "https://www.xataka.com/seleccion/action-tiene-oferta-mini-impresora-portatil-para-capturar-mejores-momentos-familia-durante-navidad",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T12:30:25Z",
+      "summary": "Action tiene un buen catálogo de dispositivos, y a veces los tiene de oferta. Es lo que ocurre con la mini impresora fotográfica Silvergear , que ahora mismo se encuentra disponible en las tiendas por un precio en oferta de 39,95 euros en lugar de los 49,95 euros habituales. Como alternativa, Power Planet tiene ahora mismo la Xiaomi Portable Photo Printer 1S por un precio de 59,99 euros . Se trata de una mini impresora portátil compatible con la app Xiaomi Home que permite imprimir fotografías c"
+    },
+    {
+      "title": "16 kg de capacidad y secado con IA: Samsung tiene rebajada esta secadora top",
+      "url": "https://www.xataka.com/seleccion/16-kg-capacidad-secado-ia-samsung-tiene-rebajada-esta-secadora-top",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-02T10:30:24Z",
-      "summary": "Los marketplace son perfectos para que ciertas marcas vendan productos que no se encuentran en el catálogo de la tienda principal. Lo vemos mucho en Amazon, pero también en otras tantas como MediaMarkt. Esta última, por ejemplo, tiene el Unitree Go2 Pro , un perro robot que se encuentra de oferta por 3.595 euros . Unitree Go2 Pro PVP en MediaMarkt — 3.595,00 € El precio podría variar. Obtenemos comisión por estos enlaces Un dispositivo caro, pero útil para ciertos ámbitos El Unitree Go2 Pro es u"
+      "publishedAt": "2026-12-03T12:00:28Z",
+      "summary": "Si tienes una familia grande o buscas secar prendas voluminosas (como mantas, edredones nórdicos, mantas gruesas o varias tandas de ropa de cama) seguro que la principal limitación que te encuentras al buscar una secadora para comprar es que sus tambores de 8 o 9 kg obligan a dividir las cargas o a seguir recurriendo a lavanderías de autoservicio. Para este tipo de público, la Samsung Bespoke AI DV16DG8600BWU3 es un modelo de secadora de libre instalación que eleva la capacidad hasta los 16 kg y"
+    },
+    {
+      "title": "Mi ChatGPT ahora edita los vídeos en CapCut. El problema: los edita solo cuando quiere",
+      "url": "https://www.xataka.com/robotica-e-ia/mi-chatgpt-ahora-edita-videos-capcut-problema-edita-solo-cuando-quiere",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T11:00:23Z",
+      "summary": "Grabar un vídeo solo es el primer paso, como escribir un borrador con lo que te va dictando la musa: el verdadero trabajo es editarlo todo hasta armar algo que valga la pena consumir. El contenido multimedia me cuesta bastante más que el escrito, por eso me atrae la idea de hacer lo primero con lo segundo. ¿Por qué no subirle los cortes a ChatGPT y decirle cómo quiero el resultado? CapCut ha abierto la puerta justo a esto. El plugin . Tener soltura para escribir, y saber cómo hacerlo para expres"
+    },
+    {
+      "title": "“Hay cosas peores” que romper RSA-2048: por qué el CEO de Cloudflare pide acelerar el cifrado tras los avisos de la NSA sobre la IA",
+      "url": "https://www.xataka.com/seguridad/hay-cosas-peores-que-romper-rsa-2048-que-ceo-cloudflare-pide-acelerar-cifrado-avisos-nsa-ia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T10:49:28Z",
+      "summary": "Matthew Prince, CEO de Cloudflare, ha pedido urgencia a la industria tecnológica para avanzar más rápido en el cifrado. Sin haber podido dar todos los detalles ni aportar pruebas públicas, sus publicaciones en X han desatado un debate sobre si la IA ya es una amenaza para la criptografía que protege internet. Lo que dijo. Prince escribía en X a última hora del miércoles 2 de diciembre que la gente no debería ignorar ni subestimar la situación, que Cloudflare había recibido una sesión informativa"
+    },
+    {
+      "title": "Casi todo Internet ya cifra para la era cuántica. Si lo que se ha roto son las firmas, eso no nos protege",
+      "url": "https://www.xataka.com/seguridad/casi-todo-internet-cifra-para-era-cuantica-que-se-ha-roto-firmas-eso-no-nos-protege",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-03T10:39:00Z",
+      "summary": "La NSA ha pedido una transición \"inmediata\" a la criptografía postcuántica después de que varias empresas de IA le hayan comunicado descubrimientos que afectan a algunos sistemas criptográficos actuales. No ha dicho quién los ha hecho, en qué consisten ni qué algoritmos afectan. Pero la alerta está en rojo y a todo volumen. Esta noticia se está leyendo como un problema de espionaje, de alguien que en algún momento va a ser capaz de leer lo que mandamos online. Pero la lectura mejor argumentada h"
+    },
+    {
+      "title": "Qué es la criptografía post-cuántica y por qué la IA está acelerando el cambio hacia ella",
+      "url": "https://www.xataka.com/empresas-y-economia/que-criptografia-post-cuantica-que-ia-esta-acelerando-cambio-ella",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T10:24:00Z",
+      "summary": "Durante casi medio siglo, la privacidad en internet se ha apoyado en una idea brillante: usar problemas matemáticos muy fáciles de calcular en un sentido, pero prácticamente imposibles de deshacer en sentido contrario. De ello dependen gestos tan cotidianos como pagar con tarjeta, consultar los resultados de una analítica médica o enviar un mensaje por WhatsApp. Esos candados digitales siguen funcionando hoy y no hay ninguna prueba de que nuestros datos corran un peligro repentino ahora mismo, a"
+    },
+    {
+      "title": "Convierte tu móvil, tablet o Nintendo Switch en consola portátil con este mando GameSir rebajado",
+      "url": "https://www.xataka.com/seleccion/convierte-tu-movil-tablet-nintendo-switch-consola-portatil-este-mando-gamesir-rebajado",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-03T10:00:25Z",
+      "summary": "Quienes juegan habitualmente desde el móvil (ya sea a títulos nativos como ' Call of Duty Mobile ', ' Genshin Impact ' o servicios en la nube como Xbox Cloud Gaming y GeForce NOW, suelen toparse con el mismo límite en la mayoría de mandos telescópicos: se quedan pequeños en cuanto intentas encajar un teléfono con funda gruesa, una tablet compacta o una Nintendo Switch. El GameSir G8 Plus es uno de los mandos para móviles que sí sirven para los dispositivos más grandes (concretamente hasta de 21,"
+    },
+    {
+      "title": "La NSA pide migrar \"inmediatamente\" a una criptografía poscuántica. Apple, OpenAI, Anthropic y otras tecnológicas están de acuerdo",
+      "url": "https://www.xataka.com/seguridad/nsa-pide-migrar-inmediatamente-a-criptografia-poscuantica-apple-openai-anthropic-otras-tecnologicas-estan-acuerdo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-03T09:20:12Z",
+      "summary": "Establecer un estándar de cifrado no es algo que se consiga de la noche a la mañana. Sin embargo, la IA está imponiendo su ritmo frenético y, ahora, ha puesto el foco en la criptografía y está haciendo tambalear los cimientos sobre los que se asienta todo el cifrado de internet: desde el que protege tus mensajes a tu banca online. A raíz de los últimos descubrimientos en materia de criptografía publicados por Anthropic y OpenAI , la Agencia Nacional de Seguridad de EEUU y su división de ciberseg"
+    },
+    {
+      "title": "Criptografía poscuántica: la NSA pide migrar ya ante el avance de la IA",
+      "url": "https://www.enter.co/chips-bits/criptografia-poscuantica-nsa/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T20:59:47Z",
+      "summary": "La Agencia de Seguridad Nacional (NSA) de Estados Unidos pidió este martes acelerar de inmediato la transición a la criptografía poscuántica. El llamado apunta a dueños, operadores y proveedores de los sistemas de seguridad nacional del país. Según la agencia, retrasar la modernización expone información sensible, aumenta costos y afecta sistemas críticos. El aviso tiene […]"
+    },
+    {
+      "title": "CHIP: el emprendimiento latinoamericano que quiere cambiar la forma en que los niños aprenden a ahorrar",
+      "url": "https://www.enter.co/startups/chip-el-emprendimiento-latinoamericano-que-quiere-cambiar-la-forma-en-que-los-ninos-aprenden-a-ahorrar/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-02T18:24:52Z",
+      "summary": "Fernando Alvarado aprendió que administrar el dinero no era tan sencillo cuando llegó a la universidad. Ahorrar, controlar sus gastos y organizar sus finanzas eran asuntos que empezaban a ocupar espacio en su vida, pero para los que no sentía estar preparado. Al mirar a sus amigos encontró una dificultad compartida: muchos estaban aprendiendo a […]"
+    },
+    {
+      "title": "El trabajo de las mujeres en las aplicaciones de transporte: Cabify revela cuánto representa en sus ingresos",
+      "url": "https://www.enter.co/colombia/el-trabajo-de-las-mujeres-en-las-aplicaciones-de-transporte-cabify-revela-cuanto-representa-en-sus-ingresos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T14:27:58Z",
+      "summary": "Para el 79 % de las mujeres que conducen con Cabify en Colombia, la aplicación no representa un ingreso adicional para completar el presupuesto del mes. Es su principal fuente de dinero. Además, más de la mitad asegura que gana más que en su trabajo anterior. Los datos muestran el peso que han adquirido las […]"
+    },
+    {
+      "title": "IA de Anthropic encuentra ataque teórico a la criptografía poscuántica",
+      "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-ataque-teorico-anthropic/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T14:16:00Z",
+      "summary": "Un modelo interno de Anthropic encontró un algoritmo cuántico contra los problemas matemáticos que sostienen los nuevos estándares de cifrado. Un panel de 21 criptógrafos concluyó que el ataque no es viable y recomendó seguir con la migración."
+    },
+    {
+      "title": "Capacidades antes que proyectos, la clave de la IA empresarial según EY",
+      "url": "https://impactotic.co/eventos-tic/ia-empresarial-ey-capacidades-2027/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T14:14:00Z",
+      "summary": "La IA empresarial entró en una nueva etapa. El 90 % de los ejecutivos colombianos consultados por EY cree que la IA avanzada tendrá un impacto relevante en su industria. Patricia Patiño, líder de consultoría en IA y datos de EY Colombia, explicó a Impacto TIC por qué la clave hacia 2027 es construir capacidades."
+    },
+    {
+      "title": "Claude se adelanta a ChatGPT y ya tiene app para el Apple Watch",
+      "url": "https://hipertextual.com/inteligencia-artificial/claude-app-para-apple-watch/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T13:56:37Z",
+      "summary": "Usar Claude desde el Apple Watch ahora es posible gracias a la nueva aplicación que ha lanzado Anthropic en las últimas horas. De esta manera, el chatbot es accesible directamente desde la muñeca, pudiendo interactuar con este de forma fácil y usando la voz. Lo más curioso de este anuncio es que Claude se ha […] Seguir leyendo: Claude se adelanta a ChatGPT y ya tiene app para el Apple Watch"
+    },
+    {
+      "title": "Contraloría anuncia centro de IA contra la corrupción en contratos",
+      "url": "https://impactotic.co/gobierno/contraloria-ia-contra-la-corrupcion-contratacion/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T13:43:07Z",
+      "summary": "El contralor general, Jorge Eliécer Laverde, anunció un Centro de Inteligencia Artificial para identificar contratación dirigida, sobrecostos y empresas fachada. El anuncio no incluyó presupuesto, fecha de puesta en marcha ni fuentes de datos."
+    },
+    {
+      "title": "Android recibe nuevas funciones: así puedes compartir fotos acercando dos celulares y usar Gemini en el auto",
+      "url": "https://www.enter.co/chips-bits/apps-software/android-recibe-nuevas-funciones-asi-puedes-compartir-fotos-acercando-dos-celulares-y-usar-gemini-en-el-auto/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T13:18:55Z",
+      "summary": "Google presentó su actualización de diciembre para Android, un paquete de siete funciones que modifica algunas de las tareas más habituales de los usuarios: compartir fotografías, gestionar correos electrónicos mientras conducen, editar videos y comunicarse mediante herramientas de accesibilidad. Entre las novedades también aparecen Gemini en Android Auto y una renovación visual de cientos de […]"
+    },
+    {
+      "title": "La IA ya hackea redes empresariales sin ayuda: Reino Unido pide actuar ya",
+      "url": "https://www.enter.co/chips-bits/ciberataques-con-inteligencia-artificial/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T13:00:46Z",
+      "summary": "Dos modelos de OpenAI completaron sin ayuda humana la red empresarial simulada más difícil que el Reino Unido ha construido para medir ciberataques con inteligencia artificial. El AI Security Institute (AISI) informó este martes que GPT-6 Astra y GPT-6.2 Astra resolvieron Zero Energy en todas las ejecuciones completadas. El modelo anterior, GPT-5.6 Sol, falló en […]"
+    },
+    {
+      "title": "Los agentes de IA no despegaron en Black Friday: las cifras están lejos de las expectativas",
+      "url": "https://www.enter.co/fintech/compras-con-agentes-de-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T12:58:28Z",
+      "summary": "Las compras con agentes de IA todavía no conquistaron la temporada navideña. Entre el Black Friday y el Cyber Monday, los consumidores hicieron pedidos por unos US$20 millones a través de Link, la billetera digital de Stripe. Así lo reportó The New York Times. La cifra palidece frente a los US$40.000 millones en pagos que […]"
+    },
+    {
+      "title": "AWS lanza Greenlight: el freno matemático para los agentes de IA",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/aws-greenlight/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-02T12:57:22Z",
+      "summary": "La carrera por los agentes de IA tiene un problema de confianza. Las empresas no quieren que un agente mueva dinero, reserve vuelos o toque datos de clientes sin supervisión. AWS presentó este martes AWS Greenlight, un servicio en vista previa que promete resolver eso con matemáticas, no con más pruebas. Según AWS, AWS Greenlight […]"
     },
     {
       "title": "Arturo Pérez-Reverte, escritor, sobre la IA: “Fui educado para un mundo que ya no existe, y veo ahora cómo se derrumba con curiosidad científica”",
@@ -64,28 +240,12 @@
       "summary": "Arturo Pérez-Reverte iba a hablar de literatura. Pero en esta entrevista ha acabado disertando sobre las novelas escritas con la inteligencia artificial . Jorge Bustos ha recordado la polémica que han generado las novelas premiadas que han sido prácticamente escritas por estas herramientas. En este contexto de cambio, ha dicho: “Fui educado para un mundo que ya no existe hace muchísimo tiempo” . En Herrera en COPE (28 de octubre de 2026) se presentaba “La hipótesis más peligrosa” . Pérez-Reverte"
     },
     {
-      "title": "Amazon no ha conseguido el mejor modelo de IA del mundo. Con Ergo ha hecho otra cosa: liberar uno muy rápido y muy barato",
-      "url": "https://www.xataka.com/robotica-e-ia/amazon-no-ha-conseguido-mejor-modelo-ia-mundo-ergo-ha-hecho-otra-cosa-liberar-uno-muy-rapido-muy-barato",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T09:35:57Z",
-      "summary": "La mayor parte de los laboratorios de IA suele liberar algún modelo de pesos abiertos con el que complementar su catálogo de modelos comerciales. Los chinos son más generosos en el lado de los pesos abiertos , mientras que los estadounidenses han apostado fuerte por la otra cara de la moneda: los modelos cerrados. En el caso de Amazon, la empresa ya tenía una buena colección de modelos al alcance de sus usuarios, tanto propios como de terceros. Y ahora ha decidido ampliar su portafolio con el pr"
-    },
-    {
       "title": "Bezos anuncia Ergo, la IA abierta de Amazon: una respuesta a China",
       "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/amazon-ergo/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-02T00:49:07Z",
       "summary": "Jeff Bezos rara vez anuncia productos en X. Este lunes rompió esa costumbre para presentar Amazon Ergo, el primer modelo de inteligencia artificial de pesos abiertos de la compañía. “Ergo es un nuevo modelo abierto de Amazon”, escribió. Según detalló, es un modelo de mezcla de expertos de 1,1 billones de parámetros, con 55.000 millones […]"
-    },
-    {
-      "title": "La IA ha dado un vuelco a las exportaciones de Corea del Sur. En noviembre, los chips superaron a todos los demás productos",
-      "url": "https://www.xataka.com/empresas-y-economia/ia-ha-dado-vuelco-a-exportaciones-corea-sur-noviembre-chips-superaron-a-todos-demas-productos",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T21:32:20Z",
-      "summary": "Cuando hablamos de la carrera por la inteligencia artificial, buena parte de nuestra atención se centra en las empresas que desarrollan los modelos y en los servicios que llegan a nuestros dispositivos. Sin embargo, hacer posibles esos avances requiere una infraestructura física que necesita enormes cantidades de componentes electrónicos. Y no todos los países están igualmente preparados para suministrarlos. Corea del Sur lleva décadas construyendo una industria especializada en algunos de ellos"
     },
     {
       "title": "¿Cuánta electricidad consume la inteligencia artificial? El reto de los centros de datos",
@@ -104,30 +264,6 @@
       "summary": "La firma Grow advierte que las 'startups' de la región deben ordenar su estructura legal antes de buscar capital internacional. La Inteligencia Artificial (IA) agiliza parte de ese trabajo documental, pero no reemplaza la revisión profesional."
     },
     {
-      "title": "Jensen Huang defiende a Nvidia en el Congreso: niega que Alice Huang espiara para China y advierte que EE. UU. puede ceder la IA a Huawei",
-      "url": "https://www.enter.co/empresas/espionaje-de-china-a-nvidia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T17:39:16Z",
-      "summary": "Jensen Huang negó las acusaciones de espionaje de China a Nvidia y defendió el negocio de la compañía en ese país en un testimonio escrito dirigido al Congreso de EE. UU., difundido este martes. El CEO aseguró que la compañía cumplió todos los controles de exportación y las leyes de seguridad nacional aplicables. También dijo […]"
-    },
-    {
-      "title": "Por primera vez, los millonarios de la IA copan la lista de los más ricos de China en 2026",
-      "url": "https://www.xataka.com/empresas-y-economia/primera-vez-millonarios-ia-copan-lista-ricos-china-2026",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T17:26:24Z",
-      "summary": "Durante años, en China se han amasado enormes fortunas a la sombra de grandes promociones inmobiliarias, vendiendo por internet o fabricando los productos que llenaban las tiendas de todo el mundo. Sin embargo, una nueva generación de millonarios señala otro camino ligado a los chips, los robots y el entrenamiento de modelos de IA. Aunque este cambio también se vive entre las grandes fortunas de occidente , deje algunas pistas de hacia dónde se ha ido moviendo el poder económico de China en los "
-    },
-    {
-      "title": "OpenAI ha descubierto que quien paga, manda. Y en la cadena de suministro asiática paga Apple",
-      "url": "https://www.xataka.com/opinion/openai-ha-descubierto-que-quien-paga-manda-cadena-suministro-asiatica-paga-apple",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T17:00:22Z",
-      "summary": "OpenAI presentó el viernes doce contrademandas contra Apple en un juzgado de Estados Unidos . Hay acusaciones de secretos robados y de contratos laborales abusivos, pero yo me quedo con un detalle ínfimo que en realidad cuenta media historia: un proveedor de anodizado pasaba piezas de las dos empresas, Apple y OpenAI, por la misma línea. Según OpenAI, a Apple no le gustaba ver sus encargos \"en la misma zona o al mismo tiempo\". ¿Y qué ha hecho el proveedor? Mandar lo de OpenAI al turno de noche ."
-    },
-    {
       "title": "Cyber Week en Keysworlds: Office 2024 Pro por 21,65 euros y Windows 11 Pro por sólo 7,50 euros",
       "url": "https://hipertextual.com/brands/ofertas-windows-cyberweek/",
       "source": "Hipertextual",
@@ -142,54 +278,6 @@
       "category": "soporte",
       "publishedAt": "2026-12-01T12:18:17Z",
       "summary": "Black Friday, CyberMonday y ahora, la CyberWeek. Se extiende una semana más la posibilidad de comprar cualquier cosa con un descuento que, en algún caso, supera el 50%. En PcComponentes, después de arrasar en el Black Friday, han lanzado una nueva campaña que afecta a todos sus productos, como televisores, portátiles o auriculares gaming. Productos […] Seguir leyendo: No te lamentes si no compraste nada en el Black Friday: las ofertas siguen esta semana para televisores, portátiles, y auriculare"
-    },
-    {
-      "title": "Nona, experta en IA, sobre el spam: \"Cada vez que rechazas una llamada, confirmas que tu número está activo, entonces se multiplican\"",
-      "url": "https://www.genbeta.com/seguridad/nona-experta-ia-spam-cada-vez-que-rechazas-llamada-confirmas-que-tu-numero-esta-activo-entonces-se-multiplican",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T11:00:00Z",
-      "summary": "Rechazar la llamada de un número desconocido es algo que hacemos por intuición, puesto que hemos aprendido que así evitamos molestias e intentos de estafa. Pero Nona , profesora de IA y divulgadora , ha defendido que haciéndolo podemos estar consiguiendo lo contrario. Su tesis es que “cada vez que rechazas una llamada, confirmas que tu número está activo”. A partir de ahí, asegura que las llamadas pueden multiplicarse. vamos, que dice que haciendo esto estamos bloqueando incorrectamente las llam"
-    },
-    {
-      "title": "Irán amenaza con atacar los Data Centers de IA de EE. UU.",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/iran-amenaza-data-centers-ia-ee-uu/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-01T01:51:05Z",
-      "summary": "Irán amenazó este lunes con atacar los data centers de IA que las empresas de Estados Unidos construyen en Oriente Próximo si el presidente Donald Trump reanuda la guerra contra la República Islámica. La advertencia la hizo Mohsen Rezaei, secretario del Consejo Supremo de Seguridad Nacional de Irán, en una entrevista exclusiva con CNN. “El […]"
-    },
-    {
-      "title": "SAP confirma un incidente de seguridad en medio de reportes sobre un acceso a su código en GitHub",
-      "url": "https://www.enter.co/empresas/seguridad/sap-incidente-seguridad-github-codigo/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T21:48:29Z",
-      "summary": "SAP, el gigante alemán del software empresarial, confirmó que detectó actividad sospechosa en su entorno. La empresa adoptó medidas para proteger a sus clientes y asegurar sus servicios. La compañía afirmó que, con base en su investigación hasta la fecha, no ha encontrado evidencia de acceso no autorizado a los datos de negocio de sus […]"
-    },
-    {
-      "title": "Criptografía en alerta: 21 expertos crean un comité ante los rumores de un avance de la IA",
-      "url": "https://www.enter.co/especiales/dev/comite-criptografia-rumores-avance-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T21:47:39Z",
-      "summary": "Un grupo de 21 expertos en criptografía creó el Cryptography Incident Review Group (CIRG). El comité nace en medio de los crecientes rumores sobre un posible avance de los laboratorios de inteligencia artificial en criptoanálisis teórico. Sus miembros vienen de instituciones como Stanford, el MIT y Johns Hopkins. ¿Qué hará este comité de criptografía? Según […]"
-    },
-    {
-      "title": "Viajas en diciembre: ¿es más barato el roaming, una eSIM o el nuevo internet de WhatsApp?",
-      "url": "https://www.enter.co/cultura-digital/el-popurri/viajas-en-diciembre-es-mas-barato-el-roaming-una-esim-o-el-nuevo-internet-de-whatsapp/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-11-30T18:15:48Z",
-      "summary": "Quienes tienen previsto viajar fuera de Colombia durante diciembre deben resolver una pregunta antes de subir al avión: ¿cómo tener internet en el extranjero sin pagar de más? Las alternativas incluyen activar el roaming del operador colombiano, comprar una eSIM internacional o esperar la nueva herramienta que anunció WhatsApp para contratar datos desde su aplicación. […]"
-    },
-    {
-      "title": "AWS presenta nuevas herramientas de IA para crear documentos, hojas de cálculo y presentaciones",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/aws-presenta-nuevas-herramientas-de-ia-para-crear-documentos-hojas-de-calculo-y-presentaciones/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-30T18:07:12Z",
-      "summary": "Amazon Web Services (AWS) anunció una actualización de Quick, su espacio de trabajo con inteligencia artificial que permite conectar información de correos electrónicos, aplicaciones, chats y bases de datos para ejecutar tareas empresariales con ayuda de agentes de IA. La propuesta busca que los empleados puedan realizar diferentes actividades desde un mismo entorno, sin tener […]"
     },
     {
       "title": "La SIC adopta estándares que limitan el uso de datos públicos en IA",
@@ -208,14 +296,6 @@
       "summary": "El nuevo ranking del IMD ubica a Colombia en el lugar 62 entre 70 economías. El país retrocede en eficiencia empresarial, gobernanza y formación de talento, aunque mejora en confianza y ciberseguridad."
     },
     {
-      "title": "Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas",
-      "url": "https://hipertextual.com/software/microsoft-por-fin-se-deshace-del-cliente-telnet-de-windows/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-11-29T18:00:00Z",
-      "summary": "Si llevas el tiempo suficiente cerca de un PC, sabes que incluye un sinfín de funciones que nunca usaste y que no piensas utilizar. Algunas de estas características llevan décadas enterradas en el software por motivos que no quedan del todo claro, a la espera de una decisión que las saque del olvido o que […] Seguir leyendo: Microsoft por fin se deshace de una de las aplicaciones de Windows más arcaicas"
-    },
-    {
       "title": "Así operan las estafas en Black Friday Colombia y cómo proteger sus compras",
       "url": "https://impactotic.co/formatos/noticias-tic/estafas-en-black-friday-colombia-recomendaciones/",
       "source": "Impacto TIC",
@@ -230,62 +310,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-11-27T14:04:42Z",
       "summary": "La Agencia Nacional de Contratación Pública publicó el borrador de una guía sobre Inteligencia Artificial (IA) en la contratación estatal. Recibe comentarios hasta el 10 de diciembre de 2026."
-    },
-    {
-      "title": "Colombia usa más Internet, pero poco para estudiar o hacer trámites",
-      "url": "https://impactotic.co/innovacion/brecha-digital-en-colombia-banco-de-la-republica/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-11-27T13:50:44Z",
-      "summary": "Un estudio del Banco de la República encontró que la apropiación digital creció 32,8 % entre 2018 y 2025. Los usos que generan valor económico siguen concentrados en las personas con más educación e ingresos."
-    },
-    {
-      "title": "En su celebración de 15 años Google Colombia anuncia más de un millón de dólares para IA",
-      "url": "https://impactotic.co/formatos/noticias-tic/google-colombia-15-anos/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-26T23:45:55Z",
-      "summary": "En el marco de Google 15 años en Colombia, Google.org anunció más de un millón de dólares para formar en Inteligencia Artificial a docentes, jóvenes rurales y pymes, y para acompañar la recuperación de las zonas afectadas por el terremoto de agosto."
-    },
-    {
-      "title": "¿Cómo cambia la experiencia del cliente con IA en Colombia?",
-      "url": "https://impactotic.co/eventos-tic/experiencia-del-cliente-con-ia-contact-center-2027/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-26T17:15:05Z",
-      "summary": "La experiencia del cliente con IA llegó a los centros de contacto. En un panel de Impacto TIC, la CRC, BPrO, IPCOM, Banco Falabella y Broadvoice analizaron el etiquetado de llamadas, el papel del agente humano y los retos para 2027."
-    },
-    {
-      "title": "Starlink y Claro avanzan en el sandbox de Internet satelital rural",
-      "url": "https://impactotic.co/formatos/noticias-tic/internet-satelital-rural-starlink-claro-sandbox/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-11-26T16:38:20Z",
-      "summary": "Ministerio TIC, la CRC y la ANE publicaron la evaluación final de la primera cohorte del Sandbox Regulatorio Sectorial. Los proyectos de Starlink y Claro probarán soluciones satelitales para zonas rurales con reglas flexibles y bajo supervisión."
-    },
-    {
-      "title": "Ministra TIC propone que ColCERT coordine la ciberseguridad en Colombia",
-      "url": "https://impactotic.co/formatos/noticias-tic/ciberseguridad-en-colombia-colcert/",
-      "source": "Impacto TIC",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-11-26T16:17:50Z",
-      "summary": "Alexandra Falla Zerrate planteó una red nacional de cooperación de ciberseguridad en Colombia liderada por ColCERT."
-    },
-    {
-      "title": "Antes de implementar IA en contact center, defina el problema",
-      "url": "https://impactotic.co/formatos/entrevistas/ia-en-contact-center-karen-marriaga-broadvoice/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-26T11:33:00Z",
-      "summary": "La IA en contact center debe partir de un proceso que se quiera mejorar. Karen Marriaga, de Broadvoice, explica cómo los aliados de canal acompañan a las empresas frente a la regulación, la presión por automatizar y los retos de las pymes."
-    },
-    {
-      "title": "Así funciona la IA en atención ciudadana en Colombia",
-      "url": "https://impactotic.co/eventos-tic/ia-en-atencion-ciudadana-casos-colombia/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-11-25T20:14:10Z",
-      "summary": "La IA en atención ciudadana ya tiene cifras en Colombia. La Línea 195 de Bogotá redujo en 81 % las llamadas perdidas, y la Unidad para las Víctimas multiplicó por 2,3 la capacidad de cada gestor. Las personas siguen tomando la decisión final."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
