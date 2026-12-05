@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:49:15Z",
+  "updatedAt": "2026-12-05T20:28:02Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
@@ -40,6 +40,62 @@
     }
   ],
   "articles": [
+    {
+      "title": "Commodore Callback 8020: precio del celular con WhatsApp y sin redes sociales",
+      "url": "https://www.enter.co/smartphones/commodore-callback-8020-precio-caracteristicas/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-05T15:26:19Z",
+      "summary": "Commodore, la histórica marca detrás de algunos de los computadores más populares de los años 80, recupera el diseño de los celulares de tapa con una propuesta diferente. Su nuevo equipo conserva herramientas de comunicación y entretenimiento actuales, pero incorpora restricciones para evitar algunas de las distracciones digitales más habituales. El Commodore Callback 8020 funciona […]"
+    },
+    {
+      "title": "Ciberseguridad en fintech: por qué proteger el dinero digital es una prioridad en 2026",
+      "url": "https://www.enter.co/fintech/ciberseguridad-en-fintech-por-que-proteger-el-dinero-digital-es-una-prioridad-en-2026/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-05T13:35:32Z",
+      "summary": "La expansión de las aplicaciones financieras, los pagos digitales y las plataformas de crédito ha cambiado la manera en que las personas administran su dinero. También ha aumentado la cantidad de información sensible que circula por internet y los puntos que pueden ser aprovechados por los ciberdelincuentes. Por esa razón, la ciberseguridad se convirtió en […]"
+    },
+    {
+      "title": "Bill Gates advierte: la IA puede ser un infierno viviente para bancos y hospitales. Arreglarlo requiere \"cinco años de trabajo\"",
+      "url": "https://www.xataka.com/seguridad/bill-gates-advierte-ia-puede-ser-infierno-viviente-para-bancos-hospitales-arreglarlo-requiere-cinco-anos-trabajo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-05T11:00:26Z",
+      "summary": "Hay una cosa clara sobre la IA: parece que es capaz tanto de lo mejor como de lo peor que le puede pasar a la humanidad. Y una de las personalidades del sector tecnológico que más y mejor se ha pronunciado sobre los riesgos de la inteligencia artificial es Bill Gates. Ya no es tanto que la IA vaya a destruir el mundo, sino de esos ciberataques que vemos día sí y día también. Pues bien, en la cumbre Future of AI del Financial Times de principios del mes pasado, el cofundador de Microsoft puso sob"
+    },
+    {
+      "title": "¿Cuándo llega ‘GTA 6’ a PC? Take-Two revela una pista mientras combate los ports pirata",
+      "url": "https://hipertextual.com/videojuegos/cuando-llega-gta-6-a-pc-take-two-revela-una-pista/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-05T11:00:00Z",
+      "summary": "GTA 6 no solo ha cosechado un sinfín de elogios tras su debut, sino que también ha disparado una carrera bastante peculiar para llevar el juego de forma no oficial a PC. La web se ha inundado de proyectos independientes para correr lo nuevo de Rockstar Games en ordenadores (incluyendo Macs), a partir de un […] Seguir leyendo: ¿Cuándo llega ‘GTA 6’ a PC? Take-Two revela una pista mientras combate los ports pirata"
+    },
+    {
+      "title": "Spotify etiqueta la música hecha con IA, pero YouTube va a golpear donde más duele: el dinero",
+      "url": "https://www.xataka.com/robotica-e-ia/spotify-etiqueta-musica-hecha-ia-youtube-va-a-hacer-algo-que-duele-no-pagarla-suscripciones",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-05T10:00:00Z",
+      "summary": "El contenido hecho con IA es una abrumadora realidad nos guste o no: libros, vídeos, juegos y apps y por supuesto, canciones. Y si hablamos de música, las principales plataformas de streaming han tomado sus propias medidas para hacerle frente en ese difícil equilibrio (a veces, contradictorio) entre ganar dinero, aportar valor al usuario y proteger a los artistas. YouTube acaba de posicionarse frente a la música hecha con IA con tres nuevas medidas que van a escocer. Waleed Diab, responsable glo"
+    },
+    {
+      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
+      "url": "https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-05T09:00:26Z",
+      "summary": "Aunque nos estamos encontrando la inteligencia artificial hasta en la sopa, la realidad es que su adopción va por barrios y paradójicamente, la IA no es profeta en su tierra: puede que EEUU sea el hogar de ChatGPT, Gemini o Google, pero hay una larga lista de países que la usan más. Ahora bien, el gráfico que ves sobre estas líneas combina dos métricas diferentes: cuánto usamos la IA y cuánto la tememos . Al fin y al cabo, la IA (con ayuda humana) puede ejecutar ataques a sistemas críticos, queb"
+    },
+    {
+      "title": "OpenAI va camino de gastar 45.000 millones de dólares este año, un 80 % más de lo previsto",
+      "url": "https://www.xataka.com/empresas-y-economia/openai-va-camino-gastar-45-000-millones-dolares-este-ano-80-previsto",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-05T07:00:25Z",
+      "summary": "Las cuentas de OpenAI siguen sin salir, y la empresa continúa quemando efectivo como si no hubiese un mañana. Va camino de los 45.000 millones de dólares solo en 2026, aproximadamente un 80 % por encima de lo que tenía previsto, según cuentan desde The Information. Qué está pasando . La cifra muestra lo costosa que se ha vuelto la carrera de la IA, incluso para el laboratorio de IA más conocido. OpenAI está gastando mucho en potencia de cálculo, centros de datos y talento para seguir el ritmo de"
+    },
     {
       "title": "Megaspeed registró US$13.300 millones en contratos de hardware de Nvidia: el negocio de alquilar cómputo de IA fuera de China",
       "url": "https://www.enter.co/empresas/megaspeed-contratos-nvidia-alibaba/",
@@ -97,14 +153,6 @@
       "summary": "Grabar una reunión, una entrevista o una clase universitaria es fácil, el problema llega después cuando hay que escuchar de nuevo el audio, extraer las ideas clave y pasarlas a limpio. Para automatizar esa parte sin depender de tener una app abierta en el móvil, un dispositivo que puede ayudarte es esta Comu Action Pro . Se trata de una grabadora dedicada del tamaño de una tarjeta que se puede adherir magnéticamente a la parte trasera de tu smartphone. Su precio es de 179,99 euros, pero ahora ti"
     },
     {
-      "title": "Este walkie-talkie funciona por WiFi para que los niños hablen sin móvil ni tarjeta SIM",
-      "url": "https://www.xataka.com/seleccion/este-walkie-talkie-funciona-wifi-ninos-hablen-movil-tarjeta-sim",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-04T16:46:19Z",
-      "summary": "Durante la campaña navideña, el primer teléfono móvil suele colarse en muchas cartas de niños que aún no tienen edad para gestionar el acceso libre a internet o redes sociales. Entre un juguete tradicional sin utilidad real y un smartphone con control parental, empiezan a ganar terreno dispositivos intermedios pensados solo para comunicarse dentro de un círculo cerrado. En esta categoría entra Talkid , un walkie-talkie conectado por WiFi orientado a niños de 7 a 12 años y que sale a la venta por"
-    },
-    {
       "title": "¿Hay energía? Colombia busca capital de Estados Unidos para centros de datos",
       "url": "https://impactotic.co/innovacion/centros-de-datos-en-colombia-inversion-eeuu/",
       "source": "Impacto TIC",
@@ -137,14 +185,6 @@
       "summary": "El crecimiento de la inteligencia artificial y la computación en la nube está impulsando inversiones millonarias en infraestructura digital en Colombia. ENTER.CO habló con Juan Pablo Pazos Pérez, presidente de Inelandes, sobre los desafíos energéticos, ambientales y económicos que plantea esta industria y cómo podría beneficiar a los colombianos. La expansión de la inteligencia artificial […]"
     },
     {
-      "title": "En mitad de la carrera por la IA, Mistral ha pasado 12 millones de horas estrellando coches contra un muro. Y tiene sentido",
-      "url": "https://www.xataka.com/investigacion/mitad-carrera-ia-mistral-ha-pasado-12-millones-horas-estrellando-coches-muro-tiene-sentido",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T15:15:12Z",
-      "summary": "Hablemos de un muro, de un coche a 56,3 kilómetros por hora y, como mucho, de 200 milisegundos. El choque, con ligerísimas variaciones, es siempre el mismo y ha ocurrido 55.049 veces, con diez coches distintos . Todas dentro de un ordenador. En cada una el coche cambiaba de longitud, la chapa cambiaba de grosor o había algunos fallos de sistema. Hicieron falta unos 12 millones de horas de núcleo de CPU , pero (gracias a eso) Mistral ha entrenado Crashtral , un modelo de 1.500 millones de parámet"
-    },
-    {
       "title": "Molmo 3, la IA que supera a Gemini y GPT-6 en visión 3D",
       "url": "https://www.enter.co/especiales/dev/molmo-3-ia-vision-3d/",
       "source": "Enter.co",
@@ -159,22 +199,6 @@
       "category": "redes",
       "publishedAt": "2026-12-04T14:52:19Z",
       "summary": "Entre 2024 y julio de 2026 se anunciaron en América Latina 97 proyectos de infraestructura digital por 63.500 millones de dólares, según el Banco de España. Los centros de datos y la Inteligencia Artificial elevan las necesidades de conectividad y energía."
-    },
-    {
-      "title": "Back Market liquida este MacBook Pro por 672 euros, con garantía de dos años y devolución hasta el 31 de enero",
-      "url": "https://www.xataka.com/seleccion/back-market-liquida-este-macbook-pro-672-euros-garantia-dos-anos-devolucion-31-enero",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-04T13:03:19Z",
-      "summary": "Han pasado unos meses desde que Apple subió el precio de los MacBook y desde entonces las ofertas han escaseado. Por ello, viene bien mirar con buen ojo a los reacondicionados de tiendas como Back Market, ya que suelen tener precios bastante atractivos. El MacBook Pro M1 es un buen ejemplo, ya que ahora mismo tiene un precio de 672 euros . MacBook Pro M1 (8 GB, 256 GB) Reacondicionados PVP en Back Market — 672,00 € El precio podría variar. Obtenemos comisión por estos enlaces Un ordenador en est"
-    },
-    {
-      "title": "SpaceX saca la basura y manda 1.000 satélites Starlink a una muerte controlada en la atmósfera",
-      "url": "https://www.xataka.com/espacio/spacex-saca-basura-su-mayor-retirada-satelites-fecha-llega-justo-cuando-acaba-recibir-permiso-para-lanzar-millon",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-04T12:46:00Z",
-      "summary": "SpaceX ha elevado sus criterios de seguridad. Ahora, todos sus satélites deben tener contacto constante con tierra. Los que no lo cumplan, deberán retirarse, por lo que ya se han seleccionado 1.000 satélites Starlink para su desorbitación controlada. Esta medida, que supone la eliminación de alrededor de un 9% de su flota actual , es solo una de las normas con las que la compañía pretende mejorar la seguridad de sus operaciones en órbita terrestre. Reentrada controlada . De momento, SpaceX no ha"
     },
     {
       "title": "Meta Muse Charm ya está a la venta: ¿cuánto cuesta y cómo comprar el dispositivo de IA?",
@@ -225,14 +249,6 @@
       "summary": "La expansión de los agentes y el avance de la IA exigirán infraestructuras más simples, seguras y flexibles para transformar la innovación en resultados de negocio. Dentro del panorama, la soberanía digital, también debe ser prioridad"
     },
     {
-      "title": "Gemini 4 Live: la voz de Google ahora responde tres veces más rápido",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/gemini-4-live/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T13:25:24Z",
-      "summary": "Google anunció este martes Gemini 4 Live y Gemini 4 Live Translate, sus nuevos modelos de audio en tiempo real. La promesa central es la velocidad. Según la empresa, Gemini 4 Live reduce el tiempo hasta el primer audio más de tres veces frente a Gemini 3.8 Live, con una latencia inicial de 0,39 segundos. […]"
-    },
-    {
       "title": "IA de Anthropic encuentra ataque teórico a la criptografía poscuántica",
       "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-ataque-teorico-anthropic/",
       "source": "Impacto TIC",
@@ -247,14 +263,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-02T14:14:00Z",
       "summary": "La IA empresarial entró en una nueva etapa. El 90 % de los ejecutivos colombianos consultados por EY cree que la IA avanzada tendrá un impacto relevante en su industria. Patricia Patiño, líder de consultoría en IA y datos de EY Colombia, explicó a Impacto TIC por qué la clave hacia 2027 es construir capacidades."
-    },
-    {
-      "title": "Claude se adelanta a ChatGPT y ya tiene app para el Apple Watch",
-      "url": "https://hipertextual.com/inteligencia-artificial/claude-app-para-apple-watch/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T13:56:37Z",
-      "summary": "Usar Claude desde el Apple Watch ahora es posible gracias a la nueva aplicación que ha lanzado Anthropic en las últimas horas. De esta manera, el chatbot es accesible directamente desde la muñeca, pudiendo interactuar con este de forma fácil y usando la voz. Lo más curioso de este anuncio es que Claude se ha […] Seguir leyendo: Claude se adelanta a ChatGPT y ya tiene app para el Apple Watch"
     },
     {
       "title": "Contraloría anuncia centro de IA contra la corrupción en contratos",
