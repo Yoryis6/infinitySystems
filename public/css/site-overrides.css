@@ -1362,3 +1362,12 @@ form :has(> textarea):focus-within {
   #main_MF #comp-mwxniibf { order: 1; text-align: center; }
   #main_MF #comp-ml9wwgii3 { order: 2; }
 }
+
+/* Logo oficial (5/12/2026): el símbolo del infinito es más ancho que el engranaje de la
+   plantilla y quedaba pegado al nombre «INFINITY SYSTEMS». Un margen a la derecha dentro de
+   su casilla cuadrada (encabezado y pie, en todas las páginas) los separa sin mover nada más. */
+[id$="_r_comp-mwxmlrce"] img,
+[id$="_r_comp-mwxjaa4f"] img {
+  box-sizing: border-box;
+  padding-right: 12%;
+}
