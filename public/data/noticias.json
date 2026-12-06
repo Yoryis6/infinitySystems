@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:28:02Z",
+  "updatedAt": "2026-12-06T03:17:50Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 12
     },
     {
       "name": "Impacto TIC",
@@ -215,14 +215,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-03T17:07:28Z",
       "summary": "Como ya es costumbre de cada cierre de calendario, Apple ha anunciado los ganadores de los App Store Awards 2026. De esta manera, los de Cupertino han coronado a las mejores aplicaciones del año para iPhone, iPad, Mac y demás plataformas de hardware de la marca. Apple menciona que los ganadores de cada categoría de […] Seguir leyendo: Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026"
-    },
-    {
-      "title": "Telefonía inteligente: cómo automatizar llamadas con IA",
-      "url": "https://www.enter.co/especiales/dev/telefonia-inteligente-automatizar-llamadas/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T16:31:51Z",
-      "summary": "Un taller mecánico puede perder varias reservas durante la tarde porque sus trabajadores están ocupados reparando vehículos. Si nadie responde el teléfono, el cliente podría terminar contactando a la competencia. Para situaciones como esta, un agente de voz con IA permite automatizar la atención telefónica y realizar llamadas comerciales desde una misma plataforma. Las llamadas […]"
     },
     {
       "title": "Más problemas para el iPhone Duo: los fallos de pantalla no cesan y las piezas de reparación escasean",
