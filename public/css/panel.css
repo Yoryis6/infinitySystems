@@ -68,9 +68,9 @@ h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spa
 .brand-name { font-size: 16px; font-weight: 500; letter-spacing: 0.04em; }
 .brand-sub {
   padding: 2px 10px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--blue);
   border-radius: 999px;
-  color: var(--orange);
+  color: var(--blue);
   font-size: 12px;
 }
 .topbar-user {
@@ -102,12 +102,12 @@ h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spa
   white-space: nowrap;
 }
 .view-link:hover { color: var(--text); }
-.view-link.is-active { color: var(--text); border-bottom-color: var(--orange); }
+.view-link.is-active { color: var(--text); border-bottom-color: var(--blue); }
 .badge {
   min-width: 20px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--blue);
   color: #000;
   font-size: 11px;
   text-align: center;
@@ -192,7 +192,7 @@ textarea.input { width: 100%; resize: vertical; }
   cursor: pointer;
 }
 .chip:hover { border-color: var(--blue); }
-.chip.is-active { background: var(--orange); border-color: var(--orange); color: #000; }
+.chip.is-active { background: var(--blue); border-color: var(--blue); color: #000; }
 .toolbar, .filters, .row-actions, .tags, .drawer-tags {
   display: flex;
   flex-wrap: wrap;
@@ -227,7 +227,7 @@ textarea.input { width: 100%; resize: vertical; }
 .switch input:checked + .switch-track::after { transform: translateX(20px); background: #000; }
 .switch input:focus-visible + .switch-track { outline: 2px solid var(--blue); outline-offset: 2px; }
 .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.check input { accent-color: var(--orange); }
+.check input { accent-color: var(--blue); }
 
 /* ------------------------------------------------------------ etiquetas */
 .pill, .tag {
@@ -391,7 +391,7 @@ table.tickets, table.simple { width: 100%; border-collapse: collapse; }
   cursor: pointer;
 }
 .stage:hover { border-color: var(--blue); }
-.stage.is-active { border-color: var(--orange); }
+.stage.is-active { border-color: var(--blue); }
 .stage-name { font-size: 12px; color: var(--muted); }
 .stage-count { font-size: 22px; font-variant-numeric: tabular-nums; }
 .card .filters { margin-bottom: 10px; }
@@ -468,7 +468,7 @@ table.tickets, table.simple { width: 100%; border-collapse: collapse; }
 .replies { display: grid; gap: 8px; margin-bottom: 10px; }
 .reply { padding: 10px 12px; border-left: 3px solid var(--orange); background: var(--bg); border-radius: 0 8px 8px 0; }
 .reply p { margin: 0 0 4px; }
-.admin-tools { border-top-color: var(--orange); }
+.admin-tools { border-top-color: var(--blue); }
 
 /* ------------------------------------------------------------ ventana de motivo y avisos */
 .modal {
@@ -624,8 +624,8 @@ body.is-busy .chip {
 @media (prefers-reduced-motion: reduce) { .gauge-arc { transition: none; } }
 
 /* Calificaciones del cliente (estrellas naranja de la paleta). */
-.rating-flag { color: var(--orange); }
-.rating-stars { color: var(--orange); letter-spacing: 1px; }
+.rating-flag { color: var(--blue); }
+.rating-stars { color: var(--blue); letter-spacing: 1px; }
 .rating-line { margin: 0 0 4px; }
 .ranking .rank-pos { font-size: 18px; text-align: center; width: 60px; }
 .ranking .mini-ring-text { white-space: nowrap; }

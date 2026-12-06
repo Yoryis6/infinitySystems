@@ -77,7 +77,7 @@
   line-height: 1;
 }
 #main_MF .tst-resumen-estrellas {
-  color: #FF6044;
+  color: #1E9BFF;
   font-size: 20px;
   letter-spacing: 0.12em;
 }
@@ -109,7 +109,7 @@
   filter: brightness(1.12);
 }
 #main_MF .tst-page .testimonio-estrellas {
-  color: #FF6044;
+  color: #1E9BFF;
   font-size: 22px;
   letter-spacing: 0.15em;
 }

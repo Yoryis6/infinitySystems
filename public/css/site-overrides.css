@@ -151,7 +151,7 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
   top: 45%;
   width: 28%;
   height: 52%;
-  border: solid #FF6044;
+  border: solid #1E9BFF;
   border-width: 0 2px 2px 0;
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -534,11 +534,11 @@ form :has(> textarea):focus-within {
     outline: none;
   }
   .m-item[aria-current="page"] {
-    color: #FF6044;
-    box-shadow: inset 3px 0 0 #FF6044;
+    color: #1E9BFF;
+    box-shadow: inset 3px 0 0 #1E9BFF;
   }
   .m-item.m-accent {
-    color: #FF6044;
+    color: #1E9BFF;
   }
   .m-sep {
     margin: 8px 24px;
@@ -980,7 +980,7 @@ form :has(> textarea):focus-within {
 #main_MF .testimonio-estrellas {
   font-size: calc(0.0125 * var(--sf));
   letter-spacing: 0.15em;
-  color: #FF6044;
+  color: #1E9BFF;
 }
 #main_MF .testimonio blockquote {
   flex: 1;
@@ -1269,7 +1269,7 @@ form :has(> textarea):focus-within {
   content: "•";
   position: absolute;
   left: 0;
-  color: #FF6044;
+  color: #1E9BFF;
 }
 #main_MF .servicio-lista .servicio-link {
   display: inline-block;
@@ -1389,4 +1389,44 @@ form :has(> textarea):focus-within {
 [id$="_r_comp-mwxmlrce"] img,
 [id$="_r_comp-mwxjaa4f"] img {
   object-position: 0 50% !important;
+}
+
+/* Paleta «azul principal» (decisión del usuario, 5/12/2026, opción B): el azul del logo es el
+   color de la marca (enlaces, números, viñetas, estrellas, elementos activos) y el naranja queda
+   solo para los botones de acción principal («Soporte», «Solicitar soporte», «Hablemos de tu
+   empresa», «Postularme», enviar formularios). Los botones secundarios de Wix pasan a borde azul.
+   Se usa !important porque Wix pone esos colores con sus variables en cada elemento. */
+[id$="_r_comp-mldl9r17"] ._logOutText_1j3j6_12 {
+  color: #1E9BFF !important;
+}
+[id$="_r_comp-mldl9r17"] svg,
+[id$="_r_comp-mldl9r17"] svg path,
+[id$="_r_comp-mldl9r17"] svg g {
+  fill: #1E9BFF !important;
+}
+#main_MF a#comp-ml9ia3cg,
+[id$="_r_comp-ml9vsot5"] button {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px #1E9BFF;
+}
+#main_MF a#comp-ml9ia3cg *,
+[id$="_r_comp-ml9vsot5"] button * {
+  color: #1E9BFF !important;
+}
+#main_MF a#comp-ml9ia3cg:hover,
+[id$="_r_comp-ml9vsot5"] button:hover {
+  background-color: rgba(30, 155, 255, 0.12) !important;
+  box-shadow: inset 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+}
+/* Las líneas decorativas de Wix (junto a «Impulsamos tu mundo…», Misión, Visión, «Nuestro
+   compromiso»…) se pintaban naranja con ::before y ::after; pasan al azul de la marca. La línea
+   del pie es clara y está fuera de #main_MF, así que no cambia. */
+#main_MF .wixui-line .line::before,
+#main_MF .wixui-line .line::after {
+  background-color: #1E9BFF !important;
+}
+/* Las cinco cifras de «Orgullosos de nuestras cifras» pasan de naranja al azul de la marca. */
+#main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize),
+#main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize) p {
+  color: #1E9BFF;
 }
