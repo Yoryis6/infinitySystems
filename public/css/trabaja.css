@@ -80,7 +80,7 @@
   border: 1px solid #484D47;
   border-radius: 12px;
   background: #0d0e0d;
-  border-top: 3px solid #FF6044;
+  border-top: 3px solid #1E9BFF;
 }
 .jobs-benefits h2 {
   margin: 0 0 8px;
@@ -159,7 +159,7 @@
   content: "✓";
   position: absolute;
   left: 0;
-  color: #FF6044;
+  color: #1E9BFF;
 }
 
 /* Formulario (el contenido lo arma auth.js) */
@@ -292,7 +292,7 @@
   right: 20px;
   top: 50%;
   transform: translateY(-50%);
-  color: #FF6044;
+  color: #1E9BFF;
   font-size: 22px;
 }
 .jobs-terms details[open] summary::after {
@@ -324,7 +324,7 @@
   font-weight: 600;
 }
 .jobs-terms li::marker {
-  color: #FF6044;
+  color: #1E9BFF;
 }
 .jobs-terms a {
   color: #C5E8FF;

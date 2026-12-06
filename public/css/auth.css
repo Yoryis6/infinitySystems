@@ -422,10 +422,10 @@
   cursor: pointer;
 }
 .auth-choice:has(input:checked) {
-  border-color: #FF6044;
+  border-color: #1E9BFF;
 }
 .auth-choice input {
-  accent-color: #FF6044;
+  accent-color: #1E9BFF;
   margin: 0;
 }
 .auth-choice--single {

@@ -242,6 +242,42 @@ def renombrar_menu(base: Path) -> int:
     return cambios
 
 
+# Logos oficiales (pedido del usuario, 5/12/2026): el engranaje naranja de la plantilla de Wix
+# se cambia por el logo completo de Infinity Systems (símbolo del infinito, nombre y «Tecnología
+# en buenas manos», public/img/logo-completo.webp) en el encabezado y el pie; el nombre en texto
+# que pone Wix al lado se oculta en site-overrides.css («Logo oficial»). También cambian el ícono
+# de la pestaña y la imagen para redes. 404.html no se toca (decisión del usuario).
+LOGOS = [
+    ('<img alt="Página de inicio" src="public/img/logo-eed000.svg" width="200" height="200"',
+     '<img alt="Infinity Systems, tecnología en buenas manos. Ir a la página de inicio" '
+     'src="public/img/logo-completo.webp" width="900" height="305"'),
+    ('<link rel="icon" href="public/img/favicon.svg" type="image/svg+xml">\n', ''),
+    ('<link rel="icon" href="public/img/favicon-32.png" sizes="32x32" type="image/png">',
+     '<link rel="icon" href="public/img/favicon-infinito-32.png" sizes="32x32" type="image/png">'),
+    ('<link rel="apple-touch-icon" href="public/img/apple-touch-icon.png">',
+     '<link rel="apple-touch-icon" href="public/img/apple-touch-icon-infinito.png">'),
+    ('public/img/og-image.jpg', 'public/img/og-imagen.jpg'),
+]
+SIN_LOGOS = {"404.html", "panel.html", "mis-solicitudes.html"}  # 404 no se toca; las propias ya lo traen
+
+
+def aplicar_logos(base: Path) -> int:
+    avisos = 0
+    for ruta in sorted(base.glob("*.html")):
+        if ruta.name in SIN_LOGOS:
+            continue
+        html = ruta.read_text(encoding="utf-8")
+        for antes, despues in LOGOS:
+            if antes in html:
+                html = html.replace(antes, despues)
+            elif not despues or despues not in html:
+                if despues:  # quitar un enlace que ya no está no es un problema
+                    print(f"Aviso: en {ruta.name} no se encontró el logo a cambiar: {antes[:60]}…")
+                    avisos += 1
+        ruta.write_text(html, encoding="utf-8")
+    return avisos
+
+
 def agregar_boton_secundario(html: str) -> str:
     """Inserta «Últimas noticias» después del botón principal de la portada."""
     inicio = html.find(PORTADA_CONTENEDOR_DESPUES)
@@ -273,6 +309,7 @@ def main(carpeta: str) -> None:
         (base / pagina).write_text(html, encoding="utf-8")
     print(f"Textos propios aplicados ({len(CAMBIOS)} cambios, {avisos} avisos).")
     print(f"Menú «Portafolio» aplicado en {renombrar_menu(base)} páginas.")
+    print(f"Logos oficiales aplicados ({aplicar_logos(base)} avisos).")
 
 
 if __name__ == "__main__":

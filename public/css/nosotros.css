@@ -22,7 +22,7 @@
 /* ---------------------------------------------------------------- sección */
 .nos-seccion {
   --color-texto: #efffeb;
-  --color-acento: #ff6044;
+  --color-acento: #1e9bff;
   position: relative;
   grid-column: 1 / -1;
   container-type: inline-size;
