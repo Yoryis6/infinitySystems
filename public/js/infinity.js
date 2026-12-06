@@ -1167,7 +1167,7 @@
     bar.className = "m-header";
     bar.innerHTML =
       '<a class="m-brand" href="index.html" aria-label="Infinity Systems, ir al inicio">' +
-      '<img src="public/img/logo-infinito.webp" alt="" width="51" height="28"><span>INFINITY SYSTEMS</span></a>' +
+      '<img src="public/img/logo-completo.webp" alt="" width="118" height="40"></a>' +
       '<button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Abrir menú">' +
       "<span></span><span></span><span></span></button>";
     var menu = document.createElement("nav");

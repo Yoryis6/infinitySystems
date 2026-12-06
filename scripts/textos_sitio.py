@@ -243,14 +243,14 @@ def renombrar_menu(base: Path) -> int:
 
 
 # Logos oficiales (pedido del usuario, 5/12/2026): el engranaje naranja de la plantilla de Wix
-# se cambia por el símbolo del infinito azul (public/img/logo-infinito.webp), en el encabezado
-# y en el pie, junto al nombre que ya pone Wix. El logo completo (public/img/logo-completo.webp)
-# no se usa sobre el fondo negro: sus letras azul oscuro casi no se leen; sirve sobre fondos
-# claros. También cambian el ícono de la pestaña y la imagen para redes. 404.html no se toca
-# (decisión del usuario).
+# se cambia por el logo completo de Infinity Systems (símbolo del infinito, nombre y «Tecnología
+# en buenas manos», public/img/logo-completo.webp) en el encabezado y el pie; el nombre en texto
+# que pone Wix al lado se oculta en site-overrides.css («Logo oficial»). También cambian el ícono
+# de la pestaña y la imagen para redes. 404.html no se toca (decisión del usuario).
 LOGOS = [
-    ('src="public/img/logo-eed000.svg" width="200" height="200"',
-     'src="public/img/logo-infinito.webp" width="480" height="264"'),
+    ('<img alt="Página de inicio" src="public/img/logo-eed000.svg" width="200" height="200"',
+     '<img alt="Infinity Systems, tecnología en buenas manos. Ir a la página de inicio" '
+     'src="public/img/logo-completo.webp" width="900" height="305"'),
     ('<link rel="icon" href="public/img/favicon.svg" type="image/svg+xml">\n', ''),
     ('<link rel="icon" href="public/img/favicon-32.png" sizes="32x32" type="image/png">',
      '<link rel="icon" href="public/img/favicon-infinito-32.png" sizes="32x32" type="image/png">'),

@@ -1363,11 +1363,30 @@ form :has(> textarea):focus-within {
   #main_MF #comp-ml9wwgii3 { order: 2; }
 }
 
-/* Logo oficial (5/12/2026): el símbolo del infinito es más ancho que el engranaje de la
-   plantilla y quedaba pegado al nombre «INFINITY SYSTEMS». Un margen a la derecha dentro de
-   su casilla cuadrada (encabezado y pie, en todas las páginas) los separa sin mover nada más. */
+/* Logo oficial (5/12/2026, pedido del usuario): el logo completo (símbolo, nombre y
+   «Tecnología en buenas manos») reemplaza al engranaje de la plantilla y al nombre en texto
+   que Wix ponía al lado. La casilla del logo era cuadrada (como el engranaje): se ensancha
+   para que quepa el logo horizontal, y el texto de Wix se oculta (sigue para los buscadores;
+   el lector de pantalla lee el texto alternativo del logo). Encabezado y pie, todas las páginas.
+   La casilla mide de ancho 5,4 % (computador) o 10,26 % (celular) y es cuadrada; ahora es
+   2,95 veces más ancha y de la misma altura (la proporción del logo), así no se mueve nada
+   alrededor. Se usa !important porque Wix fija el ancho con el id de cada página. */
+[id$="_r_comp-mwxmlrce"],
+[id$="_r_comp-mwxjaa4f"] {
+  --aspect-ratio: 0.339 !important;
+  width: 30.26% !important;
+}
+@media screen and (min-width: 1024px) {
+  [id$="_r_comp-mwxmlrce"],
+  [id$="_r_comp-mwxjaa4f"] {
+    width: 15.93% !important;
+  }
+}
+[id$="_r_comp-mwxmlreo"],
+[id$="_r_comp-mwxjaa7m"] {
+  visibility: hidden;
+}
 [id$="_r_comp-mwxmlrce"] img,
 [id$="_r_comp-mwxjaa4f"] img {
-  box-sizing: border-box;
-  padding-right: 12%;
+  object-position: 0 50% !important;
 }
