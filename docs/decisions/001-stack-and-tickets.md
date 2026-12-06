@@ -1,9 +1,12 @@
-# ADR 001: Arquitectura de Roles y Gestión de Tickets en Supabase
+# Decisión 001: sitio estático con Supabase para cuentas, solicitudes y paneles
 
-- **Estado:** Aceptado
-- **Contexto:** Infinity Systems necesita separar la vista pública de captación de clientes de los paneles operativos de técnicos y administradores sin mantener un servidor backend separado.
-- **Decisión:** Utilizar Next.js junto con Supabase Auth y políticas Row Level Security (RLS) basadas en una tabla `profiles` con columna `role` (`admin`, `technician`).
+- **Estado:** aceptada (vigente desde noviembre de 2026; reescrita el 5/12/2026 para que coincida con el proyecto real).
+- **Contexto:** Infinity Systems necesita un sitio público para captar clientes y, detrás, cuentas de clientes, un panel para técnicos aliados por ciudad y un administrador, sin mantener un servidor propio.
+- **Decisión:**
+  - El sitio sigue siendo **HTML estático** (páginas exportadas de Wix más páginas propias como `panel.html` y `mis-solicitudes.html`), publicado en Cloudflare Pages. **No** se usa Next.js, React ni Tailwind salvo decisión explícita del usuario.
+  - **Supabase** guarda las cuentas, las solicitudes y los paneles. Los permisos se controlan en la base con RLS: `private.is_staff()` y `private.is_admin()` sobre la tabla `staff` (roles `tecnico` y `admin`).
+  - Las solicitudes viven en `support_requests` (número `#INF-0001`), con el flujo `pendiente → asignado → aceptada → en_camino → en_sitio → en_proceso → solucionado → cerrado`. Todo cambio del técnico pasa por la función `support_action`.
 - **Consecuencias:**
-  - Los técnicos solo pueden leer y actualizar tickets donde `assigned_to = auth.uid()`.
-  - Los administradores tienen permisos totales de lectura y asignación.
-  - La creación de tickets públicos se realiza mediante inserción controlada sin exponer datos internos de otros clientes.
+  - Cada técnico solo ve y cambia los servicios asignados a él; el cliente solo ve los suyos; el administrador ve todo.
+  - El navegador usa solo la clave pública de Supabase; la seguridad real está en RLS y se prueba con `supabase/tests/permisos.sql`.
+  - El detalle completo y actualizado está en `CLAUDE.md` (sección 2).

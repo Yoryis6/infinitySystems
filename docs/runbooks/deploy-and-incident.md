@@ -1,11 +1,20 @@
-# Runbook Operativo — Infinity Systems
+# Guía rápida de operación — Infinity Systems
 
-## 1. Diagnóstico rápido si fallan los formularios o el login
-1. Verificar estado del proyecto en el panel de **Supabase** (que no esté pausado por inactividad).
-2. Revisar en las variables de entorno que `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` coincidan con el proyecto activo.
-3. Abrir la consola del navegador (`F12` → pestaña **Console** y **Network**) y revisar si las peticiones a Supabase devuelven `401` (sesión expirada) o `403` (bloqueo por política RLS).
+## 1. Si fallan los formularios o el inicio de sesión
+1. Revisar en Supabase que el proyecto `infinitySystems` esté activo (no pausado).
+2. Abrir el sitio, pulsar `F12` → pestañas **Consola** y **Red**, y repetir la acción:
+   - `401`: la sesión venció; cerrar sesión y volver a entrar.
+   - `403` o «row-level security»: una regla RLS lo bloquea; revisar con `supabase/tests/permisos.sql`.
+   - Error de «Content Security Policy»: un servicio externo nuevo no está en la CSP de `_headers`.
+3. Si FormSubmit no envía el correo, recordar que a veces tarda hasta ~45 s; con sesión, la solicitud igual queda guardada y se ve en el Panel Técnico.
 
-## 2. Despliegue de cambios
-1. Ejecutar `npm run build` en la terminal de VS Code (`Ctrl + ñ`).
-2. Confirmar que no existan errores de compilación.
-3. Subir cambios al repositorio (`git add .`, `git commit -m "..."`, `git push`) para disparar el despliegue automático.
+## 2. Publicar cambios
+1. `git pull` (el asistente también sube cambios).
+2. `bash scripts/build-site.sh` y confirmar que termina sin errores ni avisos nuevos.
+3. `git add -A`, `git commit -m "qué cambió y por qué"` y `git push`. Cloudflare Pages publica solo en unos 2 minutos.
+4. Revisar en GitHub (pestaña Actions) que el «Mantenimiento automatico» termine en verde.
+
+## 3. Si una publicación sale mal
+En Cloudflare Pages → proyecto → Deployments → la publicación anterior → **Rollback**. Luego corregir con calma y volver a publicar.
+
+La lista completa de revisiones está en `docs/mantenimiento.md` y en la habilidad `/publicar` de Claude Code.
