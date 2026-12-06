@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T04:10:13Z",
+  "updatedAt": "2026-12-06T20:29:12Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
@@ -23,14 +23,13 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 9
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
@@ -40,6 +39,110 @@
     }
   ],
   "articles": [
+    {
+      "title": "Últimos días en Ikea (rebajada a 19,99 euros) la solución 2 en 1 con la que ganas espacio en la mesa de trabajo a la par que elevas la pantalla del PC",
+      "url": "https://www.xataka.com/seleccion/ultimos-dias-ikea-rebajada-a-19-99-euros-solucion-2-1-que-ganas-espacio-mesa-trabajo-a-par-que-elevas-pantalla-pc",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-06T19:46:19Z",
+      "summary": "Desde finales de verano, Ikea rebajó una amplísima selección de artículos súper ventas , los cuales seguirán a este precio con descuento hasta finales de 2026. Y entre ellos está este elevador para la pantalla del PC que, además, ayuda a ganar espacio en la mesa de trabajo: costaba 29,99 euros y se mantiene en sus geniales 19,99 euros . ELLOVEN - Soporte para monitor con cajón PVP en Ikea — 19,99 € El precio podría variar. Obtenemos comisión por estos enlaces Con cajón y un espacio debajo donde "
+    },
+    {
+      "title": "Samsung Galaxy A18 5G llegaría en enero con tres colores",
+      "url": "https://www.enter.co/smartphones/samsung-galaxy-a18-5g-colores-lanzamiento/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-06T19:21:27Z",
+      "summary": "Una nueva filtración sobre el Samsung Galaxy A18 5G adelanta los acabados con los que llegaría al mercado este celular económico. La compañía surcoreana prepara una variante con conectividad de quinta generación de un dispositivo que ya comercializa con acceso a redes 4G. Los colores previstos para su lanzamiento internacional son azul, negro y plateado. […]"
+    },
+    {
+      "title": "Richard Socher, CEO de Recursive y experto automejora recursiva: \"No hay un camino para que la IA termine con la humanidad\"",
+      "url": "https://www.xataka.com/robotica-e-ia/richard-socher-ceo-recursive-experto-automejora-recursiva-no-hay-camino-ia-termine-humanidad",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T15:30:21Z",
+      "summary": "Hace poco que un paper resonó con fuerza en el sector de la IA. Y no es fácil que esto ocurra porque se publican miles de ellos todos los meses. Se trataba de un ensayo en el que una IA (GPT-6 Astra) era capaz de mejorar a otra IA (el modelo Qwen3.5-0.8B, de Alibaba). Para algunos esto significaría que la inteligencia artificial se acerca a uno de sus santos griales: la automejora recursiva. En otras palabras, que la IA se pueda mejorar a sí misma. Hacia esta meta miran múltiples investigadores "
+    },
+    {
+      "title": "El enigma más elaborado y misterioso de la historia de internet sigue sin resolverse: la oscura historia de Cicada 3301",
+      "url": "https://www.xataka.com/magnet/enigma-elaborado-misterioso-historia-internet-sigue-resolverse-oscura-historia-cicada-3301",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-06T15:00:22Z",
+      "summary": "Este misterio comienza con una imagen firmada con el número 3301 que buscaba en 4chan \"individuos muy inteligentes\" y prometía un examen para testear a posibles aspirantes. Catorce años después nadie sabe quién publicó aquello, y el único rastro que dejaron sus supuestos autores es una clave criptográfica. Hola, 4chan . El 4 de enero de 2012 apareció en /b/, el tablón más caótico de 4chan , una imagen con texto blanco sobre fondo negro: \"Hello. We are looking for highly intelligent individuals\"."
+    },
+    {
+      "title": "Anthropic y OpenAI dicen haber levantado el pie del acelerador con la IA. China no quiere seguirles",
+      "url": "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T14:30:25Z",
+      "summary": "¿Qué tienen en común OpenAI y Anthropic? Pues ambas son dos de las empresas de IA más grandes y avanzadas del mundo, las dos son estadounidenses y sus respectivos CEOs han dicho (y repetido) que están frenando deliberadamente la evolución de sus modelos más potentes de inteligencia artificial por miedo a perder el control de la tecnología. Sin ir más lejos, aquí tienes una entrada firmada por Sam Altman y Greg Brockman y aquí otra, esta vez de la mano de Dario Amodei . Podría decirse que el sent"
+    },
+    {
+      "title": "Así he utilizado Dot de ChatGPT para organizar el amigo invisible con mis amigos. Este es el prompt que mejor me ha funcionado",
+      "url": "https://www.xataka.com/robotica-e-ia/asi-he-utilizado-dot-chatgpt-para-organizar-amigo-invisible-mis-amigos-este-prompt-que-mejor-me-ha-funcionado",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T13:02:20Z",
+      "summary": "Ser el más responsable de los grupos de amigos y familiares suele acarrear la organización de los eventos a futuro. Que si preparar la escapada del finde, encontrar el mejor precio para los vuelos o, algo típico, organizar el amigo invisible de cada año. Y hemos llegado a esa fecha. Por suerte, ahora tengo un ayudante que el año pasado ni me planteaba. Porque mi agente puede ocuparse de la parte más tediosa de esa organización: mantener el contacto con todos los participantes . Antes usaba un ge"
+    },
+    {
+      "title": "La jefe del MI6 ve venir una ola cibernética por la IA: “Actúen ahora”",
+      "url": "https://www.enter.co/especiales/dev/jefa-mi6-advierte-disrupcion-inteligencia-artificial/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T12:54:37Z",
+      "summary": "La jefe del MI6, Blaise Metreweli, usó uno de los pocos discursos públicos de su cargo para decir algo poco habitual en el mundo del espionaje: que la inteligencia artificial puede salirse del control humano más rápido de lo que los gobiernos pueden regularla, y que todos deben prepararse. Lo dijo el sábado 5 de […]"
+    },
+    {
+      "title": "Solo el 16% de las empresas cree que la Generación Z está preparada para trabajar: la IA complica aún más su entrada al mercado laboral",
+      "url": "https://www.genbeta.com/inteligencia-artificial/solo-16-empresas-cree-que-generacion-z-esta-preparada-para-trabajar-ia-complica-su-entrada-al-mercado-laboral",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T12:00:25Z",
+      "summary": "Para los recién salidos de la universidad, los puestos de nivel júnior son la manera de empezar a adquirir esa experiencia que se espera de ellos en otras ofertas. En Estados Unidos, algunos de los responsables de la contratación piensan que la inteligencia artificial (IA) puede estar reduciendo la demanda de este tipo de puesto . Solo un 16 % de los 1.027 profesionales de selección estadounidenses que participaron en esta encuesta de Criteria (2026) creen que la generación Z está bien preparada"
+    },
+    {
+      "title": "OpenAI tiene mala pinta",
+      "url": "https://www.xataka.com/opinion/openai-tiene-mala-pinta",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T11:00:23Z",
+      "summary": "Un reportaje del Financial Times arroja algo de luz sobre la situación económica de OpenAI. Las conclusiones deberían ser inquietantes para cualquier persona relacionada financieramente con la empresa. El punto de partida es una ronda de 20.000 millones de dólares aún inconclusa. OpenAI , una empresa \"privada\" en el sentido estadounidense del término, es decir, no cotizada, recurre regularmente a rondas de financiación con inversores privados para sostener su actividad económica. Lleva desde sep"
+    },
+    {
+      "title": "Amazon quiere triplicar el consumo eléctrico de Aragón con sus centros de datos, pero solo tiene el enchufe del 18%",
+      "url": "https://www.xataka.com/energia/amazon-quiere-triplicar-consumo-electrico-aragon-sus-centros-datos-solo-tiene-enchufe-18",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-06T10:30:25Z",
+      "summary": "El Boletín Oficial de Aragón del 3 de diciembre recogía la luz verde gubernamental a los nuevos centros de datos de Amazon en la comunidad autónoma, que añade tres nuevos campus. Por si había alguna duda, está claro ya que Aragón es el bastión de Amazon Web Services en el sur de Europa. Solo tiene un pequeño, pequeñísimo problema: apenas tiene asegurado el 17,6% de la conexión eléctrica que necesita. Las cuentas de la lechera . El plan contempla 30 edificios, 2,1 GW de potencia informática y com"
+    },
+    {
+      "title": "El \"segundo cerebro\" era un archivo para nuestro yo del futuro. Con la IA su sentido ha cambiado por completo",
+      "url": "https://www.xataka.com/empresas-y-economia/segundo-cerebro-era-archivo-para-nuestro-yo-futuro-ia-su-sentido-ha-cambiado-completo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T10:02:23Z",
+      "summary": "Hace casi tres años escribí aquí sobre el auge del segundo cerebro , el método de Tiago Forte para sacar de la cabeza todo lo que merece guardarse: \"capturar, organizar, destilar y expresar\". Pero el propio Forte, para entonces, ya había dejado de enseñarlo. A principios de 2023, tras seis años vendiendo la idea y el libro, y con unos 6.000 alumnos habiendo pasado por sus formaciones, anunció que aquella sería su última edición como instructor principal de Building a Second Brain . Después expli"
+    },
+    {
+      "title": "Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA",
+      "url": "https://hipertextual.com/guias/jan-alternativa-chatgpt-gratis-codigo-abierto-modelos-ia/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T09:00:00Z",
+      "summary": "Tu inteligencia personal. Así se presenta Jan, una aplicación de escritorio gratuita y de código abierto que te permite chatear con varios modelos de inteligencia artificial. Y a diferencia de ChatGPT, Claude o Gemini, tú pones la máquina a cambio de controlar tus datos y la información que compartes con la IA. De esta manera, […] Seguir leyendo: Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA"
+    },
+    {
+      "title": "OpenAI y Anthropic se ponen crípticas con las debilidades del cifrado de internet: \"no son una amenaza inmediata\"",
+      "url": "https://www.xataka.com/seguridad/openai-anthropic-se-ponen-cripticas-debilidades-cifrado-internet-no-amenaza-inmediata",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-06T08:17:00Z",
+      "summary": "Esta semana la NSA se pronunciaba instando a una migración inmediata a una criptografía poscuántica, lo que hizo que saltaran todas las alarmas: la privacidad en internet (y todos los servicios que albergan) dependen de ello. Detrás, ocho empresas tecnológicas que rara vez suelen estar de acuerdo y una larga lista de preocupantes dudas: qué descubrimientos se han hecho, de qué tratan y a qué algoritmos afectan. Pues bien, OpenAI y Anthropic acaban de escribir un nuevo capítulo de \"la privacidad "
+    },
     {
       "title": "Commodore Callback 8020: precio del celular con WhatsApp y sin redes sociales",
       "url": "https://www.enter.co/smartphones/commodore-callback-8020-precio-caracteristicas/",
@@ -57,44 +160,12 @@
       "summary": "La expansión de las aplicaciones financieras, los pagos digitales y las plataformas de crédito ha cambiado la manera en que las personas administran su dinero. También ha aumentado la cantidad de información sensible que circula por internet y los puntos que pueden ser aprovechados por los ciberdelincuentes. Por esa razón, la ciberseguridad se convirtió en […]"
     },
     {
-      "title": "Bill Gates advierte: la IA puede ser un infierno viviente para bancos y hospitales. Arreglarlo requiere \"cinco años de trabajo\"",
-      "url": "https://www.xataka.com/seguridad/bill-gates-advierte-ia-puede-ser-infierno-viviente-para-bancos-hospitales-arreglarlo-requiere-cinco-anos-trabajo",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-05T11:00:26Z",
-      "summary": "Hay una cosa clara sobre la IA: parece que es capaz tanto de lo mejor como de lo peor que le puede pasar a la humanidad. Y una de las personalidades del sector tecnológico que más y mejor se ha pronunciado sobre los riesgos de la inteligencia artificial es Bill Gates. Ya no es tanto que la IA vaya a destruir el mundo, sino de esos ciberataques que vemos día sí y día también. Pues bien, en la cumbre Future of AI del Financial Times de principios del mes pasado, el cofundador de Microsoft puso sob"
-    },
-    {
       "title": "¿Cuándo llega ‘GTA 6’ a PC? Take-Two revela una pista mientras combate los ports pirata",
       "url": "https://hipertextual.com/videojuegos/cuando-llega-gta-6-a-pc-take-two-revela-una-pista/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-12-05T11:00:00Z",
       "summary": "GTA 6 no solo ha cosechado un sinfín de elogios tras su debut, sino que también ha disparado una carrera bastante peculiar para llevar el juego de forma no oficial a PC. La web se ha inundado de proyectos independientes para correr lo nuevo de Rockstar Games en ordenadores (incluyendo Macs), a partir de un […] Seguir leyendo: ¿Cuándo llega ‘GTA 6’ a PC? Take-Two revela una pista mientras combate los ports pirata"
-    },
-    {
-      "title": "Spotify etiqueta la música hecha con IA, pero YouTube va a golpear donde más duele: el dinero",
-      "url": "https://www.xataka.com/robotica-e-ia/spotify-etiqueta-musica-hecha-ia-youtube-va-a-hacer-algo-que-duele-no-pagarla-suscripciones",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-05T10:00:00Z",
-      "summary": "El contenido hecho con IA es una abrumadora realidad nos guste o no: libros, vídeos, juegos y apps y por supuesto, canciones. Y si hablamos de música, las principales plataformas de streaming han tomado sus propias medidas para hacerle frente en ese difícil equilibrio (a veces, contradictorio) entre ganar dinero, aportar valor al usuario y proteger a los artistas. YouTube acaba de posicionarse frente a la música hecha con IA con tres nuevas medidas que van a escocer. Waleed Diab, responsable glo"
-    },
-    {
-      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
-      "url": "https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-05T09:00:26Z",
-      "summary": "Aunque nos estamos encontrando la inteligencia artificial hasta en la sopa, la realidad es que su adopción va por barrios y paradójicamente, la IA no es profeta en su tierra: puede que EEUU sea el hogar de ChatGPT, Gemini o Google, pero hay una larga lista de países que la usan más. Ahora bien, el gráfico que ves sobre estas líneas combina dos métricas diferentes: cuánto usamos la IA y cuánto la tememos . Al fin y al cabo, la IA (con ayuda humana) puede ejecutar ataques a sistemas críticos, queb"
-    },
-    {
-      "title": "OpenAI va camino de gastar 45.000 millones de dólares este año, un 80 % más de lo previsto",
-      "url": "https://www.xataka.com/empresas-y-economia/openai-va-camino-gastar-45-000-millones-dolares-este-ano-80-previsto",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-05T07:00:25Z",
-      "summary": "Las cuentas de OpenAI siguen sin salir, y la empresa continúa quemando efectivo como si no hubiese un mañana. Va camino de los 45.000 millones de dólares solo en 2026, aproximadamente un 80 % por encima de lo que tenía previsto, según cuentan desde The Information. Qué está pasando . La cifra muestra lo costosa que se ha vuelto la carrera de la IA, incluso para el laboratorio de IA más conocido. OpenAI está gastando mucho en potencia de cálculo, centros de datos y talento para seguir el ritmo de"
     },
     {
       "title": "Megaspeed registró US$13.300 millones en contratos de hardware de Nvidia: el negocio de alquilar cómputo de IA fuera de China",
@@ -145,14 +216,6 @@
       "summary": "La posibilidad de mantener los beneficios tributarios del internet residencial para los hogares de menores ingresos, mientras se eliminan las exclusiones del IVA para la compra de celulares y computadores, abre una discusión sobre el impacto que tendría la Ley de Rescate Económico en la inclusión digital de Colombia. La iniciativa plantea modificaciones al Estatuto […]"
     },
     {
-      "title": "Transcribe, resume y crea presentaciones con IA: así es esta grabadora de bolsillo con 16 GB y que se pega al móvil",
-      "url": "https://www.xataka.com/seleccion/transcribe-resume-crea-presentaciones-ia-asi-esta-grabadora-bolsillo-16-gb",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T17:00:27Z",
-      "summary": "Grabar una reunión, una entrevista o una clase universitaria es fácil, el problema llega después cuando hay que escuchar de nuevo el audio, extraer las ideas clave y pasarlas a limpio. Para automatizar esa parte sin depender de tener una app abierta en el móvil, un dispositivo que puede ayudarte es esta Comu Action Pro . Se trata de una grabadora dedicada del tamaño de una tarjeta que se puede adherir magnéticamente a la parte trasera de tu smartphone. Su precio es de 179,99 euros, pero ahora ti"
-    },
-    {
       "title": "¿Hay energía? Colombia busca capital de Estados Unidos para centros de datos",
       "url": "https://impactotic.co/innovacion/centros-de-datos-en-colombia-inversion-eeuu/",
       "source": "Impacto TIC",
@@ -201,28 +264,12 @@
       "summary": "Entre 2024 y julio de 2026 se anunciaron en América Latina 97 proyectos de infraestructura digital por 63.500 millones de dólares, según el Banco de España. Los centros de datos y la Inteligencia Artificial elevan las necesidades de conectividad y energía."
     },
     {
-      "title": "Meta Muse Charm ya está a la venta: ¿cuánto cuesta y cómo comprar el dispositivo de IA?",
-      "url": "https://www.enter.co/chips-bits/gadgets/meta-muse-charm-ya-esta-a-la-venta-cuanto-cuesta-y-como-comprar-el-dispositivo-de-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T17:16:04Z",
-      "summary": "Meta comenzó a vender Muse Charm, un pequeño dispositivo portátil diseñado para interactuar con su agente de inteligencia artificial Muse sin tener que sacar el celular. El producto cuesta 299 dólares en Estados Unidos y empezó a recibir pedidos el 1 de diciembre. Su llegada a las tiendas físicas Meta Lab está prevista para este […]"
-    },
-    {
       "title": "Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026",
       "url": "https://hipertextual.com/apple/app-store-awards-2026-estos-son-todos-los-ganadores/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-03T17:07:28Z",
       "summary": "Como ya es costumbre de cada cierre de calendario, Apple ha anunciado los ganadores de los App Store Awards 2026. De esta manera, los de Cupertino han coronado a las mejores aplicaciones del año para iPhone, iPad, Mac y demás plataformas de hardware de la marca. Apple menciona que los ganadores de cada categoría de […] Seguir leyendo: Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026"
-    },
-    {
-      "title": "Más problemas para el iPhone Duo: los fallos de pantalla no cesan y las piezas de reparación escasean",
-      "url": "https://hipertextual.com/apple/mas-problemas-pantalla-iphone-duo-escasez-repuestos/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-03T15:31:45Z",
-      "summary": "Los problemas de pantalla del iPhone Duo no cesan y las piezas de reparación disponibles en las Apple Store están escaseando. Así lo sostiene el más reciente reporte de Mark Gurman, de Bloomberg. Según se publica, la situación está generando complicaciones en los planes de Apple de ampliar el despliegue de su primer móvil plegable. […] Seguir leyendo: Más problemas para el iPhone Duo: los fallos de pantalla no cesan y las piezas de reparación escasean"
     },
     {
       "title": "América Latina adopta la agenda eLAC2028 para impulsar la IA",
@@ -263,15 +310,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-02T13:43:07Z",
       "summary": "El contralor general, Jorge Eliécer Laverde, anunció un Centro de Inteligencia Artificial para identificar contratación dirigida, sobrecostos y empresas fachada. El anuncio no incluyó presupuesto, fecha de puesta en marcha ni fuentes de datos."
-    },
-    {
-      "title": "Arturo Pérez-Reverte, escritor, sobre la IA: “Fui educado para un mundo que ya no existe, y veo ahora cómo se derrumba con curiosidad científica”",
-      "url": "https://www.genbeta.com/inteligencia-artificial/arturo-perez-reverte-escritor-ia-fui-educado-para-mundo-que-no-existe-veo-ahora-como-se-derrumba-curiosidad-cientifica",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T10:00:28Z",
-      "summary": "Arturo Pérez-Reverte iba a hablar de literatura. Pero en esta entrevista ha acabado disertando sobre las novelas escritas con la inteligencia artificial . Jorge Bustos ha recordado la polémica que han generado las novelas premiadas que han sido prácticamente escritas por estas herramientas. En este contexto de cambio, ha dicho: “Fui educado para un mundo que ya no existe hace muchísimo tiempo” . En Herrera en COPE (28 de octubre de 2026) se presentaba “La hipótesis más peligrosa” . Pérez-Reverte",
-      "stale": true
     },
     {
       "title": "‘Startups’ de América Latina: qué revisan los fondos antes de invertir",
