@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:29:12Z",
+  "updatedAt": "2026-12-08T01:58:10Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,13 +11,13 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 11
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 11
     },
     {
       "name": "Xataka",
@@ -40,6 +40,134 @@
   ],
   "articles": [
     {
+      "title": "Colombia pondría impuestos a los servicios en la nube: ¿qué pasaría con las empresas y los emprendedores?",
+      "url": "https://www.enter.co/chips-bits/nube/colombia-pondria-impuestos-a-los-servicios-en-la-nube-que-pasaria-con-las-empresas-y-los-emprendedores/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-07T22:37:08Z",
+      "summary": "En estos días se discute en Colombia la reforma tributaria, denominada Ley de Rescate Económico, la cual, de una forma u otra, tendrá un impacto en millones de colombianos. Pero hay un tema del que poco se habla: cómo esta reforma grava la tecnología y qué impacto puede tener sobre la innovación, el emprendimiento y […]"
+    },
+    {
+      "title": "China arrasa con los microdramas hechos con IA, pero ya pone límites temáticos: menos jefes mandones y menos viajes en el tiempo",
+      "url": "https://www.xataka.com/streaming/china-arrasa-microdramas-hechos-ia-pone-limites-tematicos-jefes-mandones-viajes-tiempo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T17:00:29Z",
+      "summary": "China ha incluido los microdramas entre las industrias culturales que quiere desarrollar hasta 2030. Ahora exige, eso sí, que salgan muchos menos jefes millonarios y mandones. Menos jefazos - El regulador audiovisual chino, la NRTA, fijó el 1 de diciembre ocho líneas de actuación . Las plataformas deberán reducir las tramas de directivos dominantes, reencarnaciones, romances empalagosos y viajes en el tiempo, que tampoco podrán verse impulsados en recomendaciones ni búsquedas. También desaparece"
+    },
+    {
+      "title": "La demanda de energía de centros de datos llega en pleno El Niño",
+      "url": "https://impactotic.co/micrositios-tic/impacto-eco/energia/demanda-energia-de-centros-de-datos-fenomeno-nino/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-07T16:59:57Z",
+      "summary": "La demanda de energía de centros de datos crece en Colombia en medio de El Niño. XM advierte riesgo de déficit y la Sabana de Bogotá concentra proyectos que suman cientos de megavatios."
+    },
+    {
+      "title": "Habilidades en IA, los retos de talento que llegan con 2027",
+      "url": "https://impactotic.co/innovacion/habilidades-en-ia-retos-talento-2027/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T15:02:37Z",
+      "summary": "Dos estudios sobre habilidades en IA coinciden en lo mismo: la fuerza laboral y las empresas ya usan la Inteligencia Artificial, pero pocas saben integrarla al trabajo. Ese es el reto de talento para 2027."
+    },
+    {
+      "title": "El fundador de Infosys pide seguir contratando perfiles junior: sustituirlos por IA sería \"un error para el negocio\"",
+      "url": "https://www.xataka.com/empresas-y-economia/fundador-infosys-pide-seguir-contratando-perfiles-junior-sustituirlos-ia-seria-error-para-negocio",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T15:00:19Z",
+      "summary": "La IA se ha convertido en la excusa favorita de muchas tecnológicas para recortar plantillas, mientras a los más jóvenes les cuesta más entrar en el sector. Narayana Murthy, fundador de Infosys, defiende ahora lo contrario: que las empresas sigan contratando a recién graduados . Sin embargo, las palabras de Murthy requieren el acompañamiento de un contexto muy determinado, porque Murthy es el mismo empresario que hace unos años también pedía jornadas de 70 horas semanales para los jóvenes de Ind"
+    },
+    {
+      "title": "Ciberataque a LG Energy Solution frena sus 15 plantas de baterías",
+      "url": "https://www.enter.co/empresas/seguridad/ciberataque-lg-energy-solution/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-07T14:40:19Z",
+      "summary": "Un ciberataque a LG Energy Solution paralizó las 15 plantas de producción de la compañía en el mundo. El ataque externo ocurrió el 6 de diciembre, según reportó el diario surcoreano Chosun. Además, el medio indica que se presume un ataque de ransomware. Ciberataque a LG Energy Solution: cómo va la reactivación De acuerdo con […]"
+    },
+    {
+      "title": "Neoclouds: Bloomberg recorta 40% su gasto previsto en IA y caen en bolsa",
+      "url": "https://www.enter.co/fintech/neoclouds-recorte-gasto-bloomberg/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T14:38:58Z",
+      "summary": "Los neoclouds, las empresas que alquilan capacidad de cómputo para inteligencia artificial, gastarían mucho menos de lo previsto. Bloomberg Intelligence recortó cerca de 40% su pronóstico de inversión del sector entre 2027 y 2030. La cifra pasó de 1,27 billones de dólares a 754.800 millones. Neoclouds: por qué baja el pronóstico Según Bloomberg, los analistas […]"
+    },
+    {
+      "title": "Conjetura de Poincaré: OpenAI dice que refutó su versión 4D, sin verificar",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/conjetura-de-poincare-openai/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T14:36:55Z",
+      "summary": "OpenAI afirma que uno de sus modelos refutó la versión suave y generalizada, en cuatro dimensiones, de la conjetura de Poincaré. La compañía lo anunció el 4 de diciembre y publicó seis preprints con los resultados. Sin embargo, ningún matemático independiente ha verificado todavía el trabajo. Conjetura de Poincaré: qué dice OpenAI que logró La […]"
+    },
+    {
+      "title": "Criptografía poscuántica es la tarea urgente de empresas y Gobierno",
+      "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-colombia-cintel-recomendaciones/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-07T14:05:33Z",
+      "summary": "La criptografía poscuántica protege hoy los datos frente a los computadores cuánticos de mañana. Dennis García, gerente sénior de Cintel, explica por qué Colombia no se prepara al ritmo necesario y qué proponen las 10 recomendaciones de la Mesa Sectorial de Confianza Digital Poscuántica."
+    },
+    {
+      "title": "OpenAI afirma haber refutado la conjetura de Poincaré 122 años después: qué significa para las matemáticas y para la IA",
+      "url": "https://www.xataka.com/robotica-e-ia/openai-afirma-haber-refutado-conjetura-poincare-122-anos-despues-que-significa-para-matematicas-para-ia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T12:30:00Z",
+      "summary": "El 4 de diciembre, OpenAI volvió a sacar pecho en matemáticas: anunció que uno de sus modelos de inteligencia artificial había demostrado que la conjetura de Poincaré suave en cuatro dimensiones es falsa. Sus resultados llegaron en forma de seis documentos que ha publicado en GitHub . Según la prestigiosa revista académica Nature, de ser cierto, estaríamos ante uno de los mayores problemas que la IA ha resuelto este año, junto a la hipótesis de Riemann y el desafío de Navier-Stokes . Qué dice, e"
+    },
+    {
+      "title": "Entre el trabajo y lo personal, tengo media vida en mi portátil y móvil. Estas son las tres herramientas que uso para protegerlos",
+      "url": "https://www.xataka.com/seleccion/trabajo-personal-tengo-media-vida-mi-portatil-movil-estas-tres-herramientas-que-uso-para-protegerlos",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-07T11:16:24Z",
+      "summary": "Entre mi vida personal y lo que manejo a la hora de trabajar, mis dispositivos están llenos de información importante. Es una mezcla curiosa: tengo guardadas desde fotos de mis sobrinos a facturas o datos bancarios. Siempre pienso que esto es bueno y malo a la vez , puesto que es muy cómodo tenerlo todo almacenado junto, pero también puede ocurrir que pierda algún dispositivo o que sufra algún tipo de ataque de malware o similar. Entonces, ¿qué podemos hacer? La idea es tener una serie de herram"
+    },
+    {
+      "title": "Bill Gates: \"Me sorprendería que haya una semana en los próximos años sin un ciberataque importante en las noticias\"",
+      "url": "https://www.xataka.com/seguridad/bill-gates-me-sorprenderia-que-haya-semana-proximos-anos-ciberataque-importante-noticias",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-07T11:00:00Z",
+      "summary": "Bill Gates, cofundador de Microsoft, ha sido durante décadas uno de los grandes optimistas de la tecnología. Por eso llama la atención el pronóstico que ha dejado durante una cumbre sobre IA organizada por Axios . En su entrevista con la periodista Ina Fried, Gates explicó que le preocupa lo que la IA ya permite hacer a quien quiere causar daño. \"Esto es, con diferencia, lo más peligroso que ha inventado la humanidad\", aseguraba el cofundador de Microsoft en su intervención. Un umbral que ya se "
+    },
+    {
+      "title": "Windows 11 dice adiós a Apple FireWire y se despide de más tecnologías antiguas",
+      "url": "https://hipertextual.com/software/windows-11-dice-adios-a-apple-firewire-y-se-despide-de-mas-tecnologias-antiguas/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-07T11:00:00Z",
+      "summary": "Microsoft parece por fin haberse decidido a quitar cuanta tecnología obsoleta sea posible de Windows 11. Esta semana, los de Redmond anunciaron que ya no ofrecerán soporte a varios estándares de conectividad antiguos. Esto impacta sobre soluciones todavía asociadas con USB 1 y USB 2, como también con Apple FireWire. Si has vivido lo suficiente, […] Seguir leyendo: Windows 11 dice adiós a Apple FireWire y se despide de más tecnologías antiguas"
+    },
+    {
+      "title": "Satya Nadella, CEO de Microsoft: \"Las empresas que ganen no serán las que usen más IA\"",
+      "url": "https://www.xataka.com/robotica-e-ia/satya-nadella-ceo-microsoft-empresas-que-ganen-no-seran-que-usen-ia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T09:30:00Z",
+      "summary": "Satya Nadella, consejero delegado de Microsoft, ha publicado uno de sus habituales ensayos en su perfil de X titulado \"Las dos fronteras de la inteligencia\". En él hace un interesante análisis sobre la importancia de separar la carrera por construir modelos más capaces de la carrera por aprovecharlos en la economía real, asegurando que la segunda es tan importante como la primera ya que decide si una empresa rentabiliza o no esa tecnología. Su tesis se resume en una pregunta: ¿cuánta inteligenci"
+    },
+    {
+      "title": "Un ciberataque paraliza la red mundial de fábricas de LG que suministran baterías a Tesla, GM y Hyundai",
+      "url": "https://www.xataka.com/seguridad/ciberataque-paraliza-fabricas-mundiales-lg-que-proveen-baterias-a-tesla-gm-hyundai",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-07T08:51:00Z",
+      "summary": "Cuando pensamos en una fábrica de coches, es fácil que nos vengan a la cabeza enormes instalaciones en las que cientos de robots trabajan de manera coordinada. Pero detrás de cada vehículo hay también una red de proveedores repartidos por distintos países y una infraestructura informática que permite organizar buena parte de esa actividad. En la industria del coche eléctrico, donde las baterías son uno de los componentes fundamentales, esta interdependencia adquiere especial relevancia. Y nos de"
+    },
+    {
+      "title": "La carrera secreta de la NSA para frenar a la IA: \"No hay forma de mantener un monopolio sobre las matemáticas\"",
+      "url": "https://www.xataka.com/seguridad/carrera-secreta-nsa-para-frenar-a-ia-no-hay-forma-mantener-monopolio-matematicas",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-07T07:43:07Z",
+      "summary": "Habemus nuevo capítulo en el culebrón que amenaza la seguridad de internet mediante el cifrado criptográfico que hay detrás , esto es, las matemáticas que protegen operaciones como entrar en una cuenta, pagar algo que compras online o mandar un mensaje. Al parecer, la NSA quiere investigar quién investiga esas debilidades y quién las ve primero, según Reuters . De momento, Google, OpenAI y Anthropic ya han pausado este trabajo siguiendo sus indicaciones. Los pasos de la NSA . La Agencia de Segur"
+    },
+    {
       "title": "Últimos días en Ikea (rebajada a 19,99 euros) la solución 2 en 1 con la que ganas espacio en la mesa de trabajo a la par que elevas la pantalla del PC",
       "url": "https://www.xataka.com/seleccion/ultimos-dias-ikea-rebajada-a-19-99-euros-solucion-2-1-que-ganas-espacio-mesa-trabajo-a-par-que-elevas-pantalla-pc",
       "source": "Xataka",
@@ -54,38 +182,6 @@
       "category": "redes",
       "publishedAt": "2026-12-06T19:21:27Z",
       "summary": "Una nueva filtración sobre el Samsung Galaxy A18 5G adelanta los acabados con los que llegaría al mercado este celular económico. La compañía surcoreana prepara una variante con conectividad de quinta generación de un dispositivo que ya comercializa con acceso a redes 4G. Los colores previstos para su lanzamiento internacional son azul, negro y plateado. […]"
-    },
-    {
-      "title": "Richard Socher, CEO de Recursive y experto automejora recursiva: \"No hay un camino para que la IA termine con la humanidad\"",
-      "url": "https://www.xataka.com/robotica-e-ia/richard-socher-ceo-recursive-experto-automejora-recursiva-no-hay-camino-ia-termine-humanidad",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T15:30:21Z",
-      "summary": "Hace poco que un paper resonó con fuerza en el sector de la IA. Y no es fácil que esto ocurra porque se publican miles de ellos todos los meses. Se trataba de un ensayo en el que una IA (GPT-6 Astra) era capaz de mejorar a otra IA (el modelo Qwen3.5-0.8B, de Alibaba). Para algunos esto significaría que la inteligencia artificial se acerca a uno de sus santos griales: la automejora recursiva. En otras palabras, que la IA se pueda mejorar a sí misma. Hacia esta meta miran múltiples investigadores "
-    },
-    {
-      "title": "El enigma más elaborado y misterioso de la historia de internet sigue sin resolverse: la oscura historia de Cicada 3301",
-      "url": "https://www.xataka.com/magnet/enigma-elaborado-misterioso-historia-internet-sigue-resolverse-oscura-historia-cicada-3301",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-06T15:00:22Z",
-      "summary": "Este misterio comienza con una imagen firmada con el número 3301 que buscaba en 4chan \"individuos muy inteligentes\" y prometía un examen para testear a posibles aspirantes. Catorce años después nadie sabe quién publicó aquello, y el único rastro que dejaron sus supuestos autores es una clave criptográfica. Hola, 4chan . El 4 de enero de 2012 apareció en /b/, el tablón más caótico de 4chan , una imagen con texto blanco sobre fondo negro: \"Hello. We are looking for highly intelligent individuals\"."
-    },
-    {
-      "title": "Anthropic y OpenAI dicen haber levantado el pie del acelerador con la IA. China no quiere seguirles",
-      "url": "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T14:30:25Z",
-      "summary": "¿Qué tienen en común OpenAI y Anthropic? Pues ambas son dos de las empresas de IA más grandes y avanzadas del mundo, las dos son estadounidenses y sus respectivos CEOs han dicho (y repetido) que están frenando deliberadamente la evolución de sus modelos más potentes de inteligencia artificial por miedo a perder el control de la tecnología. Sin ir más lejos, aquí tienes una entrada firmada por Sam Altman y Greg Brockman y aquí otra, esta vez de la mano de Dario Amodei . Podría decirse que el sent"
-    },
-    {
-      "title": "Así he utilizado Dot de ChatGPT para organizar el amigo invisible con mis amigos. Este es el prompt que mejor me ha funcionado",
-      "url": "https://www.xataka.com/robotica-e-ia/asi-he-utilizado-dot-chatgpt-para-organizar-amigo-invisible-mis-amigos-este-prompt-que-mejor-me-ha-funcionado",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T13:02:20Z",
-      "summary": "Ser el más responsable de los grupos de amigos y familiares suele acarrear la organización de los eventos a futuro. Que si preparar la escapada del finde, encontrar el mejor precio para los vuelos o, algo típico, organizar el amigo invisible de cada año. Y hemos llegado a esa fecha. Por suerte, ahora tengo un ayudante que el año pasado ni me planteaba. Porque mi agente puede ocuparse de la parte más tediosa de esa organización: mantener el contacto con todos los participantes . Antes usaba un ge"
     },
     {
       "title": "La jefe del MI6 ve venir una ola cibernética por la IA: “Actúen ahora”",
@@ -104,44 +200,12 @@
       "summary": "Para los recién salidos de la universidad, los puestos de nivel júnior son la manera de empezar a adquirir esa experiencia que se espera de ellos en otras ofertas. En Estados Unidos, algunos de los responsables de la contratación piensan que la inteligencia artificial (IA) puede estar reduciendo la demanda de este tipo de puesto . Solo un 16 % de los 1.027 profesionales de selección estadounidenses que participaron en esta encuesta de Criteria (2026) creen que la generación Z está bien preparada"
     },
     {
-      "title": "OpenAI tiene mala pinta",
-      "url": "https://www.xataka.com/opinion/openai-tiene-mala-pinta",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T11:00:23Z",
-      "summary": "Un reportaje del Financial Times arroja algo de luz sobre la situación económica de OpenAI. Las conclusiones deberían ser inquietantes para cualquier persona relacionada financieramente con la empresa. El punto de partida es una ronda de 20.000 millones de dólares aún inconclusa. OpenAI , una empresa \"privada\" en el sentido estadounidense del término, es decir, no cotizada, recurre regularmente a rondas de financiación con inversores privados para sostener su actividad económica. Lleva desde sep"
-    },
-    {
-      "title": "Amazon quiere triplicar el consumo eléctrico de Aragón con sus centros de datos, pero solo tiene el enchufe del 18%",
-      "url": "https://www.xataka.com/energia/amazon-quiere-triplicar-consumo-electrico-aragon-sus-centros-datos-solo-tiene-enchufe-18",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-06T10:30:25Z",
-      "summary": "El Boletín Oficial de Aragón del 3 de diciembre recogía la luz verde gubernamental a los nuevos centros de datos de Amazon en la comunidad autónoma, que añade tres nuevos campus. Por si había alguna duda, está claro ya que Aragón es el bastión de Amazon Web Services en el sur de Europa. Solo tiene un pequeño, pequeñísimo problema: apenas tiene asegurado el 17,6% de la conexión eléctrica que necesita. Las cuentas de la lechera . El plan contempla 30 edificios, 2,1 GW de potencia informática y com"
-    },
-    {
-      "title": "El \"segundo cerebro\" era un archivo para nuestro yo del futuro. Con la IA su sentido ha cambiado por completo",
-      "url": "https://www.xataka.com/empresas-y-economia/segundo-cerebro-era-archivo-para-nuestro-yo-futuro-ia-su-sentido-ha-cambiado-completo",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T10:02:23Z",
-      "summary": "Hace casi tres años escribí aquí sobre el auge del segundo cerebro , el método de Tiago Forte para sacar de la cabeza todo lo que merece guardarse: \"capturar, organizar, destilar y expresar\". Pero el propio Forte, para entonces, ya había dejado de enseñarlo. A principios de 2023, tras seis años vendiendo la idea y el libro, y con unos 6.000 alumnos habiendo pasado por sus formaciones, anunció que aquella sería su última edición como instructor principal de Building a Second Brain . Después expli"
-    },
-    {
       "title": "Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA",
       "url": "https://hipertextual.com/guias/jan-alternativa-chatgpt-gratis-codigo-abierto-modelos-ia/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-06T09:00:00Z",
       "summary": "Tu inteligencia personal. Así se presenta Jan, una aplicación de escritorio gratuita y de código abierto que te permite chatear con varios modelos de inteligencia artificial. Y a diferencia de ChatGPT, Claude o Gemini, tú pones la máquina a cambio de controlar tus datos y la información que compartes con la IA. De esta manera, […] Seguir leyendo: Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA"
-    },
-    {
-      "title": "OpenAI y Anthropic se ponen crípticas con las debilidades del cifrado de internet: \"no son una amenaza inmediata\"",
-      "url": "https://www.xataka.com/seguridad/openai-anthropic-se-ponen-cripticas-debilidades-cifrado-internet-no-amenaza-inmediata",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T08:17:00Z",
-      "summary": "Esta semana la NSA se pronunciaba instando a una migración inmediata a una criptografía poscuántica, lo que hizo que saltaran todas las alarmas: la privacidad en internet (y todos los servicios que albergan) dependen de ello. Detrás, ocho empresas tecnológicas que rara vez suelen estar de acuerdo y una larga lista de preocupantes dudas: qué descubrimientos se han hecho, de qué tratan y a qué algoritmos afectan. Pues bien, OpenAI y Anthropic acaban de escribir un nuevo capítulo de \"la privacidad "
     },
     {
       "title": "Commodore Callback 8020: precio del celular con WhatsApp y sin redes sociales",
@@ -192,28 +256,12 @@
       "summary": "La caída de Bitcoin se agudizó este viernes. La criptomoneda más grande del mundo se negoció por debajo de US$50.000, su nivel más bajo en dos años. Detrás está el temor de los inversionistas a que los avances en inteligencia artificial y computación cuántica comprometan la seguridad de los activos digitales. Bitcoin llegó a perder […]"
     },
     {
-      "title": "¿Cómo prepararse para trabajar en la era de la inteligencia artificial? Esto dicen los expertos",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial-empleo-trabajos-habilidades-2032/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T19:25:41Z",
-      "summary": "La inteligencia artificial ya está modificando la manera en que trabajan las empresas y las personas. Sin embargo, su avance plantea una pregunta que preocupa a millones de trabajadores: ¿esta tecnología terminará reemplazando empleos o abrirá nuevas oportunidades laborales? Los estudios recientes muestran que ambas cosas están ocurriendo y que la preparación profesional tendrá un […]"
-    },
-    {
       "title": "¿Por qué seguimos viendo caras donde no las hay? El desafío de confiar en una IA que parece humana",
       "url": "https://impactotic.co/opinion/antropomorfismo-inteligencia-artificial-confianza/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-04T18:10:16Z",
       "summary": "Por: Carlos José Salgado Rohner, doctor en Ciencias Económicas, profesor y director del NeuroSmart Lab de la Escuela Internacional de Ciencias Económicas y Administrativas (EICEA) de la Universidad de La Sabana. ¿Alguna vez ha visto una cara en los faros de un automóvil, en un tomacorriente o en la fachada de un edificio? No es […]"
-    },
-    {
-      "title": "Internet sin IVA y celulares más caros, la paradoja digital de la Ley de Rescate",
-      "url": "https://www.enter.co/colombia/ley-rescate-iva-celulares-computadores-internet-colombia/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-04T17:05:32Z",
-      "summary": "La posibilidad de mantener los beneficios tributarios del internet residencial para los hogares de menores ingresos, mientras se eliminan las exclusiones del IVA para la compra de celulares y computadores, abre una discusión sobre el impacto que tendría la Ley de Rescate Económico en la inclusión digital de Colombia. La iniciativa plantea modificaciones al Estatuto […]"
     },
     {
       "title": "¿Hay energía? Colombia busca capital de Estados Unidos para centros de datos",
@@ -224,52 +272,12 @@
       "summary": "El vicepresidente José Manuel Restrepo mencionó un proyecto en una zona franca de Bogotá que podría superar los 9.000 millones de dólares. La iniciativa todavía no tiene empresas responsables ni cronograma público."
     },
     {
-      "title": "Anthropic entra al Nasdaq 100: la IA consolida su poder en Wall Street",
-      "url": "https://www.enter.co/fintech/anthropic-en-el-nasdaq-100/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T16:02:55Z",
-      "summary": "Nasdaq anunció este miércoles que Anthropic, la empresa detrás del chatbot Claude, se convertirá en componente del Nasdaq 100. La inclusión será efectiva antes de la apertura del mercado el lunes 21 de diciembre, como parte de la reconstitución anual del índice. El movimiento llega apenas dos semanas después de su OPI récord del 19 […]"
-    },
-    {
-      "title": "MedGemma 2: la IA médica abierta de Google que funciona sin internet",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/medgemma-2/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T16:02:29Z",
-      "summary": "Google presentó este miércoles MedGemma 2, su modelo abierto más avanzado para desarrolladores de herramientas de salud. Según la empresa, el modelo va más allá de responder preguntas: permite crear aplicaciones que asisten a médicos en flujos de trabajo clínicos reales, siempre bajo supervisión profesional. MedGemma 2 está construido sobre Gemma 4 y se entrenó […]"
-    },
-    {
-      "title": "ENTREVISTA | Centros de datos en Colombia, ¿desarrollo tecnológico a qué costo? Habla el presidente de Inelandes",
-      "url": "https://www.enter.co/colombia/centros-de-datos-en-colombia-impacto-energia-agua/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-04T15:22:33Z",
-      "summary": "El crecimiento de la inteligencia artificial y la computación en la nube está impulsando inversiones millonarias en infraestructura digital en Colombia. ENTER.CO habló con Juan Pablo Pazos Pérez, presidente de Inelandes, sobre los desafíos energéticos, ambientales y económicos que plantea esta industria y cómo podría beneficiar a los colombianos. La expansión de la inteligencia artificial […]"
-    },
-    {
-      "title": "Molmo 3, la IA que supera a Gemini y GPT-6 en visión 3D",
-      "url": "https://www.enter.co/especiales/dev/molmo-3-ia-vision-3d/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T15:13:24Z",
-      "summary": "Identificar los elementos de una fotografía y comprender cómo están distribuidos en un espacio son habilidades diferentes. Molmo 3, la nueva inteligencia artificial desarrollada por el Instituto Allen para la IA (Ai2), incorpora capacidades de percepción tridimensional que le permiten superar a modelos de Google y OpenAI en determinadas tareas. Una de sus aplicaciones consiste […]"
-    },
-    {
       "title": "IA y centros de datos impulsan la inversión en redes de América Latina",
       "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/infraestructura-digital-en-america-latina-ia-redes/",
       "source": "Impacto TIC",
       "category": "redes",
       "publishedAt": "2026-12-04T14:52:19Z",
       "summary": "Entre 2024 y julio de 2026 se anunciaron en América Latina 97 proyectos de infraestructura digital por 63.500 millones de dólares, según el Banco de España. Los centros de datos y la Inteligencia Artificial elevan las necesidades de conectividad y energía."
-    },
-    {
-      "title": "Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026",
-      "url": "https://hipertextual.com/apple/app-store-awards-2026-estos-son-todos-los-ganadores/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T17:07:28Z",
-      "summary": "Como ya es costumbre de cada cierre de calendario, Apple ha anunciado los ganadores de los App Store Awards 2026. De esta manera, los de Cupertino han coronado a las mejores aplicaciones del año para iPhone, iPad, Mac y demás plataformas de hardware de la marca. Apple menciona que los ganadores de cada categoría de […] Seguir leyendo: Apple premia a las mejores apps de iPhone, iPad y Mac: los ganadores de los App Store Awards 2026"
     },
     {
       "title": "América Latina adopta la agenda eLAC2028 para impulsar la IA",
@@ -310,14 +318,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-02T13:43:07Z",
       "summary": "El contralor general, Jorge Eliécer Laverde, anunció un Centro de Inteligencia Artificial para identificar contratación dirigida, sobrecostos y empresas fachada. El anuncio no incluyó presupuesto, fecha de puesta en marcha ni fuentes de datos."
-    },
-    {
-      "title": "‘Startups’ de América Latina: qué revisan los fondos antes de invertir",
-      "url": "https://impactotic.co/innovacion/emprendimiento/startups-de-america-latina-fondos-inversion/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-01T18:49:31Z",
-      "summary": "La firma Grow advierte que las 'startups' de la región deben ordenar su estructura legal antes de buscar capital internacional. La Inteligencia Artificial (IA) agiliza parte de ese trabajo documental, pero no reemplaza la revisión profesional."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
