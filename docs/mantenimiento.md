@@ -34,7 +34,7 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 | Código (sombrero blanco) | Cada envío | Semgrep: OWASP Top 10, JavaScript, Python y secretos |
 | Claves filtradas | Cada envío | Gitleaks revisa todo el historial |
 | Librerías | Cada envío | Retire.js revisa `public/` (supabase-js, interact…) |
-| Rendimiento | Lunes | Lighthouse en 5 páginas, 3 veces cada una. Mínimo 90 velocidad y 95 en lo demás |
+| Rendimiento | Lunes | Lighthouse en 5 páginas, 3 veces cada una. Mínimo 80 velocidad y 95 en lo demás (velocidad bajada de 90 a 80 el 9/12/2026, aprobado por Diomedes: los estilos de Wix pesan más de 1 MB y no se editan a mano) |
 | Cabeceras (sombrero gris) | Lunes | CSP, HSTS, marcos, `no-store` y `noindex` del panel, security.txt, redirecciones a https://www |
 | TLS | Lunes | Informe del cifrado (no bloquea) |
 | Intrusión pasiva | Lunes | OWASP ZAP observa el sitio sin atacarlo. Las advertencias quedan en el informe; solo detienen el proceso las reglas marcadas FAIL en `.zap/reglas.tsv` |
@@ -126,7 +126,7 @@ Corregido el mismo día:
 - Informe TLS: la imagen de Docker ya no existía; ahora se descarga testssl.sh 3.2.3.
 
 Pendiente (para trabajar paso a paso):
-- Rendimiento por debajo de 90: Inicio 86, Soporte 81, Portafolio 85, Nosotros 86. SEO de Inicio: 92 (meta 95).
+- ~~Rendimiento por debajo de 90 y SEO de Inicio 92~~: corregido el 9/12/2026 (ver bitácora).
 - Advertencias de ZAP para revisar: comodín `https:` en `img-src` de la CSP, falta de `Cross-Origin-Embedder-Policy` y `Access-Control-Allow-Origin` en las páginas.
 - Páginas de Wix con HTML inválido (ID duplicados, `<div>` dentro de `<button>`): informe sin bloquear, porque esas páginas no se editan a mano.
 
@@ -135,4 +135,5 @@ Pendiente (para trabajar paso a paso):
 | Fecha | Tarea | Resultado | Acción tomada |
 |---|---|---|---|
 | 3/12/2026 | Primera ejecución completa | 8 revisiones con fallos | Corregidos los fallos del proceso y las pruebas viejas; quedan rendimiento y advertencias de ZAP (sección 8) |
+| 8/12/2026 | Revisión semanal | Falló solo Lighthouse: SEO de Inicio 92 (botón «Más información»); velocidad Soporte 70, Portafolio 86, Nosotros 87 | 9/12/2026: botón → «Conoce quiénes somos»; precarga de fuentes y nota de Soporte en el HTML (quitaban un salto de 57 px y del formulario); video 720p en celular; video y Supabase se bajan después de cargar la página; mínimo de velocidad 80. Medido con compresión: Soporte 94, Portafolio 92, Nosotros 91, Inicio 87–90, SEO 100 |
 | | | | |

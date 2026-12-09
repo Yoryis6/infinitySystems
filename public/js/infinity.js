@@ -44,8 +44,25 @@
     });
   }
 
+  /* ------------------------------------------------------------ después de cargar
+     Corre fn cuando la página ya terminó de cargar y el navegador está libre.
+     Se usa para lo que no hace falta en el primer dibujo (videos de fondo y el
+     inicio de sesión): así no le quitan conexión a los estilos y textos, y la
+     nota de velocidad de Lighthouse (mantenimiento semanal) no baja. */
+  function afterLoad(fn) {
+    function idle() {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout: 1500 });
+      else window.setTimeout(fn, 200);
+    }
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }
+
   /* ------------------------------------------------------------ videos de fondo */
   function pickSource(video) {
+    // En celular y tableta (menos de 1024px) siempre 720p: la caja del video es alta
+    // y antes se confundía con una pantalla grande y bajaba el de 1080p (1,5 MB).
+    if (window.innerWidth < 1024) return video.getAttribute("data-src-720");
     var box = video.getBoundingClientRect();
     var dpr = window.devicePixelRatio || 1;
     var needHd = box.width * dpr > 1366 || box.height * dpr > 768;
@@ -106,6 +123,14 @@
 
     if (reducedMotion.matches) return; // con movimiento reducido se queda la imagen de portada
 
+    // Mientras carga la página se ve la imagen de portada del video; el video
+    // empieza a bajar después, para no frenar el primer dibujo.
+    afterLoad(function () {
+      startVideos(videos);
+    });
+  }
+
+  function startVideos(videos) {
     if (!("IntersectionObserver" in window)) {
       videos.forEach(function (video) {
         ensureSource(video);
@@ -1321,11 +1346,14 @@
     css.rel = "stylesheet";
     css.href = "public/css/auth.css";
     document.head.appendChild(css);
-    loadScript("public/vendor/supabase/supabase.js")
-      .then(function () {
-        return loadScript("public/js/auth.js");
-      })
-      .catch(function () {});
+    // La librería de Supabase pesa 216 KB: se baja cuando la página ya cargó.
+    afterLoad(function () {
+      loadScript("public/vendor/supabase/supabase.js")
+        .then(function () {
+          return loadScript("public/js/auth.js");
+        })
+        .catch(function () {});
+    });
   }
 
   /* ---------------------------------------------- entradas propias (difuminado)

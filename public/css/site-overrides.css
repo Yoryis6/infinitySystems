@@ -440,8 +440,12 @@ form :has(> textarea):focus-within {
   header > *:not(.m-header) {
     display: none !important;
   }
+  /* El alto de la barra (56px + 1px de borde) se reserva desde el CSS: la barra la
+     agrega infinity.js y, si la página alcanzaba a dibujarse antes, todo el
+     contenido bajaba 57px de golpe (Lighthouse lo cuenta como salto visual y le
+     bajaba la nota de velocidad a Soporte en el mantenimiento semanal). */
   header {
-    min-height: 0 !important;
+    min-height: 57px !important;
     height: auto !important;
   }
   .m-header {
@@ -912,6 +916,15 @@ form :has(> textarea):focus-within {
    empresa» (textos_sitio.py) y en el ancho de Wix partía el texto en dos líneas.
    Se deja crecer con el texto, en una sola línea. */
 #main_MF #comp-ml9jb4qb1 {
+  width: max-content;
+  padding-inline: 28px;
+  white-space: nowrap;
+}
+
+/* Inicio › botón a Nosotros: dice «Conoce quiénes somos» desde el 9/12/2026
+   (textos_sitio.py; «Más información» le bajaba la nota de SEO a Inicio). Igual
+   que el anterior, crece con el texto en una sola línea. */
+#main_MF #comp-ml9ia3cg {
   width: max-content;
   padding-inline: 28px;
   white-space: nowrap;

@@ -146,11 +146,23 @@ NEGOCIO_BOTON_DESPUES = (
     'wixui-button__label" data-testid="stylablebutton-label">Hablemos de tu empresa</span>'
 )
 
+# Inicio › botón que lleva a Nosotros (aprobado por el usuario, 9/12/2026). «Más
+# información» no dice adónde lleva y Lighthouse le baja la nota de SEO a Inicio
+# (revisión semanal del mantenimiento, mínimo 95).
+NOSOTROS_BOTON_ANTES = (
+    'id="comp-ml9ia3cg" data-semantic-classname="button"><span class="label _label_jzgsr_48 '
+    'wixui-button__label" data-testid="stylablebutton-label">Más información</span>'
+)
+NOSOTROS_BOTON_DESPUES = (
+    'id="comp-ml9ia3cg" data-semantic-classname="button"><span class="label _label_jzgsr_48 '
+    'wixui-button__label" data-testid="stylablebutton-label">Conoce quiénes somos</span>'
+)
+
 # ---------------------------------------------------------------- Soporte: encabezado
 # Decisión del usuario (28/11/2026): el título de la plantilla de Wix («Programa una
 # cita» / «Contáctanos para una reunión») no hablaba de soporte. El subtítulo queda como
 # instrucción visible arriba del formulario y debajo va una nota con el resto del texto
-# del usuario (la agrega initSoporteNota en infinity.js).
+# del usuario (SOPORTE_NOTA, más abajo).
 # Entradas (pedido del usuario): el título aparece como el título «Misión» de Nosotros
 # (difuminado) y el subtítulo con su nota como el texto de la misión (se descubre de
 # arriba hacia abajo). Cada uno va dentro de un <interact-element> con
@@ -175,7 +187,21 @@ def con_efecto(comp_id, efecto, interior):
 SOPORTE_TITULO_ANTES = texto_wix("comp-mldlu2ap", "<h1>Programa una cita</h1>")
 SOPORTE_TITULO_DESPUES = con_efecto("comp-mldlu2ap", "titulo", "<h1>Solicita soporte técnico</h1>")
 SOPORTE_SUBTITULO_ANTES = texto_wix("comp-mle1f2vo", "<p>Contáctanos para una reunión</p>")
-SOPORTE_SUBTITULO_DESPUES = con_efecto("comp-mle1f2vo", "contenido", "<p>¿Qué está fallando en tu estación de trabajo?</p>")
+# La nota va en el HTML desde el 9/12/2026: si la agregaba solo infinity.js, aparecía
+# después del primer dibujo y empujaba el formulario hacia abajo (salto visual que bajaba
+# la nota de velocidad de Lighthouse). initSoporteNota queda de respaldo y no la duplica.
+# Los textos deben ser los mismos de SOPORTE_NOTA en infinity.js.
+SOPORTE_NOTA = (
+    '<div class="soporte-nota">'
+    "<p>Cuéntanos los detalles del inconveniente para asignar tu caso; un especialista de "
+    "Infinity Systems se pondrá en contacto contigo a la brevedad.</p>"
+    "<p>Si ya tienes cuenta, podrás monitorear cada actualización en tiempo real desde "
+    "«Mis solicitudes».</p>"
+    "</div>"
+)
+SOPORTE_SUBTITULO_DESPUES = con_efecto(
+    "comp-mle1f2vo", "contenido", "<p>¿Qué está fallando en tu estación de trabajo?</p>" + SOPORTE_NOTA
+)
 
 # Noticias (29/11/2026): misma estructura de Portafolio, textos de noticias. Las
 # tarjetas las llena initNoticias (public/js/infinity.js) con noticias por tema.
@@ -200,6 +226,7 @@ CAMBIOS = [
     ("index.html", SOCIOS_TITULO_ANTES, COMO_FUNCIONA_TITULO + bloque_como_funciona()),
     ("index.html", NEGOCIO_TEXTO_ANTES, NEGOCIO_TEXTO_DESPUES),
     ("index.html", NEGOCIO_BOTON_ANTES, NEGOCIO_BOTON_DESPUES),
+    ("index.html", NOSOTROS_BOTON_ANTES, NOSOTROS_BOTON_DESPUES),
     ("soporte.html", SOPORTE_TITULO_ANTES, SOPORTE_TITULO_DESPUES),
     ("soporte.html", SOPORTE_SUBTITULO_ANTES, SOPORTE_SUBTITULO_DESPUES),
     ("soluciones.html", PORTAFOLIO_TITULO_ANTES, PORTAFOLIO_TITULO_DESPUES),
@@ -278,6 +305,44 @@ def aplicar_logos(base: Path) -> int:
     return avisos
 
 
+# Precarga de fuentes (9/12/2026). Las declara el CSS de Wix y el navegador solo las pide
+# después de bajar ese CSS (más de 1 MB); cuando llegan, el texto cambia de tamaño y la
+# página salta (en Soporte, todo el bloque del formulario). Eso bajaba la nota de
+# velocidad de Lighthouse en el mantenimiento semanal. Con la precarga llegan junto con
+# los estilos y ya están listas en el primer dibujo. Solo las que usa cada página (una
+# precarga que no se usa deja un aviso en la consola).
+FUENTE_PLEX = "public/fonts/ibm-plex-mono/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2"
+FUENTES_PRECARGA = {
+    "index.html": [FUENTE_PLEX, "public/fonts/ibm-plex-mono/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2"],
+    "soporte.html": [FUENTE_PLEX, "public/fonts/jetbrains-mono/tDbV2o-flEEny0FZhsfKu5WU4xD7OwGtT0rU.woff2"],
+    "soluciones.html": [FUENTE_PLEX],
+    "nosotros.html": [FUENTE_PLEX],
+}
+PUNTO_PRECARGA = '<meta name="viewport" content="width=device-width, initial-scale=1" id="wixDesktopViewport" />'
+
+
+def precargar_fuentes(base: Path) -> int:
+    avisos = 0
+    for pagina, fuentes in FUENTES_PRECARGA.items():
+        ruta = base / pagina
+        if not ruta.exists():
+            continue
+        html = ruta.read_text(encoding="utf-8")
+        nuevas = [f for f in fuentes if f'rel="preload" href="{f}"' not in html]
+        if not nuevas:
+            continue
+        if PUNTO_PRECARGA not in html:
+            print(f"Aviso: en {pagina} no se encontró dónde precargar las fuentes.")
+            avisos += 1
+            continue
+        enlaces = "".join(
+            f'\n  <link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in nuevas
+        )
+        html = html.replace(PUNTO_PRECARGA, PUNTO_PRECARGA + enlaces, 1)
+        ruta.write_text(html, encoding="utf-8")
+    return avisos
+
+
 def agregar_boton_secundario(html: str) -> str:
     """Inserta «Últimas noticias» después del botón principal de la portada."""
     inicio = html.find(PORTADA_CONTENEDOR_DESPUES)
@@ -310,6 +375,7 @@ def main(carpeta: str) -> None:
     print(f"Textos propios aplicados ({len(CAMBIOS)} cambios, {avisos} avisos).")
     print(f"Menú «Portafolio» aplicado en {renombrar_menu(base)} páginas.")
     print(f"Logos oficiales aplicados ({aplicar_logos(base)} avisos).")
+    print(f"Precarga de fuentes aplicada ({precargar_fuentes(base)} avisos).")
 
 
 if __name__ == "__main__":
