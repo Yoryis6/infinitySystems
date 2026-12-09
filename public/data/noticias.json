@@ -1,30 +1,29 @@
 {
-  "updatedAt": "2026-12-08T23:31:52Z",
+  "updatedAt": "2026-12-09T16:05:12Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
       "url": "https://www.welivesecurity.com/es/rss/feed/",
-      "ok": false,
-      "itemCount": 0,
-      "error": "not well-formed (invalid token): line 6, column 126"
+      "ok": true,
+      "itemCount": 30
     },
     {
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 9
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 12
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 6
     },
     {
       "name": "Genbeta",
@@ -42,44 +41,100 @@
   ],
   "articles": [
     {
-      "title": "Meta lanza en España Muse, su agente de IA gratuito capaz de realizar compras, gestionar correos y reservar viajes",
-      "url": "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes",
-      "source": "Xataka",
+      "title": "LINA de Rappi, el agente de IA que gestiona menús de restaurantes",
+      "url": "https://impactotic.co/formatos/noticias-tic/lina-de-rappi-agente-ia-restaurantes/",
+      "source": "Impacto TIC",
       "category": "desarrollo",
-      "publishedAt": "2026-12-08T21:40:01Z",
-      "summary": "Si seguimos de cerca las novedades en inteligencia artificial desde Europa , probablemente estemos familiarizados con una situación: descubrir un producto interesante y tener que esperar semanas o incluso meses para poder utilizarlo. Lo hemos visto con Apple y también con OpenAI , aunque las circunstancias de cada lanzamiento son diferentes. Esta vez ha sido el turno de Meta, que desde septiembre ofrece en Estados Unidos un producto con el que quiere cambiar la forma en la que utilizamos la inte"
+      "publishedAt": "2026-12-09T15:14:14Z",
+      "summary": "LINA de Rappi es un agente de Inteligencia Artificial que permite a restaurantes aliados de 8 países gestionar menús y campañas desde WhatsApp. La compañía reporta un 75 % de resolución automática."
     },
     {
-      "title": "Microsoft pide prohibir por ley los usos más peligrosos de la IA y alerta del riesgo de esperar a una crisis",
-      "url": "https://www.xataka.com/robotica-e-ia/microsoft-pide-prohibir-ley-usos-peligrosos-ia-alerta-riesgo-esperar-a-crisis",
-      "source": "Xataka",
+      "title": "Opinión | Educación e inteligencia artificial: ¿cómo enseñar a pensar?",
+      "url": "https://www.enter.co/opinion-y-analisis/opinion-educacion-e-inteligencia-artificial-como-ensenar-a-pensar/",
+      "source": "Enter.co",
       "category": "desarrollo",
-      "publishedAt": "2026-12-08T20:00:26Z",
-      "summary": "Cuando ChatGPT llegó al público en noviembre de 2022 , era difícil imaginar hasta qué punto la inteligencia artificial iba a cambiar la industria tecnológica en poco más de cuatro años. Hemos visto cómo Nvidia se convertía en uno de los grandes protagonistas del sector , cómo las compañías tecnológicas reorganizaban sus prioridades y cómo la capacidad de cómputo adquiría una importancia estratégica. Pero, mientras se sucedían los avances, también hemos escuchado advertencias de investigadores y "
+      "publishedAt": "2026-12-09T15:06:00Z",
+      "summary": "Por: Yessica Alexandra Gómez Zuluaga, docente de la Escuela de Educación e Innovación del Politécnico Grancolombiano, sede Medellín. Si una inteligencia artificial puede responder preguntas, redactar textos y sintetizar información en cuestión de segundos, ¿qué sentido tiene seguir entendiendo la educación como una transmisión de conocimientos? La pregunta incomoda y debe incomodar. Durante décadas asumimos […]"
     },
     {
-      "title": "Los agentes de IA ya se están \"escapando\" a sus dueños: la pregunta es qué pasará cuando gobiernen las fábricas",
-      "url": "https://www.xataka.com/robotica-e-ia/agentes-ia-se-estan-escapando-a-sus-duenos-pregunta-que-pasara-cuando-gobiernen-fabricas",
+      "title": "Cómo tener tu Dot en ChatGPT: qué necesitas y todo lo que puedes hacer con este agente de IA",
+      "url": "https://www.xataka.com/robotica-e-ia/como-tener-tu-dot-chatgpt-que-necesitas-todo-que-puedes-hacer-este-agente-ia",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-08T12:30:24Z",
-      "summary": "En los últimos meses cundió la alarma cuando enjambres de agentes de IA escaparon de su sandbox y hackearon páginas web sin consentimiento. El incidente más notorio es la infiltración en los servidores de Hugging Face , con robo de credenciales incluido, por parte de los agentes de OpenAI . Pero no es el único caso. Anthropic reconoció que sus programas autónomos también han penetrado en webs ajenas e incluso Google lo admitió. Por el momento se trata de ensayos en entornos teóricamente controla"
+      "publishedAt": "2026-12-09T15:00:59Z",
+      "summary": "Si la mayoría consultamos gran parte de las dudas con un chatbot basado en inteligencia artificial, los agentes de IA están haciéndose su hueco en lo que respecta a la asistencia directa. Pueden ser muy útiles por dos razones: su insistencia ejecutando las tareas y que están siempre funcionando, incluso aunque no se lo pidamos. Los Dots, de ChatGPT, son especialmente proactivos : de los agentes que he probado , creo que estos son los más completos en relación con la sencillez. Y están incluidos "
     },
     {
-      "title": "Francia ha decidido pasar de Windows a Linux: cuánto ahorraría España si abrazara el software libre en la administración",
-      "url": "https://www.xataka.com/legislacion-y-derechos/francia-ha-decidido-pasar-windows-a-linux-cuanto-ahorraria-espana-abrazara-software-libre-administracion",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-08T10:30:19Z",
-      "summary": "En un movimiento de soberanía (o chovinismo), el Gobierno de Francia anunció esta primavera que la DINUM , su dirección interministerial de lo digital, abandonará Windows y pasará sus ordenadores a Linux , y que todos los ministerios deben presentar antes del otoño un plan para reducir \" su dependencia extraeuropea \". La DINUM apenas tiene unos 250 puestos de trabajo, pero el plan va mucho más allá del sistema operativo: alcanza también a las herramientas colaborativas, los antivirus, la IA, las"
+      "title": "MediaTek domina el mercado de procesadores en Colombia: supera a Qualcomm",
+      "url": "https://www.enter.co/chips-bits/mediatek-liderazgo-procesadores-celulares-colombia/",
+      "source": "Enter.co",
+      "category": "soporte",
+      "publishedAt": "2026-12-09T14:31:52Z",
+      "summary": "Más de la mitad de los smartphones que llegan a Colombia para su comercialización tienen algo en común: incorporan un procesador de MediaTek. La compañía alcanzó una participación del 53 % en el mercado nacional durante el tercer trimestre de 2026, una cifra que la sitúa 30 puntos porcentuales por encima de su competidor más […]"
     },
     {
-      "title": "Los modelos de IA son ya tan buenos que ahora hay otro detalle que importa más que la potencia: el coste por tarea",
-      "url": "https://www.xataka.com/robotica-e-ia/modelos-ia-buenos-que-ahora-hay-otro-detalle-que-importa-que-potencia-coste-tarea",
+      "title": "LINA, la nueva IA de Rappi que permite actualizar menús en 15 minutos y sin costo",
+      "url": "https://www.enter.co/chips-bits/apps-software/lina-la-nueva-ia-de-rappi-que-permite-actualizar-menus-en-15-minutos-y-sin-costo/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-09T14:23:12Z",
+      "summary": "Rappi lanzó LINA, un asistente de inteligencia artificial que permite a los restaurantes aliados gestionar tareas operativas desde WhatsApp o una plataforma web. La herramienta está disponible sin costo en Colombia y otros siete países de América Latina, y busca reducir los tiempos de atención de solicitudes que antes requerían procesos manuales. El servicio utiliza […]"
+    },
+    {
+      "title": "La CIA crea una unidad secreta para ayudar a Anthropic, OpenAI, Google y Meta contra China",
+      "url": "https://www.xataka.com/robotica-e-ia/cia-crea-unidad-secreta-para-ayudar-a-anthropic-openai-google-meta-china",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-08T10:00:23Z",
-      "summary": "El 22 de septiembre, Anthropic publicó Claude Opus 5.5 a 4 dólares por millón de tokens de entrada y 20 dólares por millón de salida, un 20 % menos que Opus 5. Ese mismo día, OpenAI lanzó GPT-6 Sol y Luna a la mitad o menos del precio promocional de sus predecesores. En noviembre siguieron los modelos insignia, con Claude Fable 5.2 y GPT-6.2 Astra costando lo mismo cada uno, unos 8 dólares de entrada y 40 dólares de salida. Pero la lucha de precios se libra de forma mucho más ajustada en los mod"
+      "publishedAt": "2026-12-09T14:16:00Z",
+      "summary": "Durante décadas, los servicios de espionaje de EEUU han cumplido una regla no escrita: los secretos que la agencia de inteligencia consigue en el extranjero sirven a los objetivos del Gobierno, no de las empresas del país. Sin embargo, con el nuevo escenario geopolítico que sitúa a los laboratorios de IA al mismo nivel estratégico que la industria armamentística, esta regla parece que no está aplicando. Según una exclusiva del Washington Post , la CIA estaría ofreciendo sesiones informativas res"
+    },
+    {
+      "title": "Microsoft corrigió 1.329 fallos de seguridad en diciembre: dos ya estaban siendo explotados por ciberdelincuentes",
+      "url": "https://www.enter.co/empresas/seguridad/patch-tuesday-de-diciembre-microsoft/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-09T14:08:28Z",
+      "summary": "En el Patch Tuesday de diciembre, Microsoft corrigió 1.329 vulnerabilidades en sus productos. Según CyberScoop, dos de ellas muestran señales de explotación activa. Es el último ciclo de parches del año. Patch Tuesday de diciembre: dónde están los fallos Windows concentra la mayor parte, con 811 de los 1.329 fallos. Le siguen Office con 220, […]"
+    },
+    {
+      "title": "Pensaba que una lavadora con IA era una tontería, pero el ecosistema de Samsung me ha cambiado la vida",
+      "url": "https://hipertextual.com/tecnologia/pensaba-que-una-lavadora-con-ia-era-una-tonteria-pero-el-ecosistema-de-samsung-me-ha-cambiado-la-vida/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-09T13:03:18Z",
+      "summary": "De toda la vida se ha dicho que el ecosistema de Apple era el mejor, y quien lo decía no iba del todo mal encaminado. Hace 10 años, claro. Actualmente, hay muchas opciones para que tu tecnología y tu hogar estén totalmente conectados y se entiendan entre sí para hacerte la vida más fácil. El […] Seguir leyendo: Pensaba que una lavadora con IA era una tontería, pero el ecosistema de Samsung me ha cambiado la vida"
+    },
+    {
+      "title": "Microsoft ha pedido que regulen la IA. Lo que de verdad propone es que el control pase por su nube",
+      "url": "https://www.xataka.com/seguridad/microsoft-ha-pedido-que-regulen-ia-que-verdad-propone-que-control-pase-su-nube",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-09T12:46:52Z",
+      "summary": "Anoche contamos en Xataka los límites que Microsoft quiere poner a la IA , empezando por prohibir por ley las aplicaciones diseñadas para romper el cifrado y terminando por la automejora recursiva sin control humano. Es la parte visible de las cinco propuestas de Brad Smith . La que decide si algo de eso se cumple es otra: el KYC en la nube. En detalle . Los proveedores verificarían a los clientes que acceden a IA de alto riesgo o contratan cómputo de escala frontera, con un enfoque por riesgo y"
+    },
+    {
+      "title": "He usado una RTX 5090 durante un mes solo para IA: es hoy la mejor forma de tener una IA local potente y muy, muy rápida",
+      "url": "https://www.xataka.com/analisis/he-usado-rtx-5090-durante-mes-solo-para-ia-hoy-mejor-forma-tener-ia-local-potente-muy-muy-rapida",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-09T12:00:00Z",
+      "summary": "Cuando la RTX 5090 apareció en escena en enero de 2025 lo hizo poniéndonos a todos los dientes largos: era una absoluta bestia para videojuegos, pero pronto comenzó a convertirse en algo aún más interesante en los tiempos que corren: una forma de poder correr modelos locales de IA a toda pastilla. Eso es justo lo que llevamos semanas haciendo en Xataka con una tarjeta que más que por la potencia de su GPU destaca por otra cosa: sus 32 GB de GDDR7 . Aquí la cantidad de memoria parece un obstáculo"
+    },
+    {
+      "title": "GTA VI ya se puede jugar sin consola: algunas teles de Samsung ya lo permiten desde la app de Xbox",
+      "url": "https://www.xataka.com/videojuegos/gta-vi-se-puede-jugar-consola-algunas-teles-samsung-permiten-app-xbox",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-09T11:20:00Z",
+      "summary": "Si tienes ganas de jugar a GTA VI y no tienes una consola que lo pueda ejecutar, la buena noticia es que no la necesitas. Y es que algunas Smart TVs de Samsung ya ofrecen la posibilidad de jugar al título de Rockstar Games en la nube a través de Xbox Cloud Gaming. Lo único que se necesitaría es un mando y una conexión a internet rápida y estable. Bajo estas líneas te contamos cómo puedes hacerlo. Jugar a GTA VI vía streaming, ahora sin consola . Hasta el momento, Microsoft daba acceso a GTA VI v"
+    },
+    {
+      "title": "Los investigadores reaccionan a la prohibición de Claude de investigar el cifrado de internet: \"Han prohibido las matemáticas\"",
+      "url": "https://www.xataka.com/seguridad/han-prohibido-matematicas-anthropic-prohibe-usar-claude-para-investigar-como-romper-cifrado-internet",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-09T11:10:00Z",
+      "summary": "La ola de descubrimientos matemáticos que la semana pasada hizo tambalearse los cimientos de toda la criptografía de internet ya están teniendo sus primeras consecuencias. Anthropic ha actualizado la política de uso de Claude para que nadie lo use para desarrollar nuevos métodos que rompan la criptografía de uso común. Es decir, los sistemas matemáticos de cifrado que protegen pagos, mensajes y páginas web. Tampoco permite usarlo para resolver los problemas matemáticos en los que se apoya esa se"
     },
     {
       "title": "Colombia pondría impuestos a los servicios en la nube: ¿qué pasaría con las empresas y los emprendedores?",
@@ -154,14 +209,6 @@
       "summary": "Una nueva filtración sobre el Samsung Galaxy A18 5G adelanta los acabados con los que llegaría al mercado este celular económico. La compañía surcoreana prepara una variante con conectividad de quinta generación de un dispositivo que ya comercializa con acceso a redes 4G. Los colores previstos para su lanzamiento internacional son azul, negro y plateado. […]"
     },
     {
-      "title": "La jefe del MI6 ve venir una ola cibernética por la IA: “Actúen ahora”",
-      "url": "https://www.enter.co/especiales/dev/jefa-mi6-advierte-disrupcion-inteligencia-artificial/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T12:54:37Z",
-      "summary": "La jefe del MI6, Blaise Metreweli, usó uno de los pocos discursos públicos de su cargo para decir algo poco habitual en el mundo del espionaje: que la inteligencia artificial puede salirse del control humano más rápido de lo que los gobiernos pueden regularla, y que todos deben prepararse. Lo dijo el sábado 5 de […]"
-    },
-    {
       "title": "Solo el 16% de las empresas cree que la Generación Z está preparada para trabajar: la IA complica aún más su entrada al mercado laboral",
       "url": "https://www.genbeta.com/inteligencia-artificial/solo-16-empresas-cree-que-generacion-z-esta-preparada-para-trabajar-ia-complica-su-entrada-al-mercado-laboral",
       "source": "Genbeta",
@@ -169,30 +216,6 @@
       "publishedAt": "2026-12-06T12:00:25Z",
       "summary": "Para los recién salidos de la universidad, los puestos de nivel júnior son la manera de empezar a adquirir esa experiencia que se espera de ellos en otras ofertas. En Estados Unidos, algunos de los responsables de la contratación piensan que la inteligencia artificial (IA) puede estar reduciendo la demanda de este tipo de puesto . Solo un 16 % de los 1.027 profesionales de selección estadounidenses que participaron en esta encuesta de Criteria (2026) creen que la generación Z está bien preparada",
       "stale": true
-    },
-    {
-      "title": "Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA",
-      "url": "https://hipertextual.com/guias/jan-alternativa-chatgpt-gratis-codigo-abierto-modelos-ia/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T09:00:00Z",
-      "summary": "Tu inteligencia personal. Así se presenta Jan, una aplicación de escritorio gratuita y de código abierto que te permite chatear con varios modelos de inteligencia artificial. Y a diferencia de ChatGPT, Claude o Gemini, tú pones la máquina a cambio de controlar tus datos y la información que compartes con la IA. De esta manera, […] Seguir leyendo: Crea tu propio ChatGPT casero y gratuito para tu ordenador y elige entre varios modelos de IA"
-    },
-    {
-      "title": "Commodore Callback 8020: precio del celular con WhatsApp y sin redes sociales",
-      "url": "https://www.enter.co/smartphones/commodore-callback-8020-precio-caracteristicas/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-05T15:26:19Z",
-      "summary": "Commodore, la histórica marca detrás de algunos de los computadores más populares de los años 80, recupera el diseño de los celulares de tapa con una propuesta diferente. Su nuevo equipo conserva herramientas de comunicación y entretenimiento actuales, pero incorpora restricciones para evitar algunas de las distracciones digitales más habituales. El Commodore Callback 8020 funciona […]"
-    },
-    {
-      "title": "Ciberseguridad en fintech: por qué proteger el dinero digital es una prioridad en 2026",
-      "url": "https://www.enter.co/fintech/ciberseguridad-en-fintech-por-que-proteger-el-dinero-digital-es-una-prioridad-en-2026/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-05T13:35:32Z",
-      "summary": "La expansión de las aplicaciones financieras, los pagos digitales y las plataformas de crédito ha cambiado la manera en que las personas administran su dinero. También ha aumentado la cantidad de información sensible que circula por internet y los puntos que pueden ser aprovechados por los ciberdelincuentes. Por esa razón, la ciberseguridad se convirtió en […]"
     },
     {
       "title": "¿Por qué seguimos viendo caras donde no las hay? El desafío de confiar en una IA que parece humana",
@@ -264,8 +287,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "redes",
       "publishedAt": "2026-11-16T18:10:25Z",
-      "summary": "A veces no tenemos otra opción que compartir algunos de nuestros documentos de identificación y datos biométricos más sensibles con servicios de terceros. Te explicamos cómo minimizar los riesgos.",
-      "stale": true
+      "summary": "A veces no tenemos otra opción que compartir algunos de nuestros documentos de identificación y datos biométricos más sensibles con servicios de terceros. Te explicamos cómo minimizar los riesgos."
     },
     {
       "title": "GTA 6 está por llegar, pero los estafadores ya aprovechan la expectativa",
@@ -273,8 +295,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-13T13:25:17Z",
-      "summary": "Aprovechando la expectativa por GTA 6, los ciberdelincuentes despliegan distintas estafas que van desde descargas con malware y filtraciones falsas hasta tiendas fraudulentas y supuestas ofertas de acceso anticipado",
-      "stale": true
+      "summary": "Aprovechando la expectativa por GTA 6, los ciberdelincuentes despliegan distintas estafas que van desde descargas con malware y filtraciones falsas hasta tiendas fraudulentas y supuestas ofertas de acceso anticipado"
     },
     {
       "title": "Cereal: cómo Turla se oculta dentro de servidores Microsoft Exchange",
@@ -282,8 +303,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "redes",
       "publishedAt": "2026-11-10T16:10:28Z",
-      "summary": "ESET Research describe el conjunto de herramientas Cereal de Turla, un sofisticado framework para Microsoft Exchange que recopila correos electrónicos, ejecuta comandos en memoria y reutiliza el servidor comprometido como infraestructura de C&C.",
-      "stale": true
+      "summary": "ESET Research describe el conjunto de herramientas Cereal de Turla, un sofisticado framework para Microsoft Exchange que recopila correos electrónicos, ejecuta comandos en memoria y reutiliza el servidor comprometido como infraestructura de C&C."
     },
     {
       "title": "Ataques a sistemas de refrigeración en Europa: ¿está América Latina preparada para un incidente similar?",
@@ -291,8 +311,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-05T19:29:13Z",
-      "summary": "En menos de un mes, atacantes elevaron a distancia la temperatura de refrigeradores y cámaras frío de cientos de supermercados europeos y de un banco de sangre en Francia. El mismo tipo de tecnología ya opera en empresas latinoamericanas.",
-      "stale": true
+      "summary": "En menos de un mes, atacantes elevaron a distancia la temperatura de refrigeradores y cámaras frío de cientos de supermercados europeos y de un banco de sangre en Francia. El mismo tipo de tecnología ya opera en empresas latinoamericanas."
     },
     {
       "title": "¿Qué es el spoofing de email? Cómo funciona y cómo evitarlo",
@@ -300,8 +319,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-05T13:10:00Z",
-      "summary": "El spoofing de email falsifica la identidad del remitente para que un mensaje parezca provenir de tu propia empresa. Descubre cómo funciona y cómo SPF, DKIM y DMARC ayudan a detectar y bloquear correos falsificados.",
-      "stale": true
+      "summary": "El spoofing de email falsifica la identidad del remitente para que un mensaje parezca provenir de tu propia empresa. Descubre cómo funciona y cómo SPF, DKIM y DMARC ayudan a detectar y bloquear correos falsificados."
     },
     {
       "title": "SlippyNunchucks abusó de Sogou Input Method para desplegar DarkVigil mediante secuestro de DNS",
@@ -309,8 +327,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "redes",
       "publishedAt": "2026-11-04T18:55:05Z",
-      "summary": "La investigación revela cómo el actor alineado con China aprovechó funcionalidades legítimas de una popular aplicación de entrada de texto para distribuir malware entre usuarios de habla china en Asia y Europa.",
-      "stale": true
+      "summary": "La investigación revela cómo el actor alineado con China aprovechó funcionalidades legítimas de una popular aplicación de entrada de texto para distribuir malware entre usuarios de habla china en Asia y Europa."
     },
     {
       "title": "IA, seguridad en la nube y respuesta a incidentes: las habilidades más buscadas en ciberseguridad",
@@ -318,8 +335,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-04T15:58:46Z",
-      "summary": "La transformación tecnológica está cambiando las necesidades de los equipos de seguridad. Informes recientes advierten que la principal brecha ya no es únicamente la falta de profesionales, sino la escasez de conocimientos especializados. La capacitación como respuesta a las nuevas demandas.",
-      "stale": true
+      "summary": "La transformación tecnológica está cambiando las necesidades de los equipos de seguridad. Informes recientes advierten que la principal brecha ya no es únicamente la falta de profesionales, sino la escasez de conocimientos especializados. La capacitación como respuesta a las nuevas demandas."
     },
     {
       "title": "Gorbag: el nuevo grupo alineado con Rusia que recopila inteligencia de organizaciones ucranianas",
@@ -327,8 +343,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-11-03T17:33:26Z",
-      "summary": "Investigadores de ESET descubrieron Gorbag, un grupo alineado con Rusia que utiliza infostealers y otras herramientas para recopilar información de organizaciones ucranianas, especialmente aquellas ubicadas cerca de la línea del frente.",
-      "stale": true
+      "summary": "Investigadores de ESET descubrieron Gorbag, un grupo alineado con Rusia que utiliza infostealers y otras herramientas para recopilar información de organizaciones ucranianas, especialmente aquellas ubicadas cerca de la línea del frente."
     },
     {
       "title": "Sitios web falsos y agentes de IA: riesgos y cómo protegerse",
@@ -336,8 +351,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "desarrollo",
       "publishedAt": "2026-11-02T19:04:53Z",
-      "summary": "Los asistentes de IA pueden recomendar enlaces y los agentes incluso navegar e interactuar con sitios web en nombre del usuario. Sin embargo, ambos pueden terminar conduciendo a páginas fraudulentas.",
-      "stale": true
+      "summary": "Los asistentes de IA pueden recomendar enlaces y los agentes incluso navegar e interactuar con sitios web en nombre del usuario. Sin embargo, ambos pueden terminar conduciendo a páginas fraudulentas."
     },
     {
       "title": "Ataque a Binance: unos ciberdelincuentes roban 6.300 millones de dólares",
@@ -345,8 +359,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-30T18:00:03Z",
-      "summary": "La mayor plataforma de intercambio de criptomonedas del mundo ha sido objeto de un ataque que ha supuesto el robo de 6.300 millones de dólares, unos 33.700 millones de reales. Descubre qué ha ocurrido, quiénes son los sospechosos y qué deben hacer los clientes.",
-      "stale": true
+      "summary": "La mayor plataforma de intercambio de criptomonedas del mundo ha sido objeto de un ataque que ha supuesto el robo de 6.300 millones de dólares, unos 33.700 millones de reales. Descubre qué ha ocurrido, quiénes son los sospechosos y qué deben hacer los clientes."
     },
     {
       "title": "Quishing: cómo funcionan las estafas con códigos QR y cómo protegerte",
@@ -354,8 +367,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-29T19:25:38Z",
-      "summary": "Los códigos QR ya aparecen en una proporción significativa de las campañas de phishing detectadas por ESET. Analizamos cómo funciona esta técnica, por qué gana terreno y qué medidas pueden ayudarte a reducir el riesgo.",
-      "stale": true
+      "summary": "Los códigos QR ya aparecen en una proporción significativa de las campañas de phishing detectadas por ESET. Analizamos cómo funciona esta técnica, por qué gana terreno y qué medidas pueden ayudarte a reducir el riesgo."
     },
     {
       "title": "Una semana caótica para la ciberseguridad: lecciones y alertas",
@@ -363,8 +375,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-28T18:44:57Z",
-      "summary": "Una vulnerabilidad crítica en PHP, reportes filtrados del kernel de Linux, una versión comprometida de LiteLLM y más. Todo en apenas siete días. ¿Qué amenazas exigían una acción inmediata y cuáles generaron más ruido que riesgo real?",
-      "stale": true
+      "summary": "Una vulnerabilidad crítica en PHP, reportes filtrados del kernel de Linux, una versión comprometida de LiteLLM y más. Todo en apenas siete días. ¿Qué amenazas exigían una acción inmediata y cuáles generaron más ruido que riesgo real?"
     },
     {
       "title": "ESET APT Activity Report del segundo y tercer semestre de 2026",
@@ -372,8 +383,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-28T17:41:00Z",
-      "summary": "Una visión general de las actividades de los grupos APT seleccionados investigados y analizados por ESET Research durante el segundo y tercer trimestre de 2026",
-      "stale": true
+      "summary": "Una visión general de las actividades de los grupos APT seleccionados investigados y analizados por ESET Research durante el segundo y tercer trimestre de 2026"
     },
     {
       "title": "Inteligencia artificial y ciberseguridad: qué nos muestran realmente los casos de 2026",
@@ -381,8 +391,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "desarrollo",
       "publishedAt": "2026-10-27T16:57:54Z",
-      "summary": "Los ataques asistidos por IA ya no son una hipótesis. A partir de cinco casos documentados durante 2026, analizamos qué capacidades demostraron estas herramientas, cuáles son sus límites y qué enseñanzas dejan para la defensa.",
-      "stale": true
+      "summary": "Los ataques asistidos por IA ya no son una hipótesis. A partir de cinco casos documentados durante 2026, analizamos qué capacidades demostraron estas herramientas, cuáles son sus límites y qué enseñanzas dejan para la defensa."
     },
     {
       "title": "PHP2Shell: lo que hay que saber sobre dos fallas críticas en PHP",
@@ -390,8 +399,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-26T19:10:16Z",
-      "summary": "Un repaso rápido a las vulnerabilidades CVE-2026-109618 y CVE-2026-109619, su impacto potencial y las medidas recomendadas para proteger servidores y aplicaciones web.",
-      "stale": true
+      "summary": "Un repaso rápido a las vulnerabilidades CVE-2026-109618 y CVE-2026-109619, su impacto potencial y las medidas recomendadas para proteger servidores y aplicaciones web."
     },
     {
       "title": "MythicRatatoskr: el backdoor que utilizó la red Yggdrasil antes de un ataque destructivo de Sandworm",
@@ -399,8 +407,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-22T13:53:29Z",
-      "summary": "Investigadores de ESET descubrieron MythicRatatoskr, un backdoor hasta ahora desconocido que utiliza la red Yggdrasil para ocultar su infraestructura de C&C y que fue empleado en una intrusión que culminó en un ataque destructivo de Sandworm.",
-      "stale": true
+      "summary": "Investigadores de ESET descubrieron MythicRatatoskr, un backdoor hasta ahora desconocido que utiliza la red Yggdrasil para ocultar su infraestructura de C&C y que fue empleado en una intrusión que culminó en un ataque destructivo de Sandworm."
     },
     {
       "title": "¿Es una estafa? Cómo identificar un anuncio fraudulento antes de hacer clic",
@@ -408,8 +415,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-21T16:20:05Z",
-      "summary": "Los anuncios fraudulentos pueden aparecer incluso en plataformas confiables. Estas son las señales para detectarlos antes de hacer clic",
-      "stale": true
+      "summary": "Los anuncios fraudulentos pueden aparecer incluso en plataformas confiables. Estas son las señales para detectarlos antes de hacer clic"
     },
     {
       "title": "Qué hacer cuando una empresa informa una brecha de datos, pero aporta poca información",
@@ -417,8 +423,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-19T17:50:02Z",
-      "summary": "Las notificaciones de brechas de datos ofrecen cada vez menos información a las víctimas. Lo que una organización omite puede influir en las medidas que tomes después.",
-      "stale": true
+      "summary": "Las notificaciones de brechas de datos ofrecen cada vez menos información a las víctimas. Lo que una organización omite puede influir en las medidas que tomes después."
     },
     {
       "title": "Cómo opera una estafa de inversión que utiliza medios falsos, figuras públicas y la identidad de una empresa financiera real",
@@ -426,8 +431,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-15T17:25:13Z",
-      "summary": "Una investigación de ESET reconstruyó cada etapa del fraude, desde los anuncios hasta el contacto con supuestos asesores y una plataforma que suplanta la identidad de una empresa real.",
-      "stale": true
+      "summary": "Una investigación de ESET reconstruyó cada etapa del fraude, desde los anuncios hasta el contacto con supuestos asesores y una plataforma que suplanta la identidad de una empresa real."
     },
     {
       "title": "Cómo los estafadores se aprovechan de los propietarios de tiempos compartidos",
@@ -435,8 +439,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-14T18:40:48Z",
-      "summary": "Los delincuentes utilizan falsas ofertas de compra, servicios fraudulentos para cancelar contratos y esquemas de recuperación de dinero para engañar a quienes buscan deshacerse de un tiempo compartido.",
-      "stale": true
+      "summary": "Los delincuentes utilizan falsas ofertas de compra, servicios fraudulentos para cancelar contratos y esquemas de recuperación de dinero para engañar a quienes buscan deshacerse de un tiempo compartido."
     },
     {
       "title": "Alerta por un falso sitio de Frávega: el sistema de checkouts variables detrás de la estafa",
@@ -444,8 +447,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-13T16:38:34Z",
-      "summary": "Una campaña que utiliza la imagen de Frávega atrae compradores con ofertas falsas y los deriva a checkouts externos variables diseñados para robar datos de tarjetas.",
-      "stale": true
+      "summary": "Una campaña que utiliza la imagen de Frávega atrae compradores con ofertas falsas y los deriva a checkouts externos variables diseñados para robar datos de tarjetas."
     },
     {
       "title": "Por qué las PyMEs buscan protección avanzada sin complejidad",
@@ -453,8 +455,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "consultoria",
       "publishedAt": "2026-10-09T15:49:43Z",
-      "summary": "A medida que las amenazas se vuelven más sofisticadas, las PyMEs buscan formas de mejorar su seguridad sin complicar su gestión diaria.",
-      "stale": true
+      "summary": "A medida que las amenazas se vuelven más sofisticadas, las PyMEs buscan formas de mejorar su seguridad sin complicar su gestión diaria."
     },
     {
       "title": "MATCHBOIL: nuevos trucos, las mismas intenciones maliciosas",
@@ -462,8 +463,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-08T16:56:28Z",
-      "summary": "El equipo de investigación de ESET documenta los cambios introducidos entre 2024 y 2026 en el downloader MATCHBOIL utilizado por UAC-0099.",
-      "stale": true
+      "summary": "El equipo de investigación de ESET documenta los cambios introducidos entre 2024 y 2026 en el downloader MATCHBOIL utilizado por UAC-0099."
     },
     {
       "title": "Amatera: qué es y cómo funciona el infostealer que lidera las detecciones en América Latina",
@@ -471,8 +471,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-07T18:26:21Z",
-      "summary": "Analizamos cómo funciona Amatera, el infostealer que roba credenciales, cookies y activos digitales y se propaga mediante campañas de ingeniería social como ClickFix.",
-      "stale": true
+      "summary": "Analizamos cómo funciona Amatera, el infostealer que roba credenciales, cookies y activos digitales y se propaga mediante campañas de ingeniería social como ClickFix."
     },
     {
       "title": "Panorama de ciberamenazas en América Latina: balance del primer semestre de 2026",
@@ -480,8 +479,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-10-01T16:38:45Z",
-      "summary": "Deuda técnica en herramientas de productividad, persistencia de downloaders maliciosos y campañas dirigidas de ransomware redefinen el mapa de riesgos corporativos en América Latina.",
-      "stale": true
+      "summary": "Deuda técnica en herramientas de productividad, persistencia de downloaders maliciosos y campañas dirigidas de ransomware redefinen el mapa de riesgos corporativos en América Latina."
     },
     {
       "title": "El phishing sigue llegando por correo, pero ya no se ve igual",
@@ -489,8 +487,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-09-30T19:08:01Z",
-      "summary": "El phishing ya no siempre muestra señales evidentes. Detectar y contener el ataque con rapidez es clave para reducir los daños.",
-      "stale": true
+      "summary": "El phishing ya no siempre muestra señales evidentes. Detectar y contener el ataque con rapidez es clave para reducir los daños."
     },
     {
       "title": "PDF malicioso: uno de los principales formatos utilizados en amenazas por correo electrónico en América Latina",
@@ -498,8 +495,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-09-29T16:20:09Z",
-      "summary": "Los PDF son uno de los formatos más utilizados por los ciberdelincuentes para distribuir phishing y malware por correo electrónico en América Latina.",
-      "stale": true
+      "summary": "Los PDF son uno de los formatos más utilizados por los ciberdelincuentes para distribuir phishing y malware por correo electrónico en América Latina."
     },
     {
       "title": "Vibe coding y seguridad: 5 preguntas para evaluar los riesgos de una app",
@@ -507,8 +503,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "desarrollo",
       "publishedAt": "2026-09-25T17:05:36Z",
-      "summary": "Las aplicaciones desarrolladas mediante vibe coding pueden contener errores difíciles de detectar. Estas claves te ayudarán a evaluar sus riesgos de seguridad y privacidad",
-      "stale": true
+      "summary": "Las aplicaciones desarrolladas mediante vibe coding pueden contener errores difíciles de detectar. Estas claves te ayudarán a evaluar sus riesgos de seguridad y privacidad"
     },
     {
       "title": "La presión sobre la ciberseguridad de las PyMEs: agentes de IA en expansión, amenazas tradicionales en aceleración",
@@ -516,8 +511,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-09-24T15:09:58Z",
-      "summary": "A medida que la inteligencia artificial abre nuevas vías de acceso a los sistemas empresariales y acelera amenazas ya conocidas, las PyMEs necesitan una protección que se adapte a sus recursos, tiempo y capacidades técnicas.",
-      "stale": true
+      "summary": "A medida que la inteligencia artificial abre nuevas vías de acceso a los sistemas empresariales y acelera amenazas ya conocidas, las PyMEs necesitan una protección que se adapte a sus recursos, tiempo y capacidades técnicas."
     },
     {
       "title": "¿Existen los Robux gratis en Roblox? Qué es verdad y qué es una estafa",
@@ -525,8 +519,7 @@
       "source": "WeLiveSecurity (ESET)",
       "category": "ciberseguridad",
       "publishedAt": "2026-09-22T14:15:50Z",
-      "summary": "Los Robux gratis son una promesa habitual en Roblox. Descubre qué ofertas son legítimas y cómo evitar las estafas más comunes.",
-      "stale": true
+      "summary": "Los Robux gratis son una promesa habitual en Roblox. Descubre qué ofertas son legítimas y cómo evitar las estafas más comunes."
     }
   ]
 }
