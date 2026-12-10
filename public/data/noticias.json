@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:05:12Z",
+  "updatedAt": "2026-12-10T02:59:19Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -17,29 +17,76 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 10
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 4
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 2
+      "itemCount": 3
     }
   ],
   "articles": [
+    {
+      "title": "Europa lleva años intentando limitar el poder de las big tech. Amazon y Microsoft se han hecho con las llaves de su nube",
+      "url": "https://www.xataka.com/empresas-y-economia/europa-lleva-anos-intentando-limitar-poder-big-tech-amazon-microsoft-se-han-hecho-llaves-su-nube",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-09T23:02:00Z",
+      "summary": "Podemos utilizar decenas de servicios digitales a lo largo del día, ofrecidos por empresas de distintos tamaños, países y sectores, sin que necesariamente exista una gran diversidad en la infraestructura que los sostiene. Una entidad bancaria y una plataforma de streaming pueden recurrir al mismo proveedor para almacenar información, procesar datos o mantener sus aplicaciones en funcionamiento. Una de las grandes ventajas de la computación en la nube es precisamente esa capacidad de atender nece"
+    },
+    {
+      "title": "ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone",
+      "url": "https://hipertextual.com/apple/chatgpt-gemini-apps-mas-descargadas-iphone-2026-espana/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-09T22:50:00Z",
+      "summary": "El 2026 está por terminar y, como es costumbre, Apple ha publicado la lista de las aplicaciones más descargadas del iPhone. Este año, la IA mantuvo el liderato y superó a muchas de las apps que suelen disputar el trono, como WhatsApp o TikTok. El Top 10 de la App Store quedó en manos de […] Seguir leyendo: ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone"
+    },
+    {
+      "title": "Una filtración revela el cambio más polémico que prepara Samsung para el Galaxy S27",
+      "url": "https://hipertextual.com/mobile/samsung-galaxy-s27-128-gb-memoria-rumor/",
+      "source": "Hipertextual",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-09T20:44:00Z",
+      "summary": "Samsung podría resucitar uno de los modelos de su móvil estrella que nadie extraña. El gigante surcoreano analiza la posibilidad de lanzar un Galaxy S27 con 128 GB de almacenamiento interno, el cual se lanzaría a comienzos de próximo año. La crisis de memoria ocasionada por la IA podría ser uno de los factores para […] Seguir leyendo: Una filtración revela el cambio más polémico que prepara Samsung para el Galaxy S27"
+    },
+    {
+      "title": "Internet satelital vs fibra y 5G fijo: precios y diferencias",
+      "url": "https://www.enter.co/chips-bits/internet-satelital-vs-fibra-y-5g-fijo-precios-y-diferencias/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-09T20:15:23Z",
+      "summary": "Elegir una conexión fija en casa ya no depende únicamente de la velocidad. En la comparación de internet satelital vs fibra y 5G fijo también influyen el costo del equipo, la mensualidad, la cobertura y el rendimiento de cada tecnología. Starlink cotiza según la dirección. En el pedido aparecen el plan disponible, el precio del […]"
+    },
+    {
+      "title": "Meta elimina acuerdos de confidencialidad sobre sus centros de datos",
+      "url": "https://impactotic.co/tecnologia/meta-acuerdos-de-confidencialidad-centros-de-datos/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-09T19:53:28Z",
+      "summary": "La empresa dijo que ya no exigirá a funcionarios públicos firmar acuerdos de confidencialidad sobre sus proyectos. La decisión llega en medio de reclamos de comunidades por la falta de información."
+    },
+    {
+      "title": "Marisol (51 años): «Después de 25 años en Madrid he vuelto a Isla Mayor, a la empresa de arroz que fundaron mis abuelos»",
+      "url": "https://www.genbeta.com/actualidad/marisol-51-anos-despues-25-anos-madrid-he-vuelto-a-isla-mayor-a-empresa-arroz-que-fundaron-mis-abuelos",
+      "source": "Genbeta",
+      "category": "consultoria",
+      "publishedAt": "2026-12-09T17:30:59Z",
+      "summary": "En 1948 y 1961, los abuelos de Marisol Baixauli Borja llegaron desde Valencia a las marismas del Guadalquivir para dedicarse al cultivo del arroz. Allí creció su nieta, que recuerda cómo de pequeña jugaba a subirse a los montones de arroz que se dejaban secar en las calles de Isla Mayor, aunque después le picara todo el cuerpo. Marisol estudió Marketing y Gestión Empresarial en Sevilla y en 2001 se trasladó a Madrid para poner en marcha el departamento de marketing de una multinacional dedicada "
+    },
     {
       "title": "LINA de Rappi, el agente de IA que gestiona menús de restaurantes",
       "url": "https://impactotic.co/formatos/noticias-tic/lina-de-rappi-agente-ia-restaurantes/",
@@ -113,30 +160,6 @@
       "summary": "Anoche contamos en Xataka los límites que Microsoft quiere poner a la IA , empezando por prohibir por ley las aplicaciones diseñadas para romper el cifrado y terminando por la automejora recursiva sin control humano. Es la parte visible de las cinco propuestas de Brad Smith . La que decide si algo de eso se cumple es otra: el KYC en la nube. En detalle . Los proveedores verificarían a los clientes que acceden a IA de alto riesgo o contratan cómputo de escala frontera, con un enfoque por riesgo y"
     },
     {
-      "title": "He usado una RTX 5090 durante un mes solo para IA: es hoy la mejor forma de tener una IA local potente y muy, muy rápida",
-      "url": "https://www.xataka.com/analisis/he-usado-rtx-5090-durante-mes-solo-para-ia-hoy-mejor-forma-tener-ia-local-potente-muy-muy-rapida",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T12:00:00Z",
-      "summary": "Cuando la RTX 5090 apareció en escena en enero de 2025 lo hizo poniéndonos a todos los dientes largos: era una absoluta bestia para videojuegos, pero pronto comenzó a convertirse en algo aún más interesante en los tiempos que corren: una forma de poder correr modelos locales de IA a toda pastilla. Eso es justo lo que llevamos semanas haciendo en Xataka con una tarjeta que más que por la potencia de su GPU destaca por otra cosa: sus 32 GB de GDDR7 . Aquí la cantidad de memoria parece un obstáculo"
-    },
-    {
-      "title": "GTA VI ya se puede jugar sin consola: algunas teles de Samsung ya lo permiten desde la app de Xbox",
-      "url": "https://www.xataka.com/videojuegos/gta-vi-se-puede-jugar-consola-algunas-teles-samsung-permiten-app-xbox",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T11:20:00Z",
-      "summary": "Si tienes ganas de jugar a GTA VI y no tienes una consola que lo pueda ejecutar, la buena noticia es que no la necesitas. Y es que algunas Smart TVs de Samsung ya ofrecen la posibilidad de jugar al título de Rockstar Games en la nube a través de Xbox Cloud Gaming. Lo único que se necesitaría es un mando y una conexión a internet rápida y estable. Bajo estas líneas te contamos cómo puedes hacerlo. Jugar a GTA VI vía streaming, ahora sin consola . Hasta el momento, Microsoft daba acceso a GTA VI v"
-    },
-    {
-      "title": "Los investigadores reaccionan a la prohibición de Claude de investigar el cifrado de internet: \"Han prohibido las matemáticas\"",
-      "url": "https://www.xataka.com/seguridad/han-prohibido-matematicas-anthropic-prohibe-usar-claude-para-investigar-como-romper-cifrado-internet",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-09T11:10:00Z",
-      "summary": "La ola de descubrimientos matemáticos que la semana pasada hizo tambalearse los cimientos de toda la criptografía de internet ya están teniendo sus primeras consecuencias. Anthropic ha actualizado la política de uso de Claude para que nadie lo use para desarrollar nuevos métodos que rompan la criptografía de uso común. Es decir, los sistemas matemáticos de cifrado que protegen pagos, mensajes y páginas web. Tampoco permite usarlo para resolver los problemas matemáticos en los que se apoya esa se"
-    },
-    {
       "title": "Colombia pondría impuestos a los servicios en la nube: ¿qué pasaría con las empresas y los emprendedores?",
       "url": "https://www.enter.co/chips-bits/nube/colombia-pondria-impuestos-a-los-servicios-en-la-nube-que-pasaria-con-las-empresas-y-los-emprendedores/",
       "source": "Enter.co",
@@ -193,31 +216,6 @@
       "summary": "La criptografía poscuántica protege hoy los datos frente a los computadores cuánticos de mañana. Dennis García, gerente sénior de Cintel, explica por qué Colombia no se prepara al ritmo necesario y qué proponen las 10 recomendaciones de la Mesa Sectorial de Confianza Digital Poscuántica."
     },
     {
-      "title": "Windows 11 dice adiós a Apple FireWire y se despide de más tecnologías antiguas",
-      "url": "https://hipertextual.com/software/windows-11-dice-adios-a-apple-firewire-y-se-despide-de-mas-tecnologias-antiguas/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-07T11:00:00Z",
-      "summary": "Microsoft parece por fin haberse decidido a quitar cuanta tecnología obsoleta sea posible de Windows 11. Esta semana, los de Redmond anunciaron que ya no ofrecerán soporte a varios estándares de conectividad antiguos. Esto impacta sobre soluciones todavía asociadas con USB 1 y USB 2, como también con Apple FireWire. Si has vivido lo suficiente, […] Seguir leyendo: Windows 11 dice adiós a Apple FireWire y se despide de más tecnologías antiguas"
-    },
-    {
-      "title": "Samsung Galaxy A18 5G llegaría en enero con tres colores",
-      "url": "https://www.enter.co/smartphones/samsung-galaxy-a18-5g-colores-lanzamiento/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-06T19:21:27Z",
-      "summary": "Una nueva filtración sobre el Samsung Galaxy A18 5G adelanta los acabados con los que llegaría al mercado este celular económico. La compañía surcoreana prepara una variante con conectividad de quinta generación de un dispositivo que ya comercializa con acceso a redes 4G. Los colores previstos para su lanzamiento internacional son azul, negro y plateado. […]"
-    },
-    {
-      "title": "Solo el 16% de las empresas cree que la Generación Z está preparada para trabajar: la IA complica aún más su entrada al mercado laboral",
-      "url": "https://www.genbeta.com/inteligencia-artificial/solo-16-empresas-cree-que-generacion-z-esta-preparada-para-trabajar-ia-complica-su-entrada-al-mercado-laboral",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-06T12:00:25Z",
-      "summary": "Para los recién salidos de la universidad, los puestos de nivel júnior son la manera de empezar a adquirir esa experiencia que se espera de ellos en otras ofertas. En Estados Unidos, algunos de los responsables de la contratación piensan que la inteligencia artificial (IA) puede estar reduciendo la demanda de este tipo de puesto . Solo un 16 % de los 1.027 profesionales de selección estadounidenses que participaron en esta encuesta de Criteria (2026) creen que la generación Z está bien preparada",
-      "stale": true
-    },
-    {
       "title": "¿Por qué seguimos viendo caras donde no las hay? El desafío de confiar en una IA que parece humana",
       "url": "https://impactotic.co/opinion/antropomorfismo-inteligencia-artificial-confianza/",
       "source": "Impacto TIC",
@@ -256,30 +254,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-03T13:30:17Z",
       "summary": "La expansión de los agentes y el avance de la IA exigirán infraestructuras más simples, seguras y flexibles para transformar la innovación en resultados de negocio. Dentro del panorama, la soberanía digital, también debe ser prioridad"
-    },
-    {
-      "title": "IA de Anthropic encuentra ataque teórico a la criptografía poscuántica",
-      "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-ataque-teorico-anthropic/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T14:16:00Z",
-      "summary": "Un modelo interno de Anthropic encontró un algoritmo cuántico contra los problemas matemáticos que sostienen los nuevos estándares de cifrado. Un panel de 21 criptógrafos concluyó que el ataque no es viable y recomendó seguir con la migración."
-    },
-    {
-      "title": "Capacidades antes que proyectos, la clave de la IA empresarial según EY",
-      "url": "https://impactotic.co/eventos-tic/ia-empresarial-ey-capacidades-2027/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T14:14:00Z",
-      "summary": "La IA empresarial entró en una nueva etapa. El 90 % de los ejecutivos colombianos consultados por EY cree que la IA avanzada tendrá un impacto relevante en su industria. Patricia Patiño, líder de consultoría en IA y datos de EY Colombia, explicó a Impacto TIC por qué la clave hacia 2027 es construir capacidades."
-    },
-    {
-      "title": "Contraloría anuncia centro de IA contra la corrupción en contratos",
-      "url": "https://impactotic.co/gobierno/contraloria-ia-contra-la-corrupcion-contratacion/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-02T13:43:07Z",
-      "summary": "El contralor general, Jorge Eliécer Laverde, anunció un Centro de Inteligencia Artificial para identificar contratación dirigida, sobrecostos y empresas fachada. El anuncio no incluyó presupuesto, fecha de puesta en marcha ni fuentes de datos."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
