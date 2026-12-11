@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:59:19Z",
+  "updatedAt": "2026-12-11T05:51:53Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,41 +11,161 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 8
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 11
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 5
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
       "ok": true,
-      "itemCount": 1
+      "itemCount": 2
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 3
+      "itemCount": 4
     }
   ],
   "articles": [
     {
-      "title": "Europa lleva años intentando limitar el poder de las big tech. Amazon y Microsoft se han hecho con las llaves de su nube",
-      "url": "https://www.xataka.com/empresas-y-economia/europa-lleva-anos-intentando-limitar-poder-big-tech-amazon-microsoft-se-han-hecho-llaves-su-nube",
+      "title": "Inteligencia Artificial en las empresas: La ventana de oportunidad se está cerrando, advierte Juan Pablo Consuegra",
+      "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/juan-pablo-consuegra-wonderful-inteligencia-artificial/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T02:49:38Z",
+      "summary": "Juan Pablo Consuegra, gerente general de Wonderful para la Región Andina, Centroamérica y el Caribe, explica por qué aplazar la Inteligencia Artificial les resta valor a las empresas: la oportunidad seguirá, pero cada año será menor."
+    },
+    {
+      "title": "Uso de IA en Colombia: Solo el 18 % de los adultos la usó en 2024, el nivel más bajo de la Ocde",
+      "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/uso-ia-colombia-ocde/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T21:56:00Z",
+      "summary": "Solo el 18 % de los adultos en Colombia usó herramientas de Inteligencia Artificial en 2024, la proporción más baja de la Ocde, según el estudio económico sobre el país que la organización presentó el 20 de noviembre de 2026."
+    },
+    {
+      "title": "Accesos privilegiados: Las identidades con permisos críticos se multiplican con la nube y la IA",
+      "url": "https://impactotic.co/ciber-seguridad/accesos-privilegiados-identidades-nube-ia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T21:42:35Z",
+      "summary": "La nube, la automatización y la IA multiplican los accesos privilegiados en las empresas. El 86 % de las organizaciones consultadas por la Identity Defined Security Alliance sufrió al menos un incidente relacionado con identidades."
+    },
+    {
+      "title": "Linus Torvalds llevaba años sufriendo cortes en el WiFi de su portátil. Lo ha arreglado tocando una línea de código",
+      "url": "https://www.xataka.com/aplicaciones/linus-torvalds-llevaba-anos-sufriendo-cortes-wifi-su-portatil-ha-arreglado-tocando-linea-codigo",
       "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-09T23:02:00Z",
-      "summary": "Podemos utilizar decenas de servicios digitales a lo largo del día, ofrecidos por empresas de distintos tamaños, países y sectores, sin que necesariamente exista una gran diversidad en la infraestructura que los sostiene. Una entidad bancaria y una plataforma de streaming pueden recurrir al mismo proveedor para almacenar información, procesar datos o mantener sus aplicaciones en funcionamiento. Una de las grandes ventajas de la computación en la nube es precisamente esa capacidad de atender nece"
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T21:01:20Z",
+      "summary": "Hay pocos problemas informáticos tan frustrantes como los que tienen que ver con nuestra conexión a Internet . Podemos tener un ordenador que, en apariencia, funciona perfectamente, una red WiFi con buena cobertura y, aun así, encontrarnos con que una página web no termina de cargar. A veces basta con reiniciar el router, otras veces tenemos que reiniciar el ordenador y, en ocasiones, acabamos conviviendo con un problema cuyo origen desconocemos. Lo curioso es que ni siquiera alguien como Linus "
+    },
+    {
+      "title": "Lo próximo de ChatGPT podrá hacer llamadas por ti",
+      "url": "https://hipertextual.com/tecnologia/openai-chatgpt-dots-llamadas-en-tu-nombre/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T20:10:47Z",
+      "summary": "Vivimos en una época en la que la gran mayoría de las personas le tenemos aversión a las llamadas. No importa de qué marca sea nuestro móvil, es probable que para lo que menos lo usemos sea para hablar por teléfono con otra persona. Y esto no aplica solo para las llamadas entrantes, sino también […] Seguir leyendo: Lo próximo de ChatGPT podrá hacer llamadas por ti"
+    },
+    {
+      "title": "Una gran empresa de software ha dejado de admitir nuevos alumnos de programación: ahora quiere enseñar a diseñar chips",
+      "url": "https://www.xataka.com/empresas-y-economia/gran-empresa-software-ha-dejado-admitir-nuevos-alumnos-programacion-ahora-quiere-ensenar-a-disenar-chips",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T20:01:23Z",
+      "summary": "Durante años, aprender a programar ha sido una de las grandes recomendaciones para quienes buscaban abrirse camino en el mundo de la tecnología. Y tenía todo el sentido: cada vez más empresas necesitaban desarrollar software y contar con profesionales preparados para hacerlo . Ahora, con la llegada de herramientas de inteligencia artificial capaces de generar código a partir de instrucciones en lenguaje natural, estamos asistiendo a un cambio que va más allá de la forma de trabajar de los progra"
+    },
+    {
+      "title": "España recortó las ayudas a las renovables hace una década y ahora tres empresas le persiguen para cobrar 49 millones",
+      "url": "https://www.xataka.com/energia/espana-recorto-ayudas-a-renovables-hace-decada-ahora-tres-empresas-persiguen-estados-unidos-para-cobrar-49-millones",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-10T18:45:25Z",
+      "summary": "A principios de los 2000, España tenía un deseo: potenciar el músculo de sus renovables atrayendo inversiones de empresas nacionales y extranjeras. Para fomentarlo, ofreció durante algunos años unos incentivos económicos que convencieron a muchas firmas internacionales. Hicieron sus cálculos y vieron en nuestro país una oportunidad de rentabilidad . Sin embargo, la situación no duró mucho, las reglas cambiaron, los incentivos disminuyeron y hubo quien se quedó sin lo que se le había prometido. T"
+    },
+    {
+      "title": "La solución barata para automatizar las luces navideñas de casa se instala en segundos, se controla con la voz y sale por menos de 20 euros",
+      "url": "https://www.xataka.com/seleccion/solucion-barata-para-automatizar-luces-navidenas-casa-se-instala-segundos-se-controla-voz-sale-20-euros",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T18:31:23Z",
+      "summary": "Ahora que la Navidad está al caer, es momento de decorar el hogar con luces navideñas (si es que no lo hemos hecho ya). Y si este año queremos dar un pasito más allá y automatizar el encendido y apagado tanto de las luces del árbol como de cualquier otro tipo de decoración navideña que tengamos conectada a la corriente, podemos hacerlo con esta solución tan cómoda como barata de TP-Link: disponible en Amazon por 19 euros . TP-Link TAPO P100 - Paquete de 2 Hoy en Amazon — 19,00 € El precio podría"
+    },
+    {
+      "title": "Si siempre olvidas dónde dejas las cosas, lo último de Gemini te interesa",
+      "url": "https://hipertextual.com/inteligencia-artificial/gemini-home-memoria-objetos-casa/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T18:10:45Z",
+      "summary": "Google sigue añadiendo funciones de IA en todas sus aplicaciones y servicios y la más reciente tiene que ver con el hogar conectado. Gemini for Home recibirá una función que te ayudará a recordar información personal y localizar objetos o personas dentro de la casa. Si olvidas con frecuencia las cosas o no recuerdas dónde […] Seguir leyendo: Si siempre olvidas dónde dejas las cosas, lo último de Gemini te interesa"
+    },
+    {
+      "title": "6 de cada 10 empresas creen haber sufrido ciberataques con IA, según Boston Consulting Group",
+      "url": "https://impactotic.co/ciber-seguridad/ciberataques-con-ia-empresas/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T17:54:50Z",
+      "summary": "Un estudio de Boston Consulting Group (BCG), basado en una encuesta a 500 líderes empresariales de 6 regiones, incluida América Latina, advierte que las organizaciones avanzan más despacio en la adopción de defensas con Inteligencia Artificial que los atacantes en el uso de esta tecnología."
+    },
+    {
+      "title": "Primero pagamos la IA, ahora nos toca pagar sus consecuencias",
+      "url": "https://www.xataka.com/opinion/primero-pagamos-ia-ahora-nos-toca-pagar-sus-consecuencias",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T17:30:00Z",
+      "summary": "Pongamos que tienes una barra de pan. Ahora imagina que alguien te la arrebata y dice “está mejor en mis manos”. Y se la come. La devora masticando lascivamente delante de tus narices. Engulle y ves pasar el bolo alimenticio y piensas: “A ver si te ahogas”. Pero tiene un gesto: te da permiso para recoger lo que ha caído al suelo. Cada miga por el valor de una barra de pan, ¿lo tomas o lo dejas? Entonces tú absorbes hambriento esas miguitas como una aspiradora, a un precio delirante. Hace unas se"
+    },
+    {
+      "title": "Uno de los propietarios cierra la puerta de evacuación con llave: el Código Técnico de Edificación resuelve este problema de la comunidad de vecinos",
+      "url": "https://www.genbeta.com/actualidad/uno-propietarios-cierra-puerta-evacuacion-llave-codigo-tecnico-edificacion-resuelve-este-problema-comunidad-vecinos",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T16:01:23Z",
+      "summary": "Si queremos evitar que alguien entre en nuestro edificio durante la noche, podemos cerrar con llave la puerta del portal. El problema surge cuando, para salir a la calle, los vecinos también necesitan utilizar una llave. En caso de incendio, tendríamos que llevarla encima para poder abandonar el inmueble. El apartado 6 de la sección SI 3 del Código Técnico de la Edificación regula precisamente este tipo de situaciones. Las puertas previstas como salida de planta o de edificio, así como las desti"
+    },
+    {
+      "title": "“Una empresa mediocre es aquella que se subordina a las herramientas”: Diego Cuadros (Pillow)",
+      "url": "https://impactotic.co/formatos/entrevistas/liderazgo-e-ia-pillow-diego-cuadros/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-10T15:10:19Z",
+      "summary": "En una conversación sobre liderazgo e Inteligencia Artificial, Diego Cuadros, cofundador de Pillow, explica por qué las decisiones, la retroalimentación y la visión de una empresa siguen siendo tareas humanas."
+    },
+    {
+      "title": "China domina el mercado de robots humanoides: 5 empresas concentran el 85 % de los envíos mundiales",
+      "url": "https://www.enter.co/chips-bits/china-domina-el-mercado-de-robots-humanoides-5-empresas-concentran-el-85-de-los-envios-mundiales/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-10T11:27:13Z",
+      "summary": "Los robots humanoides superaron los 16.000 envíos en todo el mundo durante el tercer trimestre de 2026. Con ese resultado, las entregas acumuladas del año rebasaron las 38.000 unidades, de acuerdo con un informe de Counterpoint Research publicado el 3 de diciembre. El crecimiento estuvo impulsado por la incorporación de estas máquinas a actividades de […]"
+    },
+    {
+      "title": "Ciberataques dejan fuera de servicio portales de desempleo en siete estados de EE. UU.",
+      "url": "https://www.enter.co/empresas/seguridad/ataques-portales-desempleo-ee-uu-ia/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-10T11:18:59Z",
+      "summary": "Los ataques a portales de desempleo en Estados Unidos ya dejaron sin servicio a al menos siete estados. Según Associated Press, al menos 17 estados sufrieron ataques que comenzaron el viernes 4 de diciembre. Una fuente del gobierno dijo a la agencia que involucran inteligencia artificial. Además, el Departamento de Trabajo abrió una investigación criminal. […]"
+    },
+    {
+      "title": "Anthropic alerta: la IA aprende conductas peligrosas desde su origen",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/desalineacion-de-la-ia-preentrenamiento/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-10T11:14:06Z",
+      "summary": "La desalineación de la IA puede nacer mucho antes de lo que se creía. Según una investigación de Anthropic publicada el 9 de diciembre, los modelos de Claude aprenden algunas conductas dañinas de sus datos de preentrenamiento. Además, el entrenamiento de seguridad posterior no siempre logra eliminarlas. Desalineación de la IA: qué encontró Anthropic El […]"
     },
     {
       "title": "ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone",
@@ -104,14 +224,6 @@
       "summary": "Por: Yessica Alexandra Gómez Zuluaga, docente de la Escuela de Educación e Innovación del Politécnico Grancolombiano, sede Medellín. Si una inteligencia artificial puede responder preguntas, redactar textos y sintetizar información en cuestión de segundos, ¿qué sentido tiene seguir entendiendo la educación como una transmisión de conocimientos? La pregunta incomoda y debe incomodar. Durante décadas asumimos […]"
     },
     {
-      "title": "Cómo tener tu Dot en ChatGPT: qué necesitas y todo lo que puedes hacer con este agente de IA",
-      "url": "https://www.xataka.com/robotica-e-ia/como-tener-tu-dot-chatgpt-que-necesitas-todo-que-puedes-hacer-este-agente-ia",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T15:00:59Z",
-      "summary": "Si la mayoría consultamos gran parte de las dudas con un chatbot basado en inteligencia artificial, los agentes de IA están haciéndose su hueco en lo que respecta a la asistencia directa. Pueden ser muy útiles por dos razones: su insistencia ejecutando las tareas y que están siempre funcionando, incluso aunque no se lo pidamos. Los Dots, de ChatGPT, son especialmente proactivos : de los agentes que he probado , creo que estos son los más completos en relación con la sencillez. Y están incluidos "
-    },
-    {
       "title": "MediaTek domina el mercado de procesadores en Colombia: supera a Qualcomm",
       "url": "https://www.enter.co/chips-bits/mediatek-liderazgo-procesadores-celulares-colombia/",
       "source": "Enter.co",
@@ -128,44 +240,12 @@
       "summary": "Rappi lanzó LINA, un asistente de inteligencia artificial que permite a los restaurantes aliados gestionar tareas operativas desde WhatsApp o una plataforma web. La herramienta está disponible sin costo en Colombia y otros siete países de América Latina, y busca reducir los tiempos de atención de solicitudes que antes requerían procesos manuales. El servicio utiliza […]"
     },
     {
-      "title": "La CIA crea una unidad secreta para ayudar a Anthropic, OpenAI, Google y Meta contra China",
-      "url": "https://www.xataka.com/robotica-e-ia/cia-crea-unidad-secreta-para-ayudar-a-anthropic-openai-google-meta-china",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T14:16:00Z",
-      "summary": "Durante décadas, los servicios de espionaje de EEUU han cumplido una regla no escrita: los secretos que la agencia de inteligencia consigue en el extranjero sirven a los objetivos del Gobierno, no de las empresas del país. Sin embargo, con el nuevo escenario geopolítico que sitúa a los laboratorios de IA al mismo nivel estratégico que la industria armamentística, esta regla parece que no está aplicando. Según una exclusiva del Washington Post , la CIA estaría ofreciendo sesiones informativas res"
-    },
-    {
       "title": "Microsoft corrigió 1.329 fallos de seguridad en diciembre: dos ya estaban siendo explotados por ciberdelincuentes",
       "url": "https://www.enter.co/empresas/seguridad/patch-tuesday-de-diciembre-microsoft/",
       "source": "Enter.co",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-09T14:08:28Z",
       "summary": "En el Patch Tuesday de diciembre, Microsoft corrigió 1.329 vulnerabilidades en sus productos. Según CyberScoop, dos de ellas muestran señales de explotación activa. Es el último ciclo de parches del año. Patch Tuesday de diciembre: dónde están los fallos Windows concentra la mayor parte, con 811 de los 1.329 fallos. Le siguen Office con 220, […]"
-    },
-    {
-      "title": "Pensaba que una lavadora con IA era una tontería, pero el ecosistema de Samsung me ha cambiado la vida",
-      "url": "https://hipertextual.com/tecnologia/pensaba-que-una-lavadora-con-ia-era-una-tonteria-pero-el-ecosistema-de-samsung-me-ha-cambiado-la-vida/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T13:03:18Z",
-      "summary": "De toda la vida se ha dicho que el ecosistema de Apple era el mejor, y quien lo decía no iba del todo mal encaminado. Hace 10 años, claro. Actualmente, hay muchas opciones para que tu tecnología y tu hogar estén totalmente conectados y se entiendan entre sí para hacerte la vida más fácil. El […] Seguir leyendo: Pensaba que una lavadora con IA era una tontería, pero el ecosistema de Samsung me ha cambiado la vida"
-    },
-    {
-      "title": "Microsoft ha pedido que regulen la IA. Lo que de verdad propone es que el control pase por su nube",
-      "url": "https://www.xataka.com/seguridad/microsoft-ha-pedido-que-regulen-ia-que-verdad-propone-que-control-pase-su-nube",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-09T12:46:52Z",
-      "summary": "Anoche contamos en Xataka los límites que Microsoft quiere poner a la IA , empezando por prohibir por ley las aplicaciones diseñadas para romper el cifrado y terminando por la automejora recursiva sin control humano. Es la parte visible de las cinco propuestas de Brad Smith . La que decide si algo de eso se cumple es otra: el KYC en la nube. En detalle . Los proveedores verificarían a los clientes que acceden a IA de alto riesgo o contratan cómputo de escala frontera, con un enfoque por riesgo y"
-    },
-    {
-      "title": "Colombia pondría impuestos a los servicios en la nube: ¿qué pasaría con las empresas y los emprendedores?",
-      "url": "https://www.enter.co/chips-bits/nube/colombia-pondria-impuestos-a-los-servicios-en-la-nube-que-pasaria-con-las-empresas-y-los-emprendedores/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-07T22:37:08Z",
-      "summary": "En estos días se discute en Colombia la reforma tributaria, denominada Ley de Rescate Económico, la cual, de una forma u otra, tendrá un impacto en millones de colombianos. Pero hay un tema del que poco se habla: cómo esta reforma grava la tecnología y qué impacto puede tener sobre la innovación, el emprendimiento y […]"
     },
     {
       "title": "La demanda de energía de centros de datos llega en pleno El Niño",
@@ -184,30 +264,6 @@
       "summary": "Dos estudios sobre habilidades en IA coinciden en lo mismo: la fuerza laboral y las empresas ya usan la Inteligencia Artificial, pero pocas saben integrarla al trabajo. Ese es el reto de talento para 2027."
     },
     {
-      "title": "Ciberataque a LG Energy Solution frena sus 15 plantas de baterías",
-      "url": "https://www.enter.co/empresas/seguridad/ciberataque-lg-energy-solution/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-07T14:40:19Z",
-      "summary": "Un ciberataque a LG Energy Solution paralizó las 15 plantas de producción de la compañía en el mundo. El ataque externo ocurrió el 6 de diciembre, según reportó el diario surcoreano Chosun. Además, el medio indica que se presume un ataque de ransomware. Ciberataque a LG Energy Solution: cómo va la reactivación De acuerdo con […]"
-    },
-    {
-      "title": "Neoclouds: Bloomberg recorta 40% su gasto previsto en IA y caen en bolsa",
-      "url": "https://www.enter.co/fintech/neoclouds-recorte-gasto-bloomberg/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-07T14:38:58Z",
-      "summary": "Los neoclouds, las empresas que alquilan capacidad de cómputo para inteligencia artificial, gastarían mucho menos de lo previsto. Bloomberg Intelligence recortó cerca de 40% su pronóstico de inversión del sector entre 2027 y 2030. La cifra pasó de 1,27 billones de dólares a 754.800 millones. Neoclouds: por qué baja el pronóstico Según Bloomberg, los analistas […]"
-    },
-    {
-      "title": "Conjetura de Poincaré: OpenAI dice que refutó su versión 4D, sin verificar",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/conjetura-de-poincare-openai/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-07T14:36:55Z",
-      "summary": "OpenAI afirma que uno de sus modelos refutó la versión suave y generalizada, en cuatro dimensiones, de la conjetura de Poincaré. La compañía lo anunció el 4 de diciembre y publicó seis preprints con los resultados. Sin embargo, ningún matemático independiente ha verificado todavía el trabajo. Conjetura de Poincaré: qué dice OpenAI que logró La […]"
-    },
-    {
       "title": "Criptografía poscuántica es la tarea urgente de empresas y Gobierno",
       "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-colombia-cintel-recomendaciones/",
       "source": "Impacto TIC",
@@ -222,38 +278,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-04T18:10:16Z",
       "summary": "Por: Carlos José Salgado Rohner, doctor en Ciencias Económicas, profesor y director del NeuroSmart Lab de la Escuela Internacional de Ciencias Económicas y Administrativas (EICEA) de la Universidad de La Sabana. ¿Alguna vez ha visto una cara en los faros de un automóvil, en un tomacorriente o en la fachada de un edificio? No es […]"
-    },
-    {
-      "title": "¿Hay energía? Colombia busca capital de Estados Unidos para centros de datos",
-      "url": "https://impactotic.co/innovacion/centros-de-datos-en-colombia-inversion-eeuu/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-04T16:05:00Z",
-      "summary": "El vicepresidente José Manuel Restrepo mencionó un proyecto en una zona franca de Bogotá que podría superar los 9.000 millones de dólares. La iniciativa todavía no tiene empresas responsables ni cronograma público."
-    },
-    {
-      "title": "IA y centros de datos impulsan la inversión en redes de América Latina",
-      "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/infraestructura-digital-en-america-latina-ia-redes/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-04T14:52:19Z",
-      "summary": "Entre 2024 y julio de 2026 se anunciaron en América Latina 97 proyectos de infraestructura digital por 63.500 millones de dólares, según el Banco de España. Los centros de datos y la Inteligencia Artificial elevan las necesidades de conectividad y energía."
-    },
-    {
-      "title": "América Latina adopta la agenda eLAC2028 para impulsar la IA",
-      "url": "https://impactotic.co/tecnologia/agenda-elac2028-cepal-inteligencia-artificial-america-latina/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T14:07:37Z",
-      "summary": "Los países de la región, salvo Costa Rica, firmaron en São Paulo la nueva agenda digital que coordina la Cepal. El diagnóstico de fondo es que la región usa Inteligencia Artificial, pero captura poco de su valor."
-    },
-    {
-      "title": "La simplificación será clave para escalar la Inteligencia Artificial en 2027",
-      "url": "https://impactotic.co/opinion/inteligencia-artificial-en-2027-simplificacion/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-03T13:30:17Z",
-      "summary": "La expansión de los agentes y el avance de la IA exigirán infraestructuras más simples, seguras y flexibles para transformar la innovación en resultados de negocio. Dentro del panorama, la soberanía digital, también debe ser prioridad"
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
