@@ -30,7 +30,7 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 
 ## Estado
 
-Última revisión: 30/11/2026, 10:32 p. m. (Bogotá) · Filas revisadas en la hoja: 8
+Última revisión: 11/12/2026, 7:31 p. m. (Bogotá) · Filas revisadas en la hoja: 9
 
 | # | Cliente | Ciudad | Calificación | Fuente | Estado |
 |---|---|---|---|---|---|
@@ -42,12 +42,21 @@ Este archivo lleva el estado de los testimonios que llegan por el formulario de 
 | 6 | Yesid Navas | Barranquilla | 5/5 | Formulario, 29/11/2026 9:00 | ✅ Publicado (aprobado por Diomedes el 29/11/2026). Se usaron solo sus frases propias: las de «problema» y «recomendación» eran copia literal del testimonio de María I. y se dejaron fuera para no repetir texto |
 | 7 | Karen B. (eligió nombre e inicial) | Barranquilla | 5/5 | Formulario, 29/11/2026 18:25 | ✅ Publicado en `public/data/testimonios.json` |
 | 8 | Sabina R. (eligió nombre e inicial) | Boston, MA | 5/5 | Formulario, 29/11/2026 21:58 | ✅ Publicado en `public/data/testimonios.json` |
+| 9 | María B. (eligió nombre e inicial) | Bogotá | 5/5 | Formulario, 11/12/2026 18:04 | ✅ Publicado en `public/data/testimonios.json` |
 
 Respuesta de «Luis Camacho Cano» (28/11/2026 21:38): **borrada de la hoja a pedido de Diomedes** (le pidió volver a llenar el formulario); no se publicó. Si llega una nueva, se revisa como cualquier otra.
 
 No publicar (solo conteo): 1
 
 ### Textos listos
+
+**María B. — Bogotá — 5/5** (en el formulario: «María E. Silva Beltrán», ciudad «Bogotá D.C», eligió «Solo nombre e inicial del apellido»)
+
+> Daño en la fuente de poder, lentitud en el sistema, sistema operativo y Office
+> desactualizados. Mucho compromiso, respuestas claras, trato respetuoso, servicio ágil,
+> eficiente y efectivo. Funcionamiento y desempeño óptimo. Por supuesto que sí, teniendo
+> en cuenta el alto grado de compromiso con el trabajo, la honestidad y el
+> profesionalismo.
 
 **Sabina R. — Boston, MA — 5/5** (en el formulario: «Sabina Rincon», eligió «Solo nombre e inicial del apellido»)
 

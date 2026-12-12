@@ -49,6 +49,12 @@
       "ciudad": "Boston, MA",
       "calificacion": 5,
       "texto": "Requería reseteo y actualizar el sistema operativo. Súper bien, muy profesional: revisó e hizo su diagnóstico, asesoró y pronta respuesta. Me quedaron funcionando mis portátiles muy bien. Claro que sí, se ve que tiene mucha experiencia y es muy profesional."
+    },
+    {
+      "nombre": "María B.",
+      "ciudad": "Bogotá",
+      "calificacion": 5,
+      "texto": "Daño en la fuente de poder, lentitud en el sistema, sistema operativo y Office desactualizados. Mucho compromiso, respuestas claras, trato respetuoso, servicio ágil, eficiente y efectivo. Funcionamiento y desempeño óptimo. Por supuesto que sí, teniendo en cuenta el alto grado de compromiso con el trabajo, la honestidad y el profesionalismo."
     }
   ]
 }
