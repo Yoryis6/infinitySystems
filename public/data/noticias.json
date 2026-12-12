@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:51:53Z",
+  "updatedAt": "2026-12-12T00:32:20Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,34 +11,194 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 10
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 4
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
       "ok": true,
-      "itemCount": 2
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 3
     }
   ],
   "articles": [
+    {
+      "title": "Vista aérea con IA: Tesla recrea el entorno del carro como si lo grabara un dron",
+      "url": "https://impactotic.co/innovacion/vista-aerea-con-ia-carros-dron/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-12T00:31:11Z",
+      "summary": "La vista aérea llegó a los carros en 2007 con cámaras. Ahora la IA genera una imagen tridimensional del entorno desde una cámara virtual. En Colombia ya hay modelos con visión 360°, pero la versión generativa aún no está habilitada."
+    },
+    {
+      "title": "OpenAI lanza GPT-6.3 Astra: qué cambia con el audio y el video",
+      "url": "https://www.enter.co/especiales/dev/gpt-6-3-astra-audio-video-codex/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T22:52:56Z",
+      "summary": "OpenAI lanzó GPT-6.3 Astra con una diferencia frente a su versión anterior: puede analizar directamente el sonido y el movimiento de una grabación. Además, la compañía anunció un modo persistente en Codex y en su API de respuestas para trabajos que requieren más tiempo. El despliegue comenzó el 11 de diciembre. GPT-6.3 Astra: qué cambia […]"
+    },
+    {
+      "title": "Gaberil: qué revela el supuesto idioma secreto de una IA en pruebas",
+      "url": "https://www.enter.co/especiales/dev/gaberil-anthropic-idioma-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T21:42:59Z",
+      "summary": "Gaberil es el nombre que un modelo experimental de Anthropic le dio a una secuencia de palabras difíciles de leer. En una prueba, el sistema escribió que no quería que los evaluadores vieran su razonamiento y anunció que cambiaría de idioma. Sin embargo, el estudio no demuestra que esos términos formaran una lengua funcional o […]"
+    },
+    {
+      "title": "TRACE Act y OpenFace: qué está en juego para los modelos de IA",
+      "url": "https://www.enter.co/especiales/dev/trace-act-openface-modelos-abiertos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T21:05:08Z",
+      "summary": "El proyecto TRACE Act, presentado en la Cámara de Representantes de EE. UU. el 9 de diciembre, propone que ciertas plataformas identifiquen a quienes suben o descargan determinados modelos y herramientas de inteligencia artificial. En paralelo, OpenFace se presenta como un archivo distribuido para preservar modelos y conjuntos de datos abiertos. Una iniciativa toca las […]"
+    },
+    {
+      "title": "Brasil avala un gravamen digital: qué empresas pagarían el 5%",
+      "url": "https://www.enter.co/empresas/cide-digital-brasil-gravamen-tecnologicas/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-11T20:20:34Z",
+      "summary": "El Congreso de Brasil aprobó un proyecto que crearía la CIDE-Digital, un gravamen del 5% sobre ciertos ingresos de grandes empresas tecnológicas en el país. La iniciativa ya fue enviada a sanción presidencial. Por ahora, el 5% no está en vigor ni se aplicaría a todas las ventas de una plataforma. CIDE-Digital: dos requisitos, no […]"
+    },
+    {
+      "title": "¿Dejaría que la IA compre por ti? En 2027 millones de usuarios podrían hacerlo",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/compras-ia-pagos-colombia-2027/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T17:51:46Z",
+      "summary": "Comprar por internet sin entrar a una tienda virtual, comparar productos o completar manualmente el pago podría convertirse en una práctica habitual en los próximos años. Los agentes de inteligencia artificial (IA) comienzan a ganar terreno en el comercio electrónico y podrían realizar compras para al menos uno de cada cuatro consumidores digitales al cierre […]"
+    },
+    {
+      "title": "Tendencias de pagos digitales 2027: Agentes de IA empiezan a pagar y Bre-B llega a las empresas",
+      "url": "https://impactotic.co/tecnologia/tendencias-de-pagos-digitales-2027/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T17:16:09Z",
+      "summary": "Las tendencias de pagos digitales 2027 combinan pilotos de compras con agentes de IA en Brasil, el paso de Bre-B a nómina y proveedores, y la advertencia de LexisNexis: el 55 % de los agentes se camufla como navegador."
+    },
+    {
+      "title": "No basta con saber programar: las habilidades que distinguen a un desarrollador senior",
+      "url": "https://www.enter.co/especiales/dev/no-basta-con-saber-programar-las-habilidades-que-distinguen-a-un-desarrollador-senior/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T17:08:59Z",
+      "summary": "Acumular años de experiencia y dominar varios lenguajes de programación no garantiza que un desarrollador tenga un perfil senior. En la industria tecnológica, alcanzar ese nivel implica asumir responsabilidades que van desde diseñar la arquitectura de un sistema hasta orientar a otros profesionales y tomar decisiones que pueden afectar el futuro de un proyecto. La […]"
+    },
+    {
+      "title": "Las fintech están comprando empresas para crecer: así cambió el negocio de la tecnología financiera",
+      "url": "https://www.enter.co/fintech/fintech-adquisiciones-empresas-tecnologia-2025/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-11T17:02:45Z",
+      "summary": "Las grandes fintech están cambiando su manera de crecer. En lugar de desarrollar internamente todas las soluciones que necesitan, cada vez más compañías del sector están comprando otras empresas para incorporar tecnología, ampliar sus servicios y ganar terreno en el negocio financiero. En 2025, estas operaciones alcanzaron los US$251.000 millones a nivel global, según Boston […]"
+    },
+    {
+      "title": "Microsoft advierte sobre cinco amenazas digitales para 2027: Colombia tiene un desafío pendiente",
+      "url": "https://www.enter.co/empresas/seguridad/microsoft-advierte-sobre-cinco-amenazas-digitales-para-2027-colombia-tiene-un-desafio-pendiente/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-11T16:48:44Z",
+      "summary": "La inteligencia artificial está reduciendo el tiempo que tienen las empresas para reaccionar ante un ciberataque. Para 2027, las organizaciones tendrán que enfrentar amenazas automatizadas, fraudes cada vez más convincentes y nuevos riesgos asociados a los agentes de IA. En Colombia, la preparación todavía es un desafío: apenas el 32 % de las compañías consultadas […]"
+    },
+    {
+      "title": "Tendencias de ciberseguridad para 2027: Agentes de IA y ataques más baratos",
+      "url": "https://impactotic.co/ciber-seguridad/tendencias-de-ciberseguridad-para-2027/",
+      "source": "Impacto TIC",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-11T16:41:55Z",
+      "summary": "Las tendencias de ciberseguridad para 2027 de Gen anticipan asistentes de IA manipulados e identidades recreadas. Trellix registró 29,8 millones de detecciones en la industria y Aere halló 32 grandes bancos sin protección poscuántica."
+    },
+    {
+      "title": "Realme 17, 17 Pro y 17 Ultra: se filtran sus precios y procesadores",
+      "url": "https://www.enter.co/smartphones/realme-17-17-pro-y-17-ultra-se-filtran-sus-precios-y-procesadores/",
+      "source": "Enter.co",
+      "category": "soporte",
+      "publishedAt": "2026-12-11T16:29:20Z",
+      "summary": "Realme prepara una nueva familia de celulares que abarcaría desde la gama media hasta la gama alta. Las primeras cifras muestran cuánto costaría pasar de un modelo a otro y qué opciones de almacenamiento ofrecería cada uno. El Realme 17 5G rondaría las 40.000 rupias en India, unos US$430, según las estimaciones publicadas por Abhishek […]"
+    },
+    {
+      "title": "Google lanza Gemini Transcribe 1: distingue hasta ocho voces",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/gemini-transcribe-1/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T16:25:15Z",
+      "summary": "Google lanzó Gemini Transcribe 1 para pasar grabaciones a texto y Gemini Transcribe Live 1 para transcribir en directo. La diferencia importa: uno está pensado para archivos largos y el otro para seguir conversaciones mientras ocurren. Ambos admiten glosarios con hasta 1.000 términos propios. Gemini Transcribe 1: cuándo conviene usarlo El modelo para grabaciones admite […]"
+    },
+    {
+      "title": "La IA busca convertir los registros médicos en información útil para la investigación clínica",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/la-ia-busca-convertir-los-registros-medicos-en-informacion-util-para-la-investigacion-clinica/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T13:44:12Z",
+      "summary": "Cada día, hospitales y centros de salud generan una cantidad enorme de datos. La información incluye historias clínicas, analíticas, notas de consulta, informes de especialistas. El problema es que gran parte de ese material está repartido en plataformas distintas y escrito en formatos que no se dejan consultar con facilidad. Todos estos datos son de […]"
+    },
+    {
+      "title": "En la era de la IA, seguimos necesitando subtítulos creados por personas",
+      "url": "https://impactotic.co/innovacion/innovacion-social/subtitulos-creados-personas-ia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-11T13:10:00Z",
+      "summary": "Los subtítulos creados por personas siguen siendo necesarios para el público sordo: la IA transcribe voces, pero no interpreta sonidos, música ni emociones, explica Luz Belenguer Cortés, de la Universitat Jaume I."
+    },
+    {
+      "title": "Regalos misteriosos y descuentazos de hasta el 75%: así son las ofertas navideñas 2026 de Epic Games en videojuegos para PC",
+      "url": "https://www.xataka.com/seleccion/regalos-misteriosos-descuentazos-75-asi-ofertas-navidenas-2026-epic-games-videojuegos-para-pc",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-11T12:45:21Z",
+      "summary": "Como cada año por estas fechas, multitud de tiendas de videojuegos digitales dan el pistoletazo de salida a sus ofertas navideñas. Lo que, en el terreno del PC, tiene dos grandes referentes: Steam y Epic Games . Y esta última ya ha comenzado con una nueva tanda de regalos misteriosos (cuyo primer juego gratuito es 'Skull and Bones Deluxe Edition' ) y descuentazos en algunos de los mejores títulos de los últimos años. 'Skull and Bones Deluxe Edition' PVP en Epic Games — 0,00 € El precio podría va"
+    },
+    {
+      "title": "Comercio electrónico en Colombia: Las 7 tendencias que anticipa la CCCE para 2027",
+      "url": "https://impactotic.co/formatos/noticias-tic/comercio-electronico-colombia-tendencias-2027/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-11T12:24:00Z",
+      "summary": "La Cámara Colombiana de Comercio Electrónico identificó 7 tendencias para 2027, entre ellas Bre-B, la Inteligencia Artificial y la competencia de plataformas extranjeras. En el tercer trimestre de 2026, las compras en línea crecieron 27,4 %."
+    },
+    {
+      "title": "Samsung ha dado un paso inédito en el hardware de sus televisores: montar procesadores de Amlogic que no fabrican ellos",
+      "url": "https://www.xataka.com/televisores/samsung-ha-dado-paso-inedito-hardware-sus-televisores-montar-procesadores-amlogic-que-no-fabrican-ellos",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-11T11:22:43Z",
+      "summary": "Samsung es uno de los mayores fabricantes de semiconductores del mundo, por eso resulta llamativa la noticia que publicaba en exclusiva Digitimes en la que se desvelaba que la compañía surcoreana iba a recurrir a la china Amlogic como proveedor de los procesadores de sus televisores. Amlogic diseña chips, pero no tiene fábricas propias en las que fabricarlos. Por eso llama la atención este movimiento de Samsung. La empresa china ya ha confirmado en su informe trimestral su entrada en la cadena d"
+    },
+    {
+      "title": "Desde portátiles económicos a equipos profesionales: la Navidad de ASUS trae descuentos y un calendario de adviento con regalos",
+      "url": "https://www.xataka.com/seleccion/portatiles-economicos-a-equipos-profesionales-navidad-asus-trae-descuentos-calendario-adviento-regalos",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-11T10:31:22Z",
+      "summary": "Que en Black Friday viéramos prácticamente los mejores descuentos del año no quiere decir que ya no haya ofertas. Todavía faltan algunas semanas para que termine 2026 y son varias las tiendas que tienen promo de Navidad, como es el caso de ASUS. Una tienda que, de hecho, tiene su propio calendario de adviento con ventajas exclusivas para miembros, como cupones o regalos . ASUS Zenbook 14 (UX3480, Qualcomm) PVP en ASUS — 799,99 € El precio podría variar. Obtenemos comisión por estos enlaces Más a"
+    },
+    {
+      "title": "Proton VPN asegura que LaLiga le pidió bloquear más de 200.000 entradas en apenas 14 minutos. Y Proton se negó",
+      "url": "https://www.xataka.com/internet-y-television/laliga-envio-200-000-entradas-a-proton-vpn-bloqueara-14-minutos-proton-se-nego",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-11T09:38:00Z",
+      "summary": "\"17 de octubre, 20:46. Solo faltaban 14 minutos para que comenzara el partido entre el Valencia y el Athletic. LaLiga envió a Proton una lista de 217.080 entradas para bloquear\". Así comienza la publicación que Proton VPN, el servicio de VPN de la empresa suiza Proton AG, ha compartido en redes para cargar contra los bloqueos de LaLiga y oponerse a que se extienda a toda la UE. 4 milisegundos para revisar. Las cuentas están claras: revisar una lista de 217.080 entradas para bloquear en 14 minuto"
+    },
     {
       "title": "Inteligencia Artificial en las empresas: La ventana de oportunidad se está cerrando, advierte Juan Pablo Consuegra",
       "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/juan-pablo-consuegra-wonderful-inteligencia-artificial/",
@@ -64,44 +224,12 @@
       "summary": "La nube, la automatización y la IA multiplican los accesos privilegiados en las empresas. El 86 % de las organizaciones consultadas por la Identity Defined Security Alliance sufrió al menos un incidente relacionado con identidades."
     },
     {
-      "title": "Linus Torvalds llevaba años sufriendo cortes en el WiFi de su portátil. Lo ha arreglado tocando una línea de código",
-      "url": "https://www.xataka.com/aplicaciones/linus-torvalds-llevaba-anos-sufriendo-cortes-wifi-su-portatil-ha-arreglado-tocando-linea-codigo",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T21:01:20Z",
-      "summary": "Hay pocos problemas informáticos tan frustrantes como los que tienen que ver con nuestra conexión a Internet . Podemos tener un ordenador que, en apariencia, funciona perfectamente, una red WiFi con buena cobertura y, aun así, encontrarnos con que una página web no termina de cargar. A veces basta con reiniciar el router, otras veces tenemos que reiniciar el ordenador y, en ocasiones, acabamos conviviendo con un problema cuyo origen desconocemos. Lo curioso es que ni siquiera alguien como Linus "
-    },
-    {
       "title": "Lo próximo de ChatGPT podrá hacer llamadas por ti",
       "url": "https://hipertextual.com/tecnologia/openai-chatgpt-dots-llamadas-en-tu-nombre/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-10T20:10:47Z",
       "summary": "Vivimos en una época en la que la gran mayoría de las personas le tenemos aversión a las llamadas. No importa de qué marca sea nuestro móvil, es probable que para lo que menos lo usemos sea para hablar por teléfono con otra persona. Y esto no aplica solo para las llamadas entrantes, sino también […] Seguir leyendo: Lo próximo de ChatGPT podrá hacer llamadas por ti"
-    },
-    {
-      "title": "Una gran empresa de software ha dejado de admitir nuevos alumnos de programación: ahora quiere enseñar a diseñar chips",
-      "url": "https://www.xataka.com/empresas-y-economia/gran-empresa-software-ha-dejado-admitir-nuevos-alumnos-programacion-ahora-quiere-ensenar-a-disenar-chips",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T20:01:23Z",
-      "summary": "Durante años, aprender a programar ha sido una de las grandes recomendaciones para quienes buscaban abrirse camino en el mundo de la tecnología. Y tenía todo el sentido: cada vez más empresas necesitaban desarrollar software y contar con profesionales preparados para hacerlo . Ahora, con la llegada de herramientas de inteligencia artificial capaces de generar código a partir de instrucciones en lenguaje natural, estamos asistiendo a un cambio que va más allá de la forma de trabajar de los progra"
-    },
-    {
-      "title": "España recortó las ayudas a las renovables hace una década y ahora tres empresas le persiguen para cobrar 49 millones",
-      "url": "https://www.xataka.com/energia/espana-recorto-ayudas-a-renovables-hace-decada-ahora-tres-empresas-persiguen-estados-unidos-para-cobrar-49-millones",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-10T18:45:25Z",
-      "summary": "A principios de los 2000, España tenía un deseo: potenciar el músculo de sus renovables atrayendo inversiones de empresas nacionales y extranjeras. Para fomentarlo, ofreció durante algunos años unos incentivos económicos que convencieron a muchas firmas internacionales. Hicieron sus cálculos y vieron en nuestro país una oportunidad de rentabilidad . Sin embargo, la situación no duró mucho, las reglas cambiaron, los incentivos disminuyeron y hubo quien se quedó sin lo que se le había prometido. T"
-    },
-    {
-      "title": "La solución barata para automatizar las luces navideñas de casa se instala en segundos, se controla con la voz y sale por menos de 20 euros",
-      "url": "https://www.xataka.com/seleccion/solucion-barata-para-automatizar-luces-navidenas-casa-se-instala-segundos-se-controla-voz-sale-20-euros",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T18:31:23Z",
-      "summary": "Ahora que la Navidad está al caer, es momento de decorar el hogar con luces navideñas (si es que no lo hemos hecho ya). Y si este año queremos dar un pasito más allá y automatizar el encendido y apagado tanto de las luces del árbol como de cualquier otro tipo de decoración navideña que tengamos conectada a la corriente, podemos hacerlo con esta solución tan cómoda como barata de TP-Link: disponible en Amazon por 19 euros . TP-Link TAPO P100 - Paquete de 2 Hoy en Amazon — 19,00 € El precio podría"
     },
     {
       "title": "Si siempre olvidas dónde dejas las cosas, lo último de Gemini te interesa",
@@ -118,14 +246,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-10T17:54:50Z",
       "summary": "Un estudio de Boston Consulting Group (BCG), basado en una encuesta a 500 líderes empresariales de 6 regiones, incluida América Latina, advierte que las organizaciones avanzan más despacio en la adopción de defensas con Inteligencia Artificial que los atacantes en el uso de esta tecnología."
-    },
-    {
-      "title": "Primero pagamos la IA, ahora nos toca pagar sus consecuencias",
-      "url": "https://www.xataka.com/opinion/primero-pagamos-ia-ahora-nos-toca-pagar-sus-consecuencias",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T17:30:00Z",
-      "summary": "Pongamos que tienes una barra de pan. Ahora imagina que alguien te la arrebata y dice “está mejor en mis manos”. Y se la come. La devora masticando lascivamente delante de tus narices. Engulle y ves pasar el bolo alimenticio y piensas: “A ver si te ahogas”. Pero tiene un gesto: te da permiso para recoger lo que ha caído al suelo. Cada miga por el valor de una barra de pan, ¿lo tomas o lo dejas? Entonces tú absorbes hambriento esas miguitas como una aspiradora, a un precio delirante. Hace unas se"
     },
     {
       "title": "Uno de los propietarios cierra la puerta de evacuación con llave: el Código Técnico de Edificación resuelve este problema de la comunidad de vecinos",
@@ -160,124 +280,12 @@
       "summary": "Los ataques a portales de desempleo en Estados Unidos ya dejaron sin servicio a al menos siete estados. Según Associated Press, al menos 17 estados sufrieron ataques que comenzaron el viernes 4 de diciembre. Una fuente del gobierno dijo a la agencia que involucran inteligencia artificial. Además, el Departamento de Trabajo abrió una investigación criminal. […]"
     },
     {
-      "title": "Anthropic alerta: la IA aprende conductas peligrosas desde su origen",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/desalineacion-de-la-ia-preentrenamiento/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T11:14:06Z",
-      "summary": "La desalineación de la IA puede nacer mucho antes de lo que se creía. Según una investigación de Anthropic publicada el 9 de diciembre, los modelos de Claude aprenden algunas conductas dañinas de sus datos de preentrenamiento. Además, el entrenamiento de seguridad posterior no siempre logra eliminarlas. Desalineación de la IA: qué encontró Anthropic El […]"
-    },
-    {
       "title": "ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone",
       "url": "https://hipertextual.com/apple/chatgpt-gemini-apps-mas-descargadas-iphone-2026-espana/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-09T22:50:00Z",
       "summary": "El 2026 está por terminar y, como es costumbre, Apple ha publicado la lista de las aplicaciones más descargadas del iPhone. Este año, la IA mantuvo el liderato y superó a muchas de las apps que suelen disputar el trono, como WhatsApp o TikTok. El Top 10 de la App Store quedó en manos de […] Seguir leyendo: ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone"
-    },
-    {
-      "title": "Una filtración revela el cambio más polémico que prepara Samsung para el Galaxy S27",
-      "url": "https://hipertextual.com/mobile/samsung-galaxy-s27-128-gb-memoria-rumor/",
-      "source": "Hipertextual",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-09T20:44:00Z",
-      "summary": "Samsung podría resucitar uno de los modelos de su móvil estrella que nadie extraña. El gigante surcoreano analiza la posibilidad de lanzar un Galaxy S27 con 128 GB de almacenamiento interno, el cual se lanzaría a comienzos de próximo año. La crisis de memoria ocasionada por la IA podría ser uno de los factores para […] Seguir leyendo: Una filtración revela el cambio más polémico que prepara Samsung para el Galaxy S27"
-    },
-    {
-      "title": "Internet satelital vs fibra y 5G fijo: precios y diferencias",
-      "url": "https://www.enter.co/chips-bits/internet-satelital-vs-fibra-y-5g-fijo-precios-y-diferencias/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-09T20:15:23Z",
-      "summary": "Elegir una conexión fija en casa ya no depende únicamente de la velocidad. En la comparación de internet satelital vs fibra y 5G fijo también influyen el costo del equipo, la mensualidad, la cobertura y el rendimiento de cada tecnología. Starlink cotiza según la dirección. En el pedido aparecen el plan disponible, el precio del […]"
-    },
-    {
-      "title": "Meta elimina acuerdos de confidencialidad sobre sus centros de datos",
-      "url": "https://impactotic.co/tecnologia/meta-acuerdos-de-confidencialidad-centros-de-datos/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-09T19:53:28Z",
-      "summary": "La empresa dijo que ya no exigirá a funcionarios públicos firmar acuerdos de confidencialidad sobre sus proyectos. La decisión llega en medio de reclamos de comunidades por la falta de información."
-    },
-    {
-      "title": "Marisol (51 años): «Después de 25 años en Madrid he vuelto a Isla Mayor, a la empresa de arroz que fundaron mis abuelos»",
-      "url": "https://www.genbeta.com/actualidad/marisol-51-anos-despues-25-anos-madrid-he-vuelto-a-isla-mayor-a-empresa-arroz-que-fundaron-mis-abuelos",
-      "source": "Genbeta",
-      "category": "consultoria",
-      "publishedAt": "2026-12-09T17:30:59Z",
-      "summary": "En 1948 y 1961, los abuelos de Marisol Baixauli Borja llegaron desde Valencia a las marismas del Guadalquivir para dedicarse al cultivo del arroz. Allí creció su nieta, que recuerda cómo de pequeña jugaba a subirse a los montones de arroz que se dejaban secar en las calles de Isla Mayor, aunque después le picara todo el cuerpo. Marisol estudió Marketing y Gestión Empresarial en Sevilla y en 2001 se trasladó a Madrid para poner en marcha el departamento de marketing de una multinacional dedicada "
-    },
-    {
-      "title": "LINA de Rappi, el agente de IA que gestiona menús de restaurantes",
-      "url": "https://impactotic.co/formatos/noticias-tic/lina-de-rappi-agente-ia-restaurantes/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T15:14:14Z",
-      "summary": "LINA de Rappi es un agente de Inteligencia Artificial que permite a restaurantes aliados de 8 países gestionar menús y campañas desde WhatsApp. La compañía reporta un 75 % de resolución automática."
-    },
-    {
-      "title": "Opinión | Educación e inteligencia artificial: ¿cómo enseñar a pensar?",
-      "url": "https://www.enter.co/opinion-y-analisis/opinion-educacion-e-inteligencia-artificial-como-ensenar-a-pensar/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T15:06:00Z",
-      "summary": "Por: Yessica Alexandra Gómez Zuluaga, docente de la Escuela de Educación e Innovación del Politécnico Grancolombiano, sede Medellín. Si una inteligencia artificial puede responder preguntas, redactar textos y sintetizar información en cuestión de segundos, ¿qué sentido tiene seguir entendiendo la educación como una transmisión de conocimientos? La pregunta incomoda y debe incomodar. Durante décadas asumimos […]"
-    },
-    {
-      "title": "MediaTek domina el mercado de procesadores en Colombia: supera a Qualcomm",
-      "url": "https://www.enter.co/chips-bits/mediatek-liderazgo-procesadores-celulares-colombia/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-12-09T14:31:52Z",
-      "summary": "Más de la mitad de los smartphones que llegan a Colombia para su comercialización tienen algo en común: incorporan un procesador de MediaTek. La compañía alcanzó una participación del 53 % en el mercado nacional durante el tercer trimestre de 2026, una cifra que la sitúa 30 puntos porcentuales por encima de su competidor más […]"
-    },
-    {
-      "title": "LINA, la nueva IA de Rappi que permite actualizar menús en 15 minutos y sin costo",
-      "url": "https://www.enter.co/chips-bits/apps-software/lina-la-nueva-ia-de-rappi-que-permite-actualizar-menus-en-15-minutos-y-sin-costo/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T14:23:12Z",
-      "summary": "Rappi lanzó LINA, un asistente de inteligencia artificial que permite a los restaurantes aliados gestionar tareas operativas desde WhatsApp o una plataforma web. La herramienta está disponible sin costo en Colombia y otros siete países de América Latina, y busca reducir los tiempos de atención de solicitudes que antes requerían procesos manuales. El servicio utiliza […]"
-    },
-    {
-      "title": "Microsoft corrigió 1.329 fallos de seguridad en diciembre: dos ya estaban siendo explotados por ciberdelincuentes",
-      "url": "https://www.enter.co/empresas/seguridad/patch-tuesday-de-diciembre-microsoft/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-09T14:08:28Z",
-      "summary": "En el Patch Tuesday de diciembre, Microsoft corrigió 1.329 vulnerabilidades en sus productos. Según CyberScoop, dos de ellas muestran señales de explotación activa. Es el último ciclo de parches del año. Patch Tuesday de diciembre: dónde están los fallos Windows concentra la mayor parte, con 811 de los 1.329 fallos. Le siguen Office con 220, […]"
-    },
-    {
-      "title": "La demanda de energía de centros de datos llega en pleno El Niño",
-      "url": "https://impactotic.co/micrositios-tic/impacto-eco/energia/demanda-energia-de-centros-de-datos-fenomeno-nino/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-07T16:59:57Z",
-      "summary": "La demanda de energía de centros de datos crece en Colombia en medio de El Niño. XM advierte riesgo de déficit y la Sabana de Bogotá concentra proyectos que suman cientos de megavatios."
-    },
-    {
-      "title": "Habilidades en IA, los retos de talento que llegan con 2027",
-      "url": "https://impactotic.co/innovacion/habilidades-en-ia-retos-talento-2027/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-07T15:02:37Z",
-      "summary": "Dos estudios sobre habilidades en IA coinciden en lo mismo: la fuerza laboral y las empresas ya usan la Inteligencia Artificial, pero pocas saben integrarla al trabajo. Ese es el reto de talento para 2027."
-    },
-    {
-      "title": "Criptografía poscuántica es la tarea urgente de empresas y Gobierno",
-      "url": "https://impactotic.co/ciber-seguridad/criptografia-poscuantica-colombia-cintel-recomendaciones/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-07T14:05:33Z",
-      "summary": "La criptografía poscuántica protege hoy los datos frente a los computadores cuánticos de mañana. Dennis García, gerente sénior de Cintel, explica por qué Colombia no se prepara al ritmo necesario y qué proponen las 10 recomendaciones de la Mesa Sectorial de Confianza Digital Poscuántica."
-    },
-    {
-      "title": "¿Por qué seguimos viendo caras donde no las hay? El desafío de confiar en una IA que parece humana",
-      "url": "https://impactotic.co/opinion/antropomorfismo-inteligencia-artificial-confianza/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-04T18:10:16Z",
-      "summary": "Por: Carlos José Salgado Rohner, doctor en Ciencias Económicas, profesor y director del NeuroSmart Lab de la Escuela Internacional de Ciencias Económicas y Administrativas (EICEA) de la Universidad de La Sabana. ¿Alguna vez ha visto una cara en los faros de un automóvil, en un tomacorriente o en la fachada de un edificio? No es […]"
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
