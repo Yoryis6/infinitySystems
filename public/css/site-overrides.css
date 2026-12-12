@@ -1021,6 +1021,143 @@ form :has(> textarea):focus-within {
   #main_MF .testimonio figcaption { font-size: 13px; }
 }
 
+/* Carrusel de testimonios (Inicio y página Testimonios; pedido del usuario, 11/12/2026):
+   rota como «Próximos eventos» de la Iglesia Roca de Salvación. Todas las tarjetas
+   comparten la misma casilla y se ubican por posición (tst-pos-0, 1 y 2, las pone
+   rotarTestimonios en infinity.js); cada paso avanza una: la de la izquierda sale
+   girando hacia la izquierda, las demás se corren un lugar y entra una nueva girando
+   desde la derecha (hacia atrás, al revés). 3 a la vista en computador, 2 en tableta y
+   1 en celular. Como todas están en la misma casilla, miden lo que la más alta y la
+   página no salta. La sección recorta lo que sale de lado (overflow-x: clip). */
+#main_MF .testimonios,
+#main_MF .tst-lista-seccion {
+  overflow-x: clip;
+}
+#main_MF .testimonios-lista.tst-carrusel {
+  --tst-ancho: 360px;
+  --tst-sep: 20px;
+  --tst-giro: translateX(calc(300% + 3 * var(--tst-sep))) rotateY(-35deg) scale(0.85);
+  --tst-sale: translateX(-70%) rotateY(35deg) scale(0.85);
+  --tst-n: 3;
+  display: grid;
+  grid-template-columns: 100%;
+  justify-content: start;
+  gap: 0;
+  /* Ancho de 3 tarjetas, sin pasar del espacio disponible; cada tarjeta toma su parte
+     (así nunca se salen de la ventana). */
+  width: min(100%, calc(var(--tst-n) * var(--tst-ancho) + (var(--tst-n) - 1) * var(--tst-sep)));
+  margin-inline: auto;
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+#main_MF .testimonios .testimonios-lista.tst-carrusel {
+  --tst-ancho: calc(0.25 * var(--sf));
+  --tst-sep: calc(0.0139 * var(--sf));
+}
+#main_MF .testimonios-lista.tst-carrusel > .testimonio {
+  grid-area: 1 / 1;
+  width: calc((100% - (var(--tst-n) - 1) * var(--tst-sep)) / var(--tst-n));
+  box-sizing: border-box;
+  justify-self: start;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.7s ease, visibility 0.7s, box-shadow 0.25s ease, filter 0.25s ease;
+}
+#main_MF .testimonios-lista.tst-carrusel > .tst-pos-0 { transform: none; }
+#main_MF .testimonios-lista.tst-carrusel > .tst-pos-1 { transform: translateX(calc(100% + var(--tst-sep))); }
+#main_MF .testimonios-lista.tst-carrusel > .tst-pos-2 { transform: translateX(calc(200% + 2 * var(--tst-sep))); }
+#main_MF .testimonios-lista.tst-carrusel > .testimonio:not(.tst-pos-0):not(.tst-pos-1):not(.tst-pos-2) {
+  opacity: 0;
+  visibility: hidden;
+  transform: var(--tst-giro);
+}
+#main_MF .testimonios-lista.tst-carrusel > .testimonio.tst-sale { transform: var(--tst-sale); }
+#main_MF .testimonios-lista.tst-carrusel[data-direccion="atras"] > .testimonio:not(.tst-pos-0):not(.tst-pos-1):not(.tst-pos-2) {
+  transform: var(--tst-sale);
+}
+#main_MF .testimonios-lista.tst-carrusel[data-direccion="atras"] > .testimonio.tst-sale { transform: var(--tst-giro); }
+#main_MF .testimonios-lista.tst-carrusel[data-por-vista="2"] {
+  --tst-n: 2;
+  --tst-ancho: 340px;
+  --tst-sep: 16px;
+  --tst-giro: translateX(calc(200% + 2 * var(--tst-sep))) rotateY(-35deg) scale(0.85);
+}
+#main_MF .testimonios-lista.tst-carrusel[data-por-vista="1"] {
+  --tst-n: 1;
+  --tst-ancho: 440px;
+  --tst-giro: translateX(60%) rotateY(-35deg) scale(0.85);
+  --tst-sale: translateX(-60%) rotateY(35deg) scale(0.85);
+}
+#main_MF .tst-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+#main_MF .tst-controles[hidden] { display: none; }
+#main_MF .tst-flecha {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #484D47;
+  border-radius: 999px;
+  background: rgba(24, 26, 24, 0.75);
+  color: #EFFFEB;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+#main_MF .tst-flecha:hover,
+#main_MF .tst-flecha:focus-visible {
+  border-color: #1E9BFF;
+  color: #1E9BFF;
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  outline: none;
+}
+#main_MF .tst-puntos {
+  display: flex;
+  gap: 4px;
+}
+#main_MF .tst-punto {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#main_MF .tst-punto::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border-radius: 50%;
+  background: #484D47;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+#main_MF .tst-punto[aria-current="true"]::before {
+  background: #1E9BFF;
+  transform: scale(1.25);
+}
+#main_MF .tst-punto:focus-visible {
+  outline: 2px solid #1E9BFF;
+  border-radius: 50%;
+}
+/* En celular, con un punto por testimonio, la fila se salía de la sección y la flecha
+   «siguiente» quedaba recortada: puntos más juntos y, si aún no caben, otra línea. */
+@media screen and (max-width: 760px) {
+  #main_MF .tst-controles { flex-wrap: wrap; gap: 8px; }
+  #main_MF .tst-puntos { gap: 0; }
+  #main_MF .tst-punto { width: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main_MF .testimonios-lista.tst-carrusel > .testimonio { transition: none; }
+}
+
 /* Enlace «Ver todos los testimonios» bajo las tarjetas de Inicio. */
 #main_MF .testimonios-ver-todos {
   display: block;

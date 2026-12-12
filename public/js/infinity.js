@@ -1468,17 +1468,15 @@
     return list;
   }
 
-  function testimoniosDeLaSemana(items, count) {
+  /* Todos los testimonios para el carrusel de Inicio: empieza por los 3 de la semana y
+     sigue con los demás en el mismo orden revuelto de la vuelta. */
+  function testimoniosEnOrdenDeLaSemana(items, count) {
     if (items.length <= count) return revolver(items, semanaActual());
     var weeksPerRound = Math.ceil(items.length / count);
     var week = semanaActual();
-    var round = Math.floor(week / weeksPerRound);
-    var shuffled = revolver(items, round * 7919 + items.length);
+    var shuffled = revolver(items, Math.floor(week / weeksPerRound) * 7919 + items.length);
     var start = (week % weeksPerRound) * count;
-    var chosen = shuffled.slice(start, start + count);
-    // La última semana de la vuelta se completa con los primeros de la vuelta.
-    for (var k = 0; chosen.length < count; k++) chosen.push(shuffled[k]);
-    return chosen;
+    return shuffled.slice(start).concat(shuffled.slice(0, start));
   }
 
   function renderTestimoniosHome(host, items, minimum, perWeek) {
@@ -1495,9 +1493,6 @@
 
     var list = document.createElement("div");
     list.className = "testimonios-lista";
-    testimoniosDeLaSemana(items, perWeek || TESTIMONIOS_POR_SEMANA).forEach(function (item) {
-      list.appendChild(testimonioCard(item));
-    });
     block.appendChild(list);
 
     var more = document.createElement("a");
@@ -1508,69 +1503,53 @@
 
     var button = host.querySelector(".cf-boton");
     host.insertBefore(block, button || null);
+    // Rota como la página Testimonios (pedido del usuario, 11/12/2026): primero van los
+    // 3 de la semana y después los demás, en el orden revuelto de la vuelta.
+    rotarTestimonios(list, testimoniosEnOrdenDeLaSemana(items, perWeek || TESTIMONIOS_POR_SEMANA));
   }
 
-  /* Página Testimonios: 3 tarjetas a la vez que rotan (pedido del usuario, 11/12/2026:
+  /* Inicio y página Testimonios: 3 tarjetas a la vista que rotan (pedido del usuario, 11/12/2026:
      «que solo queden 3 tarjetas y que se vayan rotando» en vez de las 9 a la vista).
-     Los testimonios se reparten en grupos de 3 (el último se completa con los primeros)
-     y cada 8 s se cambia de grupo con el mismo giro 3D de los testimonios de la Iglesia
-     Roca de Salvación (corrección del usuario, 11/12/2026, que también pidió quitar el
-     botón Pausar): las 3 tarjetas salen girando hacia la izquierda y las nuevas llegan
-     girando desde la derecha, una tras otra (al ir hacia atrás, al revés). Abajo van
-     flechas y un punto por grupo. Se detiene con el mouse encima o con el foco dentro,
-     al ocultar la pestaña y con «reducir movimiento» (ahí cambia sin animación; las
-     flechas y los puntos siguen sirviendo). */
+     Rotan como «Próximos eventos» de la Iglesia Roca de Salvación (corrección del usuario,
+     11/12/2026, que también pidió quitar el botón Pausar): cada 8 s avanza UNA tarjeta;
+     la de la izquierda sale girando hacia la izquierda, las otras dos se corren un lugar
+     y entra una nueva girando desde la derecha (con la flecha de atrás, al revés). Todas
+     las tarjetas están en la misma casilla de la cuadrícula y se ubican con las clases
+     tst-pos-0, tst-pos-1 y tst-pos-2, así todas miden lo que la más alta y la página no
+     salta. Se ven 3 en computador, 2 en tableta y 1 en celular. Abajo, flechas y un
+     punto por testimonio; en celular también se desliza con el dedo. Se detiene con el
+     mouse encima, con el foco dentro, con la pestaña oculta y con «reducir movimiento»
+     (ahí cambia sin animación; las flechas y los puntos siguen sirviendo). */
   var TESTIMONIOS_A_LA_VEZ = 3;
   var TESTIMONIOS_SEGUNDOS = 8;
   var TESTIMONIOS_GIRO_MS = 700; // igual que la transición de .tst-page .testimonio en testimonios.css
 
-  function rotarTestimoniosPagina(list, items) {
-    var size = TESTIMONIOS_A_LA_VEZ;
-    var groups = [];
-    for (var i = 0; i < items.length; i += size) {
-      var group = items.slice(i, i + size);
-      for (var k = 0; group.length < size && items.length > size; k++) group.push(items[k]);
-      groups.push(group);
-    }
-
-    function paint(index, entering) {
-      list.textContent = "";
-      groups[index].forEach(function (item, position) {
-        var card = testimonioCard(item);
-        card.style.setProperty("--orden", position);
-        if (entering) card.classList.add("tst-entra");
-        list.appendChild(card);
-      });
-    }
-
-    // La lista toma el alto del grupo más alto, para que la página no salte al rotar.
-    function fixHeight() {
-      list.style.minHeight = "";
-      var tallest = 0;
-      for (var g = 0; g < groups.length; g++) {
-        paint(g);
-        tallest = Math.max(tallest, list.offsetHeight);
-      }
-      list.style.minHeight = tallest + "px";
-      paint(typeof current === "number" ? current : 0);
-    }
-
-    var current = 0;
-    paint(0);
-    var old = list.parentNode.querySelector(".tst-controles");
-    if (old) old.remove();
-    if (groups.length < 2) return;
-    fixHeight();
-    var resizeTimer = null;
-    window.addEventListener("resize", function () {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(fixHeight, 200);
+  function rotarTestimonios(list, items) {
+    list.textContent = "";
+    list.classList.add("tst-carrusel");
+    var cards = items.map(function (item) {
+      var card = testimonioCard(item);
+      list.appendChild(card);
+      return card;
     });
 
+    var old = list.parentNode.querySelector(".tst-controles");
+    if (old) old.remove();
+
+    var phone = window.matchMedia("(max-width: 760px)");
+    var narrow = window.matchMedia("(max-width: 1100px)");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0;
+    var perView = TESTIMONIOS_A_LA_VEZ;
     var hovered = false;
-    var busy = false;
     var timer = null;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function wrap(i) {
+      return ((i % cards.length) + cards.length) % cards.length;
+    }
+    function rotates() {
+      return cards.length > perView;
+    }
 
     var controls = document.createElement("div");
     controls.className = "tst-controles";
@@ -1578,18 +1557,19 @@
     var prev = document.createElement("button");
     prev.type = "button";
     prev.className = "tst-flecha";
-    prev.setAttribute("aria-label", "Testimonios anteriores");
+    prev.setAttribute("aria-label", "Testimonio anterior");
     prev.textContent = "‹";
 
     var dots = document.createElement("div");
     dots.className = "tst-puntos";
-    var dotButtons = groups.map(function (group, index) {
+    var dotButtons = cards.map(function (card, index) {
       var dot = document.createElement("button");
       dot.type = "button";
       dot.className = "tst-punto";
-      dot.setAttribute("aria-label", "Ver testimonios " + (index * size + 1) + " a " + Math.min(items.length, index * size + size));
+      dot.setAttribute("aria-label", "Ver desde el testimonio " + (index + 1) + " de " + cards.length);
       dot.addEventListener("click", function () {
-        go(index, true);
+        show(index, index < current ? "atras" : "adelante");
+        restart();
       });
       dots.appendChild(dot);
       return dot;
@@ -1598,7 +1578,7 @@
     var next = document.createElement("button");
     next.type = "button";
     next.className = "tst-flecha";
-    next.setAttribute("aria-label", "Testimonios siguientes");
+    next.setAttribute("aria-label", "Testimonio siguiente");
     next.textContent = "›";
 
     controls.appendChild(prev);
@@ -1606,50 +1586,51 @@
     controls.appendChild(next);
     list.parentNode.insertBefore(controls, list.nextSibling);
 
-    function mark() {
+    function show(target, direction) {
+      var before = {};
+      for (var k = 0; k < perView; k++) before[wrap(current + k)] = true;
+      current = wrap(target);
+      var visible = [];
+      for (var v = 0; v < perView; v++) visible.push(wrap(current + v));
+      list.setAttribute("data-direccion", direction || "adelante");
+      cards.forEach(function (card, index) {
+        var position = visible.indexOf(index);
+        card.classList.toggle("tst-pos-0", position === 0);
+        card.classList.toggle("tst-pos-1", position === 1);
+        card.classList.toggle("tst-pos-2", position === 2);
+        var leaving = position === -1 && before[index] === true;
+        card.classList.toggle("tst-sale", leaving);
+        if (leaving) {
+          window.setTimeout(function () { card.classList.remove("tst-sale"); }, TESTIMONIOS_GIRO_MS);
+        }
+        card.inert = position === -1; // las ocultas no reciben el foco del teclado
+        card.setAttribute("aria-hidden", position === -1 ? "true" : "false");
+      });
       dotButtons.forEach(function (dot, index) {
         dot.setAttribute("aria-current", index === current ? "true" : "false");
       });
     }
 
-    function go(index, byUser, back) {
-      var target = (index + groups.length) % groups.length;
-      if (target === current || busy) return;
-      var backwards = back === undefined ? index < current : back;
-      current = target;
-      mark();
-      if (reduce) {
-        paint(current);
-        if (byUser) restart();
-        return;
-      }
-      busy = true;
-      list.setAttribute("data-direccion", backwards ? "atras" : "adelante");
-      list.querySelectorAll(".testimonio").forEach(function (card) {
-        card.classList.add("tst-sale");
-      });
-      window.setTimeout(function () {
-        paint(current, true);
-        void list.offsetWidth; // el navegador fija la posición de entrada antes de animar
-        list.querySelectorAll(".tst-entra").forEach(function (card) {
-          card.classList.remove("tst-entra");
-        });
-        window.setTimeout(function () { busy = false; }, TESTIMONIOS_GIRO_MS);
-      }, TESTIMONIOS_GIRO_MS * 0.6);
-      if (byUser) restart();
-    }
-
     function restart() {
       window.clearInterval(timer);
       timer = null;
-      if (reduce || hovered) return;
+      if (reduce || hovered || !rotates()) return;
       timer = window.setInterval(function () {
-        go(current + 1, false, false);
+        if (!document.hidden) show(current + 1, "adelante");
       }, TESTIMONIOS_SEGUNDOS * 1000);
     }
 
-    prev.addEventListener("click", function () { go(current - 1, true, true); });
-    next.addEventListener("click", function () { go(current + 1, true, false); });
+    function setup() {
+      var fits = phone.matches ? 1 : (narrow.matches ? 2 : TESTIMONIOS_A_LA_VEZ);
+      perView = Math.max(1, Math.min(fits, cards.length));
+      list.setAttribute("data-por-vista", String(perView));
+      controls.hidden = !rotates();
+      show(current, "adelante");
+      restart();
+    }
+
+    prev.addEventListener("click", function () { show(current - 1, "atras"); restart(); });
+    next.addEventListener("click", function () { show(current + 1, "adelante"); restart(); });
 
     var zone = list.parentNode;
     zone.addEventListener("mouseenter", function () { hovered = true; restart(); });
@@ -1660,8 +1641,24 @@
       if (document.hidden) { window.clearInterval(timer); timer = null; } else { restart(); }
     });
 
-    mark();
-    restart();
+    // Deslizar con el dedo
+    var startX = null;
+    list.addEventListener("pointerdown", function (event) { startX = event.clientX; });
+    list.addEventListener("pointerup", function (event) {
+      if (startX === null || !rotates()) return;
+      var distance = event.clientX - startX;
+      startX = null;
+      if (Math.abs(distance) > 50) {
+        if (distance < 0) show(current + 1, "adelante"); else show(current - 1, "atras");
+        restart();
+      }
+    });
+
+    if (phone.addEventListener) {
+      phone.addEventListener("change", setup);
+      narrow.addEventListener("change", setup);
+    }
+    setup();
   }
 
   function renderTestimoniosPage(list, summary, items) {
@@ -1673,7 +1670,7 @@
       list.appendChild(empty);
       return;
     }
-    rotarTestimoniosPagina(list, items);
+    rotarTestimonios(list, items);
 
     var rated = items.filter(function (item) {
       return Number(item.calificacion) >= 1;

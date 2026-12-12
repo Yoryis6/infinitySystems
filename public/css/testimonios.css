@@ -87,12 +87,6 @@
 }
 
 /* Lista: misma tarjeta de Inicio, en columnas */
-#main_MF .tst-page .testimonios-lista {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px));
-  justify-content: center;
-  gap: 20px;
-}
 #main_MF .tst-page .testimonio {
   display: flex;
   flex-direction: column;
@@ -127,102 +121,8 @@
   color: #EFFFEB;
   font-weight: 500;
 }
-/* Rotación: 3 tarjetas a la vez (pedido del usuario, 11/12/2026) con el giro 3D de los
-   testimonios de la Iglesia Roca de Salvación: las que salen giran hacia la izquierda y
-   las nuevas llegan girando desde la derecha, una tras otra (--orden la pone infinity.js;
-   hacia atrás, al revés). Abajo, flechas y un punto por grupo. Las tarjetas de un grupo
-   miden lo mismo para que la sección no salte de tamaño entre grupos. */
-#main_MF .tst-page .testimonios-lista {
-  grid-template-columns: repeat(3, minmax(0, 380px));
-  perspective: 1400px;
-}
-#main_MF .tst-page .testimonios-lista .testimonio {
-  transform-origin: 50% 50%;
-  backface-visibility: hidden;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, filter 0.25s ease;
-  transition-delay: calc(var(--orden, 0) * 90ms), calc(var(--orden, 0) * 90ms), 0s, 0s;
-}
-#main_MF .tst-page .testimonios-lista .testimonio.tst-sale {
-  opacity: 0;
-  transform: translateX(-42%) rotateY(32deg) scale(0.88);
-}
-#main_MF .tst-page .testimonios-lista .testimonio.tst-entra {
-  opacity: 0;
-  transform: translateX(42%) rotateY(-32deg) scale(0.88);
-  transition: none;
-}
-#main_MF .tst-page .testimonios-lista[data-direccion="atras"] .testimonio.tst-sale {
-  transform: translateX(42%) rotateY(-32deg) scale(0.88);
-}
-#main_MF .tst-page .testimonios-lista[data-direccion="atras"] .testimonio.tst-entra {
-  transform: translateX(-42%) rotateY(32deg) scale(0.88);
-}
-#main_MF .tst-controles {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 24px;
-}
-#main_MF .tst-flecha {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid #484D47;
-  border-radius: 999px;
-  background: rgba(24, 26, 24, 0.75);
-  color: #EFFFEB;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-}
-#main_MF .tst-flecha:hover,
-#main_MF .tst-flecha:focus-visible {
-  border-color: #1E9BFF;
-  color: #1E9BFF;
-  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
-  outline: none;
-}
-#main_MF .tst-puntos {
-  display: flex;
-  gap: 4px;
-}
-#main_MF .tst-punto {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-#main_MF .tst-punto::before {
-  content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: auto;
-  border-radius: 50%;
-  background: #484D47;
-  transition: background-color 0.25s ease, transform 0.25s ease;
-}
-#main_MF .tst-punto[aria-current="true"]::before {
-  background: #1E9BFF;
-  transform: scale(1.25);
-}
-#main_MF .tst-punto:focus-visible {
-  outline: 2px solid #1E9BFF;
-  border-radius: 50%;
-}
-@media screen and (max-width: 1023px) {
-  #main_MF .tst-page .testimonios-lista {
-    grid-template-columns: minmax(0, 520px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #main_MF .tst-page .testimonios-lista .testimonio { transition: none; }
-}
+/* La rotación de las tarjetas (como «Próximos eventos» de la iglesia) está en
+   site-overrides.css, «Carrusel de testimonios», porque Inicio usa la misma. */
 
 #main_MF .tst-cargando,
 #main_MF .tst-vacio {
@@ -312,10 +212,4 @@
   object-fit: cover;
   opacity: 0;
   transition: opacity 0.8s ease;
-}
-
-/* El giro saca las tarjetas un poco hacia los lados: sin esto, en celular la página se
-   podría mover de lado mientras giran. */
-#main_MF .tst-lista-seccion {
-  overflow-x: clip;
 }
