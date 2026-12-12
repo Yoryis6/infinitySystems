@@ -1401,7 +1401,7 @@
      - Inicio › «Lo que dicen nuestros clientes»: dentro de «Cómo funciona», entre
        las tarjetas y el botón, solo con «minimo_para_mostrar» (3) o más, y con un
        enlace a la página completa.
-     - testimonios.html: todos, con el promedio de estrellas y el total.
+     - testimonios.html: todos (de a 3 que rotan), con el promedio de estrellas y el total.
      Todo el texto se pone con textContent, nunca como HTML. */
   function testimonioCard(item) {
     var card = document.createElement("figure");
@@ -1510,6 +1510,155 @@
     host.insertBefore(block, button || null);
   }
 
+  /* Página Testimonios: 3 tarjetas a la vez que rotan (pedido del usuario, 11/12/2026:
+     «que solo queden 3 tarjetas y que se vayan rotando» en vez de las 9 a la vista).
+     Los testimonios se reparten en grupos de 3 (el último se completa con los primeros)
+     y cada 8 s se cambia de grupo con un difuminado. Abajo van flechas, un punto por
+     grupo y el botón Pausar/Reanudar (las pautas de accesibilidad piden poder detener
+     lo que se mueve solo). Se detiene con el mouse encima o con el foco dentro, y no
+     rota sola con «reducir movimiento» (las flechas y los puntos siguen sirviendo). */
+  var TESTIMONIOS_A_LA_VEZ = 3;
+  var TESTIMONIOS_SEGUNDOS = 8;
+
+  function rotarTestimoniosPagina(list, items) {
+    var size = TESTIMONIOS_A_LA_VEZ;
+    var groups = [];
+    for (var i = 0; i < items.length; i += size) {
+      var group = items.slice(i, i + size);
+      for (var k = 0; group.length < size && items.length > size; k++) group.push(items[k]);
+      groups.push(group);
+    }
+
+    function paint(index) {
+      list.textContent = "";
+      groups[index].forEach(function (item) {
+        list.appendChild(testimonioCard(item));
+      });
+    }
+
+    // La lista toma el alto del grupo más alto, para que la página no salte al rotar.
+    function fixHeight() {
+      list.style.minHeight = "";
+      var tallest = 0;
+      for (var g = 0; g < groups.length; g++) {
+        paint(g);
+        tallest = Math.max(tallest, list.offsetHeight);
+      }
+      list.style.minHeight = tallest + "px";
+      paint(typeof current === "number" ? current : 0);
+    }
+
+    var current = 0;
+    paint(0);
+    var old = list.parentNode.querySelector(".tst-controles");
+    if (old) old.remove();
+    if (groups.length < 2) return;
+    fixHeight();
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(fixHeight, 200);
+    });
+
+    var paused = false;
+    var hovered = false;
+    var timer = null;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var controls = document.createElement("div");
+    controls.className = "tst-controles";
+
+    var prev = document.createElement("button");
+    prev.type = "button";
+    prev.className = "tst-flecha";
+    prev.setAttribute("aria-label", "Testimonios anteriores");
+    prev.textContent = "‹";
+
+    var dots = document.createElement("div");
+    dots.className = "tst-puntos";
+    var dotButtons = groups.map(function (group, index) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "tst-punto";
+      dot.setAttribute("aria-label", "Ver testimonios " + (index * size + 1) + " a " + Math.min(items.length, index * size + size));
+      dot.addEventListener("click", function () {
+        go(index, true);
+      });
+      dots.appendChild(dot);
+      return dot;
+    });
+
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "tst-flecha";
+    next.setAttribute("aria-label", "Testimonios siguientes");
+    next.textContent = "›";
+
+    var pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "tst-pausa";
+
+    controls.appendChild(prev);
+    controls.appendChild(dots);
+    controls.appendChild(next);
+    if (!reduce) controls.appendChild(pause);
+    list.parentNode.insertBefore(controls, list.nextSibling);
+
+    function mark() {
+      dotButtons.forEach(function (dot, index) {
+        dot.setAttribute("aria-current", index === current ? "true" : "false");
+      });
+      pause.textContent = paused ? "▶ Reanudar" : "❚❚ Pausar";
+      pause.setAttribute("aria-pressed", paused ? "true" : "false");
+    }
+
+    function go(index, byUser) {
+      var target = (index + groups.length) % groups.length;
+      if (target === current) return;
+      current = target;
+      if (reduce) {
+        paint(current);
+      } else {
+        list.classList.add("tst-saliendo");
+        window.setTimeout(function () {
+          paint(current);
+          list.classList.remove("tst-saliendo");
+        }, 350);
+      }
+      mark();
+      if (byUser) restart();
+    }
+
+    function restart() {
+      window.clearInterval(timer);
+      timer = null;
+      if (reduce || paused || hovered) return;
+      timer = window.setInterval(function () {
+        go(current + 1, false);
+      }, TESTIMONIOS_SEGUNDOS * 1000);
+    }
+
+    prev.addEventListener("click", function () { go(current - 1, true); });
+    next.addEventListener("click", function () { go(current + 1, true); });
+    pause.addEventListener("click", function () {
+      paused = !paused;
+      mark();
+      restart();
+    });
+
+    var zone = list.parentNode;
+    zone.addEventListener("mouseenter", function () { hovered = true; restart(); });
+    zone.addEventListener("mouseleave", function () { hovered = false; restart(); });
+    zone.addEventListener("focusin", function () { hovered = true; restart(); });
+    zone.addEventListener("focusout", function () { hovered = false; restart(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { window.clearInterval(timer); timer = null; } else { restart(); }
+    });
+
+    mark();
+    restart();
+  }
+
   function renderTestimoniosPage(list, summary, items) {
     list.textContent = "";
     if (!items.length) {
@@ -1519,9 +1668,7 @@
       list.appendChild(empty);
       return;
     }
-    items.forEach(function (item) {
-      list.appendChild(testimonioCard(item));
-    });
+    rotarTestimoniosPagina(list, items);
 
     var rated = items.filter(function (item) {
       return Number(item.calificacion) >= 1;

@@ -127,6 +127,92 @@
   color: #EFFFEB;
   font-weight: 500;
 }
+/* Rotación: 3 tarjetas a la vez (pedido del usuario, 11/12/2026). Al cambiar de grupo
+   las tarjetas se difuminan; abajo, flechas, un punto por grupo y Pausar/Reanudar.
+   Las tarjetas de un grupo miden lo mismo (columnas iguales) para que la sección no
+   salte de tamaño entre grupos. */
+#main_MF .tst-page .testimonios-lista {
+  grid-template-columns: repeat(3, minmax(0, 380px));
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+#main_MF .tst-page .testimonios-lista.tst-saliendo {
+  opacity: 0;
+  filter: blur(6px);
+}
+#main_MF .tst-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+#main_MF .tst-flecha,
+#main_MF .tst-pausa {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #484D47;
+  border-radius: 999px;
+  background: rgba(24, 26, 24, 0.75);
+  color: #EFFFEB;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+#main_MF .tst-pausa {
+  font-size: 13px;
+  padding: 0 16px;
+}
+#main_MF .tst-flecha:hover,
+#main_MF .tst-pausa:hover,
+#main_MF .tst-flecha:focus-visible,
+#main_MF .tst-pausa:focus-visible {
+  border-color: #1E9BFF;
+  color: #1E9BFF;
+  box-shadow: 0 0 0 1px #1E9BFF, 0 0 18px rgba(30, 155, 255, 0.3);
+  outline: none;
+}
+#main_MF .tst-puntos {
+  display: flex;
+  gap: 4px;
+}
+#main_MF .tst-punto {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#main_MF .tst-punto::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border-radius: 50%;
+  background: #484D47;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+#main_MF .tst-punto[aria-current="true"]::before {
+  background: #1E9BFF;
+  transform: scale(1.25);
+}
+#main_MF .tst-punto:focus-visible {
+  outline: 2px solid #1E9BFF;
+  border-radius: 50%;
+}
+@media screen and (max-width: 1023px) {
+  #main_MF .tst-page .testimonios-lista {
+    grid-template-columns: minmax(0, 520px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main_MF .tst-page .testimonios-lista { transition: none; }
+}
+
 #main_MF .tst-cargando,
 #main_MF .tst-vacio {
   grid-column: 1 / -1;
