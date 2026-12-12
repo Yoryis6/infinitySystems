@@ -1513,12 +1513,16 @@
   /* Página Testimonios: 3 tarjetas a la vez que rotan (pedido del usuario, 11/12/2026:
      «que solo queden 3 tarjetas y que se vayan rotando» en vez de las 9 a la vista).
      Los testimonios se reparten en grupos de 3 (el último se completa con los primeros)
-     y cada 8 s se cambia de grupo con un difuminado. Abajo van flechas, un punto por
-     grupo y el botón Pausar/Reanudar (las pautas de accesibilidad piden poder detener
-     lo que se mueve solo). Se detiene con el mouse encima o con el foco dentro, y no
-     rota sola con «reducir movimiento» (las flechas y los puntos siguen sirviendo). */
+     y cada 8 s se cambia de grupo con el mismo giro 3D de los testimonios de la Iglesia
+     Roca de Salvación (corrección del usuario, 11/12/2026, que también pidió quitar el
+     botón Pausar): las 3 tarjetas salen girando hacia la izquierda y las nuevas llegan
+     girando desde la derecha, una tras otra (al ir hacia atrás, al revés). Abajo van
+     flechas y un punto por grupo. Se detiene con el mouse encima o con el foco dentro,
+     al ocultar la pestaña y con «reducir movimiento» (ahí cambia sin animación; las
+     flechas y los puntos siguen sirviendo). */
   var TESTIMONIOS_A_LA_VEZ = 3;
   var TESTIMONIOS_SEGUNDOS = 8;
+  var TESTIMONIOS_GIRO_MS = 700; // igual que la transición de .tst-page .testimonio en testimonios.css
 
   function rotarTestimoniosPagina(list, items) {
     var size = TESTIMONIOS_A_LA_VEZ;
@@ -1529,10 +1533,13 @@
       groups.push(group);
     }
 
-    function paint(index) {
+    function paint(index, entering) {
       list.textContent = "";
-      groups[index].forEach(function (item) {
-        list.appendChild(testimonioCard(item));
+      groups[index].forEach(function (item, position) {
+        var card = testimonioCard(item);
+        card.style.setProperty("--orden", position);
+        if (entering) card.classList.add("tst-entra");
+        list.appendChild(card);
       });
     }
 
@@ -1560,8 +1567,8 @@
       resizeTimer = window.setTimeout(fixHeight, 200);
     });
 
-    var paused = false;
     var hovered = false;
+    var busy = false;
     var timer = null;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1594,57 +1601,55 @@
     next.setAttribute("aria-label", "Testimonios siguientes");
     next.textContent = "›";
 
-    var pause = document.createElement("button");
-    pause.type = "button";
-    pause.className = "tst-pausa";
-
     controls.appendChild(prev);
     controls.appendChild(dots);
     controls.appendChild(next);
-    if (!reduce) controls.appendChild(pause);
     list.parentNode.insertBefore(controls, list.nextSibling);
 
     function mark() {
       dotButtons.forEach(function (dot, index) {
         dot.setAttribute("aria-current", index === current ? "true" : "false");
       });
-      pause.textContent = paused ? "▶ Reanudar" : "❚❚ Pausar";
-      pause.setAttribute("aria-pressed", paused ? "true" : "false");
     }
 
-    function go(index, byUser) {
+    function go(index, byUser, back) {
       var target = (index + groups.length) % groups.length;
-      if (target === current) return;
+      if (target === current || busy) return;
+      var backwards = back === undefined ? index < current : back;
       current = target;
+      mark();
       if (reduce) {
         paint(current);
-      } else {
-        list.classList.add("tst-saliendo");
-        window.setTimeout(function () {
-          paint(current);
-          list.classList.remove("tst-saliendo");
-        }, 350);
+        if (byUser) restart();
+        return;
       }
-      mark();
+      busy = true;
+      list.setAttribute("data-direccion", backwards ? "atras" : "adelante");
+      list.querySelectorAll(".testimonio").forEach(function (card) {
+        card.classList.add("tst-sale");
+      });
+      window.setTimeout(function () {
+        paint(current, true);
+        void list.offsetWidth; // el navegador fija la posición de entrada antes de animar
+        list.querySelectorAll(".tst-entra").forEach(function (card) {
+          card.classList.remove("tst-entra");
+        });
+        window.setTimeout(function () { busy = false; }, TESTIMONIOS_GIRO_MS);
+      }, TESTIMONIOS_GIRO_MS * 0.6);
       if (byUser) restart();
     }
 
     function restart() {
       window.clearInterval(timer);
       timer = null;
-      if (reduce || paused || hovered) return;
+      if (reduce || hovered) return;
       timer = window.setInterval(function () {
-        go(current + 1, false);
+        go(current + 1, false, false);
       }, TESTIMONIOS_SEGUNDOS * 1000);
     }
 
-    prev.addEventListener("click", function () { go(current - 1, true); });
-    next.addEventListener("click", function () { go(current + 1, true); });
-    pause.addEventListener("click", function () {
-      paused = !paused;
-      mark();
-      restart();
-    });
+    prev.addEventListener("click", function () { go(current - 1, true, true); });
+    next.addEventListener("click", function () { go(current + 1, true, false); });
 
     var zone = list.parentNode;
     zone.addEventListener("mouseenter", function () { hovered = true; restart(); });
