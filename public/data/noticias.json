@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T05:51:47Z",
+  "updatedAt": "2026-12-13T04:24:13Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -17,7 +17,7 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 11
     },
     {
       "name": "Xataka",
@@ -28,8 +28,9 @@
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": true,
-      "itemCount": 1
+      "ok": false,
+      "itemCount": 0,
+      "error": "Feed contained no usable articles"
     },
     {
       "name": "Hipertextual",
@@ -39,6 +40,86 @@
     }
   ],
   "articles": [
+    {
+      "title": "HM Hospitales avisa de una filtración: DNI, teléfono y datos de la historia clínica de pacientes, expuestos en internet",
+      "url": "https://www.xataka.com/seguridad/hm-hospitales-avisa-filtracion-dni-telefono-datos-historia-clinica-pacientes-expuestos-internet",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-12T18:02:02Z",
+      "summary": "HM Hospitales, uno de los grandes grupos hospitalarios de la sanidad privada en España, ha reconocido que se han publicado en internet datos personales y médicos de sus pacientes. El grupo afirma que supo del incidente de seguridad el 4 de diciembre, sin embargo ha sido una semana más tarde (el 11 de diciembre por la tarde) cuando ha hecho público que terceros han publicado sin autorización datos sensibles. Qué ha pasado . De acuerdo con el comunicado, los datos que se han filtrado incluyen nomb"
+    },
+    {
+      "title": "La escasez de chips amenaza con subir el precio de los coches en 2027",
+      "url": "https://hipertextual.com/movilidad/crisis-memoria-encarece-coches-2027/",
+      "source": "Hipertextual",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-12T17:00:00Z",
+      "summary": "Los coches serían la próxima víctima de la crisis de componentes que ha puesto de cabeza a la industria tecnológica. La escasez de memoria provocada por el auge de la inteligencia artificial provocará una subida de precio en los coches en 2027. Los fabricantes enfrentan una nueva presión sobre el suministro de chips de memoria, […] Seguir leyendo: La escasez de chips amenaza con subir el precio de los coches en 2027"
+    },
+    {
+      "title": "Salesforce y OpenAI integran ChatGPT para gestionar ventas y clientes",
+      "url": "https://www.enter.co/empresas/salesforce-openai-chatgptforce-gestion-ventas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-12T16:53:06Z",
+      "summary": "Salesforce y OpenAI anunciaron ChatGPTforce, una integración que permitirá a las empresas consultar información de sus clientes, gestionar oportunidades comerciales, preparar campañas y ejecutar tareas de ventas directamente desde ChatGPT. La novedad también incorpora agentes de inteligencia artificial capaces de continuar trabajando incluso después de que el usuario cierre la conversación. El acuerdo amplía la alianza […]"
+    },
+    {
+      "title": "Vulnerabilidad en Microsoft IIS: Colcert pide actualizar los servidores ante una falla ya explotada",
+      "url": "https://impactotic.co/ciberseguridad/vulnerabilidad-en-microsoft-iis-colcert/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-12T14:44:49Z",
+      "summary": "Microsoft corrigió el 10 de diciembre la vulnerabilidad CVE-2026-105519 en su servidor web IIS, que ya aprovechan redes de ciberdelincuencia. Colcert pidió a entidades públicas y empresas de Colombia instalar el parche y reiniciar sus servidores."
+    },
+    {
+      "title": "Verificación de edad en internet: qué exige Colombia",
+      "url": "https://www.enter.co/colombia/verificacion-de-edad-en-internet-que-exige-colombia/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-12T12:46:13Z",
+      "summary": "La verificación de edad en internet hace parte de las medidas que Colombia adoptó para proteger a niños y adolescentes en entornos digitales. El Decreto 0769 de 2026 pide ajustar el mecanismo al nivel de riesgo y deja abierta la elección del método. Un informe de Pasion Prepagos muestra cuántos perfiles llegaron a verificarse en […]"
+    },
+    {
+      "title": "WhatsApp estrena \"Alerta de estafas\" para avisar cuando te escribe un desconocido sospechoso",
+      "url": "https://www.xataka.com/aplicaciones/whatsapp-estrena-alerta-estafas-para-avisar-cuando-te-escribe-desconocido-sospechoso",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-12T10:01:29Z",
+      "summary": "Te llega una notificación de WhatsApp. Un número que no tienes guardado te escribe para ofrecerte dinero fácil, o para decirte que un paquete sigue retenido hasta que pagues una tarifa. Son mensajes fraudulentos que muchos usuarios de WhatsApp ya conocemos, y que funcionan cuando pillan a alguien con prisa o con la guardia baja. Hasta ahora, descubrir el engaño dependía sobre todo de que te parases a leer con la desconfianza que dan las malas experiencias. Ahora, Meta, la empresa dueña de WhatsA"
+    },
+    {
+      "title": "Con este truco puedes acceder al mejor minijuego de Google Chrome sin quedarte sin internet",
+      "url": "https://hipertextual.com/internet/truco-minijuego-dinosaurio-google-chrome-sin-perder-inter/",
+      "source": "Hipertextual",
+      "category": "redes",
+      "publishedAt": "2026-12-12T10:00:00Z",
+      "summary": "El minijuego del dinosaurio es una de las características más simpáticas de Google Chrome. El navegador lo introdujo como un modo de amenizar la espera tras un corte de internet y con el correr de los años se convirtió en el easter egg más celebrado por los usuarios. Lo que muchos aún no saben es […] Seguir leyendo: Con este truco puedes acceder al mejor minijuego de Google Chrome sin quedarte sin internet"
+    },
+    {
+      "title": "Bélgica dice no a Google por segunda vez en dos semanas: el centro de datos que pasó de 60 a 162 MW",
+      "url": "https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-12T09:01:22Z",
+      "summary": "Valonia ha rechazado el permiso que Google había pedido para construir un centro de datos en Écaussinnes, a unos 35 kilómetros de Bruselas. Es el segundo varapalo consecutivo en menos de dos semanas: a finales de noviembre, las autoridades belgas ya paralizaron otro proyecto de la compañía cerca de Charleroi, como recoge RTBF , la radiotelevisión pública belga francófona, en otro proyecto que está fraguándose cerca de Charleroi. ¿El motivo? Al parecer, Google cambió su proyecto en mitad de los t"
+    },
+    {
+      "title": "Una mancha blanca de 20 kilómetros cuadrados avanza en el Mar Menor: amenaza la recuperación de sus praderas submarinas",
+      "url": "https://www.xataka.com/ecologia-y-naturaleza/mancha-blanca-20-kilometros-cuadrados-avanza-mar-menor-amenaza-ahogar-sus-praderas-submarinas",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-12T08:20:00Z",
+      "summary": "La imagen que ves sobre estas líneas está cogida del satélite Copernicus y son literalmente, de hace un par de días: las he tomado hoy sábado del Copernicus Browser , donde puedes desplazar las flechas para elegir qué quieres ver, las capas y el zoom. No he elegido el Mar Menor por casualidad: ahí hay una llamativa mancha blanca. Si cambias la fecha a lo largo de los años anteriores, podrás ver cómo ha ido evolucionando y en líneas generales, creciendo hasta lo que es ahora. Hoy rodea la isla pe"
+    },
+    {
+      "title": "Esta app gratuita comprime vídeos directamente desde tu móvil sin necesidad de un ordenador y sin subirlos a internet",
+      "url": "https://hipertextual.com/guias/comprimir-videos-telefono-movil-android-iphone-minimo/",
+      "source": "Hipertextual",
+      "category": "redes",
+      "publishedAt": "2026-12-12T08:00:45Z",
+      "summary": "El primer video que subieron a YouTube tenía una resolución de 240p, es decir, 426x240 píxeles. Nada mal para la época. Hoy, en cambio, puedes subir videos de 3840x2160 píxeles, es decir, en calidad 2160p o 4K. Y grabado con tu teléfono móvil, ya que la mayoría de dispositivos ya cuentan con una cámara de […] Seguir leyendo: Esta app gratuita comprime vídeos directamente desde tu móvil sin necesidad de un ordenador y sin subirlos a internet"
+    },
     {
       "title": "Vista aérea con IA: Tesla recrea el entorno del carro como si lo grabara un dron",
       "url": "https://impactotic.co/innovacion/vista-aerea-con-ia-carros-dron/",
@@ -121,7 +202,7 @@
     },
     {
       "title": "Tendencias de ciberseguridad para 2027: Agentes de IA y ataques más baratos",
-      "url": "https://impactotic.co/ciber-seguridad/tendencias-de-ciberseguridad-para-2027/",
+      "url": "https://impactotic.co/ciberseguridad/tendencias-de-ciberseguridad-para-2027/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-11T16:41:55Z",
@@ -160,14 +241,6 @@
       "summary": "Los subtítulos creados por personas siguen siendo necesarios para el público sordo: la IA transcribe voces, pero no interpreta sonidos, música ni emociones, explica Luz Belenguer Cortés, de la Universitat Jaume I."
     },
     {
-      "title": "Regalos misteriosos y descuentazos de hasta el 75%: así son las ofertas navideñas 2026 de Epic Games en videojuegos para PC",
-      "url": "https://www.xataka.com/seleccion/regalos-misteriosos-descuentazos-75-asi-ofertas-navidenas-2026-epic-games-videojuegos-para-pc",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-11T12:45:21Z",
-      "summary": "Como cada año por estas fechas, multitud de tiendas de videojuegos digitales dan el pistoletazo de salida a sus ofertas navideñas. Lo que, en el terreno del PC, tiene dos grandes referentes: Steam y Epic Games . Y esta última ya ha comenzado con una nueva tanda de regalos misteriosos (cuyo primer juego gratuito es 'Skull and Bones Deluxe Edition' ) y descuentazos en algunos de los mejores títulos de los últimos años. 'Skull and Bones Deluxe Edition' PVP en Epic Games — 0,00 € El precio podría va"
-    },
-    {
       "title": "Comercio electrónico en Colombia: Las 7 tendencias que anticipa la CCCE para 2027",
       "url": "https://impactotic.co/formatos/noticias-tic/comercio-electronico-colombia-tendencias-2027/",
       "source": "Impacto TIC",
@@ -176,32 +249,8 @@
       "summary": "La Cámara Colombiana de Comercio Electrónico identificó 7 tendencias para 2027, entre ellas Bre-B, la Inteligencia Artificial y la competencia de plataformas extranjeras. En el tercer trimestre de 2026, las compras en línea crecieron 27,4 %."
     },
     {
-      "title": "Samsung ha dado un paso inédito en el hardware de sus televisores: montar procesadores de Amlogic que no fabrican ellos",
-      "url": "https://www.xataka.com/televisores/samsung-ha-dado-paso-inedito-hardware-sus-televisores-montar-procesadores-amlogic-que-no-fabrican-ellos",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-11T11:22:43Z",
-      "summary": "Samsung es uno de los mayores fabricantes de semiconductores del mundo, por eso resulta llamativa la noticia que publicaba en exclusiva Digitimes en la que se desvelaba que la compañía surcoreana iba a recurrir a la china Amlogic como proveedor de los procesadores de sus televisores. Amlogic diseña chips, pero no tiene fábricas propias en las que fabricarlos. Por eso llama la atención este movimiento de Samsung. La empresa china ya ha confirmado en su informe trimestral su entrada en la cadena d"
-    },
-    {
-      "title": "Desde portátiles económicos a equipos profesionales: la Navidad de ASUS trae descuentos y un calendario de adviento con regalos",
-      "url": "https://www.xataka.com/seleccion/portatiles-economicos-a-equipos-profesionales-navidad-asus-trae-descuentos-calendario-adviento-regalos",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-11T10:31:22Z",
-      "summary": "Que en Black Friday viéramos prácticamente los mejores descuentos del año no quiere decir que ya no haya ofertas. Todavía faltan algunas semanas para que termine 2026 y son varias las tiendas que tienen promo de Navidad, como es el caso de ASUS. Una tienda que, de hecho, tiene su propio calendario de adviento con ventajas exclusivas para miembros, como cupones o regalos . ASUS Zenbook 14 (UX3480, Qualcomm) PVP en ASUS — 799,99 € El precio podría variar. Obtenemos comisión por estos enlaces Más a"
-    },
-    {
-      "title": "Proton VPN asegura que LaLiga le pidió bloquear más de 200.000 entradas en apenas 14 minutos. Y Proton se negó",
-      "url": "https://www.xataka.com/internet-y-television/laliga-envio-200-000-entradas-a-proton-vpn-bloqueara-14-minutos-proton-se-nego",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-11T09:38:00Z",
-      "summary": "\"17 de octubre, 20:46. Solo faltaban 14 minutos para que comenzara el partido entre el Valencia y el Athletic. LaLiga envió a Proton una lista de 217.080 entradas para bloquear\". Así comienza la publicación que Proton VPN, el servicio de VPN de la empresa suiza Proton AG, ha compartido en redes para cargar contra los bloqueos de LaLiga y oponerse a que se extienda a toda la UE. 4 milisegundos para revisar. Las cuentas están claras: revisar una lista de 217.080 entradas para bloquear en 14 minuto"
-    },
-    {
       "title": "Inteligencia Artificial en las empresas: La ventana de oportunidad se está cerrando, advierte Juan Pablo Consuegra",
-      "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/juan-pablo-consuegra-wonderful-inteligencia-artificial/",
+      "url": "https://impactotic.co/inteligencia-artificial/juan-pablo-consuegra-wonderful-inteligencia-artificial/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-11T02:49:38Z",
@@ -209,7 +258,7 @@
     },
     {
       "title": "Uso de IA en Colombia: Solo el 18 % de los adultos la usó en 2024, el nivel más bajo de la Ocde",
-      "url": "https://impactotic.co/micrositios-tic/inteligencia-artificial/uso-ia-colombia-ocde/",
+      "url": "https://impactotic.co/inteligencia-artificial/uso-ia-colombia-ocde/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-10T21:56:00Z",
@@ -217,31 +266,15 @@
     },
     {
       "title": "Accesos privilegiados: Las identidades con permisos críticos se multiplican con la nube y la IA",
-      "url": "https://impactotic.co/ciber-seguridad/accesos-privilegiados-identidades-nube-ia/",
+      "url": "https://impactotic.co/ciberseguridad/accesos-privilegiados-identidades-nube-ia/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-10T21:42:35Z",
       "summary": "La nube, la automatización y la IA multiplican los accesos privilegiados en las empresas. El 86 % de las organizaciones consultadas por la Identity Defined Security Alliance sufrió al menos un incidente relacionado con identidades."
     },
     {
-      "title": "Lo próximo de ChatGPT podrá hacer llamadas por ti",
-      "url": "https://hipertextual.com/tecnologia/openai-chatgpt-dots-llamadas-en-tu-nombre/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T20:10:47Z",
-      "summary": "Vivimos en una época en la que la gran mayoría de las personas le tenemos aversión a las llamadas. No importa de qué marca sea nuestro móvil, es probable que para lo que menos lo usemos sea para hablar por teléfono con otra persona. Y esto no aplica solo para las llamadas entrantes, sino también […] Seguir leyendo: Lo próximo de ChatGPT podrá hacer llamadas por ti"
-    },
-    {
-      "title": "Si siempre olvidas dónde dejas las cosas, lo último de Gemini te interesa",
-      "url": "https://hipertextual.com/inteligencia-artificial/gemini-home-memoria-objetos-casa/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T18:10:45Z",
-      "summary": "Google sigue añadiendo funciones de IA en todas sus aplicaciones y servicios y la más reciente tiene que ver con el hogar conectado. Gemini for Home recibirá una función que te ayudará a recordar información personal y localizar objetos o personas dentro de la casa. Si olvidas con frecuencia las cosas o no recuerdas dónde […] Seguir leyendo: Si siempre olvidas dónde dejas las cosas, lo último de Gemini te interesa"
-    },
-    {
       "title": "6 de cada 10 empresas creen haber sufrido ciberataques con IA, según Boston Consulting Group",
-      "url": "https://impactotic.co/ciber-seguridad/ciberataques-con-ia-empresas/",
+      "url": "https://impactotic.co/ciberseguridad/ciberataques-con-ia-empresas/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-10T17:54:50Z",
@@ -253,7 +286,8 @@
       "source": "Genbeta",
       "category": "desarrollo",
       "publishedAt": "2026-12-10T16:01:23Z",
-      "summary": "Si queremos evitar que alguien entre en nuestro edificio durante la noche, podemos cerrar con llave la puerta del portal. El problema surge cuando, para salir a la calle, los vecinos también necesitan utilizar una llave. En caso de incendio, tendríamos que llevarla encima para poder abandonar el inmueble. El apartado 6 de la sección SI 3 del Código Técnico de la Edificación regula precisamente este tipo de situaciones. Las puertas previstas como salida de planta o de edificio, así como las desti"
+      "summary": "Si queremos evitar que alguien entre en nuestro edificio durante la noche, podemos cerrar con llave la puerta del portal. El problema surge cuando, para salir a la calle, los vecinos también necesitan utilizar una llave. En caso de incendio, tendríamos que llevarla encima para poder abandonar el inmueble. El apartado 6 de la sección SI 3 del Código Técnico de la Edificación regula precisamente este tipo de situaciones. Las puertas previstas como salida de planta o de edificio, así como las desti",
+      "stale": true
     },
     {
       "title": "“Una empresa mediocre es aquella que se subordina a las herramientas”: Diego Cuadros (Pillow)",
@@ -262,30 +296,6 @@
       "category": "consultoria",
       "publishedAt": "2026-12-10T15:10:19Z",
       "summary": "En una conversación sobre liderazgo e Inteligencia Artificial, Diego Cuadros, cofundador de Pillow, explica por qué las decisiones, la retroalimentación y la visión de una empresa siguen siendo tareas humanas."
-    },
-    {
-      "title": "China domina el mercado de robots humanoides: 5 empresas concentran el 85 % de los envíos mundiales",
-      "url": "https://www.enter.co/chips-bits/china-domina-el-mercado-de-robots-humanoides-5-empresas-concentran-el-85-de-los-envios-mundiales/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-10T11:27:13Z",
-      "summary": "Los robots humanoides superaron los 16.000 envíos en todo el mundo durante el tercer trimestre de 2026. Con ese resultado, las entregas acumuladas del año rebasaron las 38.000 unidades, de acuerdo con un informe de Counterpoint Research publicado el 3 de diciembre. El crecimiento estuvo impulsado por la incorporación de estas máquinas a actividades de […]"
-    },
-    {
-      "title": "Ciberataques dejan fuera de servicio portales de desempleo en siete estados de EE. UU.",
-      "url": "https://www.enter.co/empresas/seguridad/ataques-portales-desempleo-ee-uu-ia/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-10T11:18:59Z",
-      "summary": "Los ataques a portales de desempleo en Estados Unidos ya dejaron sin servicio a al menos siete estados. Según Associated Press, al menos 17 estados sufrieron ataques que comenzaron el viernes 4 de diciembre. Una fuente del gobierno dijo a la agencia que involucran inteligencia artificial. Además, el Departamento de Trabajo abrió una investigación criminal. […]"
-    },
-    {
-      "title": "ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone",
-      "url": "https://hipertextual.com/apple/chatgpt-gemini-apps-mas-descargadas-iphone-2026-espana/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-09T22:50:00Z",
-      "summary": "El 2026 está por terminar y, como es costumbre, Apple ha publicado la lista de las aplicaciones más descargadas del iPhone. Este año, la IA mantuvo el liderato y superó a muchas de las apps que suelen disputar el trono, como WhatsApp o TikTok. El Top 10 de la App Store quedó en manos de […] Seguir leyendo: ChatGPT y Gemini logran lo impensable y destronan a las apps más populares del iPhone"
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
