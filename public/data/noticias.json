@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T04:24:13Z",
+  "updatedAt": "2026-12-14T03:46:26Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 12
     },
     {
       "name": "Impacto TIC",
@@ -36,17 +36,81 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 3
+      "itemCount": 5
     }
   ],
   "articles": [
     {
-      "title": "HM Hospitales avisa de una filtración: DNI, teléfono y datos de la historia clínica de pacientes, expuestos en internet",
-      "url": "https://www.xataka.com/seguridad/hm-hospitales-avisa-filtracion-dni-telefono-datos-historia-clinica-pacientes-expuestos-internet",
+      "title": "La CIA creó hace décadas la guía perfecta para sabotear economías. Hoy es una lección para cualquier empresa",
+      "url": "https://www.xataka.com/magnet/cia-creo-hace-decadas-guia-perfecta-para-sabotear-economias-hoy-leccion-para-cualquier-empresa-2",
       "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-12T18:02:02Z",
-      "summary": "HM Hospitales, uno de los grandes grupos hospitalarios de la sanidad privada en España, ha reconocido que se han publicado en internet datos personales y médicos de sus pacientes. El grupo afirma que supo del incidente de seguridad el 4 de diciembre, sin embargo ha sido una semana más tarde (el 11 de diciembre por la tarde) cuando ha hecho público que terceros han publicado sin autorización datos sensibles. Qué ha pasado . De acuerdo con el comunicado, los datos que se han filtrado incluyen nomb"
+      "category": "consultoria",
+      "publishedAt": "2026-12-13T21:01:19Z",
+      "summary": "Van unas cuantas preguntas, para entrar en materia. ¿Tienes en tu empresa compañeros que remolonean, aprovechan la mínima de cambio para escaquearse o parecen directamente empeñados en hacer cuanto esté en sus manos para que su trabajo salga lento, mal y a deshora? Cuando tenéis reuniones de equipo, ¿te parecen insufribles, más centradas en cuestiones de detalle y superficiales que en los temas realmente importantes? ¿Prosperan los más incompetentes? ¿Es tu oficina un caos? ¿Parece que cuanto má"
+    },
+    {
+      "title": "Windows 11 por fin resolvería una de sus carencias de diseño más notorias",
+      "url": "https://hipertextual.com/software/windows-11-resolveria-carencias-diseno-mas-notorias/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-13T17:00:00Z",
+      "summary": "Microsoft estaría preparando uno de los cambios de diseño más esperados por los usuarios de Windows 11. Nuevos indicios apuntan a que los de Redmond por fin resolverán una de las carencias más notorias en el apartado de apariencia de su sistema operativo, de la mano del soporte para temas dinámicos. Los temas dinámicos, que […] Seguir leyendo: Windows 11 por fin resolvería una de sus carencias de diseño más notorias"
+    },
+    {
+      "title": "WhatsApp bloqueará agentes de IA el 14 de diciembre: alternativas",
+      "url": "https://www.enter.co/chips-bits/apps-software/whatsapp-bloqueara-agentes-ia-14-diciembre-alternativas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-13T12:22:37Z",
+      "summary": "WhatsApp limitará el acceso a los agentes de IA externos que permiten organizar la agenda, gestionar correos electrónicos y automatizar tareas desde una conversación. Quienes utilizan estos asistentes podrán seguir accediendo a algunos de ellos desde otras aplicaciones de mensajería. A partir del lunes 14 de diciembre, Instinct dejará de funcionar dentro de WhatsApp en […]"
+    },
+    {
+      "title": "Taiwán crece como China en los 80 gracias a la IA. La pregunta es cuánto durará",
+      "url": "https://www.xataka.com/empresas-y-economia/taiwan-crece-como-china-80-gracias-a-ia-pregunta-cuanto-durara",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "summary": "El boom de la IA va por barrios, aún no tenemos muy claro quién gana con los centros de datos, pero si hay un lugar que se está viendo beneficiado por esta industria, ese es Taiwán: según su oficina de estadística (DGBAS), en 2026 crecerán hasta el 13,28 %, una cifra que no se daba desde 1978. Para hacernos a la idea de cuánto es eso, las previsiones del año pasado para este eran hace justo un año de un 3,54% y este febrero lo subieron hasta un 7,71% . Se quedaron cortos porque simple y llanamen"
+    },
+    {
+      "title": "Logran ejecutar iOS 27 en un móvil Android con solo una app",
+      "url": "https://hipertextual.com/mobile/logran-ejecutar-ios-27-en-android-idroid/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-13T10:00:00Z",
+      "summary": "Que no tengas un iPhone no significa que no puedas probar su software en otro móvil. Un proyecto de código abierto ha logrado ejecutar iOS 27 en dispositivos Android, sin emulación y a velocidades nativas. Para ello, solo hace falta descargar e instalar una simple app que se encarga de todo el trabajo pesado. Estamos […] Seguir leyendo: Logran ejecutar iOS 27 en un móvil Android con solo una app"
+    },
+    {
+      "title": "La empresa española de la baliza superventas está en la cuerda floja: su V16 estrella cuesta hoy casi cuatro veces menos justo un año después",
+      "url": "https://www.xataka.com/seleccion/empresa-espanola-baliza-superventas-esta-cuerda-floja-su-v16-estrella-cuesta-hoy-casi-cuatro-veces-justo-ano-despues",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-13T09:15:23Z",
+      "summary": "Ya ha pasado casi un año desde que la nueva normativa de la DGT nos obligaba a llevar en el coche una baliza V16. Una de las más vendidas el año pasado, sobre todo en tiendas como Amazon, fue la Help Flash IoT+ , baliza de la empresa española Netun Solutions. En diciembre de 2025 se vendía por aproximadamente 40 euros. Hoy cuesta casi cuatro veces menos: por 10,73 euros . Help Flash IoT+ Hoy en Amazon — 10,73 € PcComponentes — 29,90 € El precio podría variar. Obtenemos comisión por estos enlaces"
+    },
+    {
+      "title": "Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales",
+      "url": "https://hipertextual.com/software/space-grade-linux-distribucion-satelites-espacio/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-13T09:00:00Z",
+      "summary": "La industria espacial se enfrenta a un problema poco visible para el público, pero muy costoso para las empresas y agencias que lanzan satélites. Si bien el foco suele estar en los cohetes, el software también juega un papel crucial y en cada misión se debe construir una plataforma, validar componentes y realizar otras acciones […] Seguir leyendo: Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales"
+    },
+    {
+      "title": "Ya es oficial: España cambia las normas el 28 de diciembre y obligará a las empresas a atender por teléfono en menos de 3 minutos",
+      "url": "https://www.xataka.com/telecomunicaciones/espana-cambia-normas-28-diciembre-no-podran-tenerte-tres-minutos-al-telefono-esperando-hay-letra-pequena",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-13T08:25:00Z",
+      "summary": "Que tengas cualquier problema con tu proveedor de servicios de agua o internet, cojas el teléfono para solucionarlo y te tengan en una espera que se hace eterna con una melodía en bucle. España decidió ponerle remedio el año pasado con la Ley 10/2025 que fija que las empresas deben atender la mayoría de las llamadas en menos de tres minutos, una norma que llegó con un periodo de gracia de un año para que las empresas la adoptaran. Pues bien, ese plazo de adaptación se acaba el próximo 28 de dici"
+    },
+    {
+      "title": "Convierte tu Android en una Steam Deck para jugar a juegos de Windows con esta app gratuita",
+      "url": "https://hipertextual.com/guias/instalar-steamos-en-android-jugar-juegos-windows-droiddeck/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-13T08:00:00Z",
+      "summary": "Aunque los videojuegos móviles generan más beneficios que los juegos para consola o computadora, la mayoría de títulos importantes siguen estando disponibles principalmente en consolas de juego como PlayStation 5, Xbox Series X/S y Switch 2, así como en Windows. Y si hablamos de juegos para Windows, hay que mencionar a Valve y su plataforma […] Seguir leyendo: Convierte tu Android en una Steam Deck para jugar a juegos de Windows con esta app gratuita"
     },
     {
       "title": "La escasez de chips amenaza con subir el precio de los coches en 2027",
@@ -79,46 +143,6 @@
       "category": "redes",
       "publishedAt": "2026-12-12T12:46:13Z",
       "summary": "La verificación de edad en internet hace parte de las medidas que Colombia adoptó para proteger a niños y adolescentes en entornos digitales. El Decreto 0769 de 2026 pide ajustar el mecanismo al nivel de riesgo y deja abierta la elección del método. Un informe de Pasion Prepagos muestra cuántos perfiles llegaron a verificarse en […]"
-    },
-    {
-      "title": "WhatsApp estrena \"Alerta de estafas\" para avisar cuando te escribe un desconocido sospechoso",
-      "url": "https://www.xataka.com/aplicaciones/whatsapp-estrena-alerta-estafas-para-avisar-cuando-te-escribe-desconocido-sospechoso",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-12T10:01:29Z",
-      "summary": "Te llega una notificación de WhatsApp. Un número que no tienes guardado te escribe para ofrecerte dinero fácil, o para decirte que un paquete sigue retenido hasta que pagues una tarifa. Son mensajes fraudulentos que muchos usuarios de WhatsApp ya conocemos, y que funcionan cuando pillan a alguien con prisa o con la guardia baja. Hasta ahora, descubrir el engaño dependía sobre todo de que te parases a leer con la desconfianza que dan las malas experiencias. Ahora, Meta, la empresa dueña de WhatsA"
-    },
-    {
-      "title": "Con este truco puedes acceder al mejor minijuego de Google Chrome sin quedarte sin internet",
-      "url": "https://hipertextual.com/internet/truco-minijuego-dinosaurio-google-chrome-sin-perder-inter/",
-      "source": "Hipertextual",
-      "category": "redes",
-      "publishedAt": "2026-12-12T10:00:00Z",
-      "summary": "El minijuego del dinosaurio es una de las características más simpáticas de Google Chrome. El navegador lo introdujo como un modo de amenizar la espera tras un corte de internet y con el correr de los años se convirtió en el easter egg más celebrado por los usuarios. Lo que muchos aún no saben es […] Seguir leyendo: Con este truco puedes acceder al mejor minijuego de Google Chrome sin quedarte sin internet"
-    },
-    {
-      "title": "Bélgica dice no a Google por segunda vez en dos semanas: el centro de datos que pasó de 60 a 162 MW",
-      "url": "https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-12T09:01:22Z",
-      "summary": "Valonia ha rechazado el permiso que Google había pedido para construir un centro de datos en Écaussinnes, a unos 35 kilómetros de Bruselas. Es el segundo varapalo consecutivo en menos de dos semanas: a finales de noviembre, las autoridades belgas ya paralizaron otro proyecto de la compañía cerca de Charleroi, como recoge RTBF , la radiotelevisión pública belga francófona, en otro proyecto que está fraguándose cerca de Charleroi. ¿El motivo? Al parecer, Google cambió su proyecto en mitad de los t"
-    },
-    {
-      "title": "Una mancha blanca de 20 kilómetros cuadrados avanza en el Mar Menor: amenaza la recuperación de sus praderas submarinas",
-      "url": "https://www.xataka.com/ecologia-y-naturaleza/mancha-blanca-20-kilometros-cuadrados-avanza-mar-menor-amenaza-ahogar-sus-praderas-submarinas",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-12T08:20:00Z",
-      "summary": "La imagen que ves sobre estas líneas está cogida del satélite Copernicus y son literalmente, de hace un par de días: las he tomado hoy sábado del Copernicus Browser , donde puedes desplazar las flechas para elegir qué quieres ver, las capas y el zoom. No he elegido el Mar Menor por casualidad: ahí hay una llamativa mancha blanca. Si cambias la fecha a lo largo de los años anteriores, podrás ver cómo ha ido evolucionando y en líneas generales, creciendo hasta lo que es ahora. Hoy rodea la isla pe"
-    },
-    {
-      "title": "Esta app gratuita comprime vídeos directamente desde tu móvil sin necesidad de un ordenador y sin subirlos a internet",
-      "url": "https://hipertextual.com/guias/comprimir-videos-telefono-movil-android-iphone-minimo/",
-      "source": "Hipertextual",
-      "category": "redes",
-      "publishedAt": "2026-12-12T08:00:45Z",
-      "summary": "El primer video que subieron a YouTube tenía una resolución de 240p, es decir, 426x240 píxeles. Nada mal para la época. Hoy, en cambio, puedes subir videos de 3840x2160 píxeles, es decir, en calidad 2160p o 4K. Y grabado con tu teléfono móvil, ya que la mayoría de dispositivos ya cuentan con una cámara de […] Seguir leyendo: Esta app gratuita comprime vídeos directamente desde tu móvil sin necesidad de un ordenador y sin subirlos a internet"
     },
     {
       "title": "Vista aérea con IA: Tesla recrea el entorno del carro como si lo grabara un dron",
@@ -217,22 +241,6 @@
       "summary": "Realme prepara una nueva familia de celulares que abarcaría desde la gama media hasta la gama alta. Las primeras cifras muestran cuánto costaría pasar de un modelo a otro y qué opciones de almacenamiento ofrecería cada uno. El Realme 17 5G rondaría las 40.000 rupias en India, unos US$430, según las estimaciones publicadas por Abhishek […]"
     },
     {
-      "title": "Google lanza Gemini Transcribe 1: distingue hasta ocho voces",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/gemini-transcribe-1/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T16:25:15Z",
-      "summary": "Google lanzó Gemini Transcribe 1 para pasar grabaciones a texto y Gemini Transcribe Live 1 para transcribir en directo. La diferencia importa: uno está pensado para archivos largos y el otro para seguir conversaciones mientras ocurren. Ambos admiten glosarios con hasta 1.000 términos propios. Gemini Transcribe 1: cuándo conviene usarlo El modelo para grabaciones admite […]"
-    },
-    {
-      "title": "La IA busca convertir los registros médicos en información útil para la investigación clínica",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/la-ia-busca-convertir-los-registros-medicos-en-informacion-util-para-la-investigacion-clinica/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T13:44:12Z",
-      "summary": "Cada día, hospitales y centros de salud generan una cantidad enorme de datos. La información incluye historias clínicas, analíticas, notas de consulta, informes de especialistas. El problema es que gran parte de ese material está repartido en plataformas distintas y escrito en formatos que no se dejan consultar con facilidad. Todos estos datos son de […]"
-    },
-    {
       "title": "En la era de la IA, seguimos necesitando subtítulos creados por personas",
       "url": "https://impactotic.co/innovacion/innovacion-social/subtitulos-creados-personas-ia/",
       "source": "Impacto TIC",
@@ -291,7 +299,7 @@
     },
     {
       "title": "“Una empresa mediocre es aquella que se subordina a las herramientas”: Diego Cuadros (Pillow)",
-      "url": "https://impactotic.co/formatos/entrevistas/liderazgo-e-ia-pillow-diego-cuadros/",
+      "url": "https://impactotic.co/formatos/entrevistas-tic/liderazgo-e-ia-pillow-diego-cuadros/",
       "source": "Impacto TIC",
       "category": "consultoria",
       "publishedAt": "2026-12-10T15:10:19Z",
