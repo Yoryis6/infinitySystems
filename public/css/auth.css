@@ -7,7 +7,7 @@
   padding: 0;
   margin: auto;
   background: transparent;
-  color: #EFFFEB;
+  color: #F1F6F7;
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 24px);
   overflow: visible;
@@ -31,7 +31,7 @@
   overscroll-behavior: contain;
   padding: 36px 32px 28px;
   border-radius: 14px;
-  background: #181A18;
+  background: #08191E;
   border: 1px solid rgba(30, 155, 255, 0.35);
   box-shadow: 0 0 40px rgba(30, 155, 255, 0.12);
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
@@ -50,7 +50,7 @@
   margin: 0 0 20px;
   font-size: 14px;
   line-height: 1.5;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .auth-note {
   margin: 14px 0 0;
@@ -65,13 +65,13 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
 }
 .auth-close:hover {
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 
 /* ------------------------------------------------------------ botones de cuentas */
@@ -84,9 +84,9 @@
   margin-bottom: 10px;
   padding: 12px 16px;
   border-radius: 8px;
-  border: 1px solid #484D47;
-  background: #000000;
-  color: #EFFFEB;
+  border: 1px solid #2A3233;
+  background: #000C10;
+  color: #F1F6F7;
   font: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -109,14 +109,14 @@
   gap: 12px;
   margin: 18px 0;
   font-size: 12px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .auth-divider::before,
 .auth-divider::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: #484D47;
+  background: #1A2629;
 }
 
 /* ------------------------------------------------------------ formulario */
@@ -132,9 +132,9 @@
 .auth-field input {
   padding: 10px 2px;
   border: none;
-  border-bottom: 1px solid #9BA699;
+  border-bottom: 1px solid #9BB3BB;
   background: transparent;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font: inherit;
   font-size: 15px;
   outline: none;
@@ -149,7 +149,7 @@
   border: none;
   border-radius: 8px;
   background: #FF6044;
-  color: #000000;
+  color: #000C10;
   font: inherit;
   font-size: 15px;
   cursor: pointer;
@@ -171,7 +171,7 @@
   color: #FF6044;
 }
 .auth-status.is-ok {
-  color: #58AFDB;
+  color: #1E9BFF;
 }
 .auth-links {
   display: flex;
@@ -184,7 +184,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font: inherit;
   font-size: 13px;
   text-decoration: underline;
@@ -205,7 +205,7 @@
   min-width: 240px;
   padding: 8px;
   border-radius: 10px;
-  background: #181A18;
+  background: #08191E;
   border: 1px solid rgba(30, 155, 255, 0.35);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
@@ -216,9 +216,9 @@
 .account-menu-name {
   margin: 4px 8px 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #484D47;
+  border-bottom: 1px solid #2A3233;
   font-size: 12px;
-  color: #9BA699;
+  color: #9BB3BB;
   overflow-wrap: anywhere;
 }
 /* Un elemento oculto del menú (por ejemplo «Panel Técnico» para quien no es del
@@ -235,7 +235,7 @@
   border: none;
   border-radius: 6px;
   background: none;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font: inherit;
   font-size: 14px;
   text-align: left;
@@ -244,7 +244,7 @@
 }
 .account-menu button:hover,
 .account-menu a:hover {
-  background: #000000;
+  background: #000C10;
   color: #1E9BFF;
 }
 
@@ -258,8 +258,8 @@
 .request-card {
   padding: 14px 16px;
   border-radius: 10px;
-  background: #000000;
-  border: 1px solid #484D47;
+  background: #000C10;
+  border: 1px solid #2A3233;
 }
 .request-head {
   display: flex;
@@ -268,7 +268,7 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .request-status {
   padding: 3px 10px;
@@ -283,7 +283,7 @@
 .request-status.is-en_sitio,
 .request-status.is-en_proceso { color: #1E9BFF; }
 .request-status.is-solucionado { color: #8BDB8B; }
-.request-status.is-cerrado { color: #9BA699; }
+.request-status.is-cerrado { color: #9BB3BB; }
 .request-message {
   margin: 10px 0 4px;
   font-size: 14px;
@@ -294,7 +294,7 @@
 .request-meta {
   margin: 0;
   font-size: 12px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 
 /* ------------------------------------------------------------ respuestas del equipo */
@@ -302,13 +302,13 @@
   margin-top: 10px;
   padding: 10px 12px;
   border-left: 3px solid #FF6044;
-  background: #181A18;
+  background: #08191E;
   border-radius: 0 8px 8px 0;
 }
 .request-reply-head {
   margin: 0 0 4px;
   font-size: 11px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .request-reply-text {
   margin: 0;
@@ -323,7 +323,7 @@
   margin: 12px 0 0;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: 12px;
-  color: #C5E8FF;
+  color: #1E9BFF;
 }
 
 @media (max-width: 480px) {
@@ -352,15 +352,15 @@
 .auth-field textarea {
   padding: 10px 2px;
   border: none;
-  border-bottom: 1px solid #9BA699;
+  border-bottom: 1px solid #9BB3BB;
   background: transparent;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font: inherit;
   font-size: 15px;
   outline: none;
 }
 .auth-field select option {
-  background: #181A18;
+  background: #08191E;
 }
 .auth-field textarea {
   resize: vertical;
@@ -373,7 +373,7 @@
 .auth-field input[type="file"] {
   border-bottom: none;
   font-size: 13px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .auth-field input[type="file"]::file-selector-button {
   margin-right: 12px;
@@ -381,7 +381,7 @@
   border: 1px solid #1E9BFF;
   border-radius: 6px;
   background: transparent;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font: inherit;
   cursor: pointer;
 }
@@ -391,7 +391,7 @@
   gap: 8px;
 }
 .auth-phone-prefix {
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 15px;
 }
 .auth-phone input {
@@ -416,7 +416,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 999px;
   font-size: 13px;
   cursor: pointer;
@@ -436,7 +436,7 @@
   margin: 0 0 14px;
   border-radius: 0;
   line-height: 1.5;
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 12px;
 }
 .auth-choice--single input {
@@ -444,7 +444,7 @@
   flex: 0 0 auto;
 }
 .auth-choice--single a {
-  color: #C5E8FF;
+  color: #1E9BFF;
 }
 .job-status {
   margin: 0 0 16px;

@@ -1312,7 +1312,7 @@
       barList("Por técnico (solucionados / asignados)", (isAdmin() ? state.staff : [state.me]).map(function (m) {
         var mine = s.rows.filter(function (r) { return r.assigned_to === m.user_id; });
         return { label: m.display_name, value: mine.length, done: mine.filter(function (r) { return DONE.indexOf(r.status) !== -1; }).length };
-      }).concat([{ label: "Sin técnico", value: s.rows.filter(function (r) { return !r.assigned_to; }).length, color: "#484D47" }]), function (i) { return i.done == null ? String(i.value) : i.done + " / " + i.value; })
+      }).concat([{ label: "Sin técnico", value: s.rows.filter(function (r) { return !r.assigned_to; }).length, color: "#535D5E" }]), function (i) { return i.done == null ? String(i.value) : i.done + " / " + i.value; })
     ]));
     app.appendChild(slaSettings());
   }

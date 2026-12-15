@@ -21,7 +21,7 @@
 
 /* ---------------------------------------------------------------- sección */
 .nos-seccion {
-  --color-texto: #efffeb;
+  --color-texto: #F1F6F7;
   --color-acento: #1e9bff;
   position: relative;
   grid-column: 1 / -1;
@@ -38,7 +38,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: #000000;
+  background: #000C10;
 }
 
 .nos-fondo video {

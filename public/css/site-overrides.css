@@ -117,7 +117,7 @@ form[data-sending] button[type="submit"] {
    para conservar el resplandor azulado de arriba y del centro. */
 html,
 body {
-  background-color: #000000;
+  background-color: #000C10;
 }
 section:not(#comp-mhs1bc6l) :has(> [class^="_media_"]) {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
@@ -184,7 +184,7 @@ section#comp-mhs1bc6l :has(> [class^="_media_"]) {
   height: 48px;
   border-radius: 50%;
   border: 1px solid rgba(30, 155, 255, 0.55);
-  background-color: #181A18;
+  background-color: #08191E;
   color: #1E9BFF;
   display: flex;
   align-items: center;
@@ -261,7 +261,7 @@ header::after {
   right: 0;
   top: 100%;
   height: 40px;
-  background: linear-gradient(to bottom, #000000, rgba(0, 0, 0, 0));
+  background: linear-gradient(to bottom, #000C10, rgba(0, 12, 16, 0));
   pointer-events: none;
 }
 
@@ -387,11 +387,11 @@ form :has(> textarea):focus-within {
 }
 .edge-fade--top {
   top: 0;
-  background: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(to bottom, #000C10 0%, rgba(0, 12, 16, 0.85) 30%, rgba(0, 12, 16, 0) 100%);
 }
 .edge-fade--bottom {
   bottom: 0;
-  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(to top, #000C10 0%, rgba(0, 12, 16, 0.85) 30%, rgba(0, 12, 16, 0) 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .edge-fade {
@@ -454,7 +454,7 @@ form :has(> textarea):focus-within {
     justify-content: space-between;
     height: 56px;
     padding: 0 8px 0 16px;
-    background: rgba(0, 0, 0, 0.94);
+    background: rgba(0, 12, 16, 0.94);
     border-bottom: 1px solid #1f221f;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -463,7 +463,7 @@ form :has(> textarea):focus-within {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #EFFFEB;
+    color: #F1F6F7;
     text-decoration: none;
     font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
     font-size: 15px;
@@ -490,7 +490,7 @@ form :has(> textarea):focus-within {
     width: 22px;
     height: 2px;
     border-radius: 2px;
-    background: #EFFFEB;
+    background: #F1F6F7;
     transition: transform 0.2s, opacity 0.2s;
   }
   .m-header.is-open .m-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -511,7 +511,7 @@ form :has(> textarea):focus-within {
     overflow-y: auto;
     padding: 8px 0 16px;
     background: #0d0e0d;
-    border-bottom: 1px solid #484D47;
+    border-bottom: 1px solid #2A3233;
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
     animation: m-menu-down 0.18s ease-out;
   }
@@ -524,7 +524,7 @@ form :has(> textarea):focus-within {
     padding: 14px 24px;
     border: none;
     background: transparent;
-    color: #EFFFEB;
+    color: #F1F6F7;
     text-align: left;
     text-decoration: none;
     font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
@@ -533,8 +533,8 @@ form :has(> textarea):focus-within {
   }
   .m-item:hover,
   .m-item:focus-visible {
-    background: #181A18;
-    color: #C5E8FF;
+    background: #08191E;
+    color: #1E9BFF;
     outline: none;
   }
   .m-item[aria-current="page"] {
@@ -547,11 +547,11 @@ form :has(> textarea):focus-within {
   .m-sep {
     margin: 8px 24px;
     border: none;
-    border-top: 1px solid #484D47;
+    border-top: 1px solid #2A3233;
   }
   .m-who {
     margin: 4px 24px 4px;
-    color: #9BA699;
+    color: #9BB3BB;
     font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
     font-size: 13px;
   }
@@ -582,10 +582,10 @@ form :has(> textarea):focus-within {
   width: 13.3%;
   min-height: max(40px, calc(0.0324221 * var(--sf)));
   margin-left: calc(5.75098814229249% + 13.3% + 0.0111 * var(--sf));
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: calc(0.0046875 * var(--sf));
-  background: #484D47; /* mismo gris de las tarjetas (decisión del usuario) */
-  color: #EFFFEB;
+  background: #1A2629; /* mismo gris de las tarjetas (decisión del usuario) */
+  color: #F1F6F7;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: max(13px, calc(0.0109375 * var(--sf)));
   text-decoration: none;
@@ -814,7 +814,7 @@ form :has(> textarea):focus-within {
   width: 100%;
 }
 /* Mismo diseño que las tarjetas de servicios de Inicio (comp-ml9i7fcj y
-   hermanas): fondo #484D47, esquinas de 0,55 % del ancho, relleno de 30px a
+   hermanas): fondo #1A2629, esquinas de 0,55 % del ancho, relleno de 30px a
    1440px, ícono claro de 50px, título IBM Plex Mono 1,875 % y texto 1,09 %.
    El alto se ajusta al texto. La inclinación al entrar la da interactions.js. */
 #main_MF .cf-paso {
@@ -822,8 +822,8 @@ form :has(> textarea):focus-within {
   box-sizing: border-box;
   padding: calc(0.0188 * var(--sf)) calc(0.0208 * var(--sf)) calc(0.0243 * var(--sf));
   border-radius: calc(0.0055 * var(--sf));
-  background: #484D47;
-  color: #EFFFEB;
+  background: #1A2629;
+  color: #F1F6F7;
   transition: box-shadow 0.25s ease, filter 0.25s ease;
 }
 #main_MF .cf-paso:hover {
@@ -835,7 +835,7 @@ form :has(> textarea):focus-within {
   width: calc(0.0347 * var(--sf));
   height: calc(0.0347 * var(--sf));
   fill: none;
-  stroke: #EFFFEB;
+  stroke: #F1F6F7;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -846,7 +846,7 @@ form :has(> textarea):focus-within {
   right: calc(0.0208 * var(--sf));
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: calc(0.0109 * var(--sf));
-  color: #9BA699;
+  color: #9BB3BB;
 }
 #main_MF .cf-paso h3 {
   margin: calc(0.0181 * var(--sf)) 0 calc(0.0125 * var(--sf));
@@ -854,14 +854,14 @@ form :has(> textarea):focus-within {
   font-size: calc(0.01875 * var(--sf));
   font-weight: 400;
   line-height: 1.2;
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 #main_MF .cf-paso p {
   margin: 0;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: calc(0.0109 * var(--sf));
   line-height: 1.25;
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 #main_MF .cf-boton {
   display: inline-flex;
@@ -871,7 +871,7 @@ form :has(> textarea):focus-within {
   padding: 0 calc(0.0222 * var(--scaling-factor));
   border-radius: 6px;
   background: #FF6044;
-  color: #000000;
+  color: #000C10;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: max(15px, calc(0.0109 * var(--scaling-factor)));
   text-decoration: none;
@@ -955,7 +955,7 @@ form :has(> textarea):focus-within {
 /* Inicio › «Lo que dicen nuestros clientes» (initTestimonios en infinity.js;
    datos en public/data/testimonios.json). Va dentro de «Cómo funciona», entre
    las tarjetas y el botón, y solo aparece con 3 o más testimonios. Mismo
-   estilo de tarjeta (#484D47) y brillo azul al pasar el mouse. */
+   estilo de tarjeta (#1A2629) y brillo azul al pasar el mouse. */
 #main_MF .testimonios {
   --sf: calc(var(--scaling-factor) - var(--scrollbar-width));
   width: 100%;
@@ -968,7 +968,7 @@ form :has(> textarea):focus-within {
   font-weight: 400;
   line-height: 1.1;
   text-align: center;
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 #main_MF .testimonios-lista {
   display: grid;
@@ -982,8 +982,8 @@ form :has(> textarea):focus-within {
   margin: 0;
   padding: calc(0.0188 * var(--sf)) calc(0.0208 * var(--sf));
   border-radius: calc(0.0055 * var(--sf));
-  background: #484D47;
-  color: #EFFFEB;
+  background: #1A2629;
+  color: #F1F6F7;
   transition: box-shadow 0.25s ease, filter 0.25s ease;
 }
 #main_MF .testimonio:hover {
@@ -1005,11 +1005,11 @@ form :has(> textarea):focus-within {
 #main_MF .testimonio figcaption {
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: calc(0.0094 * var(--sf));
-  color: #9BA699;
+  color: #9BB3BB;
 }
 #main_MF .testimonio figcaption strong {
   font-weight: 500;
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 @media screen and (max-width: 1023px) {
   #main_MF .testimonios { margin-top: 12px; }
@@ -1100,10 +1100,10 @@ form :has(> textarea):focus-within {
   min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 999px;
-  background: rgba(24, 26, 24, 0.75);
-  color: #EFFFEB;
+  background: rgba(8, 25, 30, 0.75);
+  color: #F1F6F7;
   font-family: "IBM Plex Mono", monospace;
   font-size: 22px;
   line-height: 1;
@@ -1136,7 +1136,7 @@ form :has(> textarea):focus-within {
   height: 10px;
   margin: auto;
   border-radius: 50%;
-  background: #484D47;
+  background: #1A2629;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
 #main_MF .tst-punto[aria-current="true"]::before {
@@ -1165,7 +1165,7 @@ form :has(> textarea):focus-within {
   margin: calc(0.0167 * var(--sf)) auto 0;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: max(14px, calc(0.0094 * var(--sf)));
-  color: #EFFFEB;
+  color: #F1F6F7;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1188,7 +1188,7 @@ form :has(> textarea):focus-within {
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: 14px;
   line-height: 1.5;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 /* Soporte › subtítulo «¿Qué está fallando en tu estación de trabajo?»: Wix lo dejaba
    en una columna angosta y corrida a la derecha (margen izquierdo fijo de 39 %);
@@ -1206,7 +1206,7 @@ form :has(> textarea):focus-within {
 /* Soporte › «Celular» (initRequiredPhone en infinity.js): el ejemplo «300 123 4567»
    se veía tan claro como un número escrito; se atenúa para que se lea como guía. */
 #main_MF form input[data-celular]::placeholder {
-  color: #9BA699;
+  color: #9BB3BB;
   opacity: 0.55;
 }
 
@@ -1222,7 +1222,7 @@ form :has(> textarea):focus-within {
   padding: 0 8px 0 12px;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: 14px;
-  color: #9BA699;
+  color: #9BB3BB;
   white-space: nowrap;
 }
 #main_MF form .fijo-indicativo:empty {
@@ -1233,7 +1233,7 @@ form :has(> textarea):focus-within {
   min-width: 0;
 }
 #main_MF form input[data-fijo]::placeholder {
-  color: #9BA699;
+  color: #9BB3BB;
   opacity: 0.55;
 }
 
@@ -1265,7 +1265,7 @@ form :has(> textarea):focus-within {
 #main_MF form .cel-pais-texto {
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: 14px;
-  color: #9BA699;
+  color: #9BB3BB;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -1279,8 +1279,8 @@ form :has(> textarea):focus-within {
   font-size: 16px;
 }
 #main_MF form .cel-pais select option {
-  background: #181A18;
-  color: #EFFFEB;
+  background: #08191E;
+  color: #F1F6F7;
 }
 #main_MF form .cel-pais:hover .cel-pais-texto {
   color: #1E9BFF;
@@ -1318,15 +1318,15 @@ form :has(> textarea):focus-within {
   display: block;
   margin-top: 3px;
   font-size: 0.85em;
-  color: #9BA699;
+  color: #9BB3BB;
 }
-#main_MF .noticias-lista .noticia-vacia { color: #9BA699; }
+#main_MF .noticias-lista .noticia-vacia { color: #9BB3BB; }
 #main_MF .noticias-fecha {
   margin: 14px 0 0 !important;
   font-family: "IBM Plex Mono", monospace;
   font-size: 14px !important;
   line-height: 1.4 !important;
-  color: #9BA699 !important;
+  color: #9BB3BB !important;
 }
 /* En computador las cinco tarjetas de Noticias quedan del mismo alto (cada una tiene
    titulares de distinto largo; Wix las alinea arriba y quedaban disparejas). */
@@ -1439,7 +1439,7 @@ form :has(> textarea):focus-within {
 #main_MF .portafolio-cierre p {
   margin: 0 0 14px !important;
   font-size: 16px !important;
-  color: #EFFFEB;
+  color: #F1F6F7;
 }
 #main_MF .portafolio-boton {
   display: inline-block;
@@ -1507,7 +1507,7 @@ form :has(> textarea):focus-within {
   #main_MF #comp-mwxniibf p {
     font-size: 30px !important;
     line-height: 1.2 !important;
-    color: #EFFFEB !important;
+    color: #F1F6F7 !important;
   }
   #main_MF #comp-mwxniibf { order: 1; text-align: center; }
   #main_MF #comp-ml9wwgii3 { order: 2; }
@@ -1579,4 +1579,246 @@ form :has(> textarea):focus-within {
 #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize),
 #main_MF :is(#comp-ml9ir6ax, #comp-ml9iuhag, #comp-ml9iui35, #comp-ml9iuk8w, #comp-ml9iuize) p {
   color: #1E9BFF;
+}
+
+/* ============================================================
+   Paleta combinada (prueba en la rama paleta-combinada, 15/12/2026)
+   Base de la paleta «Horizonte cyber» + azul del logo y naranja de acción.
+   Wix define sus colores como variables --color_N (r,g,b) en :root; aquí se
+   cambian los neutros: negro → #000C10, gris oscuro → #08191E, gris de
+   tarjetas → #1A2629, texto suave → #9BB3BB, texto → #F1F6F7, y los azules
+   claros sobrantes → #1E9BFF. El naranja (#FF6044 / #D83A1F) no cambia.
+   Wix vuelve a fijar las --wst-* en cada sección con «#main_MF :where(…)»;
+   «#main_MF *» tiene la misma especificidad y, por cargarse después, gana.
+   ============================================================ */
+:root,
+:host,
+.spxThemeOverride,
+#main_MF,
+#main_MF * {
+  --wst-system-default-dark-color: #000C10;
+  --wst-base-1-color: #000C10;
+  --wst-base-2-color: #F1F6F7;
+  --wst-shade-1-color: #08191E;
+  --wst-shade-2-color: #1A2629;
+  --wst-shade-3-color: #9BB3BB;
+  --wst-accent-3-color: #1E9BFF;
+  --wst-accent-4-color: #1E9BFF;
+  --color_0: 0,12,16;
+  --color_1: 0,12,16;
+  --color_2: 8,25,30;
+  --color_3: 26,38,41;
+  --color_4: 155,179,187;
+  --color_5: 241,246,247;
+  --color_6: 8,25,30;
+  --color_7: 26,38,41;
+  --color_9: 155,179,187;
+  --color_10: 241,246,247;
+  --color_11: 0,12,16;
+  --color_12: 8,25,30;
+  --color_13: 26,38,41;
+  --color_14: 155,179,187;
+  --color_15: 241,246,247;
+  --color_16: 8,25,30;
+  --color_17: 26,38,41;
+  --color_19: 155,179,187;
+  --color_20: 241,246,247;
+  --color_21: 8,25,30;
+  --color_22: 26,38,41;
+  --color_24: 155,179,187;
+  --color_25: 241,246,247;
+  --color_26: 8,25,30;
+  --color_27: 26,38,41;
+  --color_29: 155,179,187;
+  --color_30: 241,246,247;
+  --color_31: 8,25,30;
+  --color_32: 26,38,41;
+  --color_34: 155,179,187;
+  --color_35: 241,246,247;
+  --color_36: 0,12,16;
+  --color_37: 241,246,247;
+  --color_38: 8,25,30;
+  --color_39: 26,38,41;
+  --color_40: 155,179,187;
+  --color_43: 30,155,255;
+  --color_44: 30,155,255;
+  --color_45: 241,246,247;
+  --color_46: 241,246,247;
+  --color_47: 241,246,247;
+  --color_49: 241,246,247;
+  --color_50: 0,12,16;
+  --color_52: 241,246,247;
+  --color_53: 0,12,16;
+  --color_54: 26,38,41;
+  --color_55: 26,38,41;
+  --color_56: 0,12,16;
+  --color_57: 0,12,16;
+  --color_58: 241,246,247;
+  --color_59: 241,246,247;
+  --color_60: 0,12,16;
+  --color_61: 241,246,247;
+  --color_62: 241,246,247;
+  --color_63: 26,38,41;
+  --color_64: 26,38,41;
+  --color_65: 241,246,247;
+}
+html,
+body {
+  background-color: #000C10;
+}
+/* Formularios de Wix: su fondo va en la variable --formBackground (r,g,b),
+   fijada por cada formulario. Boletín del pie → fondo; Soporte → tarjeta. */
+#main_MF [class*="_r_comp-ml9vsot5_ooi"] {
+  --formBackground: 0,12,16;
+}
+#main_MF .comp-mle0xiql_ooi {
+  --formBackground: 26,38,41;
+}
+
+/* Más colores de Wix con la paleta combinada: --wix-color-N (componentes) y
+   las variables de los formularios (_ooi). Solo se cambian las que tienen un
+   único valor en todo el sitio; las que varían por formulario van abajo. */
+#main_MF,
+#main_MF * {
+  --wix-color-1: 0,12,16;
+  --wix-color-2: 8,25,30;
+  --wix-color-3: 26,38,41;
+  --wix-color-4: 155,179,187;
+  --wix-color-5: 241,246,247;
+  --wix-color-6: 8,25,30;
+  --wix-color-7: 26,38,41;
+  --wix-color-9: 155,179,187;
+  --wix-color-10: 241,246,247;
+  --wix-color-11: 8,25,30;
+  --wix-color-12: 26,38,41;
+  --wix-color-14: 155,179,187;
+  --wix-color-15: 241,246,247;
+  --wix-color-16: 8,25,30;
+  --wix-color-17: 26,38,41;
+  --wix-color-19: 155,179,187;
+  --wix-color-20: 241,246,247;
+  --wix-color-21: 8,25,30;
+  --wix-color-22: 26,38,41;
+  --wix-color-24: 155,179,187;
+  --wix-color-25: 241,246,247;
+  --wix-color-26: 0,12,16;
+  --wix-color-27: 241,246,247;
+  --wix-color-28: 8,25,30;
+  --wix-color-29: 26,38,41;
+  --wix-color-30: 155,179,187;
+  --wix-color-35: 241,246,247;
+  --wix-color-36: 241,246,247;
+  --wix-color-37: 241,246,247;
+  --wix-color-38: 0,12,16;
+  --wix-color-39: 241,246,247;
+  --wix-color-40: 0,12,16;
+  --wix-color-42: 241,246,247;
+  --wix-color-43: 0,12,16;
+  --wix-color-44: 26,38,41;
+  --wix-color-45: 26,38,41;
+  --wix-color-46: 0,12,16;
+  --wix-color-47: 0,12,16;
+  --wix-color-48: 241,246,247;
+  --wix-color-49: 241,246,247;
+  --wix-color-50: 0,12,16;
+  --wix-color-51: 241,246,247;
+  --wix-color-52: 241,246,247;
+  --wix-color-53: 26,38,41;
+  --wix-color-54: 26,38,41;
+  --wix-color-55: 241,246,247;
+}
+#main_MF [class*="_ooi"] {
+  --borderColor-rgb: 241,246,247;
+  --buttonsBackgroundColor: 241,246,247;
+  --buttonsBackgroundColor-rgb: 241,246,247;
+  --buttonsBackgroundColorHover: 26,38,41;
+  --buttonsBackgroundColorHover-rgb: 26,38,41;
+  --buttonsBorderColor: 241,246,247;
+  --dropdownBackgroundColor: 26,38,41;
+  --dropdownBackgroundColor-rgb: 26,38,41;
+  --dropdownOptionTextColor: 241,246,247;
+  --dropdownOptionTextColor-rgb: 241,246,247;
+  --headerFiveColor: 241,246,247;
+  --headerFiveColor-rgb: 241,246,247;
+  --headerFourColor: 241,246,247;
+  --headerFourColor-rgb: 241,246,247;
+  --headerOneColor: 241,246,247;
+  --headerOneColor-rgb: 241,246,247;
+  --headerSixColor: 241,246,247;
+  --headerSixColor-rgb: 241,246,247;
+  --headerThreeColor: 241,246,247;
+  --headerThreeColor-rgb: 241,246,247;
+  --headerTwoColor: 241,246,247;
+  --headerTwoColor-rgb: 241,246,247;
+  --inputBackgroundColor: 26,38,41;
+  --inputBackgroundColor-rgb: 26,38,41;
+  --inputBackgroundColorHover: 26,38,41;
+  --inputBackgroundColorHover-rgb: 26,38,41;
+  --inputBorderColor: 241,246,247;
+  --inputBorderColor-rgb: 241,246,247;
+  --inputBorderColorHover: 241,246,247;
+  --inputBorderColorHover-rgb: 241,246,247;
+  --inputErrorColor: 241,246,247;
+  --inputErrorColor-rgb: 241,246,247;
+  --inputLabelColor: 241,246,247;
+  --inputLabelColor-rgb: 241,246,247;
+  --inputNoteColor: 241,246,247;
+  --inputNoteColor-rgb: 241,246,247;
+  --inputOptionColor: 241,246,247;
+  --inputOptionColor-rgb: 241,246,247;
+  --inputSelectionColor: 241,246,247;
+  --inputSelectionColor-rgb: 241,246,247;
+  --inputValueColor: 241,246,247;
+  --inputValueColor-rgb: 241,246,247;
+  --linkColor: 241,246,247;
+  --linkColor-rgb: 241,246,247;
+  --nextButtonBackgroundColor: 241,246,247;
+  --nextButtonBackgroundColor-rgb: 241,246,247;
+  --nextButtonBackgroundColorHover: 26,38,41;
+  --nextButtonBackgroundColorHover-rgb: 26,38,41;
+  --nextButtonBorderColor: 241,246,247;
+  --nextButtonBorderColorHover: 241,246,247;
+  --paragraphColor: 241,246,247;
+  --paragraphColor-rgb: 241,246,247;
+  --previousButtonBackgroundColor: 241,246,247;
+  --previousButtonBackgroundColor-rgb: 241,246,247;
+  --previousButtonBackgroundColorHover: 26,38,41;
+  --previousButtonBackgroundColorHover-rgb: 26,38,41;
+  --previousButtonBorderColor: 241,246,247;
+  --previousButtonBorderColor-rgb: 241,246,247;
+  --previousButtonBorderColorHover: 241,246,247;
+  --previousButtonColor: 26,38,41;
+  --previousButtonColor-rgb: 26,38,41;
+  --shadowColor-rgb: 241,246,247;
+  --submitButtonBackgroundColor: 241,246,247;
+  --submitButtonBackgroundColor-rgb: 241,246,247;
+  --submitButtonBackgroundColorHover: 26,38,41;
+  --submitButtonBackgroundColorHover-rgb: 26,38,41;
+  --submitButtonBorderColor: 241,246,247;
+  --submitButtonBorderColor-rgb: 241,246,247;
+  --submitButtonBorderColorHover: 241,246,247;
+  --submitButtonBorderColorHover-rgb: 241,246,247;
+  --submitButtonColorHover: 241,246,247;
+  --submitButtonColorHover-rgb: 241,246,247;
+  --thankYouMessageColor: 241,246,247;
+  --thankYouMessageColor-rgb: 241,246,247;
+}
+/* Campos del formulario de Soporte: un tono más claro que su caja (#1A2629). */
+#main_MF .comp-mle0xiql_ooi {
+  --inputBackgroundColor: 42,50,51;
+  --inputBackgroundColor-rgb: 42,50,51;
+  --inputBackgroundColorHover: 42,50,51;
+  --inputBackgroundColorHover-rgb: 42,50,51;
+  --dropdownBackgroundColor: 42,50,51;
+  --dropdownBackgroundColor-rgb: 42,50,51;
+  --submitButtonColor: 26,38,41;
+  --submitButtonColor-rgb: 26,38,41;
+  --buttonsColor: 26,38,41;
+  --buttonsColor-rgb: 26,38,41;
+  --nextButtonColor: 26,38,41;
+  --nextButtonColor-rgb: 26,38,41;
+  --previousButtonColor: 26,38,41;
+  --previousButtonColor-rgb: 26,38,41;
+  --inputPlaceholderColor: 155,179,187;
+  --inputPlaceholderColor-rgb: 155,179,187;
 }

@@ -7,12 +7,12 @@
 @font-face { font-family: "ibm-plex-mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgsAXHNk.woff2") format("woff2"); }
 
 :root {
-  --bg: #000000;
-  --bg-2: #181A18;
-  --card: #0d0e0d;
-  --line: #484D47;
-  --text: #EFFFEB;
-  --muted: #9BA699;
+  --bg: #000C10;
+  --bg-2: #08191E;
+  --card: #0E1D21;
+  --line: #2A3233;
+  --text: #F1F6F7;
+  --muted: #9BB3BB;
   --orange: #FF6044;
   --orange-2: #D83A1F;
   --blue: #1E9BFF;
@@ -32,7 +32,7 @@ body {
   line-height: 1.45;
   min-height: 100vh;
 }
-a { color: var(--sky); }
+a { color: var(--blue); }
 a:hover { color: var(--blue); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 h1, h2, h3 { font-weight: 500; margin: 0; }
@@ -53,7 +53,7 @@ h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spa
   justify-content: space-between;
   gap: 16px;
   padding: 10px 24px;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(0, 12, 16, 0.92);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid #1f221f;
 }
@@ -346,7 +346,7 @@ table.tickets, table.simple { width: 100%; border-collapse: collapse; }
   text-align: center;
   font-size: 17px;
   font-variant-numeric: tabular-nums;
-  color: var(--text, #EFFFEB);
+  color: var(--text, #F1F6F7);
 }
 .clock.is-late .clock-center { color: var(--late); }
 .clock-mark { font-size: 30px; color: var(--c); }
@@ -644,7 +644,7 @@ body.is-busy .chip {
 .rating-card {
   display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer;
   padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #181a18; color: var(--text); font: inherit;
+  background: #08191E; color: var(--text); font: inherit;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .rating-card:hover, .rating-card:focus-visible {

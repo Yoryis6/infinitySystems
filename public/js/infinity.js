@@ -620,10 +620,10 @@
         var select = document.createElement("select");
         select.className = input.className;
         // Igual a los demás campos: sin caja, solo la línea inferior.
-        select.style.color = "#EFFFEB";
+        select.style.color = "#F1F6F7";
         select.style.background = "transparent";
         select.style.border = "0";
-        select.style.borderBottom = "1px solid rgba(239, 255, 235, 0.6)";
+        select.style.borderBottom = "1px solid rgba(241, 246, 247, 0.6)";
         select.style.borderRadius = "0";
         select.style.padding = "8px 0";
         select.style.width = "100%";
@@ -634,7 +634,7 @@
           var option = document.createElement("option");
           option.value = index === 0 && spec.placeholder ? "" : text;
           option.textContent = text;
-          option.style.background = "#181A18";
+          option.style.background = "#08191E";
           select.appendChild(option);
         });
         // El contenedor de Wix dibuja una caja alrededor de las listas; se quita.

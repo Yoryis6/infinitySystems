@@ -14,7 +14,7 @@
   max-width: 1080px;
   margin: 0 auto;
   padding: 48px 24px 96px;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font-family: wix-madefor-text-v2, "Wix Madefor Text", "Madefor Text", sans-serif;
 }
 .jobs-page h1,
@@ -57,7 +57,7 @@
   padding: 14px 28px;
   border-radius: 8px;
   background: #FF6044;
-  color: #000000;
+  color: #000C10;
   text-decoration: none;
   font-size: 16px;
 }
@@ -77,7 +77,7 @@
 }
 .jobs-benefits article {
   padding: 22px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 12px;
   background: #0d0e0d;
   border-top: 3px solid #1E9BFF;
@@ -90,7 +90,7 @@
 .jobs-benefits p {
   margin: 0;
   font-size: 16px;
-  color: #9BA699;
+  color: #9BB3BB;
   line-height: 1.55;
 }
 
@@ -117,7 +117,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 20px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 12px;
 }
 .jobs-steps li::before {
@@ -139,7 +139,7 @@
 }
 .jobs-steps li span {
   font-size: 16px;
-  color: #9BA699;
+  color: #9BB3BB;
   line-height: 1.5;
 }
 .jobs-requirements ul {
@@ -171,7 +171,7 @@
   padding: 32px;
   border: 1px solid rgba(30, 155, 255, 0.35);
   border-radius: 14px;
-  background: #181A18;
+  background: #08191E;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
 }
 .jobs-root .auth-lead {
@@ -179,7 +179,7 @@
 }
 .jobs-loading {
   margin: 0;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .jobs-actions {
   display: flex;
@@ -200,7 +200,7 @@
   padding: 14px 16px;
   border: 1px solid #8BDB8B;
   border-radius: 10px;
-  color: #EFFFEB;
+  color: #F1F6F7;
   line-height: 1.5;
 }
 .jobs-root .job-form .auth-submit {
@@ -237,7 +237,7 @@
   gap: 20px;
 }
 .jobs-link {
-  color: #C5E8FF;
+  color: #1E9BFF;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
   font-size: 15px;
 }
@@ -262,10 +262,10 @@
 .jobs-terms-date {
   margin: 0 0 20px;
   font-size: 13px;
-  color: #9BA699;
+  color: #9BB3BB;
 }
 .jobs-terms details {
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 10px;
   background: #0d0e0d;
 }
@@ -299,7 +299,7 @@
   content: "−";
 }
 .jobs-terms summary:hover {
-  color: #C5E8FF;
+  color: #1E9BFF;
 }
 .jobs-terms summary:focus-visible {
   outline: 2px solid #1E9BFF;
@@ -319,7 +319,7 @@
   color: #C8D2C6;
 }
 .jobs-terms li strong {
-  color: #EFFFEB;
+  color: #F1F6F7;
   font-family: inherit;
   font-weight: 600;
 }
@@ -327,7 +327,7 @@
   color: #1E9BFF;
 }
 .jobs-terms a {
-  color: #C5E8FF;
+  color: #1E9BFF;
 }
 
 /* Brillo azul al pasar el mouse, igual que en el resto del sitio. */

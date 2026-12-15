@@ -17,7 +17,7 @@
   display: block;
   margin: 0;
   padding: 48px 24px 96px;
-  color: #EFFFEB;
+  color: #F1F6F7;
   font-family: ibm-plex-mono, "IBM Plex Mono", monospace;
 }
 /* El contenido va centrado y por encima del video de fondo. */
@@ -53,7 +53,7 @@
 #main_MF .tst-lead {
   max-width: 720px;
   margin: 0 auto;
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -65,9 +65,9 @@
   gap: 16px;
   margin-top: 28px;
   padding: 14px 24px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 10px;
-  background: rgba(24, 26, 24, 0.75);
+  background: rgba(8, 25, 30, 0.75);
 }
 #main_MF .tst-resumen:empty {
   display: none;
@@ -82,7 +82,7 @@
   letter-spacing: 0.12em;
 }
 #main_MF .tst-resumen-total {
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 14px;
 }
 
@@ -94,8 +94,8 @@
   margin: 0;
   padding: 26px 28px;
   border-radius: 10px;
-  background: #484D47;
-  color: #EFFFEB;
+  background: #1A2629;
+  color: #F1F6F7;
   transition: box-shadow 0.25s ease, filter 0.25s ease;
 }
 #main_MF .tst-page .testimonio:hover {
@@ -114,11 +114,11 @@
   line-height: 1.5;
 }
 #main_MF .tst-page .testimonio figcaption {
-  color: #9BA699;
+  color: #9BB3BB;
   font-size: 14px;
 }
 #main_MF .tst-page .testimonio figcaption strong {
-  color: #EFFFEB;
+  color: #F1F6F7;
   font-weight: 500;
 }
 /* La rotación de las tarjetas (como «Próximos eventos» de la iglesia) está en
@@ -128,16 +128,16 @@
 #main_MF .tst-vacio {
   grid-column: 1 / -1;
   margin: 0;
-  color: #9BA699;
+  color: #9BB3BB;
   text-align: center;
 }
 
 /* Llamado final */
 #main_MF .tst-cta {
   padding: 40px 24px;
-  border: 1px solid #484D47;
+  border: 1px solid #2A3233;
   border-radius: 10px;
-  background: rgba(24, 26, 24, 0.75);
+  background: rgba(8, 25, 30, 0.75);
   text-align: center;
 }
 #main_MF .tst-cta h2 {
@@ -148,7 +148,7 @@
 #main_MF .tst-cta p {
   margin: 0 0 24px;
   font-size: 16px;
-  color: #9BA699;
+  color: #9BB3BB;
   line-height: 1.6;
 }
 #main_MF .tst-acciones {
@@ -166,15 +166,15 @@
   border: 1px solid #FF6044;
   border-radius: 6px;
   background: #FF6044;
-  color: #000000;
+  color: #000C10;
   font-size: 16px;
   text-decoration: none;
   transition: box-shadow 0.25s ease, background-color 0.2s;
 }
 #main_MF .tst-boton-secundario {
-  border-color: #484D47;
-  background: #484D47;
-  color: #EFFFEB;
+  border-color: #2A3233;
+  background: #1A2629;
+  color: #F1F6F7;
 }
 #main_MF .tst-boton:hover,
 #main_MF .tst-boton:focus-visible {
