@@ -1822,3 +1822,20 @@ body {
   --inputPlaceholderColor: 155,179,187;
   --inputPlaceholderColor-rgb: 155,179,187;
 }
+/* Botón «Enviar solicitud» de Soporte: naranja de acción, como los demás
+   botones que envían formularios (Wix lo dejaba claro con texto gris).
+   Texto negro: 7:1 sobre #FF6044 y 4,6:1 sobre el naranja oscuro del hover. */
+#main_MF .comp-mle0xiql_ooi {
+  --submitButtonBackgroundColor: 255,96,68;
+  --submitButtonBackgroundColor-rgb: 255,96,68;
+  --submitButtonBackgroundColorHover: 216,58,31;
+  --submitButtonBackgroundColorHover-rgb: 216,58,31;
+  --submitButtonBorderColor: 255,96,68;
+  --submitButtonBorderColor-rgb: 255,96,68;
+  --submitButtonBorderColorHover: 216,58,31;
+  --submitButtonBorderColorHover-rgb: 216,58,31;
+  --submitButtonColor: 0,0,0;
+  --submitButtonColor-rgb: 0,0,0;
+  --submitButtonColorHover: 0,0,0;
+  --submitButtonColorHover-rgb: 0,0,0;
+}
