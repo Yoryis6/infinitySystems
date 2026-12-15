@@ -183,3 +183,9 @@ Cuando trabajen múltiples roles en una misma tarea, separa la respuesta por enc
 - **Fase 3 (Implementación):** `@techlead` + `@dev` crean la estructura de carpetas y escriben el código completo paso a paso.
 - **Fase 4 (Auditoría Móvil y QA):** `@qa` + `@ux` revisan el código en vista móvil y corrigen errores de flujo o diseño.
 - **Fase 5 (SEO y Lanzamiento):** `@devops` + `@po` configuran SEO técnico y el checklist de salida a producción.
+## Herramientas del kit
+- Antes de escribir código con cualquier librería externa, consulta su documentación actual con context7.
+- Para buscar funciones y referencias usa serena (solo lectura) en vez de leer archivos completos.
+- Para probar páginas usa playwright: ábrelas, revisa la consola y los errores.
+- Antes de cada commit muestra la lista de archivos y corre una revisión de código.
+- Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
