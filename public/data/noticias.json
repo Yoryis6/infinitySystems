@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:46:26Z",
+  "updatedAt": "2026-12-15T10:04:19Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,42 +11,225 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 8
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 13
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 14
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 8
     }
   ],
   "articles": [
     {
-      "title": "La CIA creó hace décadas la guía perfecta para sabotear economías. Hoy es una lección para cualquier empresa",
-      "url": "https://www.xataka.com/magnet/cia-creo-hace-decadas-guia-perfecta-para-sabotear-economias-hoy-leccion-para-cualquier-empresa-2",
+      "title": "Lidl lanza por 49,99 euros un secador de pelo con modo IA que mide la distancia para no quemarlo",
+      "url": "https://www.xataka.com/seleccion/lidl-lanza-49-99-euros-secador-pelo-modo-ia-que-mide-distancia-para-no-quemarlo",
       "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-13T21:01:19Z",
-      "summary": "Van unas cuantas preguntas, para entrar en materia. ¿Tienes en tu empresa compañeros que remolonean, aprovechan la mínima de cambio para escaquearse o parecen directamente empeñados en hacer cuanto esté en sus manos para que su trabajo salga lento, mal y a deshora? Cuando tenéis reuniones de equipo, ¿te parecen insufribles, más centradas en cuestiones de detalle y superficiales que en los temas realmente importantes? ¿Prosperan los más incompetentes? ¿Es tu oficina un caos? ¿Parece que cuanto má"
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T10:01:27Z",
+      "summary": "Si buscas sorprender a alguien en Navidad con un dispositivo de belleza, este viernes 18 de diciembre llega a Lidl un modelo de secador que resulta muy interesante. Se trata de este secador de pelo iónico con modo IA de la marca Cien (propia de Lidl) por 49,99 euros , un modelo que recuerda mucho a los de Dyson, cuyo precio ronda los 250-400 euros. Secador iónico con modo IA PVP en Lidl — 49,99 € El precio podría variar. Obtenemos comisión por estos enlaces Por el mismo precio, ahora en Amazon t"
+    },
+    {
+      "title": "En los 90, un banquero texano ofreció un millón de dólares a quien resolviera la conjetura de Beal. OpenAI dice que acaba de hacerlo",
+      "url": "https://www.xataka.com/investigacion/90-banquero-texano-ofrecio-millon-dolares-a-quien-resolviera-conjetura-beal-openai-dice-que-acaba-hacerlo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T09:52:00Z",
+      "summary": "No hay quien le siga el ritmo a las matemáticas. A las 8:46 de la mañana del 15 de diciembre, OpenAI añadió cuatro manuscritos a su repositorio público. Al explicarlo en X, Dan Roberts, científico de la compañía, usó solo una frase: habían hecho una \"actualización marginal\" . Y tiene su gracia. Esa \"actualización marginal\", de verificarse, no solo incluiría la solución de un problema que vale un millón de dólares , sino que de propina ofrecería una nueva demostración del último teorema de Fermat"
+    },
+    {
+      "title": "España tiene un submarino para hundir barcos que amenaza con hundir las cuentas de 2027 con un torpedo de 1.000 millones de euros",
+      "url": "https://www.xataka.com/magnet/espana-tiene-submarino-para-hundir-barcos-que-amenaza-hundir-cuentas-2027-torpedo-1-000-millones-euros",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T09:48:02Z",
+      "summary": "España lleva dos décadas intentando renovar su flota de submarinos. Sin embargo, el último contratiempo del programa S-80 ha trascendido el ámbito militar para convertirse en un asunto de Hacienda. Si el Narciso Monturiol permanece unas semanas más en Cartagena, el déficit público de España en 2027 podría aumentar en hasta 1.000 millones de euros sin que el Estado tenga que desembolsar un solo euro adicional. Un submarino sin destinatario. Como contamos hace unos días, España tenía previsto inco"
+    },
+    {
+      "title": "Ciberataque a Redsys en España: cómo saber si tu tarjeta está afectada, cómo proteger tu cuenta y qué hacer para reclamar",
+      "url": "https://www.xataka.com/seguridad/ciberataque-a-redsys-espana-como-saber-tu-tarjeta-esta-afectada-como-proteger-tu-cuenta-que-hacer-para-reclamar",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T09:36:49Z",
+      "summary": "Redsys, la principal plataforma de procesamiento de pagos en España, confirmó anoche haber sufrido un ciberataque el pasado 30 de noviembre, en plena campaña de Black Friday y Cyber Monday. El incidente, detectado por sus sistemas como una «posible extracción no autorizada de información», dejó expuestos los datos de cientos de miles de tarjetas bancarias emitidas en España. La compañía cifra el alcance potencial en unas 500.000 tarjetas (el 0,34% del parque que opera en su red), aunque fuentes "
+    },
+    {
+      "title": "Qué es ese monigote que acaba de aparecer en tu WhatsApp y qué puedes hacer con el agente de IA Muse",
+      "url": "https://www.xataka.com/robotica-e-ia/que-ese-monigote-que-acaba-aparecer-tu-whatsapp-que-puedes-hacer-agente-ia-muse",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T09:01:28Z",
+      "summary": "Meta está cambiando su aplicación más popular para incluir el agente de IA que liberó hace unos cuantos meses. Con la llegada de Muse a Europa , y después de que pudiéramos utilizarlo como app independiente, el siguiente paso lógico era incluirlo en WhatsApp. Y así está ocurriendo actualmente: el monigote de Muse está apareciendo en las apps españolas. De momento, primero en la versión de WhatsApp para iPhone. El icono de un peluche en tus chats de WhatsApp Configuración de Muse en WhatsApp La n"
+    },
+    {
+      "title": "Tras ocho años de retrasos, Putin anuncia que la mayor amenaza rusa para Europa está lista: \"Las Fuerzas Armadas cumplieron la tarea que se les había encomendado\"",
+      "url": "https://www.xataka.com/magnet/ocho-anos-retrasos-putin-anuncia-que-mayor-amenaza-rusa-para-europa-esta-lista-fuerzas-armadas-cumplieron-tarea-que-se-les-habia-encomendado",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T08:06:55Z",
+      "summary": "Rusia lleva ocho años intentando incorporar a su arsenal nuclear un misil que Vladímir Putin presentó como el más poderoso del mundo . Tras numerosos retrasos y varios ensayos fallidos, el Kremlin asegura que el Sarmat ya está operativo. La cuestión ahora es qué papel pretende darle Moscú en su creciente confrontación con Occidente. Ocho años esperando. En una entrevista concedida al periodista de la televisión estatal rusa Pável Zarubin y difundida el 13 de diciembre, Putin aseguró que el nuevo"
+    },
+    {
+      "title": "OpenAI presenta una IA que maneja tu Mac como si fuera una persona",
+      "url": "https://hipertextual.com/inteligencia-artificial/openai-skydive-que-es-como-funciona/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T00:41:28Z",
+      "summary": "OpenAI ha lanzado una actualización para ChatGPT que le permitirá controlar tu ordenador a una velocidad nunca antes vista. Conocida como Skydive, esta interfaz puede controlar aplicaciones y realizar tareas mediante lenguaje natural, ya sea escribiendo o hablando. OpenAI la ha descrito como una forma de usar tu ordenador \"a la velocidad del pensamiento\". Según […] Seguir leyendo: OpenAI presenta una IA que maneja tu Mac como si fuera una persona"
+    },
+    {
+      "title": "OpenAI acaba de dar uno de los mayores saltos desde ChatGPT: Skydive (de momento, lejos de Europa)",
+      "url": "https://www.xataka.com/robotica-e-ia/openai-acaba-dar-uno-mayores-saltos-chatgpt-skydive-momento-lejos-europa",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T23:26:46Z",
+      "summary": "Una de las cosas que más curiosidad me despertó de Windows Vista fue su sistema de reconocimiento de voz . Recuerdo haberlo probado con bastante entusiasmo y haber descubierto que hablarle al ordenador podía resultar mucho más frustrante que utilizar el teclado y el ratón. Volví a ilusionarme años después con la llegada de Cortana a Windows 10 , aunque aquella experiencia tampoco estuvo a la altura de mis expectativas. En el fondo, lo que me interesaba no era tanto prescindir de los periféricos "
+    },
+    {
+      "title": "Redsys confirma un ciberataque con unas 500.000 tarjetas bancarias potencialmente afectadas en España",
+      "url": "https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-14T21:30:00Z",
+      "summary": "Cuando compramos por internet, normalmente sabemos a qué comercio estamos pagando y qué entidad bancaria ha emitido nuestra tarjeta, pero no siempre conocemos a las empresas que hacen posible esa operación. Entre el momento en el que introducimos nuestros datos y aquel en el que recibimos la confirmación de la compra intervienen distintos sistemas tecnológicos encargados de gestionar el pago. En España, una de las compañías que desempeñan un papel fundamental en ese proceso es Redsys . Y lo que "
+    },
+    {
+      "title": "Claro IA reúne hasta ocho modelos de IA para empresas en una sola suscripción",
+      "url": "https://impactotic.co/empresas/claro-ia-modelos-inteligencia-artificial-empresas/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T21:27:51Z",
+      "summary": "Claro IA es la nueva plataforma de Claro empresas que da acceso a hasta ocho modelos de Inteligencia Artificial con una sola suscripción. Revisamos qué incluye, cuánto cuesta y qué información todavía no ha entregado la compañía."
+    },
+    {
+      "title": "De los ‘zombis digitales’ a los consensos sintéticos: la urgencia de la AMI en la era de la Inteligencia Artificial",
+      "url": "https://impactotic.co/opinion/alfabetizacion-mediatica-desinformacion-ia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T20:17:51Z",
+      "summary": "La alfabetización mediática se volvió urgente frente a la desinformación hecha con Inteligencia Artificial. En esta columna, Nicola Stornelli advierte que Colombia llegó tarde y le plantea cinco decisiones a la consulta pública del Ministerio TIC sobre entornos digitales sanos y seguros."
+    },
+    {
+      "title": "Hay gente obsesionándose en redes con un cubo de plástico de 19 litros: \"Olvídate de la singularidad, tenemos cubo nuevo\"",
+      "url": "https://www.xataka.com/magnet/hay-gente-obsesionandose-redes-cubo-plastico-19-litros-olvidate-singularidad-tenemos-cubo-nuevo",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-14T19:30:00Z",
+      "summary": "2026 es el año de los modelos de IA , del Iphone 18 Pro Max , la criptografía post-cuántica y en el que al fin hemos visto a SpaceX recuperar una nave Starship , una hazaña que la compañía ha calificado como “el Santo Grial de los vuelos espaciales”. A pesar de todos esos avances (y muchos más), la recta final de 2026 ha tenido otro protagonista tecnológico inesperado: un cubo . O para ser más precisos, un cubo de plástico de cinco galones (19 litros) made in USA sorprendentemente versátil. Nos "
+    },
+    {
+      "title": "Dario Amodei: la IA acelera su desarrollo, pero ¿cómo se mide?",
+      "url": "https://www.enter.co/especiales/dev/dario-amodei-ia-acelera-desarrollo-modelos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T19:15:25Z",
+      "summary": "Dario Amodei, director ejecutivo de Anthropic, cree que la inteligencia artificial ya reduce el trabajo necesario para desarrollar la siguiente generación de modelos. En una entrevista con 60 Minutes emitida el domingo 13 de diciembre, el ejecutivo ilustró esa aceleración con una serie de estimaciones. No presentó una medición pública que permita comprobarlas. Su ejemplo […]"
+    },
+    {
+      "title": "\"Es una tecnología muy poderosa, pero puede que nos mate y les quite el trabajo\", los expertos en IA discrepan con Altman y Amodei",
+      "url": "https://www.xataka.com/robotica-e-ia/tecnologia-muy-poderosa-puede-que-nos-mate-les-quite-trabajo-expertos-ia-discrepan-altman-amodei",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T19:10:20Z",
+      "summary": "Aunque por sus declaraciones pueda parecer que los CEO de los grandes laboratorios de la IA inventaron la tecnología que les ha hecho millonarios, en realidad son prácticamente unos recién llegados, si se les compara con investigadores que llevan en este campo de la computación desde antes de que estos nacieran. Michael I. Jordan, profesor de la Universidad de California en Berkeley, y Yann LeCun , ganador del Premio Turing 2018 , llevan casi cuarenta años investigando la IA y acusaron a ambos d"
+    },
+    {
+      "title": "Confirmado: la Justicia determina que utilizar la IA en el trabajo sin permiso de la empresa puede ser motivo de despido disciplinario y se apoya en el Estatuto de los Trabajadores",
+      "url": "https://www.genbeta.com/laboral/confirmado-justicia-determina-que-utilizar-ia-trabajo-permiso-empresa-puede-ser-motivo-despido-disciplinario-se-apoya-estatuto-trabajadores-1",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T19:01:23Z",
+      "summary": "En junio de 2023, una empresa dedicada al desarrollo de software comunicó a sus trabajadores que no podían utilizar herramientas de inteligencia artificial. La compañía mantuvo esta prohibición durante dos años, hasta que en junio de 2025 permitió a sus empleados recurrir a ellas siempre que contasen con una autorización. Uno de sus programadores tenía entre sus tareas adaptar el software a la normativa Verifactu. Ante los retrasos en la entrega del proyecto, el 15 de julio de 2025 la empresa de"
+    },
+    {
+      "title": "Google presenta un Gemini mucho más ambicioso: así funciona su nuevo agente de IA",
+      "url": "https://hipertextual.com/inteligencia-artificial/gemini-agent-nuevo-asistente-google/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T18:56:34Z",
+      "summary": "Google está transformando a Gemini en un nuevo asistente autónomo y proactivo. Siguiendo los pasos de Meta, el gigante tecnológico anunció Gemini Agent, una IA que puede gestionar tareas a lo largo del día a través de una conversación. A diferencia de la versión habitual, que responde preguntas y te ayuda a encontrar cosas, esta […] Seguir leyendo: Google presenta un Gemini mucho más ambicioso: así funciona su nuevo agente de IA"
+    },
+    {
+      "title": "La compañía española iLovePDF sufre una brecha de seguridad que ha podido comprometer datos personales de usuarios",
+      "url": "https://www.xataka.com/seguridad/compania-espanola-ilovepdf-sufre-brecha-seguridad-que-ha-podido-comprometer-datos-personales-usuarios",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-14T18:42:00Z",
+      "summary": "Si alguna vez has necesitado unir varios PDF o reducir el tamaño de un documento para enviarlo por correo electrónico, probablemente te suene iLovePDF . La plataforma española de gestión de documentos aseguraba el pasado mes de octubre contar con más de 20 millones de usuarios diarios y se ha convertido en una herramienta habitual para estudiantes, particulares y empresas. Este lunes hemos conocido que ha sufrido un incidente de seguridad. La compañía ha confirmado a Xataka que un tercero accedi"
+    },
+    {
+      "title": "China se está quedando con el vídeo con IA. Y ni el enfado de Hollywood lo ha podido frenar",
+      "url": "https://www.xataka.com/robotica-e-ia/china-se-esta-quedando-video-ia-enfado-hollywood-ha-podido-frenar",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T18:01:19Z",
+      "summary": "En Magnific, la antigua Freepik, 93 de cada 100 vídeos hechos con IA salen ya de un modelo asiático. Hace un año eran 87. Lo cuenta en su informe sobre Hollywood e IA , que compara los datos de octubre de 2026 con el mismo mes del año anterior. Tras de ese dominio hay cuatro empresas chinas: ByteDance. Kuaishou. Alibaba. Y MiniMax. En ese orden. Al menos de momento. En cifras . El vídeo ya se lleva el 62% de los créditos de IA de la plataforma, frente al 27% de hace un año. Dentro del vídeo: El "
+    },
+    {
+      "title": "El jefe de Anthropic (Claude) admite que no entiende cómo funciona la IA",
+      "url": "https://hipertextual.com/inteligencia-artificial/jefe-anthropic-no-sabe-como-funciona-ia/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T17:45:37Z",
+      "summary": "Dario Amodei, uno de los personajes más influyentes en el desarrollo de la inteligencia artificial, admitió que no entiende del todo esa tecnología. El director ejecutivo de Anthropic afirmó que ni su empresa ni el resto de la industria comprenden lo que ocurre dentro de los modelos avanzados de IA. El responsable de Claude dio […] Seguir leyendo: El jefe de Anthropic (Claude) admite que no entiende cómo funciona la IA"
+    },
+    {
+      "title": "La IA ha conseguido que cualquiera pueda crear videojuegos. Ahora nadie puede encontrarlos",
+      "url": "https://www.xataka.com/opinion/ia-ha-conseguido-que-pueda-crear-videojuegos-ahora-nadie-puede-encontrarlos",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T17:31:28Z",
+      "summary": "Durante siglos, una disyuntiva orbitó en torno a la creación artística: ¿quién tiene derecho y quién no? El pedigrí heredado, el marchamo, la impronta de la academia. Un ejemplo: cuando la imprenta desató el pánico entre los eruditos renacentistas ante la avalancha de panfletos mediocres; resurgió en el siglo XIX, cuando Baudelaire despreció la fotografía como “refugio de pintores fracasados o demasiado perezosos para completar sus estudios”; y el sampling, que hizo retumbar los cimientos de la "
+    },
+    {
+      "title": "La IA ha encontrado un nuevo problema en EEUU: necesitan tantos centros de datos que no quedarán obreros para construir casas",
+      "url": "https://www.xataka.com/empresas-y-economia/ia-ha-encontrado-nuevo-problema-eeuu-necesitan-centros-datos-que-no-quedaran-obreros-para-construir-casas",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-14T17:17:03Z",
+      "summary": "La construcción de los centros de datos fue uno de los principales campos de batalla en las pasadas \"midterms\" en EEUU. Los vecinos de estos centros de datos ya conocen de primera mano las consecuencias directas que estas infraestructuras pueden tener en su economía: un sobrecoste de hasta el 267% en su factura de la luz en cinco años. Ahora asoma otro problema tal vez menos evidente: la escasez de personal cualificado para levantar esos centros de datos. La consultora SemiAnalysis, especializad"
+    },
+    {
+      "title": "BID propone un marco de Transformación Digital e IA hasta 2031",
+      "url": "https://impactotic.co/tecnologia/bid-transformacion-digital-e-ia-2031/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-14T15:33:18Z",
+      "summary": "El BID publicó su marco de Transformación Digital e IA para 2026 a 2031. El documento orienta préstamos y apoyo técnico. Muestra que la región tiene un centro de datos por millón de habitantes, que solo el 1 % de quienes se gradúan de educación terciaria se forma en TIC y que 15 países no tienen estrategia de ciberseguridad."
+    },
+    {
+      "title": "Ahora tienes que pagar para jugar al Solitario de Windows sin ver anuncios",
+      "url": "https://hipertextual.com/software/solitario-de-windows-anuncios-suscripcion/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-14T15:03:56Z",
+      "summary": "El Solitario de Windows supo ser un juego extremadamente adictivo para cualquiera con acceso a un PC, especialmente durante la década del noventa. Fue un favorito de los usuarios desde su introducción en Windows 3.0, acarreando esa popularidad a versiones posteriores del software. Sin embargo, con el correr de los años no ha podido librarse […] Seguir leyendo: Ahora tienes que pagar para jugar al Solitario de Windows sin ver anuncios"
+    },
+    {
+      "title": "Olvídate de los MacBook Pro sin pantalla táctil: pagar por el touch dejará de ser opcional",
+      "url": "https://hipertextual.com/apple/apple-podria-eliminar-macbook-pro-sin-pantalla-tactil/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-14T13:33:20Z",
+      "summary": "Apple trabaja para eliminar los MacBook Pro sin pantalla táctil de su catálogo, según Mark Gurman. En la edición más reciente de su newsletter Power On, el periodista de Bloomberg habló sobre los planes de la compañía para 2027. El próximo año estará especialmente cargado de lanzamientos, con la celebración del vigésimo aniversario del iPhone […] Seguir leyendo: Olvídate de los MacBook Pro sin pantalla táctil: pagar por el touch dejará de ser opcional"
     },
     {
       "title": "Windows 11 por fin resolvería una de sus carencias de diseño más notorias",
@@ -65,14 +248,6 @@
       "summary": "WhatsApp limitará el acceso a los agentes de IA externos que permiten organizar la agenda, gestionar correos electrónicos y automatizar tareas desde una conversación. Quienes utilizan estos asistentes podrán seguir accediendo a algunos de ellos desde otras aplicaciones de mensajería. A partir del lunes 14 de diciembre, Instinct dejará de funcionar dentro de WhatsApp en […]"
     },
     {
-      "title": "Taiwán crece como China en los 80 gracias a la IA. La pregunta es cuánto durará",
-      "url": "https://www.xataka.com/empresas-y-economia/taiwan-crece-como-china-80-gracias-a-ia-pregunta-cuanto-durara",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-13T12:00:00Z",
-      "summary": "El boom de la IA va por barrios, aún no tenemos muy claro quién gana con los centros de datos, pero si hay un lugar que se está viendo beneficiado por esta industria, ese es Taiwán: según su oficina de estadística (DGBAS), en 2026 crecerán hasta el 13,28 %, una cifra que no se daba desde 1978. Para hacernos a la idea de cuánto es eso, las previsiones del año pasado para este eran hace justo un año de un 3,54% y este febrero lo subieron hasta un 7,71% . Se quedaron cortos porque simple y llanamen"
-    },
-    {
       "title": "Logran ejecutar iOS 27 en un móvil Android con solo una app",
       "url": "https://hipertextual.com/mobile/logran-ejecutar-ios-27-en-android-idroid/",
       "source": "Hipertextual",
@@ -81,44 +256,12 @@
       "summary": "Que no tengas un iPhone no significa que no puedas probar su software en otro móvil. Un proyecto de código abierto ha logrado ejecutar iOS 27 en dispositivos Android, sin emulación y a velocidades nativas. Para ello, solo hace falta descargar e instalar una simple app que se encarga de todo el trabajo pesado. Estamos […] Seguir leyendo: Logran ejecutar iOS 27 en un móvil Android con solo una app"
     },
     {
-      "title": "La empresa española de la baliza superventas está en la cuerda floja: su V16 estrella cuesta hoy casi cuatro veces menos justo un año después",
-      "url": "https://www.xataka.com/seleccion/empresa-espanola-baliza-superventas-esta-cuerda-floja-su-v16-estrella-cuesta-hoy-casi-cuatro-veces-justo-ano-despues",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-13T09:15:23Z",
-      "summary": "Ya ha pasado casi un año desde que la nueva normativa de la DGT nos obligaba a llevar en el coche una baliza V16. Una de las más vendidas el año pasado, sobre todo en tiendas como Amazon, fue la Help Flash IoT+ , baliza de la empresa española Netun Solutions. En diciembre de 2025 se vendía por aproximadamente 40 euros. Hoy cuesta casi cuatro veces menos: por 10,73 euros . Help Flash IoT+ Hoy en Amazon — 10,73 € PcComponentes — 29,90 € El precio podría variar. Obtenemos comisión por estos enlaces"
-    },
-    {
       "title": "Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales",
       "url": "https://hipertextual.com/software/space-grade-linux-distribucion-satelites-espacio/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-13T09:00:00Z",
       "summary": "La industria espacial se enfrenta a un problema poco visible para el público, pero muy costoso para las empresas y agencias que lanzan satélites. Si bien el foco suele estar en los cohetes, el software también juega un papel crucial y en cada misión se debe construir una plataforma, validar componentes y realizar otras acciones […] Seguir leyendo: Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales"
-    },
-    {
-      "title": "Ya es oficial: España cambia las normas el 28 de diciembre y obligará a las empresas a atender por teléfono en menos de 3 minutos",
-      "url": "https://www.xataka.com/telecomunicaciones/espana-cambia-normas-28-diciembre-no-podran-tenerte-tres-minutos-al-telefono-esperando-hay-letra-pequena",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-13T08:25:00Z",
-      "summary": "Que tengas cualquier problema con tu proveedor de servicios de agua o internet, cojas el teléfono para solucionarlo y te tengan en una espera que se hace eterna con una melodía en bucle. España decidió ponerle remedio el año pasado con la Ley 10/2025 que fija que las empresas deben atender la mayoría de las llamadas en menos de tres minutos, una norma que llegó con un periodo de gracia de un año para que las empresas la adoptaran. Pues bien, ese plazo de adaptación se acaba el próximo 28 de dici"
-    },
-    {
-      "title": "Convierte tu Android en una Steam Deck para jugar a juegos de Windows con esta app gratuita",
-      "url": "https://hipertextual.com/guias/instalar-steamos-en-android-jugar-juegos-windows-droiddeck/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-13T08:00:00Z",
-      "summary": "Aunque los videojuegos móviles generan más beneficios que los juegos para consola o computadora, la mayoría de títulos importantes siguen estando disponibles principalmente en consolas de juego como PlayStation 5, Xbox Series X/S y Switch 2, así como en Windows. Y si hablamos de juegos para Windows, hay que mencionar a Valve y su plataforma […] Seguir leyendo: Convierte tu Android en una Steam Deck para jugar a juegos de Windows con esta app gratuita"
-    },
-    {
-      "title": "La escasez de chips amenaza con subir el precio de los coches en 2027",
-      "url": "https://hipertextual.com/movilidad/crisis-memoria-encarece-coches-2027/",
-      "source": "Hipertextual",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-12T17:00:00Z",
-      "summary": "Los coches serían la próxima víctima de la crisis de componentes que ha puesto de cabeza a la industria tecnológica. La escasez de memoria provocada por el auge de la inteligencia artificial provocará una subida de precio en los coches en 2027. Los fabricantes enfrentan una nueva presión sobre el suministro de chips de memoria, […] Seguir leyendo: La escasez de chips amenaza con subir el precio de los coches en 2027"
     },
     {
       "title": "Salesforce y OpenAI integran ChatGPT para gestionar ventas y clientes",
@@ -185,14 +328,6 @@
       "summary": "El Congreso de Brasil aprobó un proyecto que crearía la CIDE-Digital, un gravamen del 5% sobre ciertos ingresos de grandes empresas tecnológicas en el país. La iniciativa ya fue enviada a sanción presidencial. Por ahora, el 5% no está en vigor ni se aplicaría a todas las ventas de una plataforma. CIDE-Digital: dos requisitos, no […]"
     },
     {
-      "title": "¿Dejaría que la IA compre por ti? En 2027 millones de usuarios podrían hacerlo",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/compras-ia-pagos-colombia-2027/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T17:51:46Z",
-      "summary": "Comprar por internet sin entrar a una tienda virtual, comparar productos o completar manualmente el pago podría convertirse en una práctica habitual en los próximos años. Los agentes de inteligencia artificial (IA) comienzan a ganar terreno en el comercio electrónico y podrían realizar compras para al menos uno de cada cuatro consumidores digitales al cierre […]"
-    },
-    {
       "title": "Tendencias de pagos digitales 2027: Agentes de IA empiezan a pagar y Bre-B llega a las empresas",
       "url": "https://impactotic.co/tecnologia/tendencias-de-pagos-digitales-2027/",
       "source": "Impacto TIC",
@@ -201,44 +336,12 @@
       "summary": "Las tendencias de pagos digitales 2027 combinan pilotos de compras con agentes de IA en Brasil, el paso de Bre-B a nómina y proveedores, y la advertencia de LexisNexis: el 55 % de los agentes se camufla como navegador."
     },
     {
-      "title": "No basta con saber programar: las habilidades que distinguen a un desarrollador senior",
-      "url": "https://www.enter.co/especiales/dev/no-basta-con-saber-programar-las-habilidades-que-distinguen-a-un-desarrollador-senior/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T17:08:59Z",
-      "summary": "Acumular años de experiencia y dominar varios lenguajes de programación no garantiza que un desarrollador tenga un perfil senior. En la industria tecnológica, alcanzar ese nivel implica asumir responsabilidades que van desde diseñar la arquitectura de un sistema hasta orientar a otros profesionales y tomar decisiones que pueden afectar el futuro de un proyecto. La […]"
-    },
-    {
-      "title": "Las fintech están comprando empresas para crecer: así cambió el negocio de la tecnología financiera",
-      "url": "https://www.enter.co/fintech/fintech-adquisiciones-empresas-tecnologia-2025/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-11T17:02:45Z",
-      "summary": "Las grandes fintech están cambiando su manera de crecer. En lugar de desarrollar internamente todas las soluciones que necesitan, cada vez más compañías del sector están comprando otras empresas para incorporar tecnología, ampliar sus servicios y ganar terreno en el negocio financiero. En 2025, estas operaciones alcanzaron los US$251.000 millones a nivel global, según Boston […]"
-    },
-    {
-      "title": "Microsoft advierte sobre cinco amenazas digitales para 2027: Colombia tiene un desafío pendiente",
-      "url": "https://www.enter.co/empresas/seguridad/microsoft-advierte-sobre-cinco-amenazas-digitales-para-2027-colombia-tiene-un-desafio-pendiente/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-11T16:48:44Z",
-      "summary": "La inteligencia artificial está reduciendo el tiempo que tienen las empresas para reaccionar ante un ciberataque. Para 2027, las organizaciones tendrán que enfrentar amenazas automatizadas, fraudes cada vez más convincentes y nuevos riesgos asociados a los agentes de IA. En Colombia, la preparación todavía es un desafío: apenas el 32 % de las compañías consultadas […]"
-    },
-    {
       "title": "Tendencias de ciberseguridad para 2027: Agentes de IA y ataques más baratos",
       "url": "https://impactotic.co/ciberseguridad/tendencias-de-ciberseguridad-para-2027/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-11T16:41:55Z",
       "summary": "Las tendencias de ciberseguridad para 2027 de Gen anticipan asistentes de IA manipulados e identidades recreadas. Trellix registró 29,8 millones de detecciones en la industria y Aere halló 32 grandes bancos sin protección poscuántica."
-    },
-    {
-      "title": "Realme 17, 17 Pro y 17 Ultra: se filtran sus precios y procesadores",
-      "url": "https://www.enter.co/smartphones/realme-17-17-pro-y-17-ultra-se-filtran-sus-precios-y-procesadores/",
-      "source": "Enter.co",
-      "category": "soporte",
-      "publishedAt": "2026-12-11T16:29:20Z",
-      "summary": "Realme prepara una nueva familia de celulares que abarcaría desde la gama media hasta la gama alta. Las primeras cifras muestran cuánto costaría pasar de un modelo a otro y qué opciones de almacenamiento ofrecería cada uno. El Realme 17 5G rondaría las 40.000 rupias en India, unos US$430, según las estimaciones publicadas por Abhishek […]"
     },
     {
       "title": "En la era de la IA, seguimos necesitando subtítulos creados por personas",
@@ -287,23 +390,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-10T17:54:50Z",
       "summary": "Un estudio de Boston Consulting Group (BCG), basado en una encuesta a 500 líderes empresariales de 6 regiones, incluida América Latina, advierte que las organizaciones avanzan más despacio en la adopción de defensas con Inteligencia Artificial que los atacantes en el uso de esta tecnología."
-    },
-    {
-      "title": "Uno de los propietarios cierra la puerta de evacuación con llave: el Código Técnico de Edificación resuelve este problema de la comunidad de vecinos",
-      "url": "https://www.genbeta.com/actualidad/uno-propietarios-cierra-puerta-evacuacion-llave-codigo-tecnico-edificacion-resuelve-este-problema-comunidad-vecinos",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T16:01:23Z",
-      "summary": "Si queremos evitar que alguien entre en nuestro edificio durante la noche, podemos cerrar con llave la puerta del portal. El problema surge cuando, para salir a la calle, los vecinos también necesitan utilizar una llave. En caso de incendio, tendríamos que llevarla encima para poder abandonar el inmueble. El apartado 6 de la sección SI 3 del Código Técnico de la Edificación regula precisamente este tipo de situaciones. Las puertas previstas como salida de planta o de edificio, así como las desti",
-      "stale": true
-    },
-    {
-      "title": "“Una empresa mediocre es aquella que se subordina a las herramientas”: Diego Cuadros (Pillow)",
-      "url": "https://impactotic.co/formatos/entrevistas-tic/liderazgo-e-ia-pillow-diego-cuadros/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-10T15:10:19Z",
-      "summary": "En una conversación sobre liderazgo e Inteligencia Artificial, Diego Cuadros, cofundador de Pillow, explica por qué las decisiones, la retroalimentación y la visión de una empresa siguen siendo tareas humanas."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
