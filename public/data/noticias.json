@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T10:04:19Z",
+  "updatedAt": "2026-12-15T15:52:34Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 10
     },
     {
       "name": "Impacto TIC",
@@ -23,7 +23,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 7
     },
     {
       "name": "Genbeta",
@@ -35,57 +35,89 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 6
     }
   ],
   "articles": [
     {
-      "title": "Lidl lanza por 49,99 euros un secador de pelo con modo IA que mide la distancia para no quemarlo",
-      "url": "https://www.xataka.com/seleccion/lidl-lanza-49-99-euros-secador-pelo-modo-ia-que-mide-distancia-para-no-quemarlo",
+      "title": "Nvidia cierra el grifo de chips de IA a China, incluso para aquellos que cumplen con las normas de exportación de EEUU",
+      "url": "https://www.xataka.com/robotica-e-ia/nvidia-cierra-grifo-chips-ia-a-china-incluso-cumplen-normas-exportacion-eeuu",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-15T10:01:27Z",
-      "summary": "Si buscas sorprender a alguien en Navidad con un dispositivo de belleza, este viernes 18 de diciembre llega a Lidl un modelo de secador que resulta muy interesante. Se trata de este secador de pelo iónico con modo IA de la marca Cien (propia de Lidl) por 49,99 euros , un modelo que recuerda mucho a los de Dyson, cuyo precio ronda los 250-400 euros. Secador iónico con modo IA PVP en Lidl — 49,99 € El precio podría variar. Obtenemos comisión por estos enlaces Por el mismo precio, ahora en Amazon t"
+      "publishedAt": "2026-12-15T14:45:54Z",
+      "summary": "Tras develarse que algunos de sus procesadores avanzados para la IA terminaron en centros de datos de China , Nvidia ha entrado en modo estricto y, según recogía una exclusiva de Reuters , ha comunicado a sus clientes chinos que dejará de enviarles varios modelos de chips de IA. Lo llamativo de este anuncio es que son productos que el Gobierno de EEUU sí le permite vender en ese país. Hasta ahora la compañía vendía a China todo lo que la normativa que regula las exportaciones le dejaba. Que renu"
     },
     {
-      "title": "En los 90, un banquero texano ofreció un millón de dólares a quien resolviera la conjetura de Beal. OpenAI dice que acaba de hacerlo",
-      "url": "https://www.xataka.com/investigacion/90-banquero-texano-ofrecio-millon-dolares-a-quien-resolviera-conjetura-beal-openai-dice-que-acaba-hacerlo",
+      "title": "WhatsApp en Reino Unido: Meta debe dar acceso a agentes de IA",
+      "url": "https://www.enter.co/chips-bits/whatsapp-en-reino-unido-agentes-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T13:55:18Z",
+      "summary": "Meta deberá permitir que asistentes de inteligencia artificial de otras empresas sigan enviando mensajes a usuarios de WhatsApp en Reino Unido. La autoridad británica de competencia ordenó la medida el 14 de diciembre mientras investiga a la compañía. La decisión es provisional y no cambia por sí sola las reglas de acceso en Colombia. La […]"
+    },
+    {
+      "title": "Android Auto despliega su mayor rediseño en años: modo claro, mapas a pantalla completa y un Gemini menos invasivo",
+      "url": "https://www.xataka.com/automovil/android-auto-despliega-su-mayor-rediseno-anos-modo-claro-mapas-a-pantalla-completa-gemini-invasivo",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-15T09:52:00Z",
-      "summary": "No hay quien le siga el ritmo a las matemáticas. A las 8:46 de la mañana del 15 de diciembre, OpenAI añadió cuatro manuscritos a su repositorio público. Al explicarlo en X, Dan Roberts, científico de la compañía, usó solo una frase: habían hecho una \"actualización marginal\" . Y tiene su gracia. Esa \"actualización marginal\", de verificarse, no solo incluiría la solución de un problema que vale un millón de dólares , sino que de propina ofrecería una nueva demostración del último teorema de Fermat"
+      "publishedAt": "2026-12-15T13:22:44Z",
+      "summary": "Google ha empezado a desplegar la nueva interfaz de Android Auto que presentó en mayo. El rediseño es de los más profundos que la plataforma ha recibido en mucho tiempo, y de momento solo llega a quienes forman parte del programa beta de forma gradual. Se espera que la versión estable para todos llegue a partir de 2027. Lenguaje visual . Más allá de lo estético, Android Auto necesitaba sobre todo un cambio para adaptarse y aprovechar los distintos formatos de pantalla de los coches. El rediseño "
     },
     {
-      "title": "España tiene un submarino para hundir barcos que amenaza con hundir las cuentas de 2027 con un torpedo de 1.000 millones de euros",
-      "url": "https://www.xataka.com/magnet/espana-tiene-submarino-para-hundir-barcos-que-amenaza-hundir-cuentas-2027-torpedo-1-000-millones-euros",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T09:48:02Z",
-      "summary": "España lleva dos décadas intentando renovar su flota de submarinos. Sin embargo, el último contratiempo del programa S-80 ha trascendido el ámbito militar para convertirse en un asunto de Hacienda. Si el Narciso Monturiol permanece unas semanas más en Cartagena, el déficit público de España en 2027 podría aumentar en hasta 1.000 millones de euros sin que el Estado tenga que desembolsar un solo euro adicional. Un submarino sin destinatario. Como contamos hace unos días, España tenía previsto inco"
-    },
-    {
-      "title": "Ciberataque a Redsys en España: cómo saber si tu tarjeta está afectada, cómo proteger tu cuenta y qué hacer para reclamar",
-      "url": "https://www.xataka.com/seguridad/ciberataque-a-redsys-espana-como-saber-tu-tarjeta-esta-afectada-como-proteger-tu-cuenta-que-hacer-para-reclamar",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T09:36:49Z",
-      "summary": "Redsys, la principal plataforma de procesamiento de pagos en España, confirmó anoche haber sufrido un ciberataque el pasado 30 de noviembre, en plena campaña de Black Friday y Cyber Monday. El incidente, detectado por sus sistemas como una «posible extracción no autorizada de información», dejó expuestos los datos de cientos de miles de tarjetas bancarias emitidas en España. La compañía cifra el alcance potencial en unas 500.000 tarjetas (el 0,34% del parque que opera en su red), aunque fuentes "
-    },
-    {
-      "title": "Qué es ese monigote que acaba de aparecer en tu WhatsApp y qué puedes hacer con el agente de IA Muse",
-      "url": "https://www.xataka.com/robotica-e-ia/que-ese-monigote-que-acaba-aparecer-tu-whatsapp-que-puedes-hacer-agente-ia-muse",
+      "title": "Cómo activar ChatGPT Skydive en España: requisitos y pasos para controlar el Mac solo con la voz",
+      "url": "https://www.xataka.com/robotica-e-ia/como-activar-chatgpt-skydive-espana-requisitos-pasos-para-controlar-mac-solo-voz",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-15T09:01:28Z",
-      "summary": "Meta está cambiando su aplicación más popular para incluir el agente de IA que liberó hace unos cuantos meses. Con la llegada de Muse a Europa , y después de que pudiéramos utilizarlo como app independiente, el siguiente paso lógico era incluirlo en WhatsApp. Y así está ocurriendo actualmente: el monigote de Muse está apareciendo en las apps españolas. De momento, primero en la versión de WhatsApp para iPhone. El icono de un peluche en tus chats de WhatsApp Configuración de Muse en WhatsApp La n"
+      "publishedAt": "2026-12-15T13:01:59Z",
+      "summary": "Para manejar un ordenador es necesario utilizar dos elementos: el teclado y el ratón. Puede sustituirse el primero por la voz y el segundo por un touchpad (o una pantalla táctil), pero estos dos métodos de entrada han continuado inamovibles casi desde que Steve Jobs introdujo el ratón que había visto en Xerox en el primer Macintosh . Ahora, con la IA existe una tercera vía de control: el computer use. Skydive hace extremadamente sencillo usar el Mac por completo solo con la voz. ¿Qué es ChatGPT "
     },
     {
-      "title": "Tras ocho años de retrasos, Putin anuncia que la mayor amenaza rusa para Europa está lista: \"Las Fuerzas Armadas cumplieron la tarea que se les había encomendado\"",
-      "url": "https://www.xataka.com/magnet/ocho-anos-retrasos-putin-anuncia-que-mayor-amenaza-rusa-para-europa-esta-lista-fuerzas-armadas-cumplieron-tarea-que-se-les-habia-encomendado",
+      "title": "Indra ha tenido que desconectar su plataforma de pagos: un ciberataque ha puesto en jaque a Nuek",
+      "url": "https://www.xataka.com/seguridad/indra-ha-tenido-que-desconectar-su-plataforma-pagos-ciberataque-ha-puesto-jaque-a-nuek",
       "source": "Xataka",
       "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T08:06:55Z",
-      "summary": "Rusia lleva ocho años intentando incorporar a su arsenal nuclear un misil que Vladímir Putin presentó como el más poderoso del mundo . Tras numerosos retrasos y varios ensayos fallidos, el Kremlin asegura que el Sarmat ya está operativo. La cuestión ahora es qué papel pretende darle Moscú en su creciente confrontación con Occidente. Ocho años esperando. En una entrevista concedida al periodista de la televisión estatal rusa Pável Zarubin y difundida el 13 de diciembre, Putin aseguró que el nuevo"
+      "publishedAt": "2026-12-15T12:21:00Z",
+      "summary": "Nuek, la empresa de pagos de Minsait, filial tecnológica de Indra, ha sufrido un incidente de ciberseguridad en algunos de sus servidores que ha obligado a interrumpir el servicio de forma preventiva. Según recoge la a gencia EF E , la caída ha afectado a varios de sus clientes y llega apenas unas horas después de que Redsys, una de las principales infraestructuras de pagos bancarios de España, reconociera otro ciberataque propio. Indra \"tiró del cable\" . Ante la evidencia de un incidente de seg"
+    },
+    {
+      "title": "Google lanza Gemini Agent para competir con Muse: un asistente gratuito que gestiona tu correo, tu agenda y tus compras",
+      "url": "https://www.xataka.com/robotica-e-ia/google-lanza-gemini-agent-para-competir-muse-asistente-gratuito-que-gestiona-tu-correo-tu-agenda-tus-compras",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T12:13:45Z",
+      "summary": "El lunes 14 de diciembre, Google anunció Gemini Agent , una pestaña nueva dentro de Gemini que funciona de forma distinta al tradicional chatbot. Este nuevo agente de IA es proactivo y quiere hacer muchas más cosas por ti e incluso adelantarse a tus necesidades. En esa pestaña encontraremos un único hilo de conversación que recuerda todo lo que hemos dicho anteriormente y en el que se mezclan preguntas rápidas y ocasionales con encargos que se resuelven en segundo plano. Lanzamiento limitado, en"
+    },
+    {
+      "title": "Skydive de OpenAI es la demo de IA más impresionante del año. También es una de las más caras de usar",
+      "url": "https://www.xataka.com/robotica-e-ia/skydive-openai-demo-ia-impresionante-ano-tambien-caras-usar",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T12:09:00Z",
+      "summary": "La presentación de Skydive , la nueva herramienta de OpenAI para controlar el ordenador mediante la voz, ha dado bastante de qué hablar. Es una de esas demostraciones que te dejan con la boca abierta, pues en el vídeo promocional de la herramienta veíamos a una persona utilizar su Mac con la voz para todo tipo de tareas: redactar correos, abrir aplicaciones, interactuar de forma precisa con esas mismas aplicaciones y más. El tema está en que no es una herramienta barata, ni a nivel de recursos, "
+    },
+    {
+      "title": "La NASA ha conseguido que Voyager 1 vuelva a enviar datos. La solución estaba en un ordenador de los años 70 y en documentos de 1981",
+      "url": "https://www.xataka.com/espacio/nasa-ha-conseguido-que-voyager-1-vuelva-a-enviar-datos-solucion-estaba-ordenador-anos-70-documentos-1981",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-15T11:57:35Z",
+      "summary": "El pasado mes de noviembre, la sonda Voyager-1 hizo historia al convertirse en el primer objeto creado por el ser humano que se aleja a un día luz de la Tierra. Lo hizo activa, pero no en plenas condiciones. Lo que muchos no sabían mientras celebraban su récord es que en esos momentos la NASA estaba intentando averiguar por qué llevaba 4 días sin enviar a la Tierra datos científicos o de ingeniería. Seguía emitiendo la señal portadora, una especie de latido que demuestra que sigue con vida, pero"
+    },
+    {
+      "title": "Skydive de OpenAI controla tu Mac con la voz en tiempo real",
+      "url": "https://www.enter.co/especiales/dev/skydive-openai-control-mac-voz/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T11:53:54Z",
+      "summary": "Skydive de OpenAI permite abrir aplicaciones, escribir, hacer clic y navegar entre programas mediante instrucciones de voz o texto. El asistente interpreta lo que aparece en pantalla y ejecuta las acciones directamente sobre el computador. Desde la aplicación de escritorio de ChatGPT para macOS es posible seguir cada movimiento, corregir una instrucción o cambiar de […]"
+    },
+    {
+      "title": "Ciberataque a Redsys en España: qué tarjetas están en riesgo",
+      "url": "https://www.enter.co/empresas/seguridad/ciberataque-a-redsys-en-espana-que-tarjetas-estan-en-riesgo/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T11:11:23Z",
+      "summary": "El ciberataque a Redsys puso en riesgo los datos bancarios de quienes hicieron compras por internet en España. La forma en que pagaste puede ayudarte a determinar si tu tarjeta estuvo expuesta, incluso si todavía no has recibido una alerta de tu banco. La plataforma de procesamiento de pagos confirmó que el incidente ocurrió el […]"
     },
     {
       "title": "OpenAI presenta una IA que maneja tu Mac como si fuera una persona",
@@ -94,22 +126,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-15T00:41:28Z",
       "summary": "OpenAI ha lanzado una actualización para ChatGPT que le permitirá controlar tu ordenador a una velocidad nunca antes vista. Conocida como Skydive, esta interfaz puede controlar aplicaciones y realizar tareas mediante lenguaje natural, ya sea escribiendo o hablando. OpenAI la ha descrito como una forma de usar tu ordenador \"a la velocidad del pensamiento\". Según […] Seguir leyendo: OpenAI presenta una IA que maneja tu Mac como si fuera una persona"
-    },
-    {
-      "title": "OpenAI acaba de dar uno de los mayores saltos desde ChatGPT: Skydive (de momento, lejos de Europa)",
-      "url": "https://www.xataka.com/robotica-e-ia/openai-acaba-dar-uno-mayores-saltos-chatgpt-skydive-momento-lejos-europa",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T23:26:46Z",
-      "summary": "Una de las cosas que más curiosidad me despertó de Windows Vista fue su sistema de reconocimiento de voz . Recuerdo haberlo probado con bastante entusiasmo y haber descubierto que hablarle al ordenador podía resultar mucho más frustrante que utilizar el teclado y el ratón. Volví a ilusionarme años después con la llegada de Cortana a Windows 10 , aunque aquella experiencia tampoco estuvo a la altura de mis expectativas. En el fondo, lo que me interesaba no era tanto prescindir de los periféricos "
-    },
-    {
-      "title": "Redsys confirma un ciberataque con unas 500.000 tarjetas bancarias potencialmente afectadas en España",
-      "url": "https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-14T21:30:00Z",
-      "summary": "Cuando compramos por internet, normalmente sabemos a qué comercio estamos pagando y qué entidad bancaria ha emitido nuestra tarjeta, pero no siempre conocemos a las empresas que hacen posible esa operación. Entre el momento en el que introducimos nuestros datos y aquel en el que recibimos la confirmación de la compra intervienen distintos sistemas tecnológicos encargados de gestionar el pago. En España, una de las compañías que desempeñan un papel fundamental en ese proceso es Redsys . Y lo que "
     },
     {
       "title": "Claro IA reúne hasta ocho modelos de IA para empresas en una sola suscripción",
@@ -128,28 +144,12 @@
       "summary": "La alfabetización mediática se volvió urgente frente a la desinformación hecha con Inteligencia Artificial. En esta columna, Nicola Stornelli advierte que Colombia llegó tarde y le plantea cinco decisiones a la consulta pública del Ministerio TIC sobre entornos digitales sanos y seguros."
     },
     {
-      "title": "Hay gente obsesionándose en redes con un cubo de plástico de 19 litros: \"Olvídate de la singularidad, tenemos cubo nuevo\"",
-      "url": "https://www.xataka.com/magnet/hay-gente-obsesionandose-redes-cubo-plastico-19-litros-olvidate-singularidad-tenemos-cubo-nuevo",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-14T19:30:00Z",
-      "summary": "2026 es el año de los modelos de IA , del Iphone 18 Pro Max , la criptografía post-cuántica y en el que al fin hemos visto a SpaceX recuperar una nave Starship , una hazaña que la compañía ha calificado como “el Santo Grial de los vuelos espaciales”. A pesar de todos esos avances (y muchos más), la recta final de 2026 ha tenido otro protagonista tecnológico inesperado: un cubo . O para ser más precisos, un cubo de plástico de cinco galones (19 litros) made in USA sorprendentemente versátil. Nos "
-    },
-    {
       "title": "Dario Amodei: la IA acelera su desarrollo, pero ¿cómo se mide?",
       "url": "https://www.enter.co/especiales/dev/dario-amodei-ia-acelera-desarrollo-modelos/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-14T19:15:25Z",
       "summary": "Dario Amodei, director ejecutivo de Anthropic, cree que la inteligencia artificial ya reduce el trabajo necesario para desarrollar la siguiente generación de modelos. En una entrevista con 60 Minutes emitida el domingo 13 de diciembre, el ejecutivo ilustró esa aceleración con una serie de estimaciones. No presentó una medición pública que permita comprobarlas. Su ejemplo […]"
-    },
-    {
-      "title": "\"Es una tecnología muy poderosa, pero puede que nos mate y les quite el trabajo\", los expertos en IA discrepan con Altman y Amodei",
-      "url": "https://www.xataka.com/robotica-e-ia/tecnologia-muy-poderosa-puede-que-nos-mate-les-quite-trabajo-expertos-ia-discrepan-altman-amodei",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T19:10:20Z",
-      "summary": "Aunque por sus declaraciones pueda parecer que los CEO de los grandes laboratorios de la IA inventaron la tecnología que les ha hecho millonarios, en realidad son prácticamente unos recién llegados, si se les compara con investigadores que llevan en este campo de la computación desde antes de que estos nacieran. Michael I. Jordan, profesor de la Universidad de California en Berkeley, y Yann LeCun , ganador del Premio Turing 2018 , llevan casi cuarenta años investigando la IA y acusaron a ambos d"
     },
     {
       "title": "Confirmado: la Justicia determina que utilizar la IA en el trabajo sin permiso de la empresa puede ser motivo de despido disciplinario y se apoya en el Estatuto de los Trabajadores",
@@ -168,44 +168,12 @@
       "summary": "Google está transformando a Gemini en un nuevo asistente autónomo y proactivo. Siguiendo los pasos de Meta, el gigante tecnológico anunció Gemini Agent, una IA que puede gestionar tareas a lo largo del día a través de una conversación. A diferencia de la versión habitual, que responde preguntas y te ayuda a encontrar cosas, esta […] Seguir leyendo: Google presenta un Gemini mucho más ambicioso: así funciona su nuevo agente de IA"
     },
     {
-      "title": "La compañía española iLovePDF sufre una brecha de seguridad que ha podido comprometer datos personales de usuarios",
-      "url": "https://www.xataka.com/seguridad/compania-espanola-ilovepdf-sufre-brecha-seguridad-que-ha-podido-comprometer-datos-personales-usuarios",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-14T18:42:00Z",
-      "summary": "Si alguna vez has necesitado unir varios PDF o reducir el tamaño de un documento para enviarlo por correo electrónico, probablemente te suene iLovePDF . La plataforma española de gestión de documentos aseguraba el pasado mes de octubre contar con más de 20 millones de usuarios diarios y se ha convertido en una herramienta habitual para estudiantes, particulares y empresas. Este lunes hemos conocido que ha sufrido un incidente de seguridad. La compañía ha confirmado a Xataka que un tercero accedi"
-    },
-    {
-      "title": "China se está quedando con el vídeo con IA. Y ni el enfado de Hollywood lo ha podido frenar",
-      "url": "https://www.xataka.com/robotica-e-ia/china-se-esta-quedando-video-ia-enfado-hollywood-ha-podido-frenar",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T18:01:19Z",
-      "summary": "En Magnific, la antigua Freepik, 93 de cada 100 vídeos hechos con IA salen ya de un modelo asiático. Hace un año eran 87. Lo cuenta en su informe sobre Hollywood e IA , que compara los datos de octubre de 2026 con el mismo mes del año anterior. Tras de ese dominio hay cuatro empresas chinas: ByteDance. Kuaishou. Alibaba. Y MiniMax. En ese orden. Al menos de momento. En cifras . El vídeo ya se lleva el 62% de los créditos de IA de la plataforma, frente al 27% de hace un año. Dentro del vídeo: El "
-    },
-    {
       "title": "El jefe de Anthropic (Claude) admite que no entiende cómo funciona la IA",
       "url": "https://hipertextual.com/inteligencia-artificial/jefe-anthropic-no-sabe-como-funciona-ia/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-14T17:45:37Z",
       "summary": "Dario Amodei, uno de los personajes más influyentes en el desarrollo de la inteligencia artificial, admitió que no entiende del todo esa tecnología. El director ejecutivo de Anthropic afirmó que ni su empresa ni el resto de la industria comprenden lo que ocurre dentro de los modelos avanzados de IA. El responsable de Claude dio […] Seguir leyendo: El jefe de Anthropic (Claude) admite que no entiende cómo funciona la IA"
-    },
-    {
-      "title": "La IA ha conseguido que cualquiera pueda crear videojuegos. Ahora nadie puede encontrarlos",
-      "url": "https://www.xataka.com/opinion/ia-ha-conseguido-que-pueda-crear-videojuegos-ahora-nadie-puede-encontrarlos",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T17:31:28Z",
-      "summary": "Durante siglos, una disyuntiva orbitó en torno a la creación artística: ¿quién tiene derecho y quién no? El pedigrí heredado, el marchamo, la impronta de la academia. Un ejemplo: cuando la imprenta desató el pánico entre los eruditos renacentistas ante la avalancha de panfletos mediocres; resurgió en el siglo XIX, cuando Baudelaire despreció la fotografía como “refugio de pintores fracasados o demasiado perezosos para completar sus estudios”; y el sampling, que hizo retumbar los cimientos de la "
-    },
-    {
-      "title": "La IA ha encontrado un nuevo problema en EEUU: necesitan tantos centros de datos que no quedarán obreros para construir casas",
-      "url": "https://www.xataka.com/empresas-y-economia/ia-ha-encontrado-nuevo-problema-eeuu-necesitan-centros-datos-que-no-quedaran-obreros-para-construir-casas",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-14T17:17:03Z",
-      "summary": "La construcción de los centros de datos fue uno de los principales campos de batalla en las pasadas \"midterms\" en EEUU. Los vecinos de estos centros de datos ya conocen de primera mano las consecuencias directas que estas infraestructuras pueden tener en su economía: un sobrecoste de hasta el 267% en su factura de la luz en cinco años. Ahora asoma otro problema tal vez menos evidente: la escasez de personal cualificado para levantar esos centros de datos. La consultora SemiAnalysis, especializad"
     },
     {
       "title": "BID propone un marco de Transformación Digital e IA hasta 2031",
@@ -246,22 +214,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-13T12:22:37Z",
       "summary": "WhatsApp limitará el acceso a los agentes de IA externos que permiten organizar la agenda, gestionar correos electrónicos y automatizar tareas desde una conversación. Quienes utilizan estos asistentes podrán seguir accediendo a algunos de ellos desde otras aplicaciones de mensajería. A partir del lunes 14 de diciembre, Instinct dejará de funcionar dentro de WhatsApp en […]"
-    },
-    {
-      "title": "Logran ejecutar iOS 27 en un móvil Android con solo una app",
-      "url": "https://hipertextual.com/mobile/logran-ejecutar-ios-27-en-android-idroid/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-13T10:00:00Z",
-      "summary": "Que no tengas un iPhone no significa que no puedas probar su software en otro móvil. Un proyecto de código abierto ha logrado ejecutar iOS 27 en dispositivos Android, sin emulación y a velocidades nativas. Para ello, solo hace falta descargar e instalar una simple app que se encarga de todo el trabajo pesado. Estamos […] Seguir leyendo: Logran ejecutar iOS 27 en un móvil Android con solo una app"
-    },
-    {
-      "title": "Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales",
-      "url": "https://hipertextual.com/software/space-grade-linux-distribucion-satelites-espacio/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-13T09:00:00Z",
-      "summary": "La industria espacial se enfrenta a un problema poco visible para el público, pero muy costoso para las empresas y agencias que lanzan satélites. Si bien el foco suele estar en los cohetes, el software también juega un papel crucial y en cada misión se debe construir una plataforma, validar componentes y realizar otras acciones […] Seguir leyendo: Linux ya quiere conquistar el espacio: nace un sistema operativo para satélites y misiones espaciales"
     },
     {
       "title": "Salesforce y OpenAI integran ChatGPT para gestionar ventas y clientes",
@@ -318,14 +270,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-11T21:05:08Z",
       "summary": "El proyecto TRACE Act, presentado en la Cámara de Representantes de EE. UU. el 9 de diciembre, propone que ciertas plataformas identifiquen a quienes suben o descargan determinados modelos y herramientas de inteligencia artificial. En paralelo, OpenFace se presenta como un archivo distribuido para preservar modelos y conjuntos de datos abiertos. Una iniciativa toca las […]"
-    },
-    {
-      "title": "Brasil avala un gravamen digital: qué empresas pagarían el 5%",
-      "url": "https://www.enter.co/empresas/cide-digital-brasil-gravamen-tecnologicas/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-11T20:20:34Z",
-      "summary": "El Congreso de Brasil aprobó un proyecto que crearía la CIDE-Digital, un gravamen del 5% sobre ciertos ingresos de grandes empresas tecnológicas en el país. La iniciativa ya fue enviada a sanción presidencial. Por ahora, el 5% no está en vigor ni se aplicaría a todas las ventas de una plataforma. CIDE-Digital: dos requisitos, no […]"
     },
     {
       "title": "Tendencias de pagos digitales 2027: Agentes de IA empiezan a pagar y Bre-B llega a las empresas",
