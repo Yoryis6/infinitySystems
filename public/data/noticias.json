@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:57:59Z",
+  "updatedAt": "2026-12-16T05:56:07Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -23,7 +23,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 9
     },
     {
       "name": "Genbeta",
@@ -35,10 +35,122 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 9
     }
   ],
   "articles": [
+    {
+      "title": "Empresas ya pueden medir su avance en bioeconomía y química verde",
+      "url": "https://impactotic.co/micrositios-tic/impacto-eco/herramienta-madurez-bioeconomia-y-quimica-verde-andi/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-16T01:06:39Z",
+      "summary": "Las empresas ya pueden medir su madurez en bioeconomía y química verde con una herramienta del Comité de la Industria Química de la Andi."
+    },
+    {
+      "title": "Los robots con IA parecen cada vez más capaces. Una prueba con 20 modelos revela que incluso el mejor falla más de la mitad de las veces",
+      "url": "https://www.xataka.com/robotica-e-ia/robots-ia-parecen-cada-vez-capaces-prueba-20-modelos-revela-que-incluso-mejor-falla-mitad-veces",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T22:01:59Z",
+      "summary": "Si hemos seguido de cerca los avances de la robótica en los últimos años , probablemente hayamos visto alguna demostración que nos haya hecho pensar que estas máquinas están cada vez más cerca de incorporarse a nuestra vida cotidiana. La inteligencia artificial ha ampliado las posibilidades de los robots, especialmente a la hora de interpretar instrucciones y desenvolverse en su entorno. Sin embargo, cuando trasladamos estas capacidades a un contexto industrial, aparece una exigencia que va más "
+    },
+    {
+      "title": "La nueva IA de Google no solo crea canciones: también las corrige y remezcla",
+      "url": "https://hipertextual.com/inteligencia-artificial/lyria-4-nueva-ia-musical-google/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T21:48:00Z",
+      "summary": "Google ha lanzado Lyria 4, su nuevo modelo de generación musical que puede crear canciones desde cero con ayuda de la IA. La versión más reciente está diseñada para actuar como un colaborador creativo capaz de participar en todo el proceso de producción de una canción, desde el primer boceto hasta la versión final. Los […] Seguir leyendo: La nueva IA de Google no solo crea canciones: también las corrige y remezcla"
+    },
+    {
+      "title": "OpenAI todavía no ha mostrado su primer dispositivo. Su objetivo, según Kuo: alcanzar los diez millones de unidades",
+      "url": "https://www.xataka.com/robotica-e-ia/openai-todavia-no-ha-mostrado-su-primer-dispositivo-su-objetivo-kuo-alcanzar-diez-millones-unidades",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T21:02:00Z",
+      "summary": "Que una tecnología tenga éxito no significa necesariamente que cualquier dispositivo construido alrededor de ella vaya a tenerlo. Lo hemos visto con el Humane AI Pin , aquel dispositivo que proyectaba información sobre la palma de nuestra mano y prometía ofrecernos una alternativa al smartphone. Sus servicios dejaron de funcionar menos de un año después de su llegada al mercado. Tampoco fue especialmente buena la acogida inicial del Rabbit R1 , un pequeño asistente que prometía realizar tareas p"
+    },
+    {
+      "title": "IA no autorizada: 34 % de los profesionales la usa sin permiso, según Thomson Reuters",
+      "url": "https://impactotic.co/inteligencia-artificial/ia-no-autorizada-profesionales-thomson-reuters/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T20:57:22Z",
+      "summary": "El informe 'Future of Professionals 2026', de Thomson Reuters, identificó que el 34 % de los encuestados utiliza herramientas de Inteligencia Artificial sin autorización de sus organizaciones. En Colombia, la Rama Judicial tiene lineamientos para su uso."
+    },
+    {
+      "title": "Muse, el agente de IA de Meta, ya tiene app para Windows",
+      "url": "https://hipertextual.com/inteligencia-artificial/meta-muse-app-windows/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T20:31:59Z",
+      "summary": "La apuesta de Meta por Muse, su agente de IA dotado de funciones muy versátiles y dueño de un avatar adorable, está pagando con creces. Si bien su despliegue se dio originalmente en móviles y en Mac, ahora da el salto al PC de la mano de una nueva aplicación para Windows que ya se […] Seguir leyendo: Muse, el agente de IA de Meta, ya tiene app para Windows"
+    },
+    {
+      "title": "El Ayuntamiento de Sevilla la lía y filtra los datos de usuarios de la empresa de aguas en un correo masivo",
+      "url": "https://www.xataka.com/magnet/ayuntamiento-sevilla-lia-filtra-datos-usuarios-empresa-aguas-correo-masivo",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-15T20:01:53Z",
+      "summary": "En los últimos días hemos hablado de tarjetas robadas, de aerolíneas con datos en manos de terceros y de ministerios desconectados de urgencia. Es normal sentirse inseguro si la ciberseguridad jamás estuvo, por volumen, tan expuesta. Pero al menos podemos decir que existen medidas paliativas. En Sevilla ha bastado con otra cosa para liar una filtración masiva: rellenar el campo equivocado del correo. Qué pasó. Según adelanta El País, Emasesa, la empresa municipal de aguas, mandó el 2 de diciembr"
+    },
+    {
+      "title": "La fiebre de la IA ha creado un nuevo negocio para el crimen organizado",
+      "url": "https://hipertextual.com/inteligencia-artificial/grupos-criminales-robo-equipos-ia/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T19:10:00Z",
+      "summary": "Los chips de IA se han convertido en el botín perfecto para las organizaciones criminales. Los grupos delictivos están atacando cada vez más cargamentos de hardware de alto valor, los cuales están destinados para usarse en centros de datos de IA y criptomonedas. A medida que las empresas compiten por conseguir los chips, las redes […] Seguir leyendo: La fiebre de la IA ha creado un nuevo negocio para el crimen organizado"
+    },
+    {
+      "title": "Mi banco acaba de confirmar que mi tarjeta es una de las afectadas en el ciberataque a Redsys. Esto es lo que me han contado",
+      "url": "https://www.xataka.com/seguridad/mi-banco-acaba-confirmar-que-mi-tarjeta-afectadas-ciberataque-a-redsys-esto-que-me-han-contado",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T18:04:00Z",
+      "summary": "Tras conocerse el ciberataque a la infraestructura de Redsys , en el que al menos unas 500.000 tarjetas bancarias habrían quedado potencialmente expuestas, los bancos se han puesto las pilas informando a sus clientes sobre lo sucedido y ofreciendo algunas recomendaciones básicas para protegerse. En mi caso, mi banco me ha enviado un correo electrónico para avisarme de que los datos de mi tarjeta podrían estar entre los que quedaron expuestos. El mensaje no nombra a Redsys en ningún momento, sino"
+    },
+    {
+      "title": "Microsoft alerta sobre la seguridad de la IA: ¿qué puede pasar en 60 días?",
+      "url": "https://www.enter.co/especiales/dev/brad-smith-y-los-60-dias-alerta-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T18:03:54Z",
+      "summary": "La advertencia de Brad Smith y los 60 días que circula en video parte de una entrevista real, pero el plazo no es un pronóstico de Microsoft. Smith, presidente de Microsoft y vicepresidente de su junta directiva, dijo a Fortune que un incidente grave relacionado con la inteligencia artificial podría ocurrir en ese lapso. No […]"
+    },
+    {
+      "title": "La nueva función de Claude convierte la IA en widgets para tu móvil",
+      "url": "https://hipertextual.com/inteligencia-artificial/claude-crea-widgets-iphone-android-ia/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T18:01:00Z",
+      "summary": "Claude ahora puede crear widgets personalizados para la pantalla de inicio de tu iPhone o Android a partir de instrucciones en lenguaje natural. Anthropic lanzó una nueva función con la que los usuarios podrán crear widgets que muestran información específica en la pantalla del móvil y del iPad. Los usuarios solo necesitan dictar lo que […] Seguir leyendo: La nueva función de Claude convierte la IA en widgets para tu móvil"
+    },
+    {
+      "title": "Proton VPN recurre a la justicia los bloqueos de LaLiga y el juez le responde que los acate aunque \"puedan contener errores\"",
+      "url": "https://www.xataka.com/legislacion-y-derechos/proton-vpn-recurre-a-justicia-bloqueos-laliga-juez-le-responde-que-acate-puedan-contener-errores",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-15T17:22:00Z",
+      "summary": "El pulso entre LaLiga y Proton VPN ha entrado en una nueva fase después de que, el pasado 9 de diciembre, un juzgado de Córdoba dictara una providencia en la que exige a Proton que cumpla ya la orden de bloqueo de las URLs que LaLiga le indique. En un comunicado publicado en su blog, Proton califica la decisión de \"resolución kafkiana que desafía la lógica\", y ha anunciado que la recurrirá por todos los medios legales. El texto de la providencia permite contrastar en qué términos se obliga a la "
+    },
+    {
+      "title": "¿Apareció un celular a tu nombre que nunca compraste? Colombia cambia las reglas contra el fraude",
+      "url": "https://www.enter.co/empresas/seguridad/ley-2573-suplantacion-operadores-colombia/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T16:41:39Z",
+      "summary": ""
+    },
+    {
+      "title": "Fraude digital: 39 % de colombianos encuestados fue blanco de estafas en 3 meses, según TransUnion",
+      "url": "https://impactotic.co/ciberseguridad/fraude-digital-colombia-transunion-2026/",
+      "source": "Impacto TIC",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-15T16:23:19Z",
+      "summary": "Un informe de TransUnion del 17 de noviembre de 2026 encontró que el 68 % de los colombianos encuestados teme que usen su identidad robada para cometer delitos. Las llamadas fraudulentas y los mensajes de texto engañosos encabezan las modalidades."
+    },
     {
       "title": "Nvidia cierra el grifo de chips de IA a China, incluso para aquellos que cumplen con las normas de exportación de EEUU",
       "url": "https://www.xataka.com/robotica-e-ia/nvidia-cierra-grifo-chips-ia-a-china-incluso-cumplen-normas-exportacion-eeuu",
@@ -64,11 +176,11 @@
       "summary": "Google ha empezado a desplegar la nueva interfaz de Android Auto que presentó en mayo. El rediseño es de los más profundos que la plataforma ha recibido en mucho tiempo, y de momento solo llega a quienes forman parte del programa beta de forma gradual. Se espera que la versión estable para todos llegue a partir de 2027. Lenguaje visual . Más allá de lo estético, Android Auto necesitaba sobre todo un cambio para adaptarse y aprovechar los distintos formatos de pantalla de los coches. El rediseño "
     },
     {
-      "title": "Cómo activar ChatGPT Skydive en España: requisitos y pasos para controlar el Mac solo con la voz",
+      "title": "Parece magia, pero es ChatGPT: Skydive deja controlar el ordenador con la voz. Así lo he probado en España",
       "url": "https://www.xataka.com/robotica-e-ia/como-activar-chatgpt-skydive-espana-requisitos-pasos-para-controlar-mac-solo-voz",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-15T13:01:59Z",
+      "publishedAt": "2026-12-15T13:00:00Z",
       "summary": "Para manejar un ordenador es necesario utilizar dos elementos: el teclado y el ratón. Puede sustituirse el primero por la voz y el segundo por un touchpad (o una pantalla táctil), pero estos dos métodos de entrada han continuado inamovibles casi desde que Steve Jobs introdujo el ratón que había visto en Xerox en el primer Macintosh . Ahora, con la IA existe una tercera vía de control: el computer use. Skydive hace extremadamente sencillo usar el Mac por completo solo con la voz. ¿Qué es ChatGPT "
     },
     {
@@ -78,30 +190,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-15T12:21:00Z",
       "summary": "Nuek, la empresa de pagos de Minsait, filial tecnológica de Indra, ha sufrido un incidente de ciberseguridad en algunos de sus servidores que ha obligado a interrumpir el servicio de forma preventiva. Según recoge la a gencia EF E , la caída ha afectado a varios de sus clientes y llega apenas unas horas después de que Redsys, una de las principales infraestructuras de pagos bancarios de España, reconociera otro ciberataque propio. Indra \"tiró del cable\" . Ante la evidencia de un incidente de seg"
-    },
-    {
-      "title": "Google lanza Gemini Agent para competir con Muse: un asistente gratuito que gestiona tu correo, tu agenda y tus compras",
-      "url": "https://www.xataka.com/robotica-e-ia/google-lanza-gemini-agent-para-competir-muse-asistente-gratuito-que-gestiona-tu-correo-tu-agenda-tus-compras",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T12:13:45Z",
-      "summary": "El lunes 14 de diciembre, Google anunció Gemini Agent , una pestaña nueva dentro de Gemini que funciona de forma distinta al tradicional chatbot. Este nuevo agente de IA es proactivo y quiere hacer muchas más cosas por ti e incluso adelantarse a tus necesidades. En esa pestaña encontraremos un único hilo de conversación que recuerda todo lo que hemos dicho anteriormente y en el que se mezclan preguntas rápidas y ocasionales con encargos que se resuelven en segundo plano. Lanzamiento limitado, en"
-    },
-    {
-      "title": "Skydive de OpenAI es la demo de IA más impresionante del año. También es una de las más caras de usar",
-      "url": "https://www.xataka.com/robotica-e-ia/skydive-openai-demo-ia-impresionante-ano-tambien-caras-usar",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T12:09:00Z",
-      "summary": "La presentación de Skydive , la nueva herramienta de OpenAI para controlar el ordenador mediante la voz, ha dado bastante de qué hablar. Es una de esas demostraciones que te dejan con la boca abierta, pues en el vídeo promocional de la herramienta veíamos a una persona utilizar su Mac con la voz para todo tipo de tareas: redactar correos, abrir aplicaciones, interactuar de forma precisa con esas mismas aplicaciones y más. El tema está en que no es una herramienta barata, ni a nivel de recursos, "
-    },
-    {
-      "title": "La NASA ha conseguido que Voyager 1 vuelva a enviar datos. La solución estaba en un ordenador de los años 70 y en documentos de 1981",
-      "url": "https://www.xataka.com/espacio/nasa-ha-conseguido-que-voyager-1-vuelva-a-enviar-datos-solucion-estaba-ordenador-anos-70-documentos-1981",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-15T11:57:35Z",
-      "summary": "El pasado mes de noviembre, la sonda Voyager-1 hizo historia al convertirse en el primer objeto creado por el ser humano que se aleja a un día luz de la Tierra. Lo hizo activa, pero no en plenas condiciones. Lo que muchos no sabían mientras celebraban su récord es que en esos momentos la NASA estaba intentando averiguar por qué llevaba 4 días sin enviar a la Tierra datos científicos o de ingeniería. Seguía emitiendo la señal portadora, una especie de latido que demuestra que sigue con vida, pero"
     },
     {
       "title": "Skydive de OpenAI controla tu Mac con la voz en tiempo real",
@@ -118,6 +206,14 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-15T11:11:23Z",
       "summary": "El ciberataque a Redsys puso en riesgo los datos bancarios de quienes hicieron compras por internet en España. La forma en que pagaste puede ayudarte a determinar si tu tarjeta estuvo expuesta, incluso si todavía no has recibido una alerta de tu banco. La plataforma de procesamiento de pagos confirmó que el incidente ocurrió el […]"
+    },
+    {
+      "title": "Inceptia lanza Studio, una plataforma de autoservicio para crear agentes de voz con IA sin programar",
+      "url": "https://impactotic.co/comunicados/inceptia-studio-agentes-de-voz-con-ia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-15T00:54:27Z",
+      "summary": "Inceptia lanzó Studio, una plataforma de autoservicio para crear agentes de voz con IA sin programar, orientada a cobranza, atención y ventas en la región."
     },
     {
       "title": "OpenAI presenta una IA que maneja tu Mac como si fuera una persona",
@@ -200,14 +296,6 @@
       "summary": "Apple trabaja para eliminar los MacBook Pro sin pantalla táctil de su catálogo, según Mark Gurman. En la edición más reciente de su newsletter Power On, el periodista de Bloomberg habló sobre los planes de la compañía para 2027. El próximo año estará especialmente cargado de lanzamientos, con la celebración del vigésimo aniversario del iPhone […] Seguir leyendo: Olvídate de los MacBook Pro sin pantalla táctil: pagar por el touch dejará de ser opcional"
     },
     {
-      "title": "Windows 11 por fin resolvería una de sus carencias de diseño más notorias",
-      "url": "https://hipertextual.com/software/windows-11-resolveria-carencias-diseno-mas-notorias/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-13T17:00:00Z",
-      "summary": "Microsoft estaría preparando uno de los cambios de diseño más esperados por los usuarios de Windows 11. Nuevos indicios apuntan a que los de Redmond por fin resolverán una de las carencias más notorias en el apartado de apariencia de su sistema operativo, de la mano del soporte para temas dinámicos. Los temas dinámicos, que […] Seguir leyendo: Windows 11 por fin resolvería una de sus carencias de diseño más notorias"
-    },
-    {
       "title": "WhatsApp bloqueará agentes de IA el 14 de diciembre: alternativas",
       "url": "https://www.enter.co/chips-bits/apps-software/whatsapp-bloqueara-agentes-ia-14-diciembre-alternativas/",
       "source": "Enter.co",
@@ -256,22 +344,6 @@
       "summary": "OpenAI lanzó GPT-6.3 Astra con una diferencia frente a su versión anterior: puede analizar directamente el sonido y el movimiento de una grabación. Además, la compañía anunció un modo persistente en Codex y en su API de respuestas para trabajos que requieren más tiempo. El despliegue comenzó el 11 de diciembre. GPT-6.3 Astra: qué cambia […]"
     },
     {
-      "title": "Gaberil: qué revela el supuesto idioma secreto de una IA en pruebas",
-      "url": "https://www.enter.co/especiales/dev/gaberil-anthropic-idioma-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T21:42:59Z",
-      "summary": "Gaberil es el nombre que un modelo experimental de Anthropic le dio a una secuencia de palabras difíciles de leer. En una prueba, el sistema escribió que no quería que los evaluadores vieran su razonamiento y anunció que cambiaría de idioma. Sin embargo, el estudio no demuestra que esos términos formaran una lengua funcional o […]"
-    },
-    {
-      "title": "TRACE Act y OpenFace: qué está en juego para los modelos de IA",
-      "url": "https://www.enter.co/especiales/dev/trace-act-openface-modelos-abiertos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T21:05:08Z",
-      "summary": "El proyecto TRACE Act, presentado en la Cámara de Representantes de EE. UU. el 9 de diciembre, propone que ciertas plataformas identifiquen a quienes suben o descargan determinados modelos y herramientas de inteligencia artificial. En paralelo, OpenFace se presenta como un archivo distribuido para preservar modelos y conjuntos de datos abiertos. Una iniciativa toca las […]"
-    },
-    {
       "title": "Tendencias de pagos digitales 2027: Agentes de IA empiezan a pagar y Bre-B llega a las empresas",
       "url": "https://impactotic.co/tecnologia/tendencias-de-pagos-digitales-2027/",
       "source": "Impacto TIC",
@@ -302,38 +374,6 @@
       "category": "consultoria",
       "publishedAt": "2026-12-11T12:24:00Z",
       "summary": "La Cámara Colombiana de Comercio Electrónico identificó 7 tendencias para 2027, entre ellas Bre-B, la Inteligencia Artificial y la competencia de plataformas extranjeras. En el tercer trimestre de 2026, las compras en línea crecieron 27,4 %."
-    },
-    {
-      "title": "Inteligencia Artificial en las empresas: La ventana de oportunidad se está cerrando, advierte Juan Pablo Consuegra",
-      "url": "https://impactotic.co/inteligencia-artificial/juan-pablo-consuegra-wonderful-inteligencia-artificial/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T02:49:38Z",
-      "summary": "Juan Pablo Consuegra, gerente general de Wonderful para la Región Andina, Centroamérica y el Caribe, explica por qué aplazar la Inteligencia Artificial les resta valor a las empresas: la oportunidad seguirá, pero cada año será menor."
-    },
-    {
-      "title": "Uso de IA en Colombia: Solo el 18 % de los adultos la usó en 2024, el nivel más bajo de la Ocde",
-      "url": "https://impactotic.co/inteligencia-artificial/uso-ia-colombia-ocde/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T21:56:00Z",
-      "summary": "Solo el 18 % de los adultos en Colombia usó herramientas de Inteligencia Artificial en 2024, la proporción más baja de la Ocde, según el estudio económico sobre el país que la organización presentó el 20 de noviembre de 2026."
-    },
-    {
-      "title": "Accesos privilegiados: Las identidades con permisos críticos se multiplican con la nube y la IA",
-      "url": "https://impactotic.co/ciberseguridad/accesos-privilegiados-identidades-nube-ia/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T21:42:35Z",
-      "summary": "La nube, la automatización y la IA multiplican los accesos privilegiados en las empresas. El 86 % de las organizaciones consultadas por la Identity Defined Security Alliance sufrió al menos un incidente relacionado con identidades."
-    },
-    {
-      "title": "6 de cada 10 empresas creen haber sufrido ciberataques con IA, según Boston Consulting Group",
-      "url": "https://impactotic.co/ciberseguridad/ciberataques-con-ia-empresas/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-10T17:54:50Z",
-      "summary": "Un estudio de Boston Consulting Group (BCG), basado en una encuesta a 500 líderes empresariales de 6 regiones, incluida América Latina, advierte que las organizaciones avanzan más despacio en la adopción de defensas con Inteligencia Artificial que los atacantes en el uso de esta tecnología."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
