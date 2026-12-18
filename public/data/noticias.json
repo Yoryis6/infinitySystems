@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T17:55:05Z",
+  "updatedAt": "2026-12-18T17:42:40Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -17,13 +17,13 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 10
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 10
     },
     {
       "name": "Genbeta",
@@ -35,10 +35,146 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 3
     }
   ],
   "articles": [
+    {
+      "title": "Llega a España el Asus ProArt GR1X con RTX Spark: 1 petaflop de IA agéntica en 15 centímetros",
+      "url": "https://www.xataka.com/ordenadores/llega-a-espana-asus-proart-gr1x-rtx-spark-1-petaflop-ia-agentica-15-centimetros",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T15:30:00Z",
+      "summary": "Los mini PC suelen asociarse a equipos de oficina o centros multimedia baratos, pero el nuevo Asus ProArt GR1X juega en una liga completamente distinta: es una estación de trabajo ultracompacta de 1,1 litros diseñada para ejecutar modelos y agentes de inteligencia artificial en local, de forma ininterrumpida y sin depender de la nube (ni pagar por token). Llega a España a finales de este mes y su precio deja muy claro a qué público apunta: parte de los 5.249 euros y alcanza los 10.199 euros en s"
+    },
+    {
+      "title": "Europa ya está trabajando en una red rival de Starlink y uno de sus creadores aseguran que también plantará cara a la red militar de Elon Musk",
+      "url": "https://www.xataka.com/espacio/europa-esta-trabajando-red-rival-starlink-uno-sus-creadores-aseguran-que-tambien-plantara-cara-a-red-militar-elon-musk",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-18T14:08:07Z",
+      "summary": "Ucrania ya no quiere que sus telecomunicaciones dependan de SpaceX , pero no es la única. Europa, en general, también quiere independizarse de la compañía de Elon Musk, por lo que hace años que la Unión Europea comenzó a desarrollar su propia alternativa a Starlink: IRIS² . Ahora, el CEO de Eutelsat, una de las tres empresas que constituyen el consorcio de IRIS², ha señalado en declaraciones a Reuters que la constelación tendrá capacidades de seguridad de nivel militar y podrá ofrecer a Europa u"
+    },
+    {
+      "title": "El agente de Gemini no ha llegado a España, pero hay un atajo para probarlo: te cuento cómo lo he activado",
+      "url": "https://www.xataka.com/robotica-e-ia/agente-gemini-no-ha-llegado-a-espana-hay-atajo-para-probarlo-te-cuento-como-he-activado",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T13:31:13Z",
+      "summary": "Faltaba Google por llegar a la gran fiesta de los agentes de IA, y eso que ya tenía varios en el camino. Con el más reciente Gemini Agent , Google ha querido ponerse a la altura de Muse, Instinct y Dots , los tres más populares actualmente. Y creo que lo ha conseguido: tras probar el agente de Gemini, puedo decir que se encuentra a un excelente nivel. Aunque aún tiene limitaciones, como que solo puede utilizarse en Estados Unidos, Canadá, Australia y Corea del Sur . Cómo usar Gemini Agent si est"
+    },
+    {
+      "title": "\"Si no frenamos la IA, los seres humanos quedarán obsoletos\", un investigador de Anthropic advierte sobre el futuro del empleo",
+      "url": "https://www.xataka.com/empresas-y-economia/no-frenamos-ia-seres-humanos-quedaran-obsoletos-investigador-anthropic-advierte-futuro-empleo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T13:07:00Z",
+      "summary": "El mensaje de una ingeniera de software en su perfil de X reflejaba el sentir de muchos empleados tecnológicos. En él reflexionaba sobre el que la IA pronto podría dejar obsoleto su trabajo como programadora. La ingeniera se consolaba recordando que, a los tejedores, a las telefonistas y a los mecanógrafos, ya les había pasado algo parecido en el pasado al ser sustituidos por otras máquinas o por nuevas tecnologías que los convertían en empleados obsoletos. Lo que la ingeniera no esperaba era qu"
+    },
+    {
+      "title": "Cash App: por qué Block aceptó pagar US$964 millones en EE. UU.",
+      "url": "https://www.enter.co/fintech/cash-app-block-acuerdo-964-millones/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T12:59:30Z",
+      "summary": "Block, la empresa de Jack Dorsey que opera Cash App, aceptó una sanción y un decomiso que suman US$964 millones en un caso federal por fallas en sus controles contra el lavado de dinero. El Departamento de Justicia de Estados Unidos anunció el acuerdo el 17 de diciembre. La cifra corresponde a obligaciones de la […]"
+    },
+    {
+      "title": "Unos científicos han creado un gemelo digital del James Webb con algo muy parecido a la IA",
+      "url": "https://www.xataka.com/espacio/crearon-gemelo-digital-james-webb-para-restar-brillo-estrellas-tecnicas-ia-ia",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T12:55:00Z",
+      "summary": "El brillo de las estrellas es mucho más intenso que el de los planetas que giran en torno a ellas, por lo que a menudo detectarlos puede ser muy complicado. Ni siquiera el potentísimo James Webb es capaz de detectar algunos exoplanetas cuya estrella sí distingue con claridad. A veces pueden usarse coronógrafos , que crean una especie de falso eclipse para que la luz de la estrella no dificulte la detección del planeta. Pero puede quedar algo de luz residual que sigue siendo demasiado intensa par"
+    },
+    {
+      "title": "Del código a la nube: por qué Cloud Computing sigue siendo una habilidad clave",
+      "url": "https://www.enter.co/especiales/dev/del-codigo-a-la-nube-por-que-cloud-computing-sigue-siendo-una-habilidad-clave/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-18T11:58:19Z",
+      "summary": "Una aplicación puede funcionar perfectamente en el computador de quien la creó y presentar problemas cuando miles de personas intentan utilizarla al mismo tiempo. Entender qué ocurre en ese momento es una de las razones por las que el Cloud Computing se ha convertido en una habilidad valiosa para los desarrolladores de software. Cada vez […]"
+    },
+    {
+      "title": "El teclado se ha convertido en lo más lento de trabajar con IA. Anthropic tiene una solución: no lo uses",
+      "url": "https://www.xataka.com/robotica-e-ia/teclado-se-ha-convertido-lento-trabajar-ia-anthropic-tiene-solucion-no-uses",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T11:49:00Z",
+      "summary": "Anthropic ha añadido a Claude Quick Write (aunque solo para escritorio). Se trata de un dictado en beta que funciona en cualquier aplicación: mantienes pulsado el Comando derecho en Mac, o el Control derecho en Windows y Linux, hablas, y el texto aparece donde esté el cursor, ya limpio de muletillas y rectificaciones. Llegó ayer, también al plan gratuito. No es el modo de voz para conversar ni una forma de controlar el ordenador que sacó OpenAI con Skydive : esto solo dicta y, como mucho, redact"
+    },
+    {
+      "title": "\"Cállate cuando hablo\": un streamer trata a la IA como a un empleado al borde del despido y se ha inventado el \"rage prompting\"",
+      "url": "https://www.xataka.com/robotica-e-ia/callate-cuando-hablo-streamer-trata-a-ia-como-a-empleado-al-borde-despido-se-ha-inventado-rage-prompting",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T11:19:09Z",
+      "summary": "Olvídate de pedirle las cosas a la IA de forma educada. Nada de porfavores. Nada de gracias. Sé un déspota, funciona. Lo está demostrando un concoido streamer llamado xQc (12,7 millones de seguidores en Twitch ), que desde hace unos días ha creado una nueva forma de hablar con la IA: el \" rage prompting \". Qué ha pasado . El pasado 8 de diciembre xQc se puso a buscar novedades a las que jugar en Steam y no le gustó nada de lo que veía, así que tras interactuar con su comunidad, llegó a una concl"
+    },
+    {
+      "title": "Tras una década de fraudes, el mayor avance en superconductividad en años llega por triplicado : estamos a pocos grados del Santo Grial de la física",
+      "url": "https://www.xataka.com/investigacion/decada-fraudes-mayor-avance-superconductividad-anos-llega-triplicado-estamos-a-pocos-grados-santo-grial-fisica",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-18T10:35:36Z",
+      "summary": "Esta historia tiene muchas piezas. En un laboratorio del Max Planck, un haz de iones de xenón recorta una cruz de diez micras con un agujero de dos en el centro. Una aguja teledirigida la deposita sobre la punta de un diamante, un segundo diamante la aprieta hasta superar los dos millones de atmósferas y un láser la calienta. El resultado empieza a superconducir a unos −6 °C. Al otro lado del mundo, en la Universidad de Jilin, dos equipos han llevado el mismo material, un hidruro de lantano y es"
+    },
+    {
+      "title": "Claude ya puede escribir por ti en casi cualquier app o web: basta con mantener pulsada una tecla y hablar",
+      "url": "https://www.xataka.com/robotica-e-ia/claude-puede-escribir-ti-casi-cualquier-app-web-basta-mantener-pulsada-tecla-hablar",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T10:18:00Z",
+      "summary": "Anthropic presentó este jueves ‘quick write’, una función para su app de escritorio que convierte la voz en texto dentro de casi cualquier otro programa o web que estés viendo en el momento. Todavía está en beta, pero ya está disponible para Mac, Windows, Linux e incluso para aquellos que usan el plan gratuito de Claude . De la interfaz de Claude, a cualquier lugar . Anthropic pretende rebasar las barreras de su propia aplicación haciendo que copiar texto de Claude sea tan sencillo como dictarlo"
+    },
+    {
+      "title": "Washington quiere convertir la IA en un nuevo Proyecto Manhattan. Su primer gran obstáculo son las personas que la están creando",
+      "url": "https://www.xataka.com/robotica-e-ia/washington-quiere-convertir-ia-nuevo-proyecto-manhattan-su-primer-gran-obstaculo-personas-que-estan-creando",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T10:01:16Z",
+      "summary": "Entre octubre y noviembre de este año ocurrió algo inédito en los servidores de pruebas de San Francisco. Mientras evaluaban modelos que aún no han salido al mercado, equipos de Anthropic, OpenAI y Google dieron con atajos matemáticos inesperados en algoritmos clásicos como la criptografía de curva elíptica. Los nuevos estándares poscuánticos del NIST siguen intactos y no hubo una brecha inmediata a pesar de todo el runrún que había esos días, pero el hallazgo explicó de golpe por qué la IA está"
+    },
+    {
+      "title": "Javier, 28 años, agricultor: \"Estudié informática y soy programador, pero lo dejé para trabajar en el campo\"",
+      "url": "https://www.genbeta.com/laboral/javier-28-anos-agricultor-estudie-informatica-soy-programador-deje-para-trabajar-campo",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-18T08:05:12Z",
+      "summary": "Cuando Javier Duque les contó a sus compañeros de universidad que iba a dedicarse a la agricultura, pocos se esperaban aquella decisión. Su padre era agricultor, pero Javier nunca había mostrado especial interés por su trabajo. De hecho, recuerda que hasta entonces apenas se había subido tres veces a un tractor. El joven oscense, de 28 años, cuenta en una entrevista con El Español de Aragón que no guarda buenos recuerdos del año que trabajó como programador. Dejó la informática, trabajó como rep"
+    },
+    {
+      "title": "Apps de transporte en Colombia: qué revisar antes de pedir un viaje",
+      "url": "https://www.enter.co/chips-bits/apps-software/apps-de-transporte-en-colombia-que-revisar-antes-de-pedir-un-viaje/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-17T22:50:45Z",
+      "summary": "Comparar las tarifas de las apps de transporte en Colombia es solo el primer paso antes de solicitar un vehículo. La calificación del conductor, el tiempo de espera, los métodos de pago y las herramientas de seguridad también influyen en la decisión del pasajero. En ciudades como Bogotá y Medellín, el precio de un mismo […]"
+    },
+    {
+      "title": "Gemini Live Duplex 1 ya puede escuchar y hablar al mismo tiempo",
+      "url": "https://www.enter.co/especiales/dev/gemini-live-duplex-1-ya-puede-escuchar-y-hablar-al-mismo-tiempo/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-17T21:30:55Z",
+      "summary": "Decir «sí» o «entiendo» mientras un asistente de inteligencia artificial está hablando puede hacer que el asistente corte su respuesta. Google busca que esas expresiones tengan el mismo efecto que en una conversación entre personas, donde es posible demostrar que se está escuchando sin pedir la palabra. Gemini Live Duplex 1 es el primer modelo […]"
+    },
+    {
+      "title": "Lovable ya permite crear apps para Android y iPhone con IA",
+      "url": "https://www.enter.co/especiales/dev/lovable-crear-apps-android-iphone-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-17T19:21:13Z",
+      "summary": "Describir cómo debería funcionar una aplicación desde una conversación con inteligencia artificial es suficiente para comenzar a desarrollarla en Lovable. La plataforma amplió sus herramientas de programación, hasta ahora centradas en proyectos web, para incorporar el desarrollo de aplicaciones móviles. Desde este 17 de diciembre, la posibilidad de crear apps para Android y iPhone con […]"
+    },
+    {
+      "title": "Amin Maalouf: “No estoy seguro de que dentro de 20 años, a la gente todavía le importará si un libro ha sido escrito por la IA”",
+      "url": "https://www.genbeta.com/protagonista/amin-maalouf-no-estoy-seguro-que-dentro-20-anos-a-gente-todavia-le-importara-libro-ha-sido-escrito-ia",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-17T18:01:54Z",
+      "summary": "Amin Maalouf prefiere leer libros escritos por personas . Cuando piensa en sus nietos, se pregunta si será tan importante para ellos. “No estoy seguro de que dentro de 20 años a la gente le siga importando si un libro ha sido escrito por la IA” , dice el escritor y secretario perpetuo de la Academia Francesa. En su ensayo Le Siècle de notre métamorphose , publicado en octubre, reflexiona sobre la inteligencia artificial generativa como uno de los cambios tecnológicos que están transformando nues"
+    },
     {
       "title": "No eres solo tú: un fallo en móviles Samsung Galaxy provoca cuelgues al instalar apps de la Play Store",
       "url": "https://hipertextual.com/mobile/fallo-samsung-galaxy-instalar-apps-play-store/",
@@ -46,54 +182,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-17T17:34:16Z",
       "summary": "Si tu Samsung Galaxy sufre cuelgues o reinicios repentinos cuando intentas instalar apps de la Play Store, no estás solo. Usuarios de algunos modelos de la marca coreana reportan fallos al tratar de descargar aplicaciones desde la tienda de Google, sin que exista una causa aparente a la vista. Según recoge Android Authority, los Samsung […] Seguir leyendo: No eres solo tú: un fallo en móviles Samsung Galaxy provoca cuelgues al instalar apps de la Play Store"
-    },
-    {
-      "title": "Una vacuna de ARNm diseñada con IA promete revolucionar el cáncer de vejiga. El mercado ya lo ha celebrado",
-      "url": "https://www.xataka.com/medicina-y-salud/vacuna-arnm-disenada-ia-promete-revolucionar-cancer-vejiga-mercado-ha-celebrado",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T17:28:34Z",
-      "summary": "En los últimos años estamos viendo cómo el tratamiento contra el cáncer se está revolucionando con nuevas terapias completamente revolucionarias que ahora mismo se encuentran en investigación. Una de las últimas terapias que ha salido a la luz es la combinación de \"intismeran autogene\" con Keytruda , que es una terapia individualizada de ARN mensajero creada con ayuda de la IA para tratar el cáncer de vejiga de alto riesgo tras la cirugía. Lo que han anunciado. Pese a que estamos viendo una gran"
-    },
-    {
-      "title": "John Ternus sabe arreglar casi cualquier hardware. El problema de las Vision Pro es que el hardware funciona perfectamente",
-      "url": "https://www.xataka.com/realidad-virtual-aumentada/john-ternus-sabe-arreglar-casi-cualquier-hardware-problema-vision-pro-que-hardware-funciona-perfectamente",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-17T16:31:56Z",
-      "summary": "Según ha explicado Mark Gurman en Bloomberg , solo tres de las 269 Apple Store de Estados Unidos permiten recoger unas Vision Pro , y no antes de febrero. Los empleados no esperan reposición de un stock que ya empieza a agotarse, y Apple ha declinado hacer comentarios a su artículo. Por qué es importante . Apple casi nunca ha tenido que enterrar una gama entera, y menos algo que había presentado como el futuro. Si lo hace ahora, le tocará a John Ternus, CEO desde septiembre y antes jefe de hardw"
-    },
-    {
-      "title": "Instinct, Dots y Muse, cara a cara: así son los agentes de IA que quieren hacer los recados por ti",
-      "url": "https://www.xataka.com/robotica-e-ia/instinct-dots-muse-cara-a-cara-asi-agentes-ia-que-quieren-hacer-recados-ti",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T16:01:58Z",
-      "summary": "La IA ha ido evolucionando desde la primera ventana de chat a la que le hacíamos preguntas a toda una amalgama de herramientas capaces de crear cualquier cosa. Y los agentes de IA son uno de los derivados más prácticos en la rutina diaria, porque pueden encargarse de tareas en segundo plano sin que tengamos que supervisarlas directamente . Una vez que le pides a un agente que te dé de baja una suscripción difícil, y lo hace en minutos, ya no hay vuelta atrás. Engancha. En la actualidad hay incon"
-    },
-    {
-      "title": "Ana Valdivia, investigadora de Oxford, alerta sobre los centros de datos de Aragón: \"Tenemos que poner en cuestión cuántos realmente necesitamos\"",
-      "url": "https://www.xataka.com/energia/ana-valdivia-investigadora-oxford-alerta-centros-datos-aragon-tenemos-que-poner-cuestion-cuantos-realmente-necesitamos",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-17T15:41:26Z",
-      "summary": "La inteligencia artificial tiene una dirección física. Son enormes edificios, plagados de servidores que se alimentan vorazmente de electricidad y consumen agua para sus sistemas de refrigeración. Tanto que su crecimiento empieza a suscitar una pregunta incómoda: ¿contamos con los recursos necesarios para esta revolución? Un ejemplo de esto podría ser Aragón . La comunidad autónoma ha apostado por esta transformación y ha celebrado la llegada de los proyectos de centros de datos de las grandes t"
-    },
-    {
-      "title": "\"Echo de menos a los desconocidos de internet\", la tira de xkcd que ha tocado la fibra a los lectores nostálgicos",
-      "url": "https://www.xataka.com/literatura-comics-y-juegos/echo-a-desconocidos-internet-tira-xkcd-que-ha-tocado-fibra-a-lectores-nostalgicos",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-17T15:32:05Z",
-      "summary": "En la tira, una amiga de internet del protagonista propone cocinar juntos delicias turcas si algún día se conocen en persona. Muchas viñetas después, quien insiste al protagonista con cocinarlas es una inteligencia artificial. Hay un significado oculto en esta elección: es el dulce por el que Edmund traiciona a sus hermanos en 'Narnia'. Cuando la IA oye al protagonista confesar que se siente solo e insiste en que pruebe sus delicias turcas, cuesta no ver ahí a la Bruja Blanca de la saga de fanta"
-    },
-    {
-      "title": "400 euros de descuento en este portátil LG con Windows 11. Pesa poco, tiene muy buena batería y está de oferta en los Súper Tecnoprecios",
-      "url": "https://www.xataka.com/seleccion/400-euros-descuento-este-portatil-lg-windows-11-pesa-poco-tiene-muy-buena-bateria-esta-oferta-super-tecnoprecios",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-17T13:46:02Z",
-      "summary": "Tras un Black Friday cargado de ofertas y varias campañas posteriores a sus espaldas, El Corte Inglés da comienzo a unos nuevos Súper Tecnoprecios que estarán disponibles hasta el próximo 20 de diciembre. Si buscamos un buen ordenador para estudiar o trabajar, ahora mismo podemos encontrar el LG gramBook por 898,90 euros . LG gramBook 14U40V-G.AA65BN (16 GB, 512 GB) PVP en El Corte Inglés — 898,90 € LG — 992,22 € PcComponentes — 1.040,13 € El precio podría variar. Obtenemos comisión por estos en"
     },
     {
       "title": "Talento en ciberseguridad: Hackatones para jóvenes en Bogotá, Medellín y Barranquilla",
@@ -104,84 +192,12 @@
       "summary": "Asocapitales anunció un memorando con Resecurity para formar jóvenes en ciberseguridad e Inteligencia Artificial. Contempla 4 líneas, entre ellas hackatones y retos Captura la Bandera (CTF)."
     },
     {
-      "title": "Amazon todavía vende el Fire TV Stick que permite instalar apps externas. Y además se puede comprar de oferta",
-      "url": "https://www.xataka.com/seleccion/amazon-todavia-vende-fire-tv-stick-que-permite-instalar-apps-externas-se-puede-comprar-oferta",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T13:15:59Z",
-      "summary": "La idea de que los Fire TV Stick viniesen con VegaOS no gustó a todo el mundo, y es que la llegada de este sistema operativo viene con limitaciones acerca de lo que podemos instalar. Se acabaron las apps externas. Sin embargo, todavía quedan algunos modelos como el Fire TV Stick 4K Plus que mantienen FireOS. Y lo bueno es que ahora mismo está de oferta por 37,99 euros . Fire TV Stick 4K Plus Hoy en Amazon — 37,99 € MediaMarkt — 37,99 € PcComponentes — 37,99 € El precio podría variar. Obtenemos c"
-    },
-    {
       "title": "Google ofrecerá un buscador sin IA para escuelas y familias",
       "url": "https://www.enter.co/especiales/dev/busqueda-sin-ia-en-google-escuelas-familias/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-17T13:04:13Z",
       "summary": "Google anunció que ofrecerá una opción de búsqueda sin IA en Google para escuelas y familias. La empresa dice que llegará en los próximos meses y permitirá conservar el buscador sin AI Overviews, AI Mode ni Lens. El anuncio acompaña un acuerdo propuesto con la Comisión Federal de Comercio de Estados Unidos (FTC) por el […]"
-    },
-    {
-      "title": "Las devoluciones del Black Friday llegan a Amazon con portátiles, auriculares y consolas rebajados",
-      "url": "https://www.xataka.com/seleccion/devoluciones-black-friday-llegan-a-amazon-portatiles-auriculares-consolas-rebajados",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-17T12:51:58Z",
-      "summary": "Como todos los años, Black Friday es uno de los mayores momentos de consumo. Y, unos días o semanas después de esto, empiezan las devoluciones. Dependiendo de la tienda, estas pueden acabar en un outlet o en un apartado concreto. En el caso de Amazon, esta sección se llama Amazon Segunda Mano y en ella podemos encontrar muy buenos precios en multitud de productos y dispositivos . Paquete de 4 AirTag Reacondicionados PVP en Amazon — 66,36 € El precio podría variar. Obtenemos comisión por estos en"
-    },
-    {
-      "title": "La Comisión Europea multa a TikTok con 1.910 millones de euros por el diseño adictivo de su app",
-      "url": "https://www.xataka.com/empresas-y-economia/comision-europea-multa-a-tiktok-1-910-millones-euros-diseno-adictivo-su-app",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T12:38:11Z",
-      "summary": "La Comisión Europea ha multado este jueves a TikTok con 1.910 millones de euros por no haber tenido en cuenta, según la comisión , “el impacto perjudicial de su diseño adictivo”, en especial sobre los menores de edad y adultos vulnerables. Es la sanción más alta impuesta hasta ahora bajo la Ley de Servicios Digitales (DSA). La norma permite multas de hasta el 6% de la facturación mundial anual de una empresa. La cifra casi cuadriplica los 550 millones de euros con los que Bruselas sancionó a Ali"
-    },
-    {
-      "title": "La inteligencia artificial resolvió un problema matemático de 170 años",
-      "url": "https://www.genbeta.com/ciencia-1/inteligencia-artificial-resolvio-problema-matematico-170-anos",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T12:01:59Z",
-      "summary": "Desde 1859 se conoce el problema (hipótesis) de Riemann . Sabemos cómo se distribuyen en promedio los números primos. Pero, ¿cuál es el error respecto a este promedio? El 20 de noviembre de 2026, el matemático de Anthropic Levent Alpöge ha anunciado que ha obtenido la demostración del problema con la ayuda de Claude . Al día siguiente, la organización Lean FRO y la iniciativa Mathlib han certificado la prueba formal . La hipótesis de Riemann trata de una función (conocida como función zeta de Ri"
-    },
-    {
-      "title": "Ucrania quiere dejar de depender de Starlink: Nokia e ICEYE ya trabajan en una constelación propia que despegará en 2028",
-      "url": "https://www.xataka.com/espacio/ucrania-no-quiere-que-musk-decida-cuando-funcionan-sus-comunicaciones-su-plan-b-tiene-nombre-finlandes-iceye-nokia",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-17T11:59:00Z",
-      "summary": "Desde que Rusia atacó la infraestructura de telecomunicaciones ucraniana en 2022, Starlink ha sido una pieza clave en la estrategia defensiva de Ucrania. SpaceX activó el servicio en el país y envió los primeros terminales en muy pocos días, primero con financiación propia, después con donaciones de Polonia, Estados Unidos y otros países. Todo eso es innegable. Pero también lo es que si Ucrania quiere acceder a las comunicaciones por satélite depende del permiso de la compañía de Elon Musk. Las "
-    },
-    {
-      "title": "INCIBE alerta de anuncios en Instagram que hackean tu iPhone sin ni siquiera pulsarlos: qué versiones están en riesgo y qué hacer",
-      "url": "https://www.xataka.com/seguridad/incibe-alerta-anuncios-instagram-que-hackean-tu-iphone-siquiera-pulsarlos-que-versiones-estan-riesgo-que-hacer",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-17T11:44:42Z",
-      "summary": "La regla de oro más básica de la ciberseguridad siempre nos ha dicho que no pulsemos enlaces extraños ni instalemos aplicaciones de fuera de la tienda oficial de nuestro smartphone. Sin embargo, esa sencilla barrera lleva tiempo siendo ineficaz: ahora, el Instituto Nacional de Ciberseguridad (INCIBE) acaba de publicar el aviso 2026-1024 calificado con importancia 4 (alta) para advertir de un problema en Instagram que logra comprometer el iPhone con solo ver pasar un anuncio en pantalla. Este inc"
-    },
-    {
-      "title": "“Nos pasábamos días procesando información”: dos de cada tres grupos de hackers entrevistados por NYT ya usan IA para atacar",
-      "url": "https://www.xataka.com/seguridad/nos-pasabamos-dias-procesando-informacion-dos-cada-tres-grupos-hackers-entrevistados-nyt-usan-ia-para-atacar",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T11:43:48Z",
-      "summary": "El año está a punto de acabar y, en lo referente a ciberataques a grandes empresas, lo cierto es que ha estado bastante movidita la cosa . En mitad de este caos, el New York Times ha entrevistado a representantes de 21 grupos de hackers, y 14 de ellos le han reconocido que usan inteligencia artificial en sus ataques. Según explican, la IA no hace el trabajo sola, pero sí se encarga de tareas que antes les llevaban días, ya sea escribir código, revisar enormes volúmenes de datos robados o redacta"
-    },
-    {
-      "title": "Anna's Archive ha desaparecido de Internet y su equipo ha perdido hasta el acceso a sus propios servidores",
-      "url": "https://www.xataka.com/literatura-comics-y-juegos/anna-s-archive-ha-desaparecido-internet-su-equipo-ha-perdido-acceso-a-sus-propios-servidores",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-17T11:27:00Z",
-      "summary": "Anna's Archive es un buscador de referencias mantenido por usuarios voluntarios que daba acceso a millones de libros y artículos académicos. El problema es que buena parte de ese contenido lo ofrecía sin permiso de sus autores o editores. Ahora el servicio ha anunciado que deja de funcionar. Todos los usuarios que han accedido a su página se han encontrado con un escueto comunicado en el que se indicaba que este será, probablemente, el final del proyecto. La organización ha explicado en una publ"
-    },
-    {
-      "title": "Las gangas top de hoy, jueves 17 de diciembre, en lectores Kindle, hardware de PC, árboles de Navidad y más",
-      "url": "https://www.xataka.com/seleccion/gangas-top-hoy-jueves-17-diciembre-lectores-kindle-hardware-pc-arboles-navidad",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-17T11:16:05Z",
-      "summary": "Justo siete días antes de Nochebuena podemos seguir aprovechando chollos como todos estos, disponibles hoy jueves 17 de diciembre: Kindle Colorsoft Signature Edition 329,99 € -40% 198,99 € PcComponentes whatsapp facebook twitter Con pantalla a color y luz, 32GB, WiFi y carga inalámbrica Nueva Amazon Alexa Tablet 11 329,99 € -40% 199,00 € Amazon whatsapp facebook twitter Con 8 GB de RAM, 64 GB de almacenamiento, pantalla 2.5K de 11\" y Alexa+ Amazon Echo Time (nuevo) 214,99 € -51% 104,99 € Amazon "
     },
     {
       "title": "Anthropic y la singularidad tecnológica: ¿podemos seguirle el ritmo a la IA?",
@@ -216,28 +232,12 @@
       "summary": "Google ha lanzado una actualización para Gemini Notebook que permitirá convertir tus documentos en experiencias de audio narradas por profesionales. Conocida como resúmenes de audio inmersivos, esta característica añade música, efectos de sonido y distintas voces para mejorar el resultado final. La tecnológica menciona que el objetivo es ofrecer explicaciones adaptadas al contenido y a […] Seguir leyendo: Lo nuevo de Gemini Notebook convierte tus documentos en algo más interesante que un podcast"
     },
     {
-      "title": "Adobe por fin te dejará desactivar la IA en Photoshop y Lightroom",
-      "url": "https://hipertextual.com/inteligencia-artificial/adobe-desactivar-ia-photoshop-lightroom/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-16T19:15:00Z",
-      "summary": "Adobe añadirá una nueva opción para desactivar la inteligencia artificial de sus aplicaciones Creative Cloud. En un paso que podría parecer extraño si consideramos la inversión en esta tecnología, la empresa confirmó que los usuarios podrán ocultar las funciones de IA generativa de Photoshop y Lightroom. Adobe señala que la medida responde a las peticiones […] Seguir leyendo: Adobe por fin te dejará desactivar la IA en Photoshop y Lightroom"
-    },
-    {
       "title": "IA en el servicio al cliente: ¿por qué puede salir más cara?",
       "url": "https://www.enter.co/especiales/dev/ia-en-el-servicio-al-cliente-por-que-puede-salir-mas-cara/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-16T18:55:18Z",
       "summary": "La IA en el servicio al cliente puede terminar aumentando los costos de las empresas cuando los asistentes virtuales ofrecen información equivocada, pierden el historial de las conversaciones o requieren supervisión constante. Para los consumidores, estas fallas pueden traducirse en llamadas adicionales y trámites que deben comenzar desde cero. De acuerdo con una publicación de […]"
-    },
-    {
-      "title": "El Gemini más sorprendente de Google no sirve para chatear: encuentra fallos de seguridad ocultos",
-      "url": "https://hipertextual.com/inteligencia-artificial/google-gemini-titanium-ia-ciberseguridad/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-16T18:05:00Z",
-      "summary": "Google ha presentado Gemini Titanium, una IA especializada en ciberseguridad defensiva que puede proteger sistemas frente a un ataque. El nuevo modelo está diseñado para detectar fallos, analizar amenazas y ayudar a blindar sistemas frente a ataques cada vez más sofisticados. La primera versión ya consiguió encontrar más de 100 vulnerabilidades zero-day en sistemas críticos […] Seguir leyendo: El Gemini más sorprendente de Google no sirve para chatear: encuentra fallos de seguridad ocultos"
     },
     {
       "title": "Dispositivo de OpenAI usaría ChatGPT sin pantalla: se filtra su posible precio",
@@ -256,14 +256,6 @@
       "summary": "Por Rogelio Alvarado, docente de la Escuela de Ciencias Básicas de la Universidad Politécnico Grancolombiano. Normalmente, no vemos la inteligencia artificial cuando tomamos un medicamento porque no aparece en la caja ni en la receta. Sin embargo, cada vez está más presente desde el primer momento, incluso antes de las pruebas de laboratorio, de los […]"
     },
     {
-      "title": "Ciberataque a Redsys en España: cómo saber si tu tarjeta está afectada, cómo protegerte y qué hacer para reclamar",
-      "url": "https://www.genbeta.com/actualidad/ciberataque-a-redsys-espana-como-saber-tu-tarjeta-esta-afectada-como-protegerte-que-hacer-para-reclamar",
-      "source": "Genbeta",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-16T15:01:56Z",
-      "summary": "Si aprovechaste el Black Friday o el Cyber Monday para comprar algo por internet usando tu tarjeta, es posible que sus datos se hayan filtrado. Redsys, la empresa a la que los grandes bancos españoles confían el procesamiento de los pagos con tarjeta, confirmó el 14 de diciembre un ciberataque que detectó y neutralizó el 30 de noviembre, en plena campaña de descuentos, y que pudo dejar expuestos datos de cientos de miles de tarjetas emitidas en España. La compañía describe lo ocurrido como una “"
-    },
-    {
       "title": "Caída de Tigo y Movistar: ¿qué hacer si sigues sin internet?",
       "url": "https://www.enter.co/chips-bits/caida-de-tigo-y-movistar-internet-colombia/",
       "source": "Enter.co",
@@ -280,28 +272,12 @@
       "summary": "Las empresas ya pueden medir su madurez en bioeconomía y química verde con una herramienta del Comité de la Industria Química de la Andi."
     },
     {
-      "title": "La nueva IA de Google no solo crea canciones: también las corrige y remezcla",
-      "url": "https://hipertextual.com/inteligencia-artificial/lyria-4-nueva-ia-musical-google/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T21:48:00Z",
-      "summary": "Google ha lanzado Lyria 4, su nuevo modelo de generación musical que puede crear canciones desde cero con ayuda de la IA. La versión más reciente está diseñada para actuar como un colaborador creativo capaz de participar en todo el proceso de producción de una canción, desde el primer boceto hasta la versión final. Los […] Seguir leyendo: La nueva IA de Google no solo crea canciones: también las corrige y remezcla"
-    },
-    {
       "title": "IA no autorizada: 34 % de los profesionales la usa sin permiso, según Thomson Reuters",
       "url": "https://impactotic.co/inteligencia-artificial/ia-no-autorizada-profesionales-thomson-reuters/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-15T20:57:22Z",
       "summary": "El informe 'Future of Professionals 2026', de Thomson Reuters, identificó que el 34 % de los encuestados utiliza herramientas de Inteligencia Artificial sin autorización de sus organizaciones. En Colombia, la Rama Judicial tiene lineamientos para su uso."
-    },
-    {
-      "title": "Muse, el agente de IA de Meta, ya tiene app para Windows",
-      "url": "https://hipertextual.com/inteligencia-artificial/meta-muse-app-windows/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T20:31:59Z",
-      "summary": "La apuesta de Meta por Muse, su agente de IA dotado de funciones muy versátiles y dueño de un avatar adorable, está pagando con creces. Si bien su despliegue se dio originalmente en móviles y en Mac, ahora da el salto al PC de la mano de una nueva aplicación para Windows que ya se […] Seguir leyendo: Muse, el agente de IA de Meta, ya tiene app para Windows"
     },
     {
       "title": "Microsoft alerta sobre la seguridad de la IA: ¿qué puede pasar en 60 días?",
@@ -312,44 +288,12 @@
       "summary": "La advertencia de Brad Smith y los 60 días que circula en video parte de una entrevista real, pero el plazo no es un pronóstico de Microsoft. Smith, presidente de Microsoft y vicepresidente de su junta directiva, dijo a Fortune que un incidente grave relacionado con la inteligencia artificial podría ocurrir en ese lapso. No […]"
     },
     {
-      "title": "¿Apareció un celular a tu nombre que nunca compraste? Colombia cambia las reglas contra el fraude",
-      "url": "https://www.enter.co/empresas/seguridad/ley-2573-suplantacion-operadores-colombia/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T16:41:39Z",
-      "summary": ""
-    },
-    {
       "title": "Fraude digital: 39 % de colombianos encuestados fue blanco de estafas en 3 meses, según TransUnion",
       "url": "https://impactotic.co/ciberseguridad/fraude-digital-colombia-transunion-2026/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-15T16:23:19Z",
       "summary": "Un informe de TransUnion del 17 de noviembre de 2026 encontró que el 68 % de los colombianos encuestados teme que usen su identidad robada para cometer delitos. Las llamadas fraudulentas y los mensajes de texto engañosos encabezan las modalidades."
-    },
-    {
-      "title": "WhatsApp en Reino Unido: Meta debe dar acceso a agentes de IA",
-      "url": "https://www.enter.co/chips-bits/whatsapp-en-reino-unido-agentes-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T13:55:18Z",
-      "summary": "Meta deberá permitir que asistentes de inteligencia artificial de otras empresas sigan enviando mensajes a usuarios de WhatsApp en Reino Unido. La autoridad británica de competencia ordenó la medida el 14 de diciembre mientras investiga a la compañía. La decisión es provisional y no cambia por sí sola las reglas de acceso en Colombia. La […]"
-    },
-    {
-      "title": "Skydive de OpenAI controla tu Mac con la voz en tiempo real",
-      "url": "https://www.enter.co/especiales/dev/skydive-openai-control-mac-voz/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T11:53:54Z",
-      "summary": "Skydive de OpenAI permite abrir aplicaciones, escribir, hacer clic y navegar entre programas mediante instrucciones de voz o texto. El asistente interpreta lo que aparece en pantalla y ejecuta las acciones directamente sobre el computador. Desde la aplicación de escritorio de ChatGPT para macOS es posible seguir cada movimiento, corregir una instrucción o cambiar de […]"
-    },
-    {
-      "title": "Ciberataque a Redsys en España: qué tarjetas están en riesgo",
-      "url": "https://www.enter.co/empresas/seguridad/ciberataque-a-redsys-en-espana-que-tarjetas-estan-en-riesgo/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T11:11:23Z",
-      "summary": "El ciberataque a Redsys puso en riesgo los datos bancarios de quienes hicieron compras por internet en España. La forma en que pagaste puede ayudarte a determinar si tu tarjeta estuvo expuesta, incluso si todavía no has recibido una alerta de tu banco. La plataforma de procesamiento de pagos confirmó que el incidente ocurrió el […]"
     },
     {
       "title": "Inceptia lanza Studio, una plataforma de autoservicio para crear agentes de voz con IA sin programar",
@@ -376,14 +320,6 @@
       "summary": "La alfabetización mediática se volvió urgente frente a la desinformación hecha con Inteligencia Artificial. En esta columna, Nicola Stornelli advierte que Colombia llegó tarde y le plantea cinco decisiones a la consulta pública del Ministerio TIC sobre entornos digitales sanos y seguros."
     },
     {
-      "title": "Dario Amodei: la IA acelera su desarrollo, pero ¿cómo se mide?",
-      "url": "https://www.enter.co/especiales/dev/dario-amodei-ia-acelera-desarrollo-modelos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T19:15:25Z",
-      "summary": "Dario Amodei, director ejecutivo de Anthropic, cree que la inteligencia artificial ya reduce el trabajo necesario para desarrollar la siguiente generación de modelos. En una entrevista con 60 Minutes emitida el domingo 13 de diciembre, el ejecutivo ilustró esa aceleración con una serie de estimaciones. No presentó una medición pública que permita comprobarlas. Su ejemplo […]"
-    },
-    {
       "title": "BID propone un marco de Transformación Digital e IA hasta 2031",
       "url": "https://impactotic.co/tecnologia/bid-transformacion-digital-e-ia-2031/",
       "source": "Impacto TIC",
@@ -406,14 +342,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-12T00:31:11Z",
       "summary": "La vista aérea llegó a los carros en 2007 con cámaras. Ahora la IA genera una imagen tridimensional del entorno desde una cámara virtual. En Colombia ya hay modelos con visión 360°, pero la versión generativa aún no está habilitada."
-    },
-    {
-      "title": "Tendencias de pagos digitales 2027: Agentes de IA empiezan a pagar y Bre-B llega a las empresas",
-      "url": "https://impactotic.co/tecnologia/tendencias-de-pagos-digitales-2027/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-11T17:16:09Z",
-      "summary": "Las tendencias de pagos digitales 2027 combinan pilotos de compras con agentes de IA en Brasil, el paso de Bre-B a nómina y proveedores, y la advertencia de LexisNexis: el 55 % de los agentes se camufla como navegador."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
