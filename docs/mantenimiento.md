@@ -116,6 +116,7 @@ se anota aquí y se configura en el archivo indicado. **Nunca se agrega una exce
 | Semgrep | «dynamic-urllib» en `update_news.py` | Solo abre las direcciones fijas de `SOURCES`; nadie de afuera las elige | `mantenimiento.yml` |
 | Semgrep | `scripts/wix_export.py` | Herramienta que solo corre en el PC; no se publica | `mantenimiento.yml` |
 | Lychee | `https://www.sic.gov.co/` | El sitio del Gobierno tiene la cadena de certificados incompleta; el enlace es correcto | `mantenimiento.yml` |
+| pa11y-ci 4 (axe) | Avisos «por revisar» (`needsFurtherReview`): contraste de texto sobre videos e imágenes de fondo (~515 en 9 páginas) y el enlace «Infinity Systems» del pie (`link-in-text-block`) | axe no puede calcular el contraste encima de un video o una imagen y pide revisarlo a mano; Lighthouse (que mide sobre la página dibujada) da 99–100 en accesibilidad. Con pa11y-ci 3 (axe 4.2) además salía un error de contraste vacío, sin elemento, en cada página de Wix. Se revisan a mano cada trimestre (teclado y NVDA) | `mantenimiento-complementario.yml` (`levelCapWhenNeedsReview: warning`) |
 
 ## 8. Primera auditoría (3/12/2026)
 

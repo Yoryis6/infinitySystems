@@ -190,3 +190,13 @@ Cuando trabajen múltiples roles en una misma tarea, separa la respuesta por enc
 - Para probar páginas usa playwright: ábrelas, revisa la consola y los errores.
 - Antes de cada commit muestra la lista de archivos y corre una revisión de código.
 - Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
+---
+
+## MANTENIMIENTO SEGÚN LA GUÍA DEL 2026-12-20 — ESTADO: ACTIVO
+Pedido del usuario (2026-12-20): que el sitio cumpla la «Guía de pruebas y mantenimiento de sitios web» y quede lo más cerca posible del 100 %.
+- El mantenimiento tiene dos flujos: `.github/workflows/mantenimiento.yml` (el de siempre) y `.github/workflows/mantenimiento-complementario.yml` (accesibilidad, buscadores, pruebas de JavaScript, dominio y vigilancia diaria). Guía del complemento: `docs/mantenimiento-complementario.md`.
+- **Meta:** Lighthouse 100 en las cuatro categorías, cero errores de accesibilidad (WCAG 2.2 AA), cero vulnerabilidades altas, cabeceras y TLS en A o A+. Los mínimos de `lighthouserc.json` son un piso: nunca se bajan sin permiso del usuario y se suben cuando el sitio ya los supera de forma estable.
+- Si un flujo sale en rojo o se abre una incidencia de auditoría, corregirlo es prioridad antes de cualquier cambio nuevo. Nunca se «arregla» una revisión quitándola, bajando un mínimo o agregando una excepción sin revisarla y anotarla en `docs/mantenimiento.md` («Falsos positivos»).
+- Antes de cambiar la configuración del dominio, de Cloudflare, de Supabase o de GitHub (variables y secretos), mostrar al usuario qué se va a cambiar y esperar su «sí». Los secretos los pone solo el usuario.
+- **Primeros arreglos (20/12/2026):** accesibilidad con pa11y-ci 4 (axe 4.11) y `levelCapWhenNeedsReview: "warning"` (lo «por revisar», como el contraste sobre videos, queda como aviso; anotado en «Falsos positivos»); los videos de fondo llevan una pista de subtítulos vacía (`subtitulos_videos` en `textos_sitio.py`, archivo `public/assets/video-sin-sonido.vtt`) y las estrellas de los testimonios `role="img"`: 11 de 11 páginas en 0 errores, 404 incluida sin tocarla. `_headers` pone `noindex` en `infinitysystems.pages.dev` y sus vistas previas. La guía de correo pide el SPF de Brevo, nunca `v=spf1 -all` (el dominio sí envía correos).
+- Cambios a este archivo: sincronizar `AGENTS.md` según la regla del proyecto.

@@ -1411,6 +1411,8 @@
     if (rating) {
       var stars = document.createElement("div");
       stars.className = "testimonio-estrellas";
+      // role="img": aria-label solo vale en elementos con un rol (axe «aria-allowed-attr»).
+      stars.setAttribute("role", "img");
       stars.setAttribute("aria-label", "Calificación: " + rating + " de 5");
       stars.textContent = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
       card.appendChild(stars);
@@ -1690,6 +1692,8 @@
 
       var stars = document.createElement("span");
       stars.className = "tst-resumen-estrellas";
+      // role="img": aria-label solo vale en elementos con un rol (axe «aria-prohibited-attr»).
+      stars.setAttribute("role", "img");
       stars.setAttribute("aria-label", "Promedio: " + value.textContent + " de 5");
       stars.textContent = "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
       summary.appendChild(stars);

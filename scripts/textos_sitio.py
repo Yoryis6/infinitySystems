@@ -305,6 +305,30 @@ def aplicar_logos(base: Path) -> int:
     return avisos
 
 
+# Subtítulos de los videos de fondo (20/12/2026, mantenimiento de accesibilidad). Los videos
+# de fondo son decorativos y no tienen sonido, pero la revisión de accesibilidad (axe, regla
+# «video-caption», WCAG 1.2.2) pide que todo <video> tenga una pista de subtítulos. Se agrega
+# una pista vacía que lo explica (public/assets/video-sin-sonido.vtt). No se ve ni se descarga:
+# el navegador solo la baja si alguien activa los subtítulos. 404.html no se toca.
+PISTA_SUBTITULOS = (
+    '<track kind="captions" src="public/assets/video-sin-sonido.vtt" srclang="es" '
+    'label="Video decorativo sin sonido">'
+)
+
+
+def subtitulos_videos(base: Path) -> int:
+    total = 0
+    for ruta in sorted(base.glob("*.html")):
+        if ruta.name == "404.html":
+            continue
+        html = ruta.read_text(encoding="utf-8")
+        cambiado = html.replace("></video>", ">" + PISTA_SUBTITULOS + "</video>")
+        if cambiado != html:
+            total += html.count("></video>")
+            ruta.write_text(cambiado, encoding="utf-8")
+    return total
+
+
 # Precarga de fuentes (9/12/2026). Las declara el CSS de Wix y el navegador solo las pide
 # después de bajar ese CSS (más de 1 MB); cuando llegan, el texto cambia de tamaño y la
 # página salta (en Soporte, todo el bloque del formulario). Eso bajaba la nota de
@@ -376,6 +400,7 @@ def main(carpeta: str) -> None:
     print(f"Menú «Portafolio» aplicado en {renombrar_menu(base)} páginas.")
     print(f"Logos oficiales aplicados ({aplicar_logos(base)} avisos).")
     print(f"Precarga de fuentes aplicada ({precargar_fuentes(base)} avisos).")
+    print(f"Subtítulos agregados a {subtitulos_videos(base)} videos de fondo.")
 
 
 if __name__ == "__main__":

@@ -82,3 +82,13 @@
 # Noticias: se actualizan a diario.
 /public/data/*
   Cache-Control: public, max-age=600
+
+# Dirección provisional de Cloudflare (infinitysystems.pages.dev) y sus vistas previas: muestran
+# el mismo sitio que www.infinitysystems.tech. Sin esto Google puede tomarlas como una copia
+# del sitio (contenido duplicado). Con noindex no aparecen en buscadores; el sitio oficial no
+# cambia. Lo comprueba cada lunes mantenimiento-complementario.yml (variable SITIO_PROVISIONAL).
+https://infinitysystems.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.infinitysystems.pages.dev/*
+  X-Robots-Tag: noindex
