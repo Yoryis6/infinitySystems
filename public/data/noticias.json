@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T17:01:47Z",
+  "updatedAt": "2026-12-20T17:19:45Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 12
     },
     {
       "name": "Impacto TIC",
@@ -23,7 +23,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 6
     },
     {
       "name": "Genbeta",
@@ -40,6 +40,86 @@
     }
   ],
   "articles": [
+    {
+      "title": "Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque",
+      "url": "https://hipertextual.com/software/actualiza-tu-pc-ahora-windows-11-resuelve-un-fallo-que-rompe-el-arranque/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-20T17:00:00Z",
+      "summary": "Windows 11 ha recibido en los últimos días una importante actualización de emergencia que soluciona un fallo que rompe el arranque. Microsoft indica que el problema se ha observado en un número limitado de ordenadores de uso interno y que todavía no se ha reportado de forma externa, así que ha preferido adelantarse a cualquier […] Seguir leyendo: Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque"
+    },
+    {
+      "title": "Resulta que hay una forma muy humana de ralentizar los ataques basados en agentes de IA: entretenerlos con videojuegos",
+      "url": "https://www.xataka.com/robotica-e-ia/resulta-que-hay-forma-muy-humana-para-ralentizar-ataques-basados-agentes-ia-entretenerlos-videojuegos",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T15:31:13Z",
+      "summary": "Cuando estaba en la universidad hubo algo que se interpuso muy fuertemente entre mis objetivos académicos y yo: el Civilization V. Esas partidas seguidas de más de 12 horas causaron estragos en mis horas de sueño y hasta a la asistencia a clase. De hecho, desde entonces tengo ese juego dosificado con cuentagotas: lo abro en ocasiones contadas porque cuando haces pop, ya no hay stop para mí. Y es que los videojuegos nos pueden llegar a desconcentrar de nuestra tarea porque bueno, somos humanos. P"
+    },
+    {
+      "title": "Filtración de LaLiga: qué datos quedaron expuestos y cómo protegerte",
+      "url": "https://www.enter.co/empresas/seguridad/filtracion-de-laliga-datos-aficionados/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-20T13:53:24Z",
+      "summary": "La filtración de LaLiga expuso datos personales de aficionados inscritos en servicios digitales de la competición española y de algunos de sus clubes. Para las cuentas afectadas, el aviso de la organización identifica dos datos comprometidos: el correo electrónico y el identificador de usuario. Otros datos, como el número de documento o el teléfono, pudieron […]"
+    },
+    {
+      "title": "Europa tiene 19 fábricas de IA en marcha y ya sabe cuánto está dispuesta a pagar por el software que las una",
+      "url": "https://www.xataka.com/aplicaciones/europa-tiene-19-fabricas-ia-marcha-sabe-cuanto-esta-dispuesta-a-pagar-software-que",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T10:31:12Z",
+      "summary": "Europa quiere ponerse al día en inteligencia artificial y la nube y ya tiene en su hoja de ruta construir megacentros de datos en su territorio y el paso siguiente es desarrollar una plataforma de software soberana, abierta e interoperable para operar sus fábricas de IA como una red. De momento, ya sabemos cuánto está previsto destinar del bolsillo de la ciudadanía europea: hasta 20 millones de euros, de acuerdo con su convocatoria . Buscando alguien que haga ese software . La convocatoria se pu"
+    },
+    {
+      "title": "Adobe vivía de lo difícil que era usar Photoshop. Su problema es que ahora la IA se lo pone fácil a todo el mundo",
+      "url": "https://www.xataka.com/robotica-e-ia/adobe-vivia-dificil-que-era-usar-photoshop-su-problema-que-ahora-ia-se-pone-facil-a-todo-mundo",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T10:01:10Z",
+      "summary": "En 1987, John Knoll le hizo una foto a su novia, Jennifer , en una playa de Bora Bora. Con ella hacía demostraciones de lo que estaba creando con su hermano Thomas, un programa llamado 'Photoshop'. Está considerada la primera foto \"photoshopeada\" de la historia, y para retocarla hacía falta un ordenador de Pixar y ser uno de los dos tipos que habían escrito el código. La barrera fue bajando, pero nunca llegó a desaparecer. Un fotomontaje creíble seguía siendo cosa de alguien con cientos de horas"
+    },
+    {
+      "title": "Una de las herramientas más populares para ejecutar otros sistemas en tu PC está a punto de desaparecer",
+      "url": "https://hipertextual.com/software/virtualbox-fin-oracle-alternativas/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-20T10:00:00Z",
+      "summary": "VirtualBox podría estar llegando a su fin. El popular programa de virtualización estaría a punto de desaparecer luego de que Oracle abandonara su desarrollo. Aunque la empresa no ha hecho un anuncio oficial, la salida de desarrolladores y la poca actividad en el repositorio ya prendieron las alarmas entre algunos de sus usuarios, que ya […] Seguir leyendo: Una de las herramientas más populares para ejecutar otros sistemas en tu PC está a punto de desaparecer"
+    },
+    {
+      "title": "Dejó que una IA hiciera toda la carrera por él… y acabó con un título universitario",
+      "url": "https://hipertextual.com/inteligencia-artificial/ia-fue-universidad-por-el-y-consiguio-titulo/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T09:00:00Z",
+      "summary": "Un estudiante usó un agente de inteligencia artificial para completar una carrera universitaria en su nombre. Riley Walz llevó a cabo un experimento en el que dejó que la IA fuera a clase e hiciera todas las tareas por él. El agente completó prácticamente toda la carrera hasta obtener un título oficial a nombre de […] Seguir leyendo: Dejó que una IA hiciera toda la carrera por él… y acabó con un título universitario"
+    },
+    {
+      "title": "Así puedes utilizar Gemini para crear documentos desde cero",
+      "url": "https://hipertextual.com/guias/crear-documentos-con-gemini-gratis-editar-guardar-compartir/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T08:00:00Z",
+      "summary": "Gemini está en todas partes. Si por todas partes entendemos los productos y servicios de Google. Alguno se salva, de momento, pero la IA de Google está ya presente en su buscador, con el modo IA, en Drive, Chat, Gmail, Documentos y otros más. Aunque dependiendo de la aplicación, Gemini solo está de muestra, ya […] Seguir leyendo: Así puedes utilizar Gemini para crear documentos desde cero"
+    },
+    {
+      "title": "Siguen los ciberataques a la Administración española: Red.es, que gestiona los dominios .es, confirma un acceso no autorizado",
+      "url": "https://www.xataka.com/seguridad/siguen-ciberataques-a-administracion-espanola-red-que-gestiona-dominios-confirma-acceso-no-autorizado",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-20T07:02:00Z",
+      "summary": "Red.es, la empresa pública dependiente de la secretaría de Estado de Digitalización e IA y responsable, entre otras cosas, de los dominios de la web \".es\" ha confirmado en las últimas horas un acceso no autorizado. Según la entidad, al percatarse de la intrusión, se activaron los protocolos de contención y se detuvo el acceso, además de dar aviso a las autoridades pertinentes. De momento, asegura que no ha detectado exfiltración de datos personales y que está trabajando para recuperar los servic"
+    },
+    {
+      "title": "GPT-Live-1.2: ChatGPT estrena video en vivo y 15 voces",
+      "url": "https://www.enter.co/especiales/dev/gpt-live-1-2-chatgpt-estrena-video-en-vivo-y-15-voces/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T02:59:03Z",
+      "summary": "ChatGPT amplía sus capacidades para mantener conversaciones mientras observa lo que ocurre frente a la cámara del celular. La actualización permite que el asistente de inteligencia artificial escuche, hable e interprete imágenes simultáneamente, sin necesidad de interrumpir el diálogo. Con GPT-Live-1.2, presentado el 18 de diciembre de 2026, OpenAI incorpora una arquitectura de video full-duplex, […]"
+    },
     {
       "title": "Ubuntu ya se prepara para una amenaza que todavía no existe, pero preocupa a toda la industria",
       "url": "https://hipertextual.com/seguridad/ubuntu-24-04-lts-criptografia-postcuantica/",
@@ -65,54 +145,6 @@
       "summary": "El hidrógeno verde tiene un gran potencial a la hora de descarbonizar sectores industriales y esos medios de transporte que son más difíciles de electrificar. Sin embargo, también presenta un desafío y es que producirlo sigue saliendo bastante caro. Hay quien quiere cambiar eso. Electric Hydrogen (EH2) es una empresa estadounidense que tiene detrás a Breakthrough Energy Ventures, el fondo de inversión climática impulsado por Bill Gates . A partir de ahora, será la compañía encargada de suministr"
     },
     {
-      "title": "España vive una oleada de ciberataques, así que un programador ha hecho un registro público para seguirlos todos",
-      "url": "https://www.xataka.com/seguridad/espana-vive-oleada-ciberataques-asi-que-dev-ha-hecho-registro-publico-para-seguirlos-todos",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-19T11:00:00Z",
-      "summary": "Estos días me he visto a mí misma reproduciendo una frase clásica de mi madre: \"no gano para disgustos\". Y es que entre el ciberataque a Redsys , el de la Agencia Tributaria y el de Booking , los hackers deben saber ya hasta qué he desayunado hoy. Desgraciadamente, nos está pasando a todo el mundo y en todas partes y no es una percepción: de enero a octubre de 2026, la Agencia Española de Protección de Datos (ese organismo que vela por nuestros datos personales) recibió 7.090 notificaciones, 2,6"
-    },
-    {
-      "title": "Con la IA de Anthropic han descubierto la utilidad de algo que Jack Dorsey creía innecesario: los cargos intermedios y la burocracia",
-      "url": "https://www.xataka.com/robotica-e-ia/ia-anthropic-han-descubierto-utilidad-algo-que-jack-dorsey-creia-innecesario-cargos-intermedios-burocracia",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-19T10:00:00Z",
-      "summary": "Jack Dorsey, cofundador de Twitter y hoy al frente de Block, anunció en febrero que reducía su plantilla de más de 10.000 personas a menos de 6.000 empleados. Según su ensayo , como la IA puede repartir de forma más eficiente la información entre los distintos equipos, \"no hay necesidad de una capa permanente de mandos intermedios\". Tenemos malas noticias para Dorsey, los propios agentes de IA parecen opinar otra cosa. Un reciente informe de Anthropic ha desvelado, casi sin querer, que cuando se"
-    },
-    {
-      "title": "Neel Nanda, el científico de Google que investigaba la caja negra de Gemini, dimite y advierte de un \"Chernóbil de la IA\"",
-      "url": "https://www.xataka.com/robotica-e-ia/neel-nanda-cientifico-google-que-investigaba-caja-negra-gemini-dimite-advierte-chernobil-ia",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-19T08:25:16Z",
-      "summary": "Neel Nanda, que durante tres años dirigió el equipo de interpretabilidad de Google DeepMind, abandona el barco. Ha anunciado su dimisión en un hilo de Twitter con una frase lapidaria: \"No creo que el campo vaya por buen camino para resolver a tiempo los problemas de seguridad o interpretabilidad de la IA\". En su opinión, la IA avanza demasiado rápido. Esta es la segunda dimisión pública de Google este mes por motivos de seguridad en la inteligencia artificial. Adiós Google, hola METR . En una fr"
-    },
-    {
-      "title": "Una máquina del tiempo en tu Mac: así puedes instalar las versiones antiguas de macOS de la etapa Intel",
-      "url": "https://hipertextual.com/guias/instalar-macos-mac-os-x-apple-silicon-virtual-intel-mac/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-19T08:00:00Z",
-      "summary": "Una de las señas de identidad de Apple frente a los demás fabricantes de teléfonos, tabletas u ordenadores es que diseña personalmente tanto el hardware como el software. Así evita depender de terceros. El dispositivo es un todo diseñado para funcionar al unísono. Esto enlaza con otra de sus señas de identidad. No le duelen […] Seguir leyendo: Una máquina del tiempo en tu Mac: así puedes instalar las versiones antiguas de macOS de la etapa Intel"
-    },
-    {
-      "title": "En silencio, Google se está cargando la búsqueda anónima en internet 28 años después",
-      "url": "https://www.xataka.com/servicios/silencio-google-se-esta-cargando-busqueda-anonima-internet-28-anos-despues",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-19T06:52:18Z",
-      "summary": "\"Buen dentista Pamplona\". No hace falta que te explique cómo buscar en Google porque imagino que ya lo has hecho. Al fin y al cabo, ha sido el pilar maestro de internet desde 1998. En teoría, lo que primero aparecía eran los resultados más relevantes e importantes relativos a tu búsqueda, luego llegaría el SEO para poner a bailar a las webs en favor de un algoritmo más que de la utilidad. El objetivo era rankear por encima de todo porque bueno, buena suerte para ese dentista en Pamplona que apar"
-    },
-    {
-      "title": "GLS y Chollometro han confirmado brechas de datos en plena campaña navideña. Un caramelo para los ciberdelincuentes",
-      "url": "https://www.xataka.com/seguridad/gls-chollometro-han-confirmado-brechas-datos-plena-campana-navidena-caramelo-para-ciberdelincuentes",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-18T23:00:00Z",
-      "summary": "Este viernes 18 de diciembre, a las 20:01, uno de nosotros recibió un mensaje en su iPhone que advertía de un incidente de seguridad que afectaba a sus datos personales. La comunicación incluía un enlace para ampliar la información, pero, después de varias semanas hablando de brechas de seguridad y suplantaciones de identidad, resultaba inevitable detenerse un momento antes de pulsar sobre él. Y es que nos encontramos ante una situación cada vez más delicada: las mismas recomendaciones que segui"
-    },
-    {
       "title": "Proyecto de ley ‘Que no se caiga la señal’ exige definir quién operará las redes de Internet rural antes de contratarlas",
       "url": "https://impactotic.co/gobierno/que-no-se-caiga-la-senal-proyecto-ley-internet-rural/",
       "source": "Impacto TIC",
@@ -121,36 +153,12 @@
       "summary": "El representante Yamit Noé Hurtado Neira (Alianza Verde) radicó un proyecto de ley de Internet rural con créditos del Fondo Único TIC para pequeños proveedores. En 2025, el 56,9 % de los hogares rurales tenía Internet, según el Dane."
     },
     {
-      "title": "Un estudio revela lo fácil que es conseguir que la IA haga lo que tiene prohibido",
-      "url": "https://hipertextual.com/inteligencia-artificial/estudio-chatbots-ia-problema-seguridad/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T22:00:00Z",
-      "summary": "Un estudio ha revelado lo fácil que es conseguir que un chatbot de IA haga lo que tiene prohibido. Según investigadores de seguridad, algunos asistentes no son capaces de respetar las normas de seguridad impuestas por sus creadores. Basta con insistir para que la IA termine dando consejos que tenían expresamente prohibidos. De acuerdo con […] Seguir leyendo: Un estudio revela lo fácil que es conseguir que la IA haga lo que tiene prohibido"
-    },
-    {
-      "title": "Gemini 4 Hydrogen apenas tiene un mes de vida. Google anuncia un sustituto que apunta directamente a Claude Opus 5.5",
-      "url": "https://www.xataka.com/robotica-e-ia/gemini-4-hydrogen-apenas-tiene-mes-vida-google-sustituto-que-apunta-directamente-a-claude-opus-5-5",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T21:28:00Z",
-      "summary": "Si hemos seguido de cerca la evolución de la inteligencia artificial en los últimos meses, seguramente nos habremos encontrado con un problema: resulta cada vez más difícil estar al día con los modelos que tenemos a nuestra disposición. Las compañías no solo están desarrollando nuevas generaciones, sino también renovando sus catálogos para atender necesidades muy diferentes. Y es que, además de mejorar las capacidades de sus modelos más avanzados, tienen otro reto por delante: conseguir que util"
-    },
-    {
       "title": "Pymes latinoamericanas siguen rezagadas en IA frente a la Ocde",
       "url": "https://impactotic.co/inteligencia-artificial/ia-en-pymes-america-latina-brecha-ocde/",
       "source": "Impacto TIC",
       "category": "consultoria",
       "publishedAt": "2026-12-18T20:54:47Z",
       "summary": "La IA en pymes de América Latina crece, pero la distancia con las grandes empresas no se cierra. Datos de la Cepal, la Ocde, Brasil y Colombia muestran la evolución y lo que se proyecta."
-    },
-    {
-      "title": "Lo nuevo de Claude convierte tu voz en texto y funciona en casi cualquier aplicación",
-      "url": "https://hipertextual.com/inteligencia-artificial/claude-dictado-voz-escribir-cualquier-aplicacion/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T19:55:00Z",
-      "summary": "Claude quiere que dejes de escribir con el teclado y comiences a usar tu voz para redactar mensajes, correos y documentos. Anthropic lanzó una nueva función para la app de escritorio que permite convertir voz a texto en casi cualquier programa o página web del ordenador. Conocida como escritura rápida, esta herramienta de Claude puede […] Seguir leyendo: Lo nuevo de Claude convierte tu voz en texto y funciona en casi cualquier aplicación"
     },
     {
       "title": "Google Pixel 11a: filtración apunta a Tensor G6 y mayor autonomía",
@@ -177,44 +185,12 @@
       "summary": "Los agentes de IA ya no se limitan a responder preguntas. Hoy compran datos, pagan por el uso de herramientas y contratan a otros programas, casi siempre con muy poca intervención humana. Alrededor de esa actividad crece una industria nueva. La firma de datos Dealroom identificó 112 startups que construyen billeteras, límites de gasto y […]"
     },
     {
-      "title": "Renfe confirma el robo de datos de usuarios tras detectar un ciberataque el pasado lunes",
-      "url": "https://www.xataka.com/seguridad/renfe-confirma-robo-datos-usuarios-detectar-ciberataque-pasado-lunes",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-18T18:59:00Z",
-      "summary": "Cuando hablamos de proteger nuestros datos en Internet , solemos poner el foco en lo que podemos hacer nosotros mismos. Utilizar contraseñas robustas, evitar reutilizarlas, activar la autenticación en dos factores y aprender a identificar los intentos de estafa son hábitos que nos ayudan a reducir los riesgos. El problema es que nuestra información personal también está en manos de numerosos servicios que utilizamos en el día a día. Y lo que hemos visto en las últimas semanas en España nos recue"
-    },
-    {
-      "title": "Microsoft cometió un grave error con Windows 10 y dejó sin antivirus a miles de ordenadores",
-      "url": "https://hipertextual.com/software/microsoft-defender-fallo-antivirus-windows-10-pc-antiguos/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-18T18:54:00Z",
-      "summary": "Microsoft dejó sin antivirus a muchos ordenadores con Windows 10 debido a un fallo en una actualización. El problema provocó que Microsoft Defender dejara de funcionar en equipos con procesadores Intel de generaciones anteriores, exponiéndolos a posibles amenazas. Hasta el momento se desconoce la cifra exacta de afectados, aunque la compañía ya lanzó un parche […] Seguir leyendo: Microsoft cometió un grave error con Windows 10 y dejó sin antivirus a miles de ordenadores"
-    },
-    {
       "title": "ChatGPT para Apple Watch ya es oficial: así funciona",
       "url": "https://www.enter.co/chips-bits/gadgets/chatgpt-para-apple-watch-ya-es-oficial-asi-funciona/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-18T18:16:50Z",
       "summary": "OpenAI lanzó la aplicación oficial de ChatGPT para Apple Watch, diseñada para comunicarse con Dot, su agente personal de inteligencia artificial que puede realizar tareas en segundo plano y conservar el contexto entre conversaciones. El lanzamiento se conoció el 17 de diciembre y la aplicación incorpora tres complicaciones, como se denominan los accesos directos que […]"
-    },
-    {
-      "title": "Le he pedido a la IA que clone la llave de mi casa para imprimirla en 3D. Lo ha hecho",
-      "url": "https://www.xataka.com/robotica-e-ia/le-he-pedido-a-ia-que-clone-llave-mi-casa-para-imprimirla-3d-ha-hecho",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T18:01:08Z",
-      "summary": "\"Me he acordado de ti al ver esto\". Ese es el mensaje que mi compañero César Muela me ha mandado esta mañana junto a un tweet de Monos Estocásticos en el que, medio en broma, medio en serio, hablan de la IA aplicada a la cerrajería. ¿La razón? Alguien le había pedido a GPT Astra 6.3 que le modelase en 3D la llave de su casa. Vamos, que le hiciese una copia que, en otro contexto, solo se podría haber hecho en una tienda especializada. Así que he pensado ¿por qué no? Y en un alarde de irresponsabi"
-    },
-    {
-      "title": "Llega a España el Asus ProArt GR1X con RTX Spark: 1 petaflop de IA agéntica en 15 centímetros",
-      "url": "https://www.xataka.com/ordenadores/llega-a-espana-asus-proart-gr1x-rtx-spark-1-petaflop-ia-agentica-15-centimetros",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T15:30:00Z",
-      "summary": "Los mini PC suelen asociarse a equipos de oficina o centros multimedia baratos, pero el nuevo Asus ProArt GR1X juega en una liga completamente distinta: es una estación de trabajo ultracompacta de 1,1 litros diseñada para ejecutar modelos y agentes de inteligencia artificial en local, de forma ininterrumpida y sin depender de la nube (ni pagar por token). Llega a España a finales de este mes y su precio deja muy claro a qué público apunta: parte de los 5.249 euros y alcanza los 10.199 euros en s"
     },
     {
       "title": "Cash App: por qué Block aceptó pagar US$964 millones en EE. UU.",
@@ -297,38 +273,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-17T01:51:11Z",
       "summary": "Jack Clark, cofundador de Anthropic, cree que la singularidad tecnológica empezó durante el verano de 2026. Lo dijo en Londres, en una conferencia de la compañía, según BBC Mundo. Su argumento es que algunos avances matemáticos con inteligencia artificial ya ocurren a un ritmo difícil de seguir. La afirmación es su lectura de esos avances, […]"
-    },
-    {
-      "title": "Novena de Aguinaldos 2026: dónde descargar el PDF sin instalar apps",
-      "url": "https://www.enter.co/cultura-digital/novena-de-aguinaldos-2026-pdf/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T01:34:32Z",
-      "summary": "La Novena de Aguinaldos 2026 se puede descargar gratis en PDF desde Señal Colombia, sin instalar una aplicación. La edición reúne las oraciones, las consideraciones y los gozos de los nueve días, del 16 al 24 de diciembre. Puede guardarse para leer sin conexión, compartirse con el grupo que organiza el encuentro o imprimirse. Te […]"
-    },
-    {
-      "title": "IA en el servicio al cliente: ¿por qué puede salir más cara?",
-      "url": "https://www.enter.co/especiales/dev/ia-en-el-servicio-al-cliente-por-que-puede-salir-mas-cara/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-16T18:55:18Z",
-      "summary": "La IA en el servicio al cliente puede terminar aumentando los costos de las empresas cuando los asistentes virtuales ofrecen información equivocada, pierden el historial de las conversaciones o requieren supervisión constante. Para los consumidores, estas fallas pueden traducirse en llamadas adicionales y trámites que deben comenzar desde cero. De acuerdo con una publicación de […]"
-    },
-    {
-      "title": "Dispositivo de OpenAI usaría ChatGPT sin pantalla: se filtra su posible precio",
-      "url": "https://www.enter.co/especiales/dev/dispositivo-openai-chatgpt-sin-pantalla-precio/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-16T16:57:52Z",
-      "summary": "El primer dispositivo de OpenAI permitiría conversar con ChatGPT sin necesidad de mirar una pantalla. Las últimas filtraciones describen un aparato capaz de captar imágenes y sonidos de su entorno, aunque persisten dudas sobre cómo se utilizaría en la vida cotidiana. Según información compartida el 14 de diciembre por el filtrador Jukan, atribuida a la […]"
-    },
-    {
-      "title": "Opinión | Inteligencia artificial: ¿qué medicamentos vale la pena crear?",
-      "url": "https://www.enter.co/opinion-y-analisis/opinion-inteligencia-artificial-que-medicamentos-vale-la-pena-crear/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-16T16:12:04Z",
-      "summary": "Por Rogelio Alvarado, docente de la Escuela de Ciencias Básicas de la Universidad Politécnico Grancolombiano. Normalmente, no vemos la inteligencia artificial cuando tomamos un medicamento porque no aparece en la caja ni en la receta. Sin embargo, cada vez está más presente desde el primer momento, incluso antes de las pruebas de laboratorio, de los […]"
     },
     {
       "title": "Empresas ya pueden medir su avance en bioeconomía y química verde",
