@@ -1,0 +1,13 @@
+{
+  "name": "infinity-optimizar",
+  "private": true,
+  "description": "Paso de compilación: quita el CSS de Wix que cada página no usa y comprime su HTML (lo corre scripts/build-site.sh).",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "html-minifier-terser": "7.2.0",
+    "purgecss": "8.0.0"
+  }
+}

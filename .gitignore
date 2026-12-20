@@ -24,3 +24,6 @@ Thumbs.db
 # Ajustes personales de Claude Code (no se comparten)
 .claude/settings.local.json
 .serena/
+
+# Herramientas del paso de optimización (se instalan al compilar).
+scripts/optimizar/node_modules/

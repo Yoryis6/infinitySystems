@@ -33,6 +33,19 @@ if command -v python3 >/dev/null 2>&1; then
   python3 scripts/versionar.py dist || echo "Aviso: no se pudieron poner las huellas de versión."
 fi
 
+# Páginas de Wix más livianas (ver scripts/optimizar/optimizar.mjs): quita de cada página el
+# CSS de Wix que no usa y comprime su HTML. Trabaja solo sobre dist/. Si no hay Node o falla
+# la instalación, se publica igual, sin optimizar.
+if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+  if npm ci --prefix scripts/optimizar --no-audit --no-fund --silent; then
+    node scripts/optimizar/optimizar.mjs dist || echo "Aviso: no se pudieron optimizar las páginas; se publican sin optimizar."
+  else
+    echo "Aviso: no se pudieron instalar las herramientas de optimización; se publica sin optimizar."
+  fi
+else
+  echo "Aviso: no hay Node; las páginas se publican sin optimizar."
+fi
+
 # Ningún archivo puede pasar de 25 MiB en Cloudflare Pages.
 too_big=$(find dist -type f -size +24M -print)
 if [ -n "$too_big" ]; then
