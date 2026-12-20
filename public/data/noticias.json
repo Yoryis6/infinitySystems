@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:19:45Z",
+  "updatedAt": "2026-12-20T21:15:11Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -11,7 +11,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 11
     },
     {
       "name": "Impacto TIC",
@@ -40,6 +40,14 @@
     }
   ],
   "articles": [
+    {
+      "title": "La desnutrición es un enemigo silencioso del cáncer. Un equipo español quiere usar IA y los TAC para detectarla cuanto antes",
+      "url": "https://www.xataka.com/medicina-y-salud/desnutricion-enemigo-silencioso-cancer-equipo-espanol-quiere-usar-ia-tac-para-detectarla-cuanto-antes",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-20T18:01:10Z",
+      "summary": "Dentro del complejo mundo del cáncer, tanto la desnutrición como la pérdida muscular son dos de los enemigos más silenciosos en la oncología. Y aquí el tipo de tumor importa, puesto que, por ejemplo, una desnutrición afecta al 50% de los pacientes con un cáncer digestivo o al 46% de los que poseen un tumor en cabeza y cuello. El problema es que suele detectarse bastante tarde, y por eso hay muchos equipos trabajando para poder dar con este problema de manera precoz para controlarlo y evitar sus "
+    },
     {
       "title": "Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque",
       "url": "https://hipertextual.com/software/actualiza-tu-pc-ahora-windows-11-resuelve-un-fallo-que-rompe-el-arranque/",
@@ -135,14 +143,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-19T15:01:10Z",
       "summary": "Sábado a las 16.00 Estas Navidades los grupos de amigos y familiares en WhatsApp, y los MDs de Instagram, probablemente se llenen de imágenes y vídeos creados con IA, y el motivo es muy concreto: la barrera de entrada cada vez es más baja . Entre la llegada de Muse a WhatsApp , la integración de Meta AI en los chats desde hace tiempo y el salto en asistentes capaces de hacer cosas por nosotros , apenas hace falta salir de las apps donde ya estamos ni saber qué modelo elegir. Si esto no fuera suf"
-    },
-    {
-      "title": "León quiere fabricar 140.000 toneladas de metanol verde al año. Para conseguirlo ha fichado a una empresa de Bill Gates",
-      "url": "https://www.xataka.com/energia/leon-quiere-fabricar-140-000-toneladas-metanol-verde-al-ano-para-conseguirlo-ha-fichado-a-empresa-bill-gates",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-19T13:33:10Z",
-      "summary": "El hidrógeno verde tiene un gran potencial a la hora de descarbonizar sectores industriales y esos medios de transporte que son más difíciles de electrificar. Sin embargo, también presenta un desafío y es que producirlo sigue saliendo bastante caro. Hay quien quiere cambiar eso. Electric Hydrogen (EH2) es una empresa estadounidense que tiene detrás a Breakthrough Energy Ventures, el fondo de inversión climática impulsado por Bill Gates . A partir de ahora, será la compañía encargada de suministr"
     },
     {
       "title": "Proyecto de ley ‘Que no se caiga la señal’ exige definir quién operará las redes de Internet rural antes de contratarlas",
@@ -265,14 +265,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-17T13:04:13Z",
       "summary": "Google anunció que ofrecerá una opción de búsqueda sin IA en Google para escuelas y familias. La empresa dice que llegará en los próximos meses y permitirá conservar el buscador sin AI Overviews, AI Mode ni Lens. El anuncio acompaña un acuerdo propuesto con la Comisión Federal de Comercio de Estados Unidos (FTC) por el […]"
-    },
-    {
-      "title": "Anthropic y la singularidad tecnológica: ¿podemos seguirle el ritmo a la IA?",
-      "url": "https://www.enter.co/especiales/dev/singularidad-tecnologica-jack-clark/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T01:51:11Z",
-      "summary": "Jack Clark, cofundador de Anthropic, cree que la singularidad tecnológica empezó durante el verano de 2026. Lo dijo en Londres, en una conferencia de la compañía, según BBC Mundo. Su argumento es que algunos avances matemáticos con inteligencia artificial ya ocurren a un ritmo difícil de seguir. La afirmación es su lectura de esos avances, […]"
     },
     {
       "title": "Empresas ya pueden medir su avance en bioeconomía y química verde",
