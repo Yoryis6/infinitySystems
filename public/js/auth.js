@@ -892,18 +892,24 @@
       history.replaceState(null, "", location.pathname);
       openDialog(renderMessage("¡Correo verificado!", "Tu cuenta está activa. Ya puedes enviar solicitudes de soporte y seguir su estado en «Mis solicitudes»."));
     }
-    var hash = location.hash || "";
-    if (/error_description=/.test(hash)) {
-      var description = decodeURIComponent((hash.match(/error_description=([^&]+)/) || [])[1] || "").replace(/\+/g, " ");
+    // Los errores de los enlaces del correo llegan después de «#»; los del
+    // ingreso con Google o Microsoft, después de «?» (por ejemplo,
+    // ?error_code=bad_oauth_state cuando se tarda varios minutos en Google).
+    var errorParams = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    if (!errorParams.get("error_description")) errorParams = params;
+    var description = errorParams.get("error_description");
+    if (description) {
+      var code = errorParams.get("error_code") || "";
       history.replaceState(null, "", location.pathname);
-      openDialog(
-        renderMessage(
-          "No pudimos completar el inicio de sesión",
-          /expired|invalid/i.test(description)
-            ? "El enlace ya expiró o ya fue usado. Inicia sesión o pide uno nuevo."
-            : "Inténtalo de nuevo. Si el problema sigue, escríbenos a diomedesjpp@hotmail.com."
-        )
-      );
+      var text;
+      if (/oauth/i.test(code) || /oauth/i.test(description)) {
+        text = "Pasó demasiado tiempo o se interrumpió el ingreso con Google o Microsoft. Toca «Iniciar sesión» y vuelve a intentarlo sin cerrar la ventana.";
+      } else if (/expired|invalid/i.test(description)) {
+        text = "El enlace ya expiró o ya fue usado. Inicia sesión o pide uno nuevo.";
+      } else {
+        text = "Inténtalo de nuevo. Si el problema sigue, escríbenos a diomedesjpp@hotmail.com.";
+      }
+      openDialog(renderMessage("No pudimos completar el inicio de sesión", text));
     }
   }
 
