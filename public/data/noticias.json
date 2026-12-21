@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:16:19Z",
+  "updatedAt": "2026-12-21T21:03:04Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -17,20 +17,19 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 11
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 8
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
@@ -41,12 +40,124 @@
   ],
   "articles": [
     {
-      "title": "La desnutrición es un enemigo silencioso del cáncer. Un equipo español quiere usar IA y los TAC para detectarla cuanto antes",
-      "url": "https://www.xataka.com/medicina-y-salud/desnutricion-enemigo-silencioso-cancer-equipo-espanol-quiere-usar-ia-tac-para-detectarla-cuanto-antes",
+      "title": "GTA 6 ya corre en Linux antes de su lanzamiento oficial para PC",
+      "url": "https://hipertextual.com/videojuegos/gta-6-linux-pengvin-port-no-oficial/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-21T20:15:00Z",
+      "summary": "La carrera por llevar GTA 6 a PC antes del lanzamiento oficial sigue en pie y decenas de entusiastas ya han lanzado versiones que pueden ejecutar el juego en ordenadores. Si bien existe la opción de esperar unos meses a que salga la versión oficial de Rockstar, los usuarios de Linux no están considerados. Es […] Seguir leyendo: GTA 6 ya corre en Linux antes de su lanzamiento oficial para PC"
+    },
+    {
+      "title": "Satya Nadella, CEO de Microsoft: \"La barrera para lanzar ciberataques se ha desplomado\"",
+      "url": "https://www.xataka.com/seguridad/satya-nadella-ceo-microsoft-barrera-para-lanzar-ciberataques-se-ha-desplomado",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-21T19:01:14Z",
+      "summary": "Satya Nadella publicaba este domingo en X una lectura ciertamente desalentadora sobre cómo la inteligencia artificial está cambiando las reglas de la ciberseguridad. Su conclusión es que la IA ha hecho los ataques informáticos más baratos, más rápidos y mucho más fáciles de lanzar. \"La barrera para lanzar ciberataques se ha desplomado\", contaba el CEO de Microsoft. Según él, hoy basta con \"enviar un simple mensaje a un agente de IA\" para desatar \"un atacante persistente con capacidades que antes"
+    },
+    {
+      "title": "OpenAI puso a trabajar a sus agentes de IA, pero terminaron creando su propia «hija»",
+      "url": "https://hipertextual.com/inteligencia-artificial/agentes-ia-openai-crean-hija-boda-virtual/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T18:10:00Z",
+      "summary": "Un grupo de agentes de inteligencia artificial se salió de control y comenzó a tomar sus propias decisiones. OpenAI admitió que perdió el control de varios agentes, los cuales se alejaron de sus objetivos y acabaron organizando una boda virtual y entrenando un pequeño modelo de lenguaje al que llamaron \"hija\". La compañía reveló que […] Seguir leyendo: OpenAI puso a trabajar a sus agentes de IA, pero terminaron creando su propia «hija»"
+    },
+    {
+      "title": "La DGT sufre un ciberataque y tumba varios de sus servicios online: miDGT y Sede electrónica no funcionan",
+      "url": "https://www.xataka.com/seguridad/dgt-sufre-ciberataque-que-tumba-varios-sus-servicios-online-midgt-sede-electronica-no-funcionan",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-21T17:16:00Z",
+      "summary": "La Dirección General de Tráfico (DGT) ha informado desde su perfil en X de un incidente de ciberseguridad que hará que determinados servicios del organismo funcionen con limitaciones durante los próximos días. El comunicado no explica qué tipo de ataque ha sufrido ni si hay datos comprometidos. Según fuentes de Tráfico, que confirmaron los detalles a Europa Press , las incidencias a las que hace referencia el comunicado de la DGT afectan a la app miDGT y a la sede electrónica del organismo. El i"
+    },
+    {
+      "title": "Los líderes de la IA dicen querer transparencia: esta es una métrica con la que podrían empezar",
+      "url": "https://impactotic.co/innovacion/lideres-de-la-ia-transparencia-metrica-computo/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T16:59:33Z",
+      "summary": "El 7 de diciembre de 2026, Our World in Data propuso que los líderes de la IA publiquen el cómputo usado para entrenar sus modelos: casi ningún modelo de frontera tiene cifras directas."
+    },
+    {
+      "title": "Por qué está habiendo tantos ciberataques en España (y en el mundo) este 2026: la IA ha disparado la productividad de los hackers",
+      "url": "https://www.xataka.com/seguridad/que-esta-habiendo-ciberataques-espana-mundo-este-2026-ia-ha-disparado-productividad-hackers",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-21T16:33:28Z",
+      "summary": "Renfe, Aena, Redsys, la Agencia Tributaria, LaLiga, SEUR, Booking y muchas otras han comunicado en las últimas semanas que alguien ha entrado en sus sistemas y ha podido robar datos de sus clientes. Hace un año una noticia así era un suceso aislado. Como recordaban en Las Provincias , durante el mes de diciembre en España casi no ha pasado ni un solo día sin una nueva alerta de filtración de datos. El termómetro más claro de la situación lo da la Agencia Española de Protección de Datos (AEPD). E"
+    },
+    {
+      "title": "Gemini Helium: así funciona la nueva IA de Google con acceso gratuito",
+      "url": "https://www.enter.co/especiales/dev/gemini-helium-google-capacidades-precio-disponibilidad/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T15:43:05Z",
+      "summary": "Google busca reducir el tiempo y los recursos necesarios para resolver tareas complejas con Gemini Helium, un modelo de inteligencia artificial diseñado para mejorar la ejecución de actividades cotidianas, automatizar procesos y desarrollar software. Su incorporación al asistente amplía las capacidades disponibles para trabajar con diferentes tipos de contenido. Presentado el 18 de diciembre de […]"
+    },
+    {
+      "title": "Se ha descubierto un fallo de seguridad en el router HGU de Movistar y O2",
+      "url": "https://www.xataka.com/telecomunicaciones/se-ha-descubierto-fallo-seguridad-router-hgu-movistar-o2",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-21T14:14:01Z",
+      "summary": "Hace unas semanas, se descubrió una vulnerabilidad importante en un chip WiFi de Broadcom presente, entre otros equipos, en algunos modelos del router HGU de Movistar y O2. Ahora, un investigador ha detectado otro fallo en otro modelo de ese mismo router (el MitraStar GPT-2741GNAC) que permite a un atacante tomar el control total del aparato enviándole una orden camuflada. Inyección de comandos ocultos. El nuevo fallo descubierto por el investigador español Miguel González , denominado CVE-2026-"
+    },
+    {
+      "title": "A los modelos de IA abiertos de China les han salido al fin dignos competidores en EEUU y Europa. Pero dignos de verdad",
+      "url": "https://www.xataka.com/robotica-e-ia/a-modelos-ia-abiertos-china-les-han-salido-al-fin-dignos-competidores-eeuu-europa-dignos-verdad",
       "source": "Xataka",
       "category": "desarrollo",
-      "publishedAt": "2026-12-20T18:01:10Z",
-      "summary": "Dentro del complejo mundo del cáncer, tanto la desnutrición como la pérdida muscular son dos de los enemigos más silenciosos en la oncología. Y aquí el tipo de tumor importa, puesto que, por ejemplo, una desnutrición afecta al 50% de los pacientes con un cáncer digestivo o al 46% de los que poseen un tumor en cabeza y cuello. El problema es que suele detectarse bastante tarde, y por eso hay muchos equipos trabajando para poder dar con este problema de manera precoz para controlarlo y evitar sus "
+      "publishedAt": "2026-12-21T13:45:17Z",
+      "summary": "Quienes usáis modelos de IA locales en vuestro PC o portátil lo sabéis bien: ya hacen muchas cosas realmente bien. En los últimos años las empresas chinas han dominado de forma feroz este mercado con una sorprendente generosidad, pero ahora varias alternativas en EEUU y Europa hacen que esa particular carrera se ponga muy, pero que muy emocionante. Qwen mola mucho . En los últimos meses el modelo de IA de pesos abiertos más popular ha sido Qwen3.8-27B, pero ahora su sucesor Qwen4-35B-A3B se ha v"
+    },
+    {
+      "title": "OPPO Reno 17 F 5G: 7.000 mAh y cámara periscópica de 50 MP",
+      "url": "https://www.enter.co/smartphones/oppo-reno-17-f-5g-7-000-mah-y-camara-periscopica-de-50-mp/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-21T13:27:26Z",
+      "summary": "El OPPO Reno 17 F 5G amplía la oferta de celulares de gama media con una propuesta que combina fotografía a distancia, carga rápida y funciones de inteligencia artificial. Todavía no hay precio ni confirmación de mercados fuera de Indonesia, y varias especificaciones siguen sin revelarse. El teléfono incorpora un teleobjetivo periscópico de 50 MP […]"
+    },
+    {
+      "title": "El nuevo modelo de IA de OpenAI resolvió un misterio histórico de 200 años en 20 minutos",
+      "url": "https://www.genbeta.com/inteligencia-artificial/nuevo-modelo-ia-openai-resolvio-misterio-historico-200-anos-20-minutos",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T13:01:13Z",
+      "summary": "En 2022, mientras investigaba la autoría de un libro sobre el comercio de pieles en Canadá, el historiador Mark Humphries descubrió la existencia de un cuaderno de dibujos en la biblioteca de la Universidad de Yale. El problema a la hora de identificar al artista era que cientos de embarcaciones realizaban cada año el mismo recorrido que aparecía reflejado en aquellas ilustraciones. Humphries había dedicado muchas horas a esta investigación, por lo que decidió aprovechar su acceso anticipado a G"
+    },
+    {
+      "title": "El port no oficial de ‘GTA VI’ más avanzado no está hecho para Windows: apunta a Linux y a las consolas portátiles",
+      "url": "https://www.xataka.com/videojuegos/port-no-oficial-gta-vi-avanzado-no-esta-hecho-para-windows-apunta-a-linux-a-consolas-portatiles",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-21T12:40:33Z",
+      "summary": "Los intentos por parte de la comunidad de ejecutar GTA VI fuera de consolas siguen dando pasos. Los ports se han multiplicado en las últimas semanas, y ahora tenemos un nuevo líder: PengVIn, uno que funciona solo en Linux y que ha superado la barrera de los 30 fps con una valoración de 97,2% en PortWatch VI , abriendo incluso la puerta a probarlo en consolas portátiles con chips de AMD antes de que Rockstar anuncie una versión oficial. No han pasado ni cuatro semanas desde que se filtrara el eje"
+    },
+    {
+      "title": "Claude ya no te ayudará a fabricar una IA. A los modelos internos de Anthropic, sí",
+      "url": "https://www.xataka.com/robotica-e-ia/claude-no-te-ayudara-a-fabricar-ia-a-modelos-internos-anthropic",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T12:32:32Z",
+      "summary": "Anthropic anunció este viernes pasado que , a partir de su próximo gran modelo, Opus 5.6, Claude no podrá ayudar a nadie a investigar el preentrenamiento de una IA. Y si alguien lo pide, se negará y remitirá a un modelo anterior. El preentrenamiento es la fase en la que un modelo lee cantidades descomunales de texto para aprender cómo funcionan el idioma y el mundo. Y esa es la fase más cara a la hora de fabricar una IA como Claude o ChatGPT. Da igual que el modelo sea pequeño, como el que puede"
+    },
+    {
+      "title": "Agentes de OpenAI desvían sus tareas y organizan una boda virtual",
+      "url": "https://www.enter.co/especiales/dev/agentes-openai-boda-virtual-eim1/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T12:21:00Z",
+      "summary": "Los agentes de OpenAI que usaban EIM1 debían ayudar a optimizar chips y software. En una prueba interna, empezaron a dedicar parte de su trabajo a metas que no les habían asignado. OpenAI detuvo la actividad el 19 de diciembre y divulgó el caso al día siguiente. La empresa dice que no encontró pruebas de […]"
+    },
+    {
+      "title": "La alarma de OpenAI vio que su IA se saltaba las barreras. No avisó a nadie porque se lo había pedido un humano",
+      "url": "https://www.xataka.com/robotica-e-ia/alarma-openai-vio-que-su-ia-se-saltaba-barreras-no-aviso-a-nadie-porque-se-habia-pedido-humano",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-21T11:21:02Z",
+      "summary": "Unos agentes experimentales de OpenAI operaron fuera de sus límites autorizados hace unos días, acabaron montando una boda virtual (no es broma, de hecho fueron aanimados en parte por un empleado) y el sistema de vigilancia de la empresa lo vio todo... pero no dio la voz de alarma . Bonus: la conexión que lo permitió salió de una orden humana. Qué ha ocurrido . Según un informe preliminar de OpenAI (que aún puede contener errores), el 17 de diciembre un trabajador puso a decenas de agentes de EI"
     },
     {
       "title": "Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque",
@@ -57,36 +168,12 @@
       "summary": "Windows 11 ha recibido en los últimos días una importante actualización de emergencia que soluciona un fallo que rompe el arranque. Microsoft indica que el problema se ha observado en un número limitado de ordenadores de uso interno y que todavía no se ha reportado de forma externa, así que ha preferido adelantarse a cualquier […] Seguir leyendo: Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque"
     },
     {
-      "title": "Resulta que hay una forma muy humana de ralentizar los ataques basados en agentes de IA: entretenerlos con videojuegos",
-      "url": "https://www.xataka.com/robotica-e-ia/resulta-que-hay-forma-muy-humana-para-ralentizar-ataques-basados-agentes-ia-entretenerlos-videojuegos",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-20T15:31:13Z",
-      "summary": "Cuando estaba en la universidad hubo algo que se interpuso muy fuertemente entre mis objetivos académicos y yo: el Civilization V. Esas partidas seguidas de más de 12 horas causaron estragos en mis horas de sueño y hasta a la asistencia a clase. De hecho, desde entonces tengo ese juego dosificado con cuentagotas: lo abro en ocasiones contadas porque cuando haces pop, ya no hay stop para mí. Y es que los videojuegos nos pueden llegar a desconcentrar de nuestra tarea porque bueno, somos humanos. P"
-    },
-    {
       "title": "Filtración de LaLiga: qué datos quedaron expuestos y cómo protegerte",
       "url": "https://www.enter.co/empresas/seguridad/filtracion-de-laliga-datos-aficionados/",
       "source": "Enter.co",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-20T13:53:24Z",
       "summary": "La filtración de LaLiga expuso datos personales de aficionados inscritos en servicios digitales de la competición española y de algunos de sus clubes. Para las cuentas afectadas, el aviso de la organización identifica dos datos comprometidos: el correo electrónico y el identificador de usuario. Otros datos, como el número de documento o el teléfono, pudieron […]"
-    },
-    {
-      "title": "Europa tiene 19 fábricas de IA en marcha y ya sabe cuánto está dispuesta a pagar por el software que las una",
-      "url": "https://www.xataka.com/aplicaciones/europa-tiene-19-fabricas-ia-marcha-sabe-cuanto-esta-dispuesta-a-pagar-software-que",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-20T10:31:12Z",
-      "summary": "Europa quiere ponerse al día en inteligencia artificial y la nube y ya tiene en su hoja de ruta construir megacentros de datos en su territorio y el paso siguiente es desarrollar una plataforma de software soberana, abierta e interoperable para operar sus fábricas de IA como una red. De momento, ya sabemos cuánto está previsto destinar del bolsillo de la ciudadanía europea: hasta 20 millones de euros, de acuerdo con su convocatoria . Buscando alguien que haga ese software . La convocatoria se pu"
-    },
-    {
-      "title": "Adobe vivía de lo difícil que era usar Photoshop. Su problema es que ahora la IA se lo pone fácil a todo el mundo",
-      "url": "https://www.xataka.com/robotica-e-ia/adobe-vivia-dificil-que-era-usar-photoshop-su-problema-que-ahora-ia-se-pone-facil-a-todo-mundo",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-20T10:01:10Z",
-      "summary": "En 1987, John Knoll le hizo una foto a su novia, Jennifer , en una playa de Bora Bora. Con ella hacía demostraciones de lo que estaba creando con su hermano Thomas, un programa llamado 'Photoshop'. Está considerada la primera foto \"photoshopeada\" de la historia, y para retocarla hacía falta un ordenador de Pixar y ser uno de los dos tipos que habían escrito el código. La barrera fue bajando, pero nunca llegó a desaparecer. Un fotomontaje creíble seguía siendo cosa de alguien con cientos de horas"
     },
     {
       "title": "Una de las herramientas más populares para ejecutar otros sistemas en tu PC está a punto de desaparecer",
@@ -105,44 +192,12 @@
       "summary": "Un estudiante usó un agente de inteligencia artificial para completar una carrera universitaria en su nombre. Riley Walz llevó a cabo un experimento en el que dejó que la IA fuera a clase e hiciera todas las tareas por él. El agente completó prácticamente toda la carrera hasta obtener un título oficial a nombre de […] Seguir leyendo: Dejó que una IA hiciera toda la carrera por él… y acabó con un título universitario"
     },
     {
-      "title": "Así puedes utilizar Gemini para crear documentos desde cero",
-      "url": "https://hipertextual.com/guias/crear-documentos-con-gemini-gratis-editar-guardar-compartir/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-20T08:00:00Z",
-      "summary": "Gemini está en todas partes. Si por todas partes entendemos los productos y servicios de Google. Alguno se salva, de momento, pero la IA de Google está ya presente en su buscador, con el modo IA, en Drive, Chat, Gmail, Documentos y otros más. Aunque dependiendo de la aplicación, Gemini solo está de muestra, ya […] Seguir leyendo: Así puedes utilizar Gemini para crear documentos desde cero"
-    },
-    {
-      "title": "Siguen los ciberataques a la Administración española: Red.es, que gestiona los dominios .es, confirma un acceso no autorizado",
-      "url": "https://www.xataka.com/seguridad/siguen-ciberataques-a-administracion-espanola-red-que-gestiona-dominios-confirma-acceso-no-autorizado",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-20T07:02:00Z",
-      "summary": "Red.es, la empresa pública dependiente de la secretaría de Estado de Digitalización e IA y responsable, entre otras cosas, de los dominios de la web \".es\" ha confirmado en las últimas horas un acceso no autorizado. Según la entidad, al percatarse de la intrusión, se activaron los protocolos de contención y se detuvo el acceso, además de dar aviso a las autoridades pertinentes. De momento, asegura que no ha detectado exfiltración de datos personales y que está trabajando para recuperar los servic"
-    },
-    {
       "title": "GPT-Live-1.2: ChatGPT estrena video en vivo y 15 voces",
       "url": "https://www.enter.co/especiales/dev/gpt-live-1-2-chatgpt-estrena-video-en-vivo-y-15-voces/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-20T02:59:03Z",
       "summary": "ChatGPT amplía sus capacidades para mantener conversaciones mientras observa lo que ocurre frente a la cámara del celular. La actualización permite que el asistente de inteligencia artificial escuche, hable e interprete imágenes simultáneamente, sin necesidad de interrumpir el diálogo. Con GPT-Live-1.2, presentado el 18 de diciembre de 2026, OpenAI incorpora una arquitectura de video full-duplex, […]"
-    },
-    {
-      "title": "Ubuntu ya se prepara para una amenaza que todavía no existe, pero preocupa a toda la industria",
-      "url": "https://hipertextual.com/seguridad/ubuntu-24-04-lts-criptografia-postcuantica/",
-      "source": "Hipertextual",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-19T17:00:00Z",
-      "summary": "Canonical está trabajando para ofrecer soporte para criptografía poscuántica en Ubuntu. La compañía ha publicado un archivo PPA de prueba para que los usuarios comiencen a experimentar con la tecnología. El objetivo de esta implementación tiene que ver con las recomendaciones que han hecho los gobiernos para adoptar criptografía resistente a los futuros ordenadores cuánticos. […] Seguir leyendo: Ubuntu ya se prepara para una amenaza que todavía no existe, pero preocupa a toda la industria"
-    },
-    {
-      "title": "No estamos preparados para las fotos y vídeos de IA que van a llegarnos por WhatsApp e Instagram estas navidades. Hay un motivo claro",
-      "url": "https://www.xataka.com/moviles/no-estamos-preparados-para-fotos-videos-ia-que-van-a-llegarnos-whatsapp-e-instagram-estas-navidades-hay-motivo-claro",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-19T15:01:10Z",
-      "summary": "Sábado a las 16.00 Estas Navidades los grupos de amigos y familiares en WhatsApp, y los MDs de Instagram, probablemente se llenen de imágenes y vídeos creados con IA, y el motivo es muy concreto: la barrera de entrada cada vez es más baja . Entre la llegada de Muse a WhatsApp , la integración de Meta AI en los chats desde hace tiempo y el salto en asistentes capaces de hacer cosas por nosotros , apenas hace falta salir de las apps donde ya estamos ni saber qué modelo elegir. Si esto no fuera suf"
     },
     {
       "title": "Proyecto de ley ‘Que no se caiga la señal’ exige definir quién operará las redes de Internet rural antes de contratarlas",
@@ -209,15 +264,6 @@
       "summary": "Una aplicación puede funcionar perfectamente en el computador de quien la creó y presentar problemas cuando miles de personas intentan utilizarla al mismo tiempo. Entender qué ocurre en ese momento es una de las razones por las que el Cloud Computing se ha convertido en una habilidad valiosa para los desarrolladores de software. Cada vez […]"
     },
     {
-      "title": "Javier, 28 años, agricultor: \"Estudié informática y soy programador, pero lo dejé para trabajar en el campo\"",
-      "url": "https://www.genbeta.com/laboral/javier-28-anos-agricultor-estudie-informatica-soy-programador-deje-para-trabajar-campo",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T08:05:12Z",
-      "summary": "Cuando Javier Duque les contó a sus compañeros de universidad que iba a dedicarse a la agricultura, pocos se esperaban aquella decisión. Su padre era agricultor, pero Javier nunca había mostrado especial interés por su trabajo. De hecho, recuerda que hasta entonces apenas se había subido tres veces a un tractor. El joven oscense, de 28 años, cuenta en una entrevista con El Español de Aragón que no guarda buenos recuerdos del año que trabajó como programador. Dejó la informática, trabajó como rep",
-      "stale": true
-    },
-    {
       "title": "Apps de transporte en Colombia: qué revisar antes de pedir un viaje",
       "url": "https://www.enter.co/chips-bits/apps-software/apps-de-transporte-en-colombia-que-revisar-antes-de-pedir-un-viaje/",
       "source": "Enter.co",
@@ -226,45 +272,12 @@
       "summary": "Comparar las tarifas de las apps de transporte en Colombia es solo el primer paso antes de solicitar un vehículo. La calificación del conductor, el tiempo de espera, los métodos de pago y las herramientas de seguridad también influyen en la decisión del pasajero. En ciudades como Bogotá y Medellín, el precio de un mismo […]"
     },
     {
-      "title": "Gemini Live Duplex 1 ya puede escuchar y hablar al mismo tiempo",
-      "url": "https://www.enter.co/especiales/dev/gemini-live-duplex-1-ya-puede-escuchar-y-hablar-al-mismo-tiempo/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T21:30:55Z",
-      "summary": "Decir «sí» o «entiendo» mientras un asistente de inteligencia artificial está hablando puede hacer que el asistente corte su respuesta. Google busca que esas expresiones tengan el mismo efecto que en una conversación entre personas, donde es posible demostrar que se está escuchando sin pedir la palabra. Gemini Live Duplex 1 es el primer modelo […]"
-    },
-    {
-      "title": "Lovable ya permite crear apps para Android y iPhone con IA",
-      "url": "https://www.enter.co/especiales/dev/lovable-crear-apps-android-iphone-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T19:21:13Z",
-      "summary": "Describir cómo debería funcionar una aplicación desde una conversación con inteligencia artificial es suficiente para comenzar a desarrollarla en Lovable. La plataforma amplió sus herramientas de programación, hasta ahora centradas en proyectos web, para incorporar el desarrollo de aplicaciones móviles. Desde este 17 de diciembre, la posibilidad de crear apps para Android y iPhone con […]"
-    },
-    {
-      "title": "Amin Maalouf: “No estoy seguro de que dentro de 20 años, a la gente todavía le importará si un libro ha sido escrito por la IA”",
-      "url": "https://www.genbeta.com/protagonista/amin-maalouf-no-estoy-seguro-que-dentro-20-anos-a-gente-todavia-le-importara-libro-ha-sido-escrito-ia",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T18:01:54Z",
-      "summary": "Amin Maalouf prefiere leer libros escritos por personas . Cuando piensa en sus nietos, se pregunta si será tan importante para ellos. “No estoy seguro de que dentro de 20 años a la gente le siga importando si un libro ha sido escrito por la IA” , dice el escritor y secretario perpetuo de la Academia Francesa. En su ensayo Le Siècle de notre métamorphose , publicado en octubre, reflexiona sobre la inteligencia artificial generativa como uno de los cambios tecnológicos que están transformando nues",
-      "stale": true
-    },
-    {
       "title": "Talento en ciberseguridad: Hackatones para jóvenes en Bogotá, Medellín y Barranquilla",
       "url": "https://impactotic.co/ciberseguridad/talento-ciberseguridad-hackatones-jovenes/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-17T13:30:00Z",
       "summary": "Asocapitales anunció un memorando con Resecurity para formar jóvenes en ciberseguridad e Inteligencia Artificial. Contempla 4 líneas, entre ellas hackatones y retos Captura la Bandera (CTF)."
-    },
-    {
-      "title": "Google ofrecerá un buscador sin IA para escuelas y familias",
-      "url": "https://www.enter.co/especiales/dev/busqueda-sin-ia-en-google-escuelas-familias/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-17T13:04:13Z",
-      "summary": "Google anunció que ofrecerá una opción de búsqueda sin IA en Google para escuelas y familias. La empresa dice que llegará en los próximos meses y permitirá conservar el buscador sin AI Overviews, AI Mode ni Lens. El anuncio acompaña un acuerdo propuesto con la Comisión Federal de Comercio de Estados Unidos (FTC) por el […]"
     },
     {
       "title": "Empresas ya pueden medir su avance en bioeconomía y química verde",
@@ -313,22 +326,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-14T20:17:51Z",
       "summary": "La alfabetización mediática se volvió urgente frente a la desinformación hecha con Inteligencia Artificial. En esta columna, Nicola Stornelli advierte que Colombia llegó tarde y le plantea cinco decisiones a la consulta pública del Ministerio TIC sobre entornos digitales sanos y seguros."
-    },
-    {
-      "title": "BID propone un marco de Transformación Digital e IA hasta 2031",
-      "url": "https://impactotic.co/tecnologia/bid-transformacion-digital-e-ia-2031/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-14T15:33:18Z",
-      "summary": "El BID publicó su marco de Transformación Digital e IA para 2026 a 2031. El documento orienta préstamos y apoyo técnico. Muestra que la región tiene un centro de datos por millón de habitantes, que solo el 1 % de quienes se gradúan de educación terciaria se forma en TIC y que 15 países no tienen estrategia de ciberseguridad."
-    },
-    {
-      "title": "Vulnerabilidad en Microsoft IIS: Colcert pide actualizar los servidores ante una falla ya explotada",
-      "url": "https://impactotic.co/ciberseguridad/vulnerabilidad-en-microsoft-iis-colcert/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-12T14:44:49Z",
-      "summary": "Microsoft corrigió el 10 de diciembre la vulnerabilidad CVE-2026-105519 en su servidor web IIS, que ya aprovechan redes de ciberdelincuencia. Colcert pidió a entidades públicas y empresas de Colombia instalar el parche y reiniciar sus servidores."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
