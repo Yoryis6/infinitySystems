@@ -5,13 +5,16 @@ name: Mantenimiento automatico
 # - Cada lunes a las 6:00 a. m. (hora Colombia) o a mano: además revisa el sitio en vivo,
 #   ataca la base de datos con supabase/tests/permisos.sql y saca un respaldo cifrado.
 # - Ataque simulado completo (sombrero negro): solo a mano, con escaneo_activo=true.
+# - Las acciones van fijadas por su huella (SHA): Dependabot propone las versiones nuevas.
+# - Cada excepción (--exclude / --exclude-rule) se revisa a mano y se anota en
+#   docs/mantenimiento.md («Falsos positivos»). Nunca se agrega una sin revisarla.
 
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "0 11 * * 1"
+    - cron: "0 11 * * 1"   # lunes 6:00 a. m. hora Colombia
   workflow_dispatch:
     inputs:
       escaneo_activo:
@@ -30,13 +33,13 @@ concurrency:
 jobs:
   # ================= CALIDAD DEL CÓDIGO (en cada cambio) =================
   html:
-    name: HTML del sitio compilado
+    name: HTML del sitio compilado y enlaces
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
       - name: Compilar el sitio (igual que Cloudflare Pages)
         run: bash scripts/build-site.sh
       - name: Validar páginas propias (estricto)
@@ -51,6 +54,7 @@ jobs:
             --no-progress
             --max-retries 2
             --accept "200..=299,403,429"
+            --fallback-extensions html
             --root-dir "${{ github.workspace }}/dist"
             --exclude "^https://www\.sic\.gov\.co"
             "dist/**/*.html"
@@ -59,8 +63,8 @@ jobs:
     name: Pruebas automáticas de Python
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
       - name: Ejecutar pruebas
@@ -76,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     container: semgrep/semgrep
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Analizar (OWASP Top 10, JavaScript, Python, secretos)
         run: >-
           semgrep scan
@@ -90,11 +94,14 @@ jobs:
   secretos:
     name: Claves filtradas en el historial
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read   # sin esto Gitleaks falla en las solicitudes de cambio de Dependabot
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_CONFIG: .gitleaks.toml
@@ -103,12 +110,14 @@ jobs:
     name: Librerías con vulnerabilidades conocidas
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
       - name: Revisar public/ (supabase-js, interact y demás)
         run: npx --yes retire --path public --severity low
+      - name: Dependencias npm del paso de optimización
+        run: npm audit --prefix scripts/optimizar --audit-level=low
 
   # ================= SOMBRERO GRIS: el sitio en vivo (lunes o a mano) =================
   rendimiento:
@@ -116,7 +125,7 @@ jobs:
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: |
@@ -176,7 +185,7 @@ jobs:
           HOST=$(echo "${{ vars.SITIO_URL }}" | sed -E 's#https?://##; s#/.*##')
           git clone --depth 1 --branch v3.2.3 https://github.com/testssl/testssl.sh.git /tmp/testssl
           /tmp/testssl/testssl.sh --quiet --color 0 --severity LOW --htmlfile tls.html "$HOST"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: informe-tls
@@ -187,7 +196,7 @@ jobs:
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
         with:
           target: ${{ vars.SITIO_URL }}
@@ -199,13 +208,24 @@ jobs:
 
   # ================= SOMBRERO NEGRO: ataques simulados =================
   permisos:
-    name: Ataques simulados a la base de datos (permisos.sql)
+    name: Base de datos (RLS y ataques simulados de permisos.sql)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Revisión rápida (RLS, permisos de visitantes y políticas abiertas)
+        if: env.DB_URL != ''
+        run: |
+          falta=0
+          SIN_RLS=$(psql "$DB_URL" -X -t -A -c "select string_agg(tablename, ', ') from pg_tables where schemaname='public' and not rowsecurity;")
+          [ -z "$SIN_RLS" ] || { echo "::error::Tablas SIN RLS (cualquiera puede leerlas): $SIN_RLS"; falta=1; }
+          ANON=$(psql "$DB_URL" -X -t -A -c "select string_agg(distinct table_name||':'||privilege_type, ', ') from information_schema.role_table_grants where table_schema='public' and grantee='anon' and privilege_type in ('TRUNCATE','DELETE','UPDATE');")
+          [ -z "$ANON" ] || { echo "::error::Visitantes sin sesión con permisos peligrosos: $ANON"; falta=1; }
+          ABIERTAS=$(psql "$DB_URL" -X -t -A -c "select string_agg(tablename||'.'||policyname, ', ') from pg_policies where schemaname='public' and (qual='true' or with_check='true') and 'anon' = any(roles);")
+          [ -z "$ABIERTAS" ] || echo "::warning::Políticas abiertas a visitantes, confirmar que sea intencional: $ABIERTAS"
+          exit $falta
       - name: Ejecutar las pruebas (se deshacen solas al final)
         if: env.DB_URL != ''
         run: |
@@ -224,7 +244,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.escaneo_activo && vars.SITIO_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: zaproxy/action-full-scan@3c58388149901b9a03b7718852c5ba889646c27c # v0.13.0
         with:
           target: ${{ vars.SITIO_URL }}
@@ -250,7 +270,7 @@ jobs:
           npx --yes supabase@latest db dump --db-url "$DB_URL" --data-only -f datos.sql
           tar -czf respaldo.tar.gz esquema.sql datos.sql
           gpg --batch --yes --pinentry-mode loopback --passphrase "$CLAVE" -c respaldo.tar.gz
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: env.DB_URL != '' && env.CLAVE != ''
         with:
           name: respaldo-${{ github.run_number }}

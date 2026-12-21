@@ -3,15 +3,23 @@
 # se conecta a Supabase y FormSubmit. Si alguien lograra inyectar código en un campo de texto,
 # no se ejecutaría. Si se agrega un servicio externo nuevo (mapas, analítica, chat…), hay que
 # sumarlo aquí o el navegador lo bloqueará. Strict-Transport-Security obliga a usar https.
+# 2026-12-20 (igual que TYGUAS): COOP same-origin (el ingreso con Google y Microsoft es por
+# redirección, no por ventana emergente) y Permissions-Policy sin interest-cohort (Chrome retiró
+# FLoC y lo marcaba como error en la consola). style-src conserva 'unsafe-inline' solo porque las
+# páginas exportadas de Wix traen ~60 estilos escritos en el HTML (style="…"); el Panel Técnico y
+# «Mis solicitudes» no tienen ninguno y llevan abajo una segunda CSP con style-src 'self'
+# (dos CSP se cumplen las dos: manda la más estricta). Ver docs/mantenimiento.md, «Falsos positivos».
+# Sin no-transform: el dominio no pasa por el proxy de Cloudflare (DNS en Porkbun), así que
+# Cloudflare no inyecta su script de detecciones como en TYGUAS.
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://uxznpobdqueqeturrrmg.supabase.co wss://uxznpobdqueqeturrrmg.supabase.co https://formsubmit.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://uxznpobdqueqeturrrmg.supabase.co wss://uxznpobdqueqeturrrmg.supabase.co https://formsubmit.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'self'; upgrade-insecure-requests
 
 # Archivos con hash en el nombre o que no cambian: caché de un año.
 /public/fonts/*
@@ -64,20 +72,24 @@
 /panel
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+  Content-Security-Policy: style-src 'self'
 
 /panel.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+  Content-Security-Policy: style-src 'self'
 
 # «Mis solicitudes»: página privada de cada cliente, igual que el panel: fuera de los
 # buscadores y sin guardarse en el navegador.
 /mis-solicitudes
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+  Content-Security-Policy: style-src 'self'
 
 /mis-solicitudes.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+  Content-Security-Policy: style-src 'self'
 
 # Noticias: se actualizan a diario.
 /public/data/*

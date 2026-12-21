@@ -12,7 +12,7 @@ cero vulnerabilidades altas, nota A o A+ en cabeceras y TLS, y respaldo comproba
 
 | Revisión | Cuándo | Qué hace |
 |---|---|---|
-| Accesibilidad | Cada envío a `main` | pa11y-ci con axe (WCAG 2.2 AA) en cada página del sitio compilado |
+| Accesibilidad | Cada envío a `main` | axe-core (WCAG 2.2 AA, `scripts/accesibilidad.cjs`) en cada página del sitio compilado, celular y computador |
 | Buscadores | Cada envío a `main` | `lang="es"`, título, descripción, `viewport` y dirección canónica en cada página pública; `robots.txt` y `sitemap.xml` con la dirección oficial |
 | Pruebas de JavaScript | Cada envío a `main` | `npm test`, si `package.json` tiene ese script |
 | Dominio | Lunes | Certificado con más de 21 días, vencimiento del dominio, SPF, DMARC, CAA, DNSSEC y dirección provisional redirigida |
@@ -39,11 +39,12 @@ gh workflow run "Mantenimiento complementario"
 - Si accesibilidad falla por errores que se están corrigiendo, se puede tolerar un número
   temporal con `gh variable set A11Y_MAX_ERRORES --body "5"` y bajarlo a 0 al terminar.
 
-**Accesibilidad (20/12/2026):** se usa pa11y-ci 4 (axe 4.11) con
-`levelCapWhenNeedsReview: "warning"`. Lo que axe no puede medir solo («por revisar»: sobre todo
-contraste de texto encima de videos e imágenes de fondo) queda como aviso; los errores seguros
-hacen fallar la revisión. Ver «Falsos positivos» en `docs/mantenimiento.md`. Primera revisión
-con esta configuración: 11 de 11 páginas en 0 errores.
+**Accesibilidad (20/12/2026):** igual que TYGUAS, se usa axe-core 4.14 directo
+(`scripts/accesibilidad.cjs`, WCAG 2.2 AA completo, en celular y computador y con «reducir
+movimiento» para que se revisen también las secciones que aparecen al bajar). Solo las violaciones
+hacen fallar la revisión; lo que axe no puede medir solo («por revisar»: sobre todo contraste de
+texto encima de videos e imágenes de fondo) se lista como aviso. Ver «Falsos positivos» en
+`docs/mantenimiento.md`. Primera revisión: 11 de 11 páginas en 0 violaciones.
 
 ## 3. Registros de correo del dominio
 

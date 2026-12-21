@@ -4,11 +4,7 @@ name: Mantenimiento complementario
 # (2026-12-20). No reemplaza ni cambia mantenimiento.yml: agrega lo que faltaba.
 #
 #   En cada envío a main y en cada solicitud de cambio:
-#     - accesibilidad   pa11y-ci (axe, WCAG 2.2 AA) sobre el sitio compilado
-#                       pa11y-ci 4 (axe 4.11). Lo que axe no puede medir solo y marca «por revisar»
-#                       (contraste de texto sobre videos e imágenes de fondo) queda como aviso, no
-#                       como error: se revisa a mano (docs/mantenimiento.md, «Falsos positivos»).
-#                       Con pa11y-ci 3 (axe 4.2) esos casos salían como error sin elemento.
+#     - accesibilidad   axe-core (WCAG 2.2 AA, scripts/accesibilidad.cjs) sobre el sitio compilado
 #     - buscadores      título, descripción, idioma y dirección canónica de cada página,
 #                       robots.txt y sitemap.xml
 #     - pruebas_js      npm test (si package.json tiene el script "test")
@@ -61,32 +57,25 @@ jobs:
       - name: Compilar el sitio (igual que al publicar)
         run: |
           if [ -f package.json ]; then npm ci && npm run build; else bash scripts/build-site.sh; fi
-      - name: Revisar cada página
+      # axe-core directo (scripts/accesibilidad.cjs) y no pa11y-ci: pa11y cuenta como error lo que
+      # axe deja «por revisar» (texto sobre foto o video, donde no puede medir el contraste) y daba
+      # 35 errores falsos. Aquí cuentan solo las violaciones; lo «por revisar» se lista como aviso.
+      # Es más estricto que antes: WCAG 2.2 AA completo (pa11y usaba solo 2.0), celular y computador,
+      # y con «reducir movimiento» para que se revisen también las secciones que aparecen al bajar
+      # (2026-12-20, mostrado al usuario).
+      - name: Revisar cada página (axe, WCAG 2.2 AA)
         env:
           MAX: ${{ vars.A11Y_MAX_ERRORES || '0' }}
         run: |
           shopt -s nullglob
+          npm install --no-save --prefix /tmp/a11y puppeteer@26.3.0 axe-core@4.14.1
           cd "$CARPETA_SITIO"
           paginas=(*.html)
           if [ ${#paginas[@]} -eq 0 ]; then echo "Todavía no hay páginas"; exit 0; fi
           npx --yes http-server . -p 8099 -s -c-1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8099/ && break; sleep 1; done
-          urls=$(for p in "${paginas[@]}"; do printf '"http://localhost:8099/%s",' "$p"; done)
-          cat > /tmp/pa11y.json <<JSON
-          {
-            "defaults": {
-              "standard": "WCAG2AA",
-              "runners": ["axe"],
-              "levelCapWhenNeedsReview": "warning",
-              "threshold": ${MAX},
-              "timeout": 60000,
-              "wait": 1500,
-              "chromeLaunchConfig": { "args": ["--no-sandbox", "--disable-dev-shm-usage"] }
-            },
-            "urls": [${urls%,}]
-          }
-          JSON
-          npx --yes pa11y-ci@4 --config /tmp/pa11y.json
+          urls=$(for p in "${paginas[@]}"; do printf 'http://localhost:8099/%s ' "$p"; done)
+          NODE_PATH=/tmp/a11y/node_modules node "$GITHUB_WORKSPACE/scripts/accesibilidad.cjs" $urls
 
   buscadores:
     name: Buscadores (títulos, descripciones, canónicas, robots y sitemap)
