@@ -32,9 +32,10 @@ on:
     - cron: "40 12 * * *"   # todos los días 7:40 a. m. hora Colombia: vigilancia
   workflow_dispatch:
 
+# Solo lectura para todos los trabajos; el permiso de crear incidencias lo tiene únicamente
+# «aviso» (los trabajos que ejecutan herramientas de terceros no lo necesitan; 2026-12-20).
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: complementario-${{ github.ref }}-${{ github.event_name }}
@@ -51,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio (igual que al publicar)
@@ -72,7 +73,7 @@ jobs:
           cd "$CARPETA_SITIO"
           paginas=(*.html)
           if [ ${#paginas[@]} -eq 0 ]; then echo "Todavía no hay páginas"; exit 0; fi
-          npx --yes http-server . -p 8099 -s -c-1 &
+          npx --yes http-server@14.1.1 . -p 8099 -s -c-1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8099/ && break; sleep 1; done
           urls=$(for p in "${paginas[@]}"; do printf 'http://localhost:8099/%s ' "$p"; done)
           NODE_PATH=/tmp/a11y/node_modules node "$GITHUB_WORKSPACE/scripts/accesibilidad.cjs" $urls
@@ -83,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio
@@ -106,6 +107,9 @@ jobs:
             n="${p%.html}"
             [ "$n" = "404" ] && continue
             case " $PRIVADAS " in *" $n "*) continue;; esac
+            # Las páginas con noindex (privadas o en revisión) no van a los buscadores: no se les exige
+            # descripción ni canónica (2026-12-20, nueva-clave.html de san-diego).
+            grep -qiE '<meta[^>]+name="robots"[^>]+noindex' "$p" && continue
             grep -qiE '<html[^>]* lang="es' "$p" || { echo "::error file=$p::Falta lang=\"es\" en <html>"; falta=1; }
             grep -qiE '<title>[^<]{10,}</title>' "$p" || { echo "::error file=$p::Falta un título de al menos 10 caracteres"; falta=1; }
             grep -qiE '<meta[^>]+name="description"' "$p" || { echo "::error file=$p::Falta la descripción (meta description)"; falta=1; }
@@ -124,7 +128,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Ejecutar npm test
@@ -150,6 +154,13 @@ jobs:
           falta=0
           HOST=$(echo "$SITIO" | sed -E 's#https?://##; s#/.*##')
           RAIZ="${RAIZ_VAR:-${HOST#www.}}"
+          # Dirección provisional (vercel.app, pages.dev…): el dominio no es del proyecto, así que no se
+          # revisan su vencimiento ni sus registros de correo, CAA o DNSSEC (2026-12-20).
+          PROPIO=1
+          if echo "$RAIZ" | grep -qiE '\.(vercel\.app|pages\.dev|netlify\.app|github\.io)$'; then
+            PROPIO=0
+            echo "::notice::$RAIZ es una dirección provisional: se omiten vencimiento, SPF, DMARC, CAA y DNSSEC hasta tener dominio propio"
+          fi
           # Certificado: debe vencer en más de 21 días.
           fin=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
           if [ -z "$fin" ]; then echo "::error::No se pudo leer el certificado de $HOST"; falta=1
@@ -158,6 +169,7 @@ jobs:
             echo "Certificado vence en $dias días ($fin)"
             [ "$dias" -gt 21 ] || { echo "::error::El certificado vence en $dias días"; falta=1; }
           fi
+          if [ "$PROPIO" = 1 ]; then
           # Vencimiento del dominio (RDAP): aviso si faltan menos de 45 días.
           venc=$(curl -sL "https://rdap.org/domain/$RAIZ" | jq -r '.events[]? | select(.eventAction=="expiration") | .eventDate' 2>/dev/null | head -1)
           if [ -n "$venc" ]; then
@@ -174,6 +186,7 @@ jobs:
           # CAA y DNSSEC: recomendados (solo avisan).
           [ -n "$(dig +short CAA "$RAIZ")" ] || echo "::warning::Sin registro CAA en $RAIZ (recomendado)"
           [ -n "$(dig +short DS "$RAIZ")" ] || echo "::warning::DNSSEC no está activo en $RAIZ (recomendado)"
+          fi
           # Dirección provisional: debe redirigir a la oficial o no dejarse indexar.
           if [ -n "$PROVISIONAL" ]; then
             P=$(curl -sI "$PROVISIONAL" | tr -d '\r')
@@ -219,6 +232,9 @@ jobs:
     needs: [accesibilidad, buscadores, pruebas_js, dominio, vigilancia]
     if: always() && github.event_name != 'pull_request' && contains(toJSON(needs.*.result), 'failure')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # para abrir la incidencia si algo falló
     steps:
       - name: Crear incidencia (una sola abierta a la vez)
         env:

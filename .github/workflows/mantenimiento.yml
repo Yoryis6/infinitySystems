@@ -22,9 +22,10 @@ on:
         type: boolean
         default: false
 
+# Solo lectura para todos los trabajos; el permiso de crear incidencias lo tiene únicamente
+# «auditoria» (los trabajos que ejecutan herramientas de terceros no lo necesitan; 2026-12-20).
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: mantenimiento-${{ github.ref }}
@@ -43,10 +44,10 @@ jobs:
       - name: Compilar el sitio (igual que Cloudflare Pages)
         run: bash scripts/build-site.sh
       - name: Validar páginas propias (estricto)
-        run: npx --yes html-validate dist/panel.html dist/mis-solicitudes.html
+        run: npx --yes html-validate@11.29.0 dist/panel.html dist/mis-solicitudes.html
       - name: Informe de páginas exportadas de Wix (no bloquea)
         continue-on-error: true
-        run: npx --yes html-validate dist/index.html dist/nosotros.html dist/soluciones.html dist/noticias.html dist/soporte.html dist/politicas.html dist/trabaja-con-nosotros.html dist/testimonios.html dist/404.html
+        run: npx --yes html-validate@11.29.0 dist/index.html dist/nosotros.html dist/soluciones.html dist/noticias.html dist/soporte.html dist/politicas.html dist/trabaja-con-nosotros.html dist/testimonios.html dist/404.html
       - name: Buscar enlaces rotos
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
@@ -78,7 +79,7 @@ jobs:
   codigo:
     name: Análisis de seguridad del código
     runs-on: ubuntu-latest
-    container: semgrep/semgrep
+    container: semgrep/semgrep:1.189.0   # versión fija: Dependabot no la actualiza, revisarla a mano
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Analizar (OWASP Top 10, JavaScript, Python, secretos)
@@ -115,7 +116,7 @@ jobs:
         with:
           node-version: 22
       - name: Revisar public/ (supabase-js, interact y demás)
-        run: npx --yes retire --path public --severity low
+        run: npx --yes retire@6.1.2 --path public --severity low
       - name: Dependencias npm del paso de optimización
         run: npm audit --prefix scripts/optimizar --audit-level=low
 
@@ -266,8 +267,8 @@ jobs:
       - name: Exportar y cifrar
         if: env.DB_URL != '' && env.CLAVE != ''
         run: |
-          npx --yes supabase@latest db dump --db-url "$DB_URL" -f esquema.sql
-          npx --yes supabase@latest db dump --db-url "$DB_URL" --data-only -f datos.sql
+          npx --yes supabase@3.6.0 db dump --db-url "$DB_URL" -f esquema.sql
+          npx --yes supabase@3.6.0 db dump --db-url "$DB_URL" --data-only -f datos.sql
           tar -czf respaldo.tar.gz esquema.sql datos.sql
           gpg --batch --yes --pinentry-mode loopback --passphrase "$CLAVE" -c respaldo.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -283,6 +284,9 @@ jobs:
     needs: [html, pruebas, codigo, secretos, librerias, rendimiento, cabeceras, tls, intrusion_pasiva, permisos, intrusion_activa, respaldo]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # para abrir la incidencia si algo falló
     steps:
       - name: Resumen
         run: |
