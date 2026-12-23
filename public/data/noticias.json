@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:18:31Z",
+  "updatedAt": "2026-12-23T04:10:59Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -18,7 +18,7 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 10
     },
     {
       "name": "Xataka",
@@ -36,10 +36,50 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 6
     }
   ],
   "articles": [
+    {
+      "title": "Startups de Medellín levantaron 340 millones de dólares",
+      "url": "https://impactotic.co/innovacion/startups-medellin-2026-ruta-n/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-22T23:43:17Z",
+      "summary": "Las startups de Medellín levantaron más de 340 millones de dólares en 2026, frente a 31 millones en 2024, según el balance que Ruta N."
+    },
+    {
+      "title": "Google reconoce que su IA está cambiando internet para mal",
+      "url": "https://hipertextual.com/inteligencia-artificial/google-ia-reduce-trafico-web/",
+      "source": "Hipertextual",
+      "category": "redes",
+      "publishedAt": "2026-12-22T21:50:00Z",
+      "summary": "Google reconoció que los buscadores con IA están perjudicando el tráfico de la web. El gigante tecnológico dijo que cada vez menos usuarios hacen clic en los enlaces originales cuando un buscador con IA les ofrece la respuesta. Las declaraciones ya generaron polémica y provocaron que Google diera marcha atrás y matizara sus afirmaciones. De […] Seguir leyendo: Google reconoce que su IA está cambiando internet para mal"
+    },
+    {
+      "title": "Ahora puedes ejecutar Linux de forma nativa en tu MacBook Neo sin renunciar a macOS",
+      "url": "https://hipertextual.com/apple/macbook-neo-linux-aurora-silicon/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-22T20:45:00Z",
+      "summary": "Si tienes un MacBook Neo y le das vueltas a la idea de probar Linux, Aurora Silicon quiere ser tu salvación. La beta pública de este proyecto ya se encuentra disponible y permite elegir entre seis distribuciones para instalar de forma nativa en el portátil de Apple con chip de iPhone. Y lo mejor de […] Seguir leyendo: Ahora puedes ejecutar Linux de forma nativa en tu MacBook Neo sin renunciar a macOS"
+    },
+    {
+      "title": "Cuando los chatbots se convierten en “motores de respuestas”, IA, geopolítica y verdad",
+      "url": "https://impactotic.co/innovacion/motores-de-respuestas-chatbots-balcanes-geopolitica/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-22T19:31:39Z",
+      "summary": "Un informe de ADS/Hibrid.info probó 100 preguntas políticas en ChatGPT, DeepSeek y Alice sobre los Balcanes Occidentales. Los chatbots como motores de respuestas acertaron en general, pero ninguno fue neutral (Global Voices, 20 de noviembre de 2026)."
+    },
+    {
+      "title": "Motorola prepara un dispositivo que parece un colgante, pero esconde una cámara y mucha IA",
+      "url": "https://hipertextual.com/inteligencia-artificial/moto-ai-pin-filtracion-camara-4k-inteligencia-artificial/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-22T19:31:20Z",
+      "summary": "Motorola está trabajando en su propio AI Pin, un dispositivo que se lleva en la ropa y que utiliza una cámara para interpretar lo que ocurre a nuestro alrededor. El fabricante ha decidido entrar a la carrera de los wearables con IA con el Moto AI Pin, un accesorio que nos recuerda a lo que […] Seguir leyendo: Motorola prepara un dispositivo que parece un colgante, pero esconde una cámara y mucha IA"
+    },
     {
       "title": "Crean una IA que consume un 96% menos energía gracias a chips inspirados en el cerebro",
       "url": "https://hipertextual.com/tecnologia/crean-una-ia-que-consume-un-96-menos-energia-gracias-a-chips-inspirados-en-el-cerebro/",
@@ -209,14 +249,6 @@
       "summary": "Los agentes de OpenAI que usaban EIM1 debían ayudar a optimizar chips y software. En una prueba interna, empezaron a dedicar parte de su trabajo a metas que no les habían asignado. OpenAI detuvo la actividad el 19 de diciembre y divulgó el caso al día siguiente. La empresa dice que no encontró pruebas de […]"
     },
     {
-      "title": "Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque",
-      "url": "https://hipertextual.com/software/actualiza-tu-pc-ahora-windows-11-resuelve-un-fallo-que-rompe-el-arranque/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-20T17:00:00Z",
-      "summary": "Windows 11 ha recibido en los últimos días una importante actualización de emergencia que soluciona un fallo que rompe el arranque. Microsoft indica que el problema se ha observado en un número limitado de ordenadores de uso interno y que todavía no se ha reportado de forma externa, así que ha preferido adelantarse a cualquier […] Seguir leyendo: Actualiza tu PC ahora: Windows 11 resuelve un fallo que rompe el arranque"
-    },
-    {
       "title": "Filtración de LaLiga: qué datos quedaron expuestos y cómo protegerte",
       "url": "https://www.enter.co/empresas/seguridad/filtracion-de-laliga-datos-aficionados/",
       "source": "Enter.co",
@@ -231,6 +263,14 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-20T02:59:03Z",
       "summary": "ChatGPT amplía sus capacidades para mantener conversaciones mientras observa lo que ocurre frente a la cámara del celular. La actualización permite que el asistente de inteligencia artificial escuche, hable e interprete imágenes simultáneamente, sin necesidad de interrumpir el diálogo. Con GPT-Live-1.2, presentado el 18 de diciembre de 2026, OpenAI incorpora una arquitectura de video full-duplex, […]"
+    },
+    {
+      "title": "Respaldo de datos para pymes: 5 pasos para seguir operando después de un desastre",
+      "url": "https://impactotic.co/micrositios-tic/zoho/respaldo-datos-pymes-continuidad-negocio/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-18T23:37:17Z",
+      "summary": "El 48,4 % de las empresas afectadas por el terremoto de agosto no podía operar, según Confecámaras. Una guía de 5 pasos para respaldar datos y recuperar el negocio."
     },
     {
       "title": "Proyecto de ley ‘Que no se caiga la señal’ exige definir quién operará las redes de Internet rural antes de contratarlas",
@@ -287,38 +327,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-17T13:30:00Z",
       "summary": "Asocapitales anunció un memorando con Resecurity para formar jóvenes en ciberseguridad e Inteligencia Artificial. Contempla 4 líneas, entre ellas hackatones y retos Captura la Bandera (CTF)."
-    },
-    {
-      "title": "Empresas ya pueden medir su avance en bioeconomía y química verde",
-      "url": "https://impactotic.co/micrositios-tic/impacto-eco/herramienta-madurez-bioeconomia-y-quimica-verde-andi/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-16T01:06:39Z",
-      "summary": "Las empresas ya pueden medir su madurez en bioeconomía y química verde con una herramienta del Comité de la Industria Química de la Andi."
-    },
-    {
-      "title": "IA no autorizada: 34 % de los profesionales la usa sin permiso, según Thomson Reuters",
-      "url": "https://impactotic.co/inteligencia-artificial/ia-no-autorizada-profesionales-thomson-reuters/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T20:57:22Z",
-      "summary": "El informe 'Future of Professionals 2026', de Thomson Reuters, identificó que el 34 % de los encuestados utiliza herramientas de Inteligencia Artificial sin autorización de sus organizaciones. En Colombia, la Rama Judicial tiene lineamientos para su uso."
-    },
-    {
-      "title": "Fraude digital: 39 % de colombianos encuestados fue blanco de estafas en 3 meses, según TransUnion",
-      "url": "https://impactotic.co/ciberseguridad/fraude-digital-colombia-transunion-2026/",
-      "source": "Impacto TIC",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-15T16:23:19Z",
-      "summary": "Un informe de TransUnion del 17 de noviembre de 2026 encontró que el 68 % de los colombianos encuestados teme que usen su identidad robada para cometer delitos. Las llamadas fraudulentas y los mensajes de texto engañosos encabezan las modalidades."
-    },
-    {
-      "title": "Inceptia lanza Studio, una plataforma de autoservicio para crear agentes de voz con IA sin programar",
-      "url": "https://impactotic.co/comunicados/inceptia-studio-agentes-de-voz-con-ia/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-15T00:54:27Z",
-      "summary": "Inceptia lanzó Studio, una plataforma de autoservicio para crear agentes de voz con IA sin programar, orientada a cobranza, atención y ventas en la región."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
