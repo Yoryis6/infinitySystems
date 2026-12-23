@@ -29,18 +29,18 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 
 | Revisión | Cuándo | Qué hace |
 |---|---|---|
-| HTML y enlaces | Cada envío a `main` | Compila el sitio, valida `panel.html` y `mis-solicitudes.html` (estricto), informa sobre las páginas de Wix y busca enlaces rotos |
+| HTML y enlaces | Cada envío a `main` | Compila el sitio, valida `panel.html` y `mis-solicitudes.html` (estricto), informa sobre las páginas de Wix y busca enlaces rotos. Rojo si dentro de lo que se publica hay respaldos, bases de datos, claves o documentos internos |
 | Pruebas de Python | Cada envío | Ejecuta `tests/` |
 | Código (sombrero blanco) | Cada envío | Semgrep: OWASP Top 10, JavaScript, Python y secretos |
 | Claves filtradas | Cada envío | Gitleaks revisa todo el historial |
 | Librerías | Cada envío | Retire.js revisa `public/` (supabase-js, interact…) |
 | Rendimiento | Lunes | Lighthouse en 5 páginas, 3 veces cada una. Mínimo 80 velocidad y 95 en lo demás (velocidad bajada de 90 a 80 el 9/12/2026, aprobado por Diomedes: los estilos de Wix pesan más de 1 MB y no se editan a mano) |
-| Cabeceras (sombrero gris) | Lunes | CSP, HSTS, marcos, `no-store` y `noindex` del panel, security.txt, redirecciones a https://www |
+| Cabeceras (sombrero gris) | Lunes | CSP, HSTS, marcos, `no-store` y `noindex` del panel, security.txt, redirecciones a https://www. Además intenta descargar respaldos, `.git`, `.env` y documentos internos (deben dar error), y pide la nota de Mozilla Observatory: rojo por debajo de A, aviso si no es A+ |
 | TLS | Lunes | Informe del cifrado (no bloquea) |
 | Intrusión pasiva | Lunes | OWASP ZAP observa el sitio sin atacarlo. Las advertencias quedan en el informe; solo detienen el proceso las reglas marcadas FAIL en `.zap/reglas.tsv` |
 | Permisos (sombrero negro) | Lunes | Ejecuta `supabase/tests/permisos.sql` contra la base real; se deshace solo |
 | Respaldo | Lunes | Esquema y datos de Supabase, cifrados, guardados 30 días |
-| Intrusión activa | Solo a mano | OWASP ZAP ataca el sitio (llena formularios con datos de prueba) |
+| Intrusión activa | Solo a mano | OWASP ZAP ataca una **copia de pruebas** (entrada `objetivo_activo`, por ejemplo una vista previa del sitio); si se deja vacía ataca el sitio en vivo y avisa. Llena formularios con datos de prueba |
 | Auditoría | Siempre | Resumen de todo; si algo falla en lunes o a mano, abre una incidencia |
 
 ## 4. Configuración (una sola vez)
@@ -68,6 +68,8 @@ gh workflow run "Mantenimiento automatico"
 
 # Ataque simulado completo (mensual, en horas de poco tráfico)
 gh workflow run "Mantenimiento automatico" -f escaneo_activo=true
+# Mejor contra una copia de pruebas (cambia la dirección por la de la vista previa):
+gh workflow run "Mantenimiento automatico" -f escaneo_activo=true -f objetivo_activo=https://direccion-de-la-copia
 
 # Ver las últimas ejecuciones y abrir la más reciente
 gh run list --workflow "Mantenimiento automatico" --limit 5
