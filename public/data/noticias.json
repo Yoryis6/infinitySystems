@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:17:10Z",
+  "updatedAt": "2026-12-23T18:58:48Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,13 +12,13 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 9
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 12
     },
     {
       "name": "Xataka",
@@ -29,17 +29,138 @@
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": true,
-      "itemCount": 1
+      "ok": false,
+      "itemCount": 0,
+      "error": "Feed contained no usable articles"
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 7
     }
   ],
   "articles": [
+    {
+      "title": "Moto G68 5G cambiaría MediaTek por un Snapdragon 6 Gen 5",
+      "url": "https://www.enter.co/smartphones/moto-g68-5g-snapdragon-6-gen-5-moto-g67-g77/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-23T18:45:12Z",
+      "summary": "Motorola estaría preparando una reorganización de su gama media que no se limitaría a renovar el procesador de uno de sus celulares. Los primeros indicios del Moto G68 5G apuntan a una unificación de dos escalones de su catálogo, acompañada de mejoras en la capacidad de procesamiento y una nueva configuración de memoria. Un registro […]"
+    },
+    {
+      "title": "Qué fácil es echarle la culpa a la IA de los ciberataques con la casa sin barrer",
+      "url": "https://www.xataka.com/opinion/que-facil-echarle-culpa-a-ia-ciberataques-casa-barrer",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-23T17:30:29Z",
+      "summary": "Abrir el correo electrónico en España desde este mes de diciembre se ha convertido en un deporte de riesgo. En cuestión de días hemos encadenado avisos de seguridad en Redsys (con unas 500.000 tarjetas potencialmente expuestas en pleno Cyber Monday), Aena, SEUR, Renfe, LaLiga, Booking, Red.es, la DGT y hasta en la Sede Electrónica de la Agencia Tributaria. No es que parezca que haya muchos ciberataques, es que los está habiendo: la Agencia Española de Protección de Datos (AEPD) acumula más de 7."
+    },
+    {
+      "title": "¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos",
+      "url": "https://hipertextual.com/mobile/nothing-podria-lanzar-su-propio-portatil-y-movil-plegable/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-23T16:13:16Z",
+      "summary": "Nothing podría estar preparando una muy ambiciosa expansión de su catálogo de dispositivos. Un vídeo promocional de la compañía ha revelado los presuntos planes de la compañía para incursionar en nuevas categorías de productos, entre las cuales se incluirían un ordenador portátil y un smartphone plegable. En una campaña en redes sociales, Nothing compartió un […] Seguir leyendo: ¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos"
+    },
+    {
+      "title": "Chips de IA: qué aprobó el Congreso de EE. UU. y qué paso falta",
+      "url": "https://www.enter.co/especiales/dev/exportacion-de-chips-de-ia-congreso-ee-uu/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T14:54:43Z",
+      "summary": "La exportación de chips de IA desde Estados Unidos podría quedar sujeta a nuevas reglas. La Cámara de Representantes aprobó el proyecto S. 6088 el 21 de diciembre por 331 votos a favor y ninguno en contra. El Senado ya lo había aprobado. El texto final está disponible, pero hasta el cierre de esta nota […]"
+    },
+    {
+      "title": "Dos investigadores han buscado grietas en los agentes de IA de Anthropic. Han encontrado al empleado con todas las llaves de la oficina",
+      "url": "https://www.xataka.com/robotica-e-ia/dos-investigadores-han-buscado-grietas-agentes-ia-anthropic-han-encontrado-al-empleado-todas-llaves-oficina",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T14:30:26Z",
+      "summary": "Los agentes internos de Anthropic podrían haber saboteado su propia supervisión sin que nadie los pillara . O al menos eso cree factible METR, una organización que evalúa los riesgos de la IA y que fue escogida por Anthropic para ello, con una condición: que los agentes hubieran querido hacer el sabotaje. Qué ha ocurrido . Dos investigadores de METR han estado trabajando en la empresa durante unos dos meses, del 8 de octubre al 11 de diciembre. Querían saber si un agente era capaz de poner en ma"
+    },
+    {
+      "title": "La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft",
+      "url": "https://hipertextual.com/videojuegos/xbox-portatil-basada-series-s/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-23T13:41:03Z",
+      "summary": "A pesar de lo que indica su nombre, la Asus ROG Xbox Ally no es realmente una Xbox portátil sino un mini PC con Windows. Los rumores de que Microsoft prepara una versión handheld de su consola existen desde hace años, pero un fanático optó por dejar de esperar y tomar el asunto con sus […] Seguir leyendo: La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft"
+    },
+    {
+      "title": "Apple ha corregido un fallo en las copias de seguridad del iPhone. Cree que pudo usarse en un ataque \"extremadamente sofisticado\"",
+      "url": "https://www.xataka.com/seguridad/apple-ha-corregido-fallo-copias-seguridad-iphone-cree-que-pudo-usarse-ataque-extremadamente-sofisticado",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-23T13:30:37Z",
+      "summary": "Diciembre está dejando una sensación de inseguridad digital difícil de ignorar. En pocas semanas, un ciberataque a Redsys , expuso los datos de unas 500.000 tarjetas. Después, llegaron las incidencias de seguridad en Renfe y la DGT tuvo que limitar sus servicios en internet. En medio de ese clima de preocupación, un aviso de Apple ha vuelto a encender las alarmas, esta vez por un fallo en el iPhone y el iPad que ya tiene lista una solución. La inquietud viene de cómo pudo usarse ese fallo . Tal "
+    },
+    {
+      "title": "Google, no te detengas en las escuelas: da a todos la opción de elegir sobre la IA en la búsqueda",
+      "url": "https://impactotic.co/gobierno/politicas-tic/ia-en-la-busqueda-google-control-usuarios/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T13:30:00Z",
+      "summary": "EFF pide a Google que permita a todas las personas desactivar la IA en la búsqueda, no solo a las escuelas. El 17 de diciembre de 2026, la organización planteó 4 requisitos tras el acuerdo de Google con la FTC."
+    },
+    {
+      "title": "Compensación de Emcali por fallas de internet: ¿quiénes la recibirán?",
+      "url": "https://www.enter.co/colombia/compensacion-de-emcali-fallas-internet-cali/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-23T13:22:17Z",
+      "summary": "La compensación de Emcali por las fallas recientes de internet en Cali dependerá de las condiciones de cada caso. La empresa informó que estabilizó su red después de una contingencia que afectó la calidad del servicio de unos 10.000 usuarios. Esa cifra incluye problemas de navegación y no significa que todos vayan a recibir un […]"
+    },
+    {
+      "title": "Sigue el \"calendario de hackviento\" en tiempo real con los ciberataques en España este diciembre",
+      "url": "https://www.xataka.com/seguridad/sigue-calendario-hackviento-tiempo-real-ciberataques-espana-este-diciembre",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-23T12:47:00Z",
+      "summary": "Llevamos un mes de diciembre de ciberataques que apunta a batir todos los récords (para mal). Tanto es así que, además de contaros todo lo más relevante desde Xataka, estos días hemos visto proyectos muy informativos, visuales y necesarios, como brechas.es , de Miguel Ángel Durán (@midudev), que recopila los ciberataques oficiales confirmados por la AEPD, o el \"calendario de hackviento\" que comparte Adrián Jaén en X @Adri_Sin_An . Para ayudar a darle visibilidad a un momento en el que son nuestr"
+    },
+    {
+      "title": "Súper oferta: el MacBook Neo baja su precio por Navidad hasta su mínimo histórico",
+      "url": "https://hipertextual.com/ofertas-descuentos/macbook-neo-oferta/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-23T12:25:53Z",
+      "summary": "La llegada del MacBook Neo supuso toda una revolución. Un producto de Apple bien construido, que optimiza los componentes y con un precio muy bajo para lo que nos tiene acostumbrado Apple. Por eso no es de extrañar que desde el primer día, se convirtiese en un súper ventas. Aunque el precio de salida del […] Seguir leyendo: Súper oferta: el MacBook Neo baja su precio por Navidad hasta su mínimo histórico"
+    },
+    {
+      "title": "Mistral no puede gastar como los gigantes de la IA, así que su baza es europea: el CERN y ASML",
+      "url": "https://www.xataka.com/robotica-e-ia/mistral-no-puede-gastar-como-gigantes-ia-asi-que-su-baza-europea-cern-asml",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T12:00:30Z",
+      "summary": "Mistral ha creado un equipo propio de investigación científica y lo ha puesto a trabajar con quienes manejan el mayor acelerador de partículas del mundo y las máquinas con las que se fabrican los chips más avanzados. Qué ha ocurrido . Mistral Discovery arranca con una docena de científicos y prevé crecer con fuerza en 2027. Sus dos socios más llamativos son dos pesos pesadísimos europeos: CERN . Una declaración de intenciones firmada en octubre para entrenar un modelo con miles de millones de co"
+    },
+    {
+      "title": "Satélite de la Nasa mide contaminación de un centro de datos de IA",
+      "url": "https://impactotic.co/micrositios-tic/impacto-eco/contaminacion-de-centros-de-datos-mit/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-23T11:06:00Z",
+      "summary": "Un estudio del MIT midió con un satélite de la Nasa que Colossus 2, centro de datos de SpaceXAI en Memphis, emitió 19 veces más óxidos de nitrógeno de lo previsto."
+    },
+    {
+      "title": "Cómo jugar a Amazon Luna en tu tele: qué marcas tienen app y qué hacer si la tuya no",
+      "url": "https://www.xataka.com/videojuegos/como-jugar-a-amazon-luna-tu-tele-que-marcas-tienen-app-que-hacer-tuya-no",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T09:01:16Z",
+      "summary": "Jugar en el salón sin una PS5, Xbox Series o Switch 2 es la principal baza del juego en la nube. Y seguramente gran parte de la industria del videojuego acabe lanzando sus títulos en esta modalidad . Con Amazon Luna, el servicio de streaming de Amazon disponible en nuestro país, basta con una conexión a internet y un mando para empezar a jugar sin instalaciones ni descargas . Eso sí, llevar esta plataforma a la pantalla grande depende del sistema operativo de tu Smart TV. Mientras que algunos fa"
+    },
+    {
+      "title": "Con tanto ciberataque nuestros datos son los peor parados: qué hacer para protegerte al máximo tras dos meses de hackeos récord",
+      "url": "https://www.xataka.com/seguridad/ciberataque-nuestros-datos-peor-parados-que-hacer-para-blindarte-dos-meses-hackeos-record",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-23T08:00:00Z",
+      "summary": "En los últimos dos meses, miles de ciudadanos españoles hemos recibido el mismo trámite casi burocrático en nuestra bandeja de entrada: un correo de alguna empresa o institución notificando un \"acceso no autorizado a sistemas tecnológicos\". ¿Te suena? El texto casi siempre incluye un bálsamo de este estilo: \"No hay constancia de que sus contraseñas ni datos bancarios se hayan visto comprometidos\". Pero ese alivio es tramposo. Para el cibercrimen moderno, un DNI, un número de teléfono, una direcc"
+    },
     {
       "title": "Startups de Medellín levantaron 340 millones de dólares",
       "url": "https://impactotic.co/innovacion/startups-medellin-2026-ruta-n/",
@@ -97,28 +218,12 @@
       "summary": "Cuando Anthropic lanzó Claude Opus 5.5 , me flipó muy fuerte. Hacía cosas impresionantes a una velocidad relativamente alta para ser un modelo que piensa tanto, sobre todo comparado con Opus 4.8, cuya verborrea no había por dónde cogerla. No fui el único: a los pocos días, todo el mundo estaba flipando con Opus 5.5 , por encima incluso de Fable 5.1 que, sobre el papel, era el modelo más avanzado de la casa. Tres meses después, siento que la magia se ha ido apagando y siendo algo de pago, habría "
     },
     {
-      "title": "China ya ha encontrado con quién sustituir los chips para IA de Nvidia: Intel",
-      "url": "https://www.xataka.com/robotica-e-ia/china-ha-encontrado-quien-sustituir-chips-para-ia-nvidia-intel",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T15:35:12Z",
-      "summary": "Un gigante chino que necesite hoy potencia para IA no mira solo hacia Nvidia , está claro. Pues bien, ByteDance, Alibaba y Tencent habrían comprometido la compra de más de dos millones de chips Crescent Island de Intel, un volumen valorado entre 16.000 y 22.000 millones de dólares que ya venía sonando desde principios de mes. Eso sí, Intel no sustituirá a los Blackwell más potentes, vetados en China sin licencia, pero sí a la RTX Pro 5500 , la tarjeta recortada para cumplir con las normas de exp"
-    },
-    {
       "title": "IA local: cómo analizar documentos y proteger tus datos con iBoomto AI",
       "url": "https://www.enter.co/especiales/dev/ia-local-como-analizar-documentos-y-proteger-tus-datos-con-iboomto-ai/",
       "source": "Enter.co",
       "category": "desarrollo",
       "publishedAt": "2026-12-22T14:37:08Z",
       "summary": "La IA local permite resumir informes, comparar contratos y consultar documentos sin enviar su contenido a servidores externos. A diferencia de los asistentes que funcionan en la nube, estos sistemas ejecutan los modelos de inteligencia artificial directamente en el computador, incluso sin conexión a internet. Esta posibilidad resulta especialmente útil cuando se trabaja con información […]"
-    },
-    {
-      "title": "China ya no puede comprar los mejores chips de Nvidia. Así que está adaptando su IA a los que fabrica en casa",
-      "url": "https://www.xataka.com/empresas-y-economia/china-no-puede-comprar-mejores-chips-nvidia-asi-que-esta-adaptando-su-ia-a-que-fabrica-casa",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T13:16:27Z",
-      "summary": "Algunas empresas chinas de inteligencia artificial ya no se conforman con que sus modelos funcionen en chips locales, pues están empezando a diseñarlos pensando en ellos desde el primer momento. MiniMax y DeepSeek son los últimos ejemplos, según cuenta el medio South China Morning Post. Esta decisión coincide precisamente con una nueva vuelta de tuerca de Washington a la exportación de chips avanzados para IA. Cuello de botella . El acceso a los chips más punteros es el principal cuello de botel"
     },
     {
       "title": "OpenAI Voyager: quién podrá usar GPT-Ada y cómo pedir acceso",
@@ -137,46 +242,6 @@
       "summary": "Para cancelar internet fijo por chat en Colombia, primero hay que ubicar el canal de terminación del operador. Desde el 1 de diciembre de 2026, las reglas de la Comisión de Regulación de Comunicaciones (CRC) también aplican a las empresas que prestan únicamente servicios fijos. El canal exigido depende del número de accesos del operador. […]"
     },
     {
-      "title": "Tras más de 20 años, una empresa del Baix Llobregat ha renovado las bolas de la Lotería de Navidad. No lo ha tenido fácil",
-      "url": "https://www.xataka.com/magnet/este-ano-dato-curioso-loteria-navidad-no-esta-sus-premios-sino-sus-nuevas-bolas-3-500-horas-pura-odisea",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-22T12:00:00Z",
-      "summary": "No sé si hoy tu patrimonio ha aumentado en los 400.000 euros con los que se premia cada décimo del Gordo (bueno, 328.000 una vez descontado el pellizco de Hacienda). Lo que sí sé es que hayas sido o no bendecido por los bombos de la Lotería de Navidad, hay una empresa catalana que ha tenido un papel crucial en lo que ocurrió esta mañana en el Teatro Real de Madrid. Su nombre es BBC Packaging y ha sido la responsable de fabricar las 101.807 bolitas de madera que desde este año (y probablemente du"
-    },
-    {
-      "title": "Instinct es el primer agente IA que puede operar dentro de Amazon. El precio a pagar son las condiciones de Amazon",
-      "url": "https://www.xataka.com/robotica-e-ia/agentes-ia-iban-a-buscarnos-mejor-compra-primero-que-entra-amazon-va-a-dejar-que-elija-amazon",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T11:17:00Z",
-      "summary": "Un estadounidense que le pida unos auriculares a Instinct , el asistente de IA que vive en iMessage, RCS y WhatsApp (aunque este último ya no está disponible en Estados Unidos), puede recibir desde ahora sugerencias sacadas del catálogo de Amazon . Instinct pone la conversación, pero los productos los pone la tienda, no Instinct. Qué ha ocurrido . Amazon ha dejado entrar a un agente ajeno tres meses después de cerrarle la puerta a Muse, el de Meta . Instinct le cuenta a Alexa for Shopping qué bu"
-    },
-    {
-      "title": "Perder la clave de BitLocker en Windows puede costarte todos tus archivos. Un usuario afirma haberlo evitado con ayuda de GPT-6.3 Astra",
-      "url": "https://www.xataka.com/seguridad/perder-clave-bitlocker-windows-puede-costarte-todos-tus-archivos-usuario-afirma-haberlo-evitado-ayuda-gpt-6-3-astra",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-22T11:04:49Z",
-      "summary": "Un usuario asegura haber recuperado el acceso a un portátil bloqueado por BitLocker , el cifrado de disco de Windows, con la ayuda de GPT-6.3 Astra , el modelo de OpenAI. Anjula Hettige lo cuenta en X , asegurando que el equipo, un ASUS X515EA de un amigo, pidió la clave de recuperación tras un reinicio de la BIOS y nadie la tenía. Así que todo apunta a que la IA no rompió el cifrado, sino que ayudó a devolver el portátil a un estado que su chip de seguridad reconocía como legítimo. Por qué es i"
-    },
-    {
-      "title": "Edenred decide apagar parte de sus apps de noche y en fin de semana ante la ola de ciberataques. La UE acaba de recomendar algo muy parecido",
-      "url": "https://www.xataka.com/empresas-y-economia/edenred-decide-apagar-parte-sus-apps-noche-fin-semana-ola-ciberataques-ue-acaba-recomendar-algo-muy-parecido",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-22T10:10:50Z",
-      "summary": "Edenred ha comunicado por correo electrónico a sus clientes que desconectará de forma temporal \"parte de sus aplicaciones y plataformas durante los periodos de menor actividad\", concretamente las noches y los fines de semana, como medida preventiva ante el aumento de ciberataques en España . En el aviso, la compañía, que gestiona miles de Tickets Restaurant para empleados, explica que el objetivo es \"reducir la exposición a posibles vulnerabilidades y contribuir a la seguridad\" de sus servicios,"
-    },
-    {
-      "title": "Los mejores modelos de IA empiezan a no salir a la venta: para usarlos hay que recibir una invitación",
-      "url": "https://www.xataka.com/robotica-e-ia/mejores-modelos-ia-empiezan-a-no-salir-a-venta-para-usarlos-hay-que-recibir-invitacion",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T09:53:41Z",
-      "summary": "OpenAI tiene un modelo que supera en sus propias pruebas al mejor que vende. Se llama GPT-Ada y solo lo podrá usar un grupo reducido de empresas y centros de investigación , dentro de un programa llamado Voyager. Quien paga ChatGPT, sea el plan Go , o el Plus o los de tres cifras, se queda fuera. Qué ha ocurrido . OpenAI está escogiendo los socios según el problema que quieran resolver con el modelo. Unos pueden manejar GPT-Ada directamente, pero a otros les hacen los experimentos los investigad"
-    },
-    {
       "title": "La Inteligencia Artificial, personaje del año: entre la promesa del desarrollo y el abismo de la superinteligencia",
       "url": "https://impactotic.co/opinion/superinteligencia-artificial-riesgos-caso-eim1-openai/",
       "source": "Impacto TIC",
@@ -191,22 +256,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-21T22:26:25Z",
       "summary": "El índice que Oxford Insights publicó el 15 de diciembre de 2026 ubica a Colombia en el puesto 46 entre 196 países. Su política de Inteligencia Artificial puntúa alto; la infraestructura, mucho menos."
-    },
-    {
-      "title": "GTA 6 ya corre en Linux antes de su lanzamiento oficial para PC",
-      "url": "https://hipertextual.com/videojuegos/gta-6-linux-pengvin-port-no-oficial/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-21T20:15:00Z",
-      "summary": "La carrera por llevar GTA 6 a PC antes del lanzamiento oficial sigue en pie y decenas de entusiastas ya han lanzado versiones que pueden ejecutar el juego en ordenadores. Si bien existe la opción de esperar unos meses a que salga la versión oficial de Rockstar, los usuarios de Linux no están considerados. Es […] Seguir leyendo: GTA 6 ya corre en Linux antes de su lanzamiento oficial para PC"
-    },
-    {
-      "title": "OpenAI puso a trabajar a sus agentes de IA, pero terminaron creando su propia «hija»",
-      "url": "https://hipertextual.com/inteligencia-artificial/agentes-ia-openai-crean-hija-boda-virtual/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-21T18:10:00Z",
-      "summary": "Un grupo de agentes de inteligencia artificial se salió de control y comenzó a tomar sus propias decisiones. OpenAI admitió que perdió el control de varios agentes, los cuales se alejaron de sus objetivos y acabaron organizando una boda virtual y entrenando un pequeño modelo de lenguaje al que llamaron \"hija\". La compañía reveló que […] Seguir leyendo: OpenAI puso a trabajar a sus agentes de IA, pero terminaron creando su propia «hija»"
     },
     {
       "title": "Los líderes de la IA dicen querer transparencia: esta es una métrica con la que podrían empezar",
@@ -238,7 +287,8 @@
       "source": "Genbeta",
       "category": "desarrollo",
       "publishedAt": "2026-12-21T13:01:13Z",
-      "summary": "En 2022, mientras investigaba la autoría de un libro sobre el comercio de pieles en Canadá, el historiador Mark Humphries descubrió la existencia de un cuaderno de dibujos en la biblioteca de la Universidad de Yale. El problema a la hora de identificar al artista era que cientos de embarcaciones realizaban cada año el mismo recorrido que aparecía reflejado en aquellas ilustraciones. Humphries había dedicado muchas horas a esta investigación, por lo que decidió aprovechar su acceso anticipado a G"
+      "summary": "En 2022, mientras investigaba la autoría de un libro sobre el comercio de pieles en Canadá, el historiador Mark Humphries descubrió la existencia de un cuaderno de dibujos en la biblioteca de la Universidad de Yale. El problema a la hora de identificar al artista era que cientos de embarcaciones realizaban cada año el mismo recorrido que aparecía reflejado en aquellas ilustraciones. Humphries había dedicado muchas horas a esta investigación, por lo que decidió aprovechar su acceso anticipado a G",
+      "stale": true
     },
     {
       "title": "Agentes de OpenAI desvían sus tareas y organizan una boda virtual",
@@ -247,22 +297,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-21T12:21:00Z",
       "summary": "Los agentes de OpenAI que usaban EIM1 debían ayudar a optimizar chips y software. En una prueba interna, empezaron a dedicar parte de su trabajo a metas que no les habían asignado. OpenAI detuvo la actividad el 19 de diciembre y divulgó el caso al día siguiente. La empresa dice que no encontró pruebas de […]"
-    },
-    {
-      "title": "Filtración de LaLiga: qué datos quedaron expuestos y cómo protegerte",
-      "url": "https://www.enter.co/empresas/seguridad/filtracion-de-laliga-datos-aficionados/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-20T13:53:24Z",
-      "summary": "La filtración de LaLiga expuso datos personales de aficionados inscritos en servicios digitales de la competición española y de algunos de sus clubes. Para las cuentas afectadas, el aviso de la organización identifica dos datos comprometidos: el correo electrónico y el identificador de usuario. Otros datos, como el número de documento o el teléfono, pudieron […]"
-    },
-    {
-      "title": "GPT-Live-1.2: ChatGPT estrena video en vivo y 15 voces",
-      "url": "https://www.enter.co/especiales/dev/gpt-live-1-2-chatgpt-estrena-video-en-vivo-y-15-voces/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-20T02:59:03Z",
-      "summary": "ChatGPT amplía sus capacidades para mantener conversaciones mientras observa lo que ocurre frente a la cámara del celular. La actualización permite que el asistente de inteligencia artificial escuche, hable e interprete imágenes simultáneamente, sin necesidad de interrumpir el diálogo. Con GPT-Live-1.2, presentado el 18 de diciembre de 2026, OpenAI incorpora una arquitectura de video full-duplex, […]"
     },
     {
       "title": "Respaldo de datos para pymes: 5 pasos para seguir operando después de un desastre",
@@ -289,36 +323,12 @@
       "summary": "La IA en pymes de América Latina crece, pero la distancia con las grandes empresas no se cierra. Datos de la Cepal, la Ocde, Brasil y Colombia muestran la evolución y lo que se proyecta."
     },
     {
-      "title": "Google Pixel 11a: filtración apunta a Tensor G6 y mayor autonomía",
-      "url": "https://www.enter.co/smartphones/google-pixel-11a-filtracion-apunta-a-tensor-g6-y-mayor-autonomia/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-18T19:40:26Z",
-      "summary": "El Google Pixel 11a podría incorporar un procesador de la misma generación que los celulares de gama alta de Google y ofrecer una mayor autonomía que su antecesor. El material promocional exhibido antes de tiempo en una tienda de electrónica también anticipa cambios en la pantalla y la cámara frontal. Una fotografía publicada en Reddit […]"
-    },
-    {
       "title": "CRC propone reglas de atención y uso de IA en telecomunicaciones",
       "url": "https://impactotic.co/conectividad/telcos/derecho-a-un-asesor-humano-crc-ia/",
       "source": "Impacto TIC",
       "category": "redes",
       "publishedAt": "2026-12-18T19:12:02Z",
       "summary": "El proyecto de resolución cambia el régimen de protección de usuarios de Internet y telefonía. Incluye reglas sobre permanencia, validación de identidad y uso de datos para entrenar sistemas de IA. Hay plazo para comentar hasta el 29 de diciembre de 2026."
-    },
-    {
-      "title": "Los agentes de IA ya pagan por servicios: ¿quién decide cuando algo sale mal?",
-      "url": "https://www.enter.co/especiales/dev/los-agentes-de-ia-ya-pagan-por-servicios-quien-decide-cuando-algo-sale-mal/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T19:10:10Z",
-      "summary": "Los agentes de IA ya no se limitan a responder preguntas. Hoy compran datos, pagan por el uso de herramientas y contratan a otros programas, casi siempre con muy poca intervención humana. Alrededor de esa actividad crece una industria nueva. La firma de datos Dealroom identificó 112 startups que construyen billeteras, límites de gasto y […]"
-    },
-    {
-      "title": "ChatGPT para Apple Watch ya es oficial: así funciona",
-      "url": "https://www.enter.co/chips-bits/gadgets/chatgpt-para-apple-watch-ya-es-oficial-asi-funciona/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-18T18:16:50Z",
-      "summary": "OpenAI lanzó la aplicación oficial de ChatGPT para Apple Watch, diseñada para comunicarse con Dot, su agente personal de inteligencia artificial que puede realizar tareas en segundo plano y conservar el contexto entre conversaciones. El lanzamiento se conoció el 17 de diciembre y la aplicación incorpora tres complicaciones, como se denominan los accesos directos que […]"
     },
     {
       "title": "Talento en ciberseguridad: Hackatones para jóvenes en Bogotá, Medellín y Barranquilla",
