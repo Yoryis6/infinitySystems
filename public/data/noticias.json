@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:58:48Z",
+  "updatedAt": "2026-12-24T03:36:00Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 10
     },
     {
       "name": "Impacto TIC",
@@ -37,10 +37,34 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 8
     }
   ],
   "articles": [
+    {
+      "title": "Ley de Chips de IA: el Congreso de Estados Unidos aprueba 331-0 para frenarlos en China",
+      "url": "https://impactotic.co/inteligencia-artificial/chips-de-ia-congreso-estados-unidos-ley-china/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-24T00:50:05Z",
+      "summary": "En diciembre de 2026, el Congreso de Estados Unidos aprobó, con 331-0 en la Cámara, una ley que limita la venta a China de chips de IA y de equipos para fabricarlos. Pekín advirtió que responderá."
+    },
+    {
+      "title": "Los Redmi Note 18 llegarían como POCO M9 Pro y Redmi Note 17S Pro 5G",
+      "url": "https://www.enter.co/smartphones/los-redmi-note-18-llegarian-como-poco-m9-pro-y-redmi-note-17s-pro-5g/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-23T21:53:47Z",
+      "summary": "El mismo día de su lanzamiento en China, surgieron indicios de que los Redmi Note 18 podrían tener un destino comercial diferente fuera de ese país. Una nueva filtración apunta a que Xiaomi distribuiría parte de esta familia bajo otros nombres y con algunos cambios en sus especificaciones. Según la información difundida por PaperKing13 el […]"
+    },
+    {
+      "title": "Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos",
+      "url": "https://hipertextual.com/inteligencia-artificial/anthropic-fallos-seguridad-agentes-ia-informe-metr/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-23T18:59:00Z",
+      "summary": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control. Según el informe, los mecanismos de seguridad de la compañía no son suficientemente fiables para impedir que sus agentes de IA actúen sin supervisión humana. Por si esto fuera poco, Anthropic tiene un modelo más avanzado que […] Seguir leyendo: Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos"
+    },
     {
       "title": "Moto G68 5G cambiaría MediaTek por un Snapdragon 6 Gen 5",
       "url": "https://www.enter.co/smartphones/moto-g68-5g-snapdragon-6-gen-5-moto-g67-g77/",
@@ -329,14 +353,6 @@
       "category": "redes",
       "publishedAt": "2026-12-18T19:12:02Z",
       "summary": "El proyecto de resolución cambia el régimen de protección de usuarios de Internet y telefonía. Incluye reglas sobre permanencia, validación de identidad y uso de datos para entrenar sistemas de IA. Hay plazo para comentar hasta el 29 de diciembre de 2026."
-    },
-    {
-      "title": "Talento en ciberseguridad: Hackatones para jóvenes en Bogotá, Medellín y Barranquilla",
-      "url": "https://impactotic.co/ciberseguridad/talento-ciberseguridad-hackatones-jovenes/",
-      "source": "Impacto TIC",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-17T13:30:00Z",
-      "summary": "Asocapitales anunció un memorando con Resecurity para formar jóvenes en ciberseguridad e Inteligencia Artificial. Contempla 4 líneas, entre ellas hackatones y retos Captura la Bandera (CTF)."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
