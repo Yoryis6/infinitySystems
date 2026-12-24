@@ -27,6 +27,7 @@ if command -v python3 >/dev/null 2>&1; then
   python3 scripts/textos_sitio.py dist || echo "Aviso: no se pudieron aplicar los textos propios."
 fi
 cp -R public dist/public
+python3 scripts/seo.py dist
 
 # Huella de versión en estilos y scripts propios (ver scripts/versionar.py).
 if command -v python3 >/dev/null 2>&1; then
