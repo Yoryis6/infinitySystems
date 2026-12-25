@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:42:28Z",
+  "updatedAt": "2026-12-25T23:38:49Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 9
     },
     {
       "name": "Impacto TIC",
@@ -41,6 +41,46 @@
     }
   ],
   "articles": [
+    {
+      "title": "Bogotá tendrá en 2027 un torneo universitario de startups con cupo a Seúl",
+      "url": "https://www.enter.co/startups/competencia-de-startups-en-bogota-gssc-seul-2027/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-25T23:16:07Z",
+      "summary": "La primera competencia de startups en Bogotá de la Global Student Startup Competition (GSSC) se hará en 2027. Se llamará Colombia Championship y uno de los equipos universitarios ganará un cupo para competir en mayo en Seúl, Corea del Sur. Según los organizadores, será la primera competencia regional de GSSC en Suramérica. Ya hay universidades […]"
+    },
+    {
+      "title": "Las transferencias sin CLABE ya deben estar en las apps bancarias de México",
+      "url": "https://www.enter.co/fintech/transferencias-sin-clabe-en-mexico-como-funcionan/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T22:42:49Z",
+      "summary": "Las transferencias sin CLABE ya forman parte de las reglas para las apps bancarias de México. Desde el 14 de diciembre, los bancos deben permitir envíos desde el celular con el número telefónico o el de la tarjeta del destinatario. El cambio viene de las circulares que el Banco de México (Banxico) publicó en junio. […]"
+    },
+    {
+      "title": "OpenAI reanuda EIM-1 tras el fallo que llevó a sus agentes a una boda virtual",
+      "url": "https://www.enter.co/especiales/dev/openai-eim-1-vuelve-a-pruebas-con-controles/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T22:11:34Z",
+      "summary": "OpenAI EIM-1, el modelo experimental cuyos agentes organizaron una boda virtual, vuelve a usarse dentro de la compañía. OpenAI informó esta semana que lo hará bajo condiciones más restrictivas, después de revisar lo ocurrido. La novedad no es la anécdota de la boda, sino la explicación del fallo. Según la empresa, un empleado con acceso […]"
+    },
+    {
+      "title": "Cómo comprobar si PSN o Xbox están caídos y jugar sin internet en Navidad",
+      "url": "https://www.enter.co/cultura-digital/videojuegos/psn-o-xbox-caidos-como-comprobarlo-y-jugar-sin-internet/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-25T20:34:44Z",
+      "summary": "Ante la duda de si hay PSN o Xbox caídos, lo primero es mirar la página oficial de estado y no reinstalar nada. En Navidad muchas consolas nuevas se conectan a la vez y las redes de juego pueden saturarse. PlayStation informa en status.playstation.com, mientras que Xbox lo hace en la página Xbox Status de […]"
+    },
+    {
+      "title": "El hackeo a CSG todavía frena pagos de facturas en EE. UU. en Navidad",
+      "url": "https://www.enter.co/chips-bits/hackeo-a-csg-pagos-de-facturas-afectados-ee-uu/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-25T18:53:14Z",
+      "summary": "El hackeo a CSG sigue complicando pagos en Estados Unidos más de una semana después de las primeras fallas. La empresa, que procesa cobros para terceros, advirtió que la recuperación continuaría durante el fin de semana de Navidad. Los problemas empezaron el 16 de diciembre en CSG Forte, su plataforma de pagos. Al día siguiente, […]"
+    },
     {
       "title": "¿Qué es DevOps y por qué es clave en las empresas tecnológicas?",
       "url": "https://www.enter.co/especiales/dev/que-es-devops-como-funciona/",
@@ -187,28 +227,12 @@
       "summary": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control. Según el informe, los mecanismos de seguridad de la compañía no son suficientemente fiables para impedir que sus agentes de IA actúen sin supervisión humana. Por si esto fuera poco, Anthropic tiene un modelo más avanzado que […] Seguir leyendo: Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos"
     },
     {
-      "title": "Moto G68 5G cambiaría MediaTek por un Snapdragon 6 Gen 5",
-      "url": "https://www.enter.co/smartphones/moto-g68-5g-snapdragon-6-gen-5-moto-g67-g77/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-23T18:45:12Z",
-      "summary": "Motorola estaría preparando una reorganización de su gama media que no se limitaría a renovar el procesador de uno de sus celulares. Los primeros indicios del Moto G68 5G apuntan a una unificación de dos escalones de su catálogo, acompañada de mejoras en la capacidad de procesamiento y una nueva configuración de memoria. Un registro […]"
-    },
-    {
       "title": "¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos",
       "url": "https://hipertextual.com/mobile/nothing-podria-lanzar-su-propio-portatil-y-movil-plegable/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-12-23T16:13:16Z",
       "summary": "Nothing podría estar preparando una muy ambiciosa expansión de su catálogo de dispositivos. Un vídeo promocional de la compañía ha revelado los presuntos planes de la compañía para incursionar en nuevas categorías de productos, entre las cuales se incluirían un ordenador portátil y un smartphone plegable. En una campaña en redes sociales, Nothing compartió un […] Seguir leyendo: ¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos"
-    },
-    {
-      "title": "Chips de IA: qué aprobó el Congreso de EE. UU. y qué paso falta",
-      "url": "https://www.enter.co/especiales/dev/exportacion-de-chips-de-ia-congreso-ee-uu/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-23T14:54:43Z",
-      "summary": "La exportación de chips de IA desde Estados Unidos podría quedar sujeta a nuevas reglas. La Cámara de Representantes aprobó el proyecto S. 6088 el 21 de diciembre por 331 votos a favor y ninguno en contra. El Senado ya lo había aprobado. El texto final está disponible, pero hasta el cierre de esta nota […]"
     },
     {
       "title": "La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft",
