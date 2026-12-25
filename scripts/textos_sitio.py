@@ -10,6 +10,9 @@ se encuentra, el script avisa en la publicación pero no la detiene.
 
 Uso (lo corre scripts/build-site.sh): python3 scripts/textos_sitio.py dist
 """
+import html as html_lib
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -367,6 +370,60 @@ def precargar_fuentes(base: Path) -> int:
     return avisos
 
 
+# Datos estructurados (JSON-LD) de Inicio, pedidos por el usuario el 25/12/2026 (/seo datos-estructurados).
+# Le dicen a Google quién es la empresa (Organization) y qué nombre mostrar para el sitio (WebSite).
+# Se usa Organization y no LocalBusiness: los técnicos son independientes por ciudad y no hay una
+# sede abierta al público (no se declaran sedes que no existen). Solo datos que la página muestra:
+# sin dirección, teléfono, horarios, reseñas ni redes. El correo se deja fuera a propósito (es
+# personal y está pendiente usar un alias). La descripción se toma de la meta description de Inicio
+# al compilar, para que siempre coincidan. La CSP no lo bloquea: es un bloque de datos, no un script.
+SITIO = "https://www.infinitysystems.tech/"
+ESPECIALIDADES = [
+    "Soporte técnico y mantenimiento",
+    "Redes e infraestructura",
+    "Consultoría tecnológica",
+    "Desarrollo de software",
+    "Ciberseguridad",
+]
+
+
+def datos_estructurados(base: Path) -> int:
+    ruta = base / "index.html"
+    if not ruta.exists():
+        return 0
+    html = ruta.read_text(encoding="utf-8")
+    if "application/ld+json" in html:
+        return 0
+    descripcion = re.search(r'<meta name="description" content="([^"]*)"', html)
+    if not descripcion or "</head>" not in html:
+        print("Aviso: en index.html no se encontró la descripción o el </head> para los datos estructurados.")
+        return 1
+    organizacion = {
+        "@type": "Organization",
+        "@id": SITIO + "#organizacion",
+        "name": "Infinity Systems",
+        "slogan": "Tecnología en buenas manos",
+        "url": SITIO,
+        "logo": SITIO + "public/img/logo-completo.webp",
+        "description": html_lib.unescape(descripcion.group(1)),
+        "areaServed": {"@type": "Country", "name": "Colombia"},
+        "knowsAbout": ESPECIALIDADES,
+    }
+    sitio = {
+        "@type": "WebSite",
+        "@id": SITIO + "#sitio",
+        "name": "Infinity Systems",
+        "url": SITIO,
+        "inLanguage": "es-CO",
+        "publisher": {"@id": SITIO + "#organizacion"},
+    }
+    datos = json.dumps({"@context": "https://schema.org", "@graph": [organizacion, sitio]}, ensure_ascii=False)
+    datos = datos.replace("</", "<\\/")  # que ningún texto pueda cerrar la etiqueta <script>
+    bloque = f'<script type="application/ld+json">{datos}</script>\n'
+    ruta.write_text(html.replace("</head>", bloque + "</head>", 1), encoding="utf-8")
+    return 0
+
+
 def agregar_boton_secundario(html: str) -> str:
     """Inserta «Últimas noticias» después del botón principal de la portada."""
     inicio = html.find(PORTADA_CONTENEDOR_DESPUES)
@@ -401,6 +458,7 @@ def main(carpeta: str) -> None:
     print(f"Logos oficiales aplicados ({aplicar_logos(base)} avisos).")
     print(f"Precarga de fuentes aplicada ({precargar_fuentes(base)} avisos).")
     print(f"Subtítulos agregados a {subtitulos_videos(base)} videos de fondo.")
+    print(f"Datos estructurados de Inicio aplicados ({datos_estructurados(base)} avisos).")
 
 
 if __name__ == "__main__":
