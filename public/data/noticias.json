@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:43:32Z",
+  "updatedAt": "2026-12-25T18:42:28Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -18,28 +18,101 @@
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 10
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 7
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": true,
-      "itemCount": 1
+      "ok": false,
+      "itemCount": 0,
+      "error": "Feed contained no usable articles"
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 5
     }
   ],
   "articles": [
+    {
+      "title": "¿Qué es DevOps y por qué es clave en las empresas tecnológicas?",
+      "url": "https://www.enter.co/especiales/dev/que-es-devops-como-funciona/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-25T16:11:52Z",
+      "summary": "Entender qué es DevOps ayuda a comprender cómo las empresas tecnológicas pueden lanzar nuevas funciones sin interrumpir sus servicios digitales. Este modelo integra el desarrollo de software con las operaciones informáticas para reducir los tiempos de entrega, detectar errores y mejorar el funcionamiento de los productos tecnológicos. Su nombre surge de la combinación de Development […]"
+    },
+    {
+      "title": "Ataque a Interbank con IA: qué pasó y qué devolverá el banco",
+      "url": "https://www.enter.co/empresas/seguridad/ataque-a-interbank-con-ia-que-paso-y-que-devolvera/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T14:16:29Z",
+      "summary": "El ataque a Interbank no fue un mantenimiento programado. El banco peruano confirmó que el 20 de diciembre detectó una amenaza digital potenciada por inteligencia artificial y decidió apagar temporalmente sus canales. Durante dos días hubo clientes sin acceso normal a la aplicación, la web o los cajeros. Según la agencia EFE, los cajeros y […]"
+    },
+    {
+      "title": "Que le roben tus datos a una empresa tiene un castigo ejemplar (sobre el papel): esto es lo que dice la ley",
+      "url": "https://www.xataka.com/seguridad/que-le-roben-tus-datos-a-empresa-tiene-castigo-ejemplar-papel-esto-que-dice-ley",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-25T14:00:27Z",
+      "summary": "Acompañadme en esta triste historia. En marzo de 2021, un ransomware tumbó el SEPE . La Agencia Española de Protección de Datos investigó el caso y concluyó que el organismo \"no disponía de las medidas de seguridad razonables\" y que, además, había avisado tarde. El castigo fue un apercibimiento, es decir, un toque de atención por escrito. En 2024 le tocó a France Travail, que viene a ser el SEPE francés, y quedaron expuestos los datos de quienes se habían inscrito en los últimos 20 años. El pasa"
+    },
+    {
+      "title": "Estafas en Navidad: Que el regalo no venga de una tienda falsa hecha con IA",
+      "url": "https://impactotic.co/ciberseguridad/estafas-en-navidad-tiendas-falsas-ia/",
+      "source": "Impacto TIC",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-25T13:30:00Z",
+      "summary": "Un profesor de la Universidad Europea advierte que la apariencia profesional de una tienda en línea ya no garantiza que sea real. En Colombia, los delitos informáticos crecieron 35 % entre enero y octubre de 2026."
+    },
+    {
+      "title": "Nubank y ChatGPT ya se conectan: qué puede hacer la IA con tu cuenta",
+      "url": "https://www.enter.co/fintech/nubank-y-chatgpt-que-puede-hacer-la-ia-con-la-cuenta/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T13:07:59Z",
+      "summary": "La conexión entre Nubank y ChatGPT ya permite que algunos clientes en Brasil consulten su cuenta desde una conversación. El banco digital presentó la función el 14 de diciembre y también admite asistentes como Claude y Grok. El cambio es relevante porque otros bancos grandes bloquean a los agentes externos. Nubank, en cambio, les abre […]"
+    },
+    {
+      "title": "Discord y Xbox están rehaciendo sus apps con el mismo lenguaje. En plena crisis de RAM, es una noticia fabulosa",
+      "url": "https://www.xataka.com/aplicaciones/discord-xbox-estan-rehaciendo-sus-apps-lenguaje-plena-crisis-ram-noticia-fabulosa",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T12:30:25Z",
+      "summary": "La app de Xbox para PC tarda, según Xbox, 10,7 segundos en llegar a la pantalla de inicio en una ROG Ally X20 . Con el rediseño de noviembre, la espera baja a 4,6 segundos y, con la versión que acaban de reescribir en Rust, a 1,7. Esta nueva versión llega apenas unos días después de que Discord desplegase una versión de su app rehecha desde cero con el mismo lenguaje de programación. Un lenguaje de cuyo nacimiento tiene culpa, en parte, un ascensor. Qué ha pasado . A principios de noviembre, Sta"
+    },
+    {
+      "title": "La IA ha entrado de lleno en los despachos de abogados: \"En hacer un burofax tardo cinco minutos y antes eran horas\"",
+      "url": "https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-25T10:00:27Z",
+      "summary": "Desde hace tiempo, los juristas que habitan el proceloso mundo de la IA lo venían avisando: el derecho es un área ideal para esta tecnología. Lo es la programación, lo son las matemáticas, que son disciplinas acotadas por reglas fijas. ¿Pero el derecho? En realidad, el ámbito jurídico tiene como materia prima un lenguaje muy estructurado y basado en reglas concretas. Y esto hace que sea uno de los ámbitos donde más ha crecido la IA. Según el Libro Blanco sobre IA y abogacía , publicado por del C"
+    },
+    {
+      "title": "Tendencias de IA para 2027: Más del 40 % de los proyectos con agentes se cancelaría, según Gartner",
+      "url": "https://impactotic.co/inteligencia-artificial/tendencias-ia-2027-agentes-gartner-idc/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-24T22:00:00Z",
+      "summary": "Gartner prevé que más del 40 % de los proyectos de IA agéntica se cancele antes de terminar 2027. Bluetab, del grupo IBM, identifica 5 prioridades para ese año, de los agentes al retorno."
+    },
+    {
+      "title": "Ciberataques a la Cámara: reportó 322.516 durante el debate de la Ley de Rescate",
+      "url": "https://impactotic.co/ciberseguridad/ciberataques-a-la-camara-representantes-plenaria/",
+      "source": "Impacto TIC",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-24T20:00:00Z",
+      "summary": "La Cámara de Representantes reportó 322.516 ataques cibernéticos en 6 horas de la plenaria del 17 de diciembre de 2026. Según la entidad, ninguno alteró la votación, pero no precisó su tipo ni origen."
+    },
     {
       "title": "SpaceX admite que frenó Starlink en Ucrania: supuestamente se estaban saltando las normas, pero Ucrania lo niega",
       "url": "https://www.xataka.com/espacio/spacex-admite-que-freno-starlink-ucrania-supuestamente-se-estaban-saltando-normas-ucrania-niega",
@@ -62,7 +135,8 @@
       "source": "Genbeta",
       "category": "consultoria",
       "publishedAt": "2026-12-24T12:00:27Z",
-      "summary": "Iniciar acciones de bienestar en la empresa, como poner frutas en la oficina u organizar talleres de mindfulness , está al alcance del departamento de recursos humanos de una compañía. Pero para Carlos Piera Serra lo complicado viene ahora. ¿Y qué impacto tiene esta acción en sus trabajadores? ¿Ha cambiado algo en su día a día? Además de estas acciones, incluye la recogida de residuos plásticos en la playa como algo que puede ser positivo por sí mismo. Cuando este tipo de acciones se presentan a"
+      "summary": "Iniciar acciones de bienestar en la empresa, como poner frutas en la oficina u organizar talleres de mindfulness , está al alcance del departamento de recursos humanos de una compañía. Pero para Carlos Piera Serra lo complicado viene ahora. ¿Y qué impacto tiene esta acción en sus trabajadores? ¿Ha cambiado algo en su día a día? Además de estas acciones, incluye la recogida de residuos plásticos en la playa como algo que puede ser positivo por sí mismo. Cuando este tipo de acciones se presentan a",
+      "stale": true
     },
     {
       "title": "La DGT amplía los plazos de multas y trámites tras el ciberataque: \"hasta que los servicios se puedan restablecer de forma segura\"",
@@ -87,22 +161,6 @@
       "category": "redes",
       "publishedAt": "2026-12-24T10:00:00Z",
       "summary": "Los centros de datos de Amazon en Aragón son noticia. Y no por su generación de empleo, capacidad o impacto económico. La clave está en su uso de los recursos hídricos . Para ser más precisos, cuánta agua consumirá y (sobre todo) cuándo la consumirá. Con los embalses arrancando diciembre por debajo de la media del último lustro, iAgua ha revelado que Amazon planea enfriar dos centros de datos de Zaragoza echando mano del Canal Imperial durante los meses de verano. ¿Qué ha pasado? La noticia la h"
-    },
-    {
-      "title": "España se queda sin estrenar coches: el ciberataque a la DGT frena las matriculaciones hasta nuevo aviso",
-      "url": "https://www.xataka.com/movilidad/espana-se-queda-estrenar-coches-ciberataque-a-dgt-frena-matriculaciones",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-24T08:30:00Z",
-      "summary": "Hace tres díamos contábamos que la Dirección General de Tráfico había sufrido un ciberataque . Hasta aquí, y habida cuenta de la realidad que nos rodea desde hace unas semanas, desgraciadamente dentro de lo esperable. Cuando eso pasa, es normal que algunos servicios quedan en stand by como medida de seguridad, como le pasó recientemente al Tesoro francés , que desactivó sus sistemas informáticos. En España también está pasando en la DGT: ha paralizado las matriculaciones hasta nuevo aviso, tanto"
-    },
-    {
-      "title": "Endesa empezó 2026 con un ciberataque. Lo va a cerrar con otro acceso no autorizado: nombre, teléfono y DNI, robados",
-      "url": "https://www.xataka.com/seguridad/endesa-empezo-2026-ciberataque-va-a-cerrar-acceso-no-autorizado-nombre-telefono-dni-robados",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-24T06:47:00Z",
-      "summary": "El 13 de enero de este año contábamos que Endesa había sufrido un ciberataque . Pues bien, la empresa energética se va a despedir con otro ciberataque, de acuerdo con una carta a sus clientes que se ha filtrado en Twitter y de la que se han hecho eco medios como BandaAncha . Al parecer, un ataque a un proveedor de Endesa, encargado de gestionar la firma digital de contratos por correo electrónico y SMS, ha permitido el acceso no autorizado a importantes datos personales, como nombre y apellidos,"
     },
     {
       "title": "Ley de Chips de IA: el Congreso de Estados Unidos aprueba 331-0 para frenarlos en China",
@@ -137,14 +195,6 @@
       "summary": "Motorola estaría preparando una reorganización de su gama media que no se limitaría a renovar el procesador de uno de sus celulares. Los primeros indicios del Moto G68 5G apuntan a una unificación de dos escalones de su catálogo, acompañada de mejoras en la capacidad de procesamiento y una nueva configuración de memoria. Un registro […]"
     },
     {
-      "title": "Qué fácil es echarle la culpa a la IA de los ciberataques con la casa sin barrer",
-      "url": "https://www.xataka.com/opinion/que-facil-echarle-culpa-a-ia-ciberataques-casa-barrer",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-23T17:30:29Z",
-      "summary": "Abrir el correo electrónico en España desde este mes de diciembre se ha convertido en un deporte de riesgo. En cuestión de días hemos encadenado avisos de seguridad en Redsys (con unas 500.000 tarjetas potencialmente expuestas en pleno Cyber Monday), Aena, SEUR, Renfe, LaLiga, Booking, Red.es, la DGT y hasta en la Sede Electrónica de la Agencia Tributaria. No es que parezca que haya muchos ciberataques, es que los está habiendo: la Agencia Española de Protección de Datos (AEPD) acumula más de 7."
-    },
-    {
       "title": "¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos",
       "url": "https://hipertextual.com/mobile/nothing-podria-lanzar-su-propio-portatil-y-movil-plegable/",
       "source": "Hipertextual",
@@ -161,14 +211,6 @@
       "summary": "La exportación de chips de IA desde Estados Unidos podría quedar sujeta a nuevas reglas. La Cámara de Representantes aprobó el proyecto S. 6088 el 21 de diciembre por 331 votos a favor y ninguno en contra. El Senado ya lo había aprobado. El texto final está disponible, pero hasta el cierre de esta nota […]"
     },
     {
-      "title": "Dos investigadores han buscado grietas en los agentes de IA de Anthropic. Han encontrado al empleado con todas las llaves de la oficina",
-      "url": "https://www.xataka.com/robotica-e-ia/dos-investigadores-han-buscado-grietas-agentes-ia-anthropic-han-encontrado-al-empleado-todas-llaves-oficina",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-23T14:30:26Z",
-      "summary": "Los agentes internos de Anthropic podrían haber saboteado su propia supervisión sin que nadie los pillara . O al menos eso cree factible METR, una organización que evalúa los riesgos de la IA y que fue escogida por Anthropic para ello, con una condición: que los agentes hubieran querido hacer el sabotaje. Qué ha ocurrido . Dos investigadores de METR han estado trabajando en la empresa durante unos dos meses, del 8 de octubre al 11 de diciembre. Querían saber si un agente era capaz de poner en ma"
-    },
-    {
       "title": "La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft",
       "url": "https://hipertextual.com/videojuegos/xbox-portatil-basada-series-s/",
       "source": "Hipertextual",
@@ -177,28 +219,12 @@
       "summary": "A pesar de lo que indica su nombre, la Asus ROG Xbox Ally no es realmente una Xbox portátil sino un mini PC con Windows. Los rumores de que Microsoft prepara una versión handheld de su consola existen desde hace años, pero un fanático optó por dejar de esperar y tomar el asunto con sus […] Seguir leyendo: La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft"
     },
     {
-      "title": "Apple ha corregido un fallo en las copias de seguridad del iPhone. Cree que pudo usarse en un ataque \"extremadamente sofisticado\"",
-      "url": "https://www.xataka.com/seguridad/apple-ha-corregido-fallo-copias-seguridad-iphone-cree-que-pudo-usarse-ataque-extremadamente-sofisticado",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-23T13:30:37Z",
-      "summary": "Diciembre está dejando una sensación de inseguridad digital difícil de ignorar. En pocas semanas, un ciberataque a Redsys , expuso los datos de unas 500.000 tarjetas. Después, llegaron las incidencias de seguridad en Renfe y la DGT tuvo que limitar sus servicios en internet. En medio de ese clima de preocupación, un aviso de Apple ha vuelto a encender las alarmas, esta vez por un fallo en el iPhone y el iPad que ya tiene lista una solución. La inquietud viene de cómo pudo usarse ese fallo . Tal "
-    },
-    {
       "title": "Google, no te detengas en las escuelas: da a todos la opción de elegir sobre la IA en la búsqueda",
       "url": "https://impactotic.co/gobierno/politicas-tic/ia-en-la-busqueda-google-control-usuarios/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-23T13:30:00Z",
       "summary": "EFF pide a Google que permita a todas las personas desactivar la IA en la búsqueda, no solo a las escuelas. El 17 de diciembre de 2026, la organización planteó 4 requisitos tras el acuerdo de Google con la FTC."
-    },
-    {
-      "title": "Compensación de Emcali por fallas de internet: ¿quiénes la recibirán?",
-      "url": "https://www.enter.co/colombia/compensacion-de-emcali-fallas-internet-cali/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-23T13:22:17Z",
-      "summary": "La compensación de Emcali por las fallas recientes de internet en Cali dependerá de las condiciones de cada caso. La empresa informó que estabilizó su red después de una contingencia que afectó la calidad del servicio de unos 10.000 usuarios. Esa cifra incluye problemas de navegación y no significa que todos vayan a recibir un […]"
     },
     {
       "title": "Súper oferta: el MacBook Neo baja su precio por Navidad hasta su mínimo histórico",
@@ -233,14 +259,6 @@
       "summary": "Google reconoció que los buscadores con IA están perjudicando el tráfico de la web. El gigante tecnológico dijo que cada vez menos usuarios hacen clic en los enlaces originales cuando un buscador con IA les ofrece la respuesta. Las declaraciones ya generaron polémica y provocaron que Google diera marcha atrás y matizara sus afirmaciones. De […] Seguir leyendo: Google reconoce que su IA está cambiando internet para mal"
     },
     {
-      "title": "Ahora puedes ejecutar Linux de forma nativa en tu MacBook Neo sin renunciar a macOS",
-      "url": "https://hipertextual.com/apple/macbook-neo-linux-aurora-silicon/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-22T20:45:00Z",
-      "summary": "Si tienes un MacBook Neo y le das vueltas a la idea de probar Linux, Aurora Silicon quiere ser tu salvación. La beta pública de este proyecto ya se encuentra disponible y permite elegir entre seis distribuciones para instalar de forma nativa en el portátil de Apple con chip de iPhone. Y lo mejor de […] Seguir leyendo: Ahora puedes ejecutar Linux de forma nativa en tu MacBook Neo sin renunciar a macOS"
-    },
-    {
       "title": "Cuando los chatbots se convierten en “motores de respuestas”, IA, geopolítica y verdad",
       "url": "https://impactotic.co/innovacion/motores-de-respuestas-chatbots-balcanes-geopolitica/",
       "source": "Impacto TIC",
@@ -249,52 +267,12 @@
       "summary": "Un informe de ADS/Hibrid.info probó 100 preguntas políticas en ChatGPT, DeepSeek y Alice sobre los Balcanes Occidentales. Los chatbots como motores de respuestas acertaron en general, pero ninguno fue neutral (Global Voices, 20 de noviembre de 2026)."
     },
     {
-      "title": "Motorola prepara un dispositivo que parece un colgante, pero esconde una cámara y mucha IA",
-      "url": "https://hipertextual.com/inteligencia-artificial/moto-ai-pin-filtracion-camara-4k-inteligencia-artificial/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T19:31:20Z",
-      "summary": "Motorola está trabajando en su propio AI Pin, un dispositivo que se lleva en la ropa y que utiliza una cámara para interpretar lo que ocurre a nuestro alrededor. El fabricante ha decidido entrar a la carrera de los wearables con IA con el Moto AI Pin, un accesorio que nos recuerda a lo que […] Seguir leyendo: Motorola prepara un dispositivo que parece un colgante, pero esconde una cámara y mucha IA"
-    },
-    {
-      "title": "IA local: cómo analizar documentos y proteger tus datos con iBoomto AI",
-      "url": "https://www.enter.co/especiales/dev/ia-local-como-analizar-documentos-y-proteger-tus-datos-con-iboomto-ai/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T14:37:08Z",
-      "summary": "La IA local permite resumir informes, comparar contratos y consultar documentos sin enviar su contenido a servidores externos. A diferencia de los asistentes que funcionan en la nube, estos sistemas ejecutan los modelos de inteligencia artificial directamente en el computador, incluso sin conexión a internet. Esta posibilidad resulta especialmente útil cuando se trabaja con información […]"
-    },
-    {
-      "title": "OpenAI Voyager: quién podrá usar GPT-Ada y cómo pedir acceso",
-      "url": "https://www.enter.co/especiales/dev/openai-voyager-gpt-ada-acceso/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T12:47:31Z",
-      "summary": "OpenAI Voyager es un programa de acceso temprano para empresas y organizaciones de investigación. Su primer modelo es GPT-Ada. OpenAI anunció que empezará con un grupo reducido de socios y que adaptará cada colaboración al problema que la organización quiera resolver. Por eso, el anuncio no equivale a una nueva opción disponible para todos en […]"
-    },
-    {
       "title": "La Inteligencia Artificial, personaje del año: entre la promesa del desarrollo y el abismo de la superinteligencia",
       "url": "https://impactotic.co/opinion/superinteligencia-artificial-riesgos-caso-eim1-openai/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-21T23:11:50Z",
       "summary": "La superinteligencia artificial centra el debate tras el reporte que OpenAI publicó el 20 de diciembre de 2026. Nicola Stornelli plantea 4 pilares para gobernar la IA desde América Latina."
-    },
-    {
-      "title": "Política de IA de Colombia ocupa el puesto 7 en el mundo y su infraestructura el 67, según Oxford Insights",
-      "url": "https://impactotic.co/gobierno/politica-de-ia-colombia-indice-2026/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-21T22:26:25Z",
-      "summary": "El índice que Oxford Insights publicó el 15 de diciembre de 2026 ubica a Colombia en el puesto 46 entre 196 países. Su política de Inteligencia Artificial puntúa alto; la infraestructura, mucho menos."
-    },
-    {
-      "title": "Los líderes de la IA dicen querer transparencia: esta es una métrica con la que podrían empezar",
-      "url": "https://impactotic.co/innovacion/lideres-de-la-ia-transparencia-metrica-computo/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-21T16:59:33Z",
-      "summary": "El 7 de diciembre de 2026, Our World in Data propuso que los líderes de la IA publiquen el cómputo usado para entrenar sus modelos: casi ningún modelo de frontera tiene cifras directas."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
