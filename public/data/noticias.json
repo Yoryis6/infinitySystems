@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T00:57:42Z",
+  "updatedAt": "2026-12-26T17:39:49Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 12
     },
     {
       "name": "Impacto TIC",
@@ -24,7 +24,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 9
     },
     {
       "name": "Genbeta",
@@ -42,12 +42,108 @@
   ],
   "articles": [
     {
+      "title": "Coinbase confirma que un error en depósitos permitió sacar dinero de la empresa",
+      "url": "https://www.enter.co/fintech/error-de-coinbase-depositos-fondos-clientes/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-26T16:20:29Z",
+      "summary": "Un error de Coinbase en el procesamiento de depósitos permitió a un atacante llevarse dinero de la propia compañía. El exchange de criptomonedas lo confirmó el 25 de diciembre. La empresa asegura que los fondos de los clientes no resultaron afectados. Jeff Lunglhofer, director de seguridad de Coinbase, explicó en X que se trató de […]"
+    },
+    {
+      "title": "Familias y colegios tienen hasta enero para opinar sobre niños en internet",
+      "url": "https://www.enter.co/chips-bits/consulta-del-mintic-ninos-en-internet-plazo/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-26T15:35:49Z",
+      "summary": "La consulta del MinTIC sobre la protección de niñas, niños y adolescentes en internet recibirá aportes hasta el 20 de enero de 2027. El plazo inicial vencía este 26 de diciembre y el Ministerio de las TIC decidió ampliarlo. El objetivo es recoger ideas para una política pública de entornos digitales sanos y seguros. Pueden […]"
+    },
+    {
+      "title": "Nube y hosting pagarán IVA del 5 % en Colombia desde 2028",
+      "url": "https://www.enter.co/chips-bits/iva-a-la-nube-colombia-2028/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-26T15:05:22Z",
+      "summary": "El IVA a la nube en Colombia quedó fijado en 5 % a partir de 2028. Así lo establece la Ley 2646 de 2026, conocida como Ley de Rescate Económico, que el presidente Abelardo De La Espriella sancionó el 24 de diciembre. La tarifa cubre el suministro de páginas web, los servidores o hosting, la […]"
+    },
+    {
+      "title": "Los chats de Copilot sin migrar se quedarán atrás después del 31 de diciembre",
+      "url": "https://www.enter.co/chips-bits/chats-de-copilot-como-conservarlos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T14:50:07Z",
+      "summary": "Para conservar los chats de Copilot, las personas con cuenta personal deben iniciar sesión en la aplicación actualizada antes de que termine el 31 de diciembre de 2026. Ese paso también traslada otros contenidos compatibles. Lo que no se haya trasladado antes de esa fecha ya no podrá migrarse. El plazo aplica a quienes entran […]"
+    },
+    {
+      "title": "España garantizará internet de 100 Mbps desde enero de 2027",
+      "url": "https://www.enter.co/chips-bits/internet-de-100-mbps-minimo-espana-2027/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-26T14:48:30Z",
+      "summary": "El internet de 100 Mbps pasará a ser la velocidad mínima garantizada por el servicio universal en España a partir del 1 de enero de 2027. Hasta ahora el mínimo era de 10 Mbps. El cambio está en el Real Decreto 1026/2026, publicado en el BOE el 19 de noviembre. El reglamento fija además una […]"
+    },
+    {
+      "title": "Red 5G de Claro: 45 municipios nuevos y cómo saber si ya tienes señal",
+      "url": "https://www.enter.co/colombia/red-5g-de-claro-nuevos-municipios/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-26T14:25:03Z",
+      "summary": "La red 5G de Claro llegará a 45 ciudades y municipios más de Colombia, con lo que la operadora cierra 2026 con presencia en más de 150 territorios. La compañía anunció la expansión el 22 de diciembre y abarca 20 departamentos. Entre las nuevas localidades están Copacabana y Dabeiba, en Antioquia; Girardot y Madrid, en […]"
+    },
+    {
+      "title": "Mientras Aragón se llena de centros de datos, Barcelona los frena en seco: un año para pensar dónde le caben",
+      "url": "https://www.xataka.com/robotica-e-ia/aragon-se-llena-centros-datos-barcelona-frena-seco-ano-para-pensar-donde-le-caben",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-26T13:30:27Z",
+      "summary": "Son una de las construcciones más polémicas y, a la vez, más prolíficas y en el estado español hay unos cuantos y otros tantos que están por llegar en los próximos meses. Pero ni están distribuidos de forma uniforme ni todas las comunidades autónomas tienen tan claro como Aragón que les interesan. Y quien dice comunidades, dice ciudades tan importantes como Barcelona. En la ciudad condal no habrá nuevas licencias para centros de datos en 2027 (salvo sorpresa). Sin centros de datos . Eso sí, es u"
+    },
+    {
+      "title": "Eva Ivars, CEO de Afflelou España: \"Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\"",
+      "url": "https://www.xataka.com/robotica-e-ia/eva-ivars-ceo-afflelou-espana-hoy-sale-caro-poner-agente-ia-al-telefono-que-contratar-a-persona",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T10:00:29Z",
+      "summary": "Eva Ivars, consejera delegada de la cadena de ópticas Afflelou en España y Portugal, planteaba desde su cuenta de LinkedIn una pregunta sobre los agentes de IA. \"¿Por qué nadie está hablando de esto? Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\", escribió la directiva. \"Estamos viendo compañías obsesionadas con quitar personas de en medio para acabar pagando más dinero por ofrecer un peor servicio. En negocios donde escuchar y entender de verdad a quien tien"
+    },
+    {
+      "title": "La paradoja de la innovación europea, en un mapa: tiene ciencia pero faltan empresas",
+      "url": "https://www.xataka.com/empresas-y-economia/paradoja-innovacion-europea-mapa-tiene-ciencia-faltan-empresas",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-26T09:00:27Z",
+      "summary": "Europa tiene universidades prestigiosas y grandes hallazgos (pasados y presentes) que demuestran el buen hacer de su investigación. Ahora bien, la I+D+i es una cosa y otra muy distinta que esas innovaciones se acaben convirtiendo en empresas punteras. El informe Draghi de 2024 es una losa: casi el 30% de los unicornios made in Europa nacidos entre 2008 y 2021 movieron su actividad fuera del viejo continente (la mayoría, a EEUU) y solo un tercio de los inventos y patentes nacidos de universidades"
+    },
+    {
+      "title": "Microsoft lleva 15 años frenando los SSD: Windows 11 prepara su driver NVMe nativo con hasta un 65% más de velocidad",
+      "url": "https://www.xataka.com/aplicaciones/microsoft-lleva-15-anos-frenando-ssd-windows-11-prepara-su-driver-nvme-nativo-65-velocidad",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-26T08:43:03Z",
+      "summary": "Hace más o menos un año, Windows Server añadió la compatibilidad nativa con las operaciones de entrada y salida NVME. Eso es exactamente 14 años después de esta tecnología se lanzara. ¿El resultado? Se redujo el uso de CPU hasta un 47% y mejoró el rendimiento de lectura aleatoria hasta un 78%. De hecho, en ese momento algunos usuarios descubrieron cómo llevarlo a las versiones de Windows para uso doméstico, aunque Microsoft bloqueó ese truco del Registro. Pues bien, ya no va a hacer falta trucos"
+    },
+    {
+      "title": "Iberia e Ikea confirman la pesadilla en Navidad por los ciberataques: una maleta perdida o una reseña pueden acabar en fraude",
+      "url": "https://www.xataka.com/seguridad/iberia-e-ikea-confirman-pesadilla-navidad-ambos-ciberataques-dejan-expuestos-datos-clientes",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-26T07:33:00Z",
+      "summary": "Lo advirtió el CERT-EU y se está confirmando: los ciberataques no van a cesar en Navidad, más bien al contrario. En las últimas horas hemos conocido que Ikea ha sufrido un incidente de seguridad (aquí la novedad es el aviso a clientes en España, la brecha está confirmada desde el 17) relativo al sistema de reseñas de su proveedor Yotpo e Iberia ha avisado a algunos clientes de un acceso no autorizado a un repositorio alojado y gestionado por un tercero y que afecta a su sistema de equipaje perdi"
+    },
+    {
+      "title": "Casi todos los PC de los 90 tenían un botón \"Turbo\". Su función original era hacerlos más lentos",
+      "url": "https://www.xataka.com/historia-tecnologica/casi-todos-pc-90-tenian-boton-turbo-su-funcion-original-era-hacerlos-lentos",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-26T07:00:27Z",
+      "summary": "Si tienes más de 35 años, posiblemente recuerdes que la mayoría de los PC antiguos tenían un botón llamado ' Turbo '. Este adicional, situado generalmente en la parte frontal de la torre del ordenador, no era un detalle simplemente estético o un recurso de marketing, aunque sí tenía cierta porción de esto último. En la actualidad, salvo algunas excepciones por parte de Intel y sus CPU Alder Lake , el concepto de 'Turbo' ha desaparecido. No obstante, en este artículo nos gustaría remontarnos déca"
+    },
+    {
       "title": "Bogotá tendrá en 2027 un torneo universitario de startups con cupo a Seúl",
       "url": "https://www.enter.co/startups/competencia-de-startups-en-bogota-gssc-seul-2027/",
       "source": "Enter.co",
       "category": "consultoria",
       "publishedAt": "2026-12-25T23:16:07Z",
-      "summary": "La primera competencia de startups en Bogotá de la Global Student Startup Competition (GSSC) se hará en 2027. Se llamará Colombia Championship y uno de los equipos universitarios ganará un cupo para competir en mayo en Seúl, Corea del Sur. Según los organizadores, será la primera competencia regional de GSSC en Suramérica. Ya hay universidades […]"
+      "summary": "La primera competencia de startups en Bogotá de la Global Student Startup Competition (GSSC) se hará en 2027. Se llamará Colombia Championship y uno de los equipos universitarios ganará un cupo para competir en mayo en Seúl, Corea del Sur. Las aplicaciones están abiertas hasta el 5 de enero, según el afiche de la convocatoria. […]"
     },
     {
       "title": "Las transferencias sin CLABE ya deben estar en las apps bancarias de México",
@@ -90,14 +186,6 @@
       "summary": "Entender qué es DevOps ayuda a comprender cómo las empresas tecnológicas pueden lanzar nuevas funciones sin interrumpir sus servicios digitales. Este modelo integra el desarrollo de software con las operaciones informáticas para reducir los tiempos de entrega, detectar errores y mejorar el funcionamiento de los productos tecnológicos. Su nombre surge de la combinación de Development […]"
     },
     {
-      "title": "Ataque a Interbank con IA: qué pasó y qué devolverá el banco",
-      "url": "https://www.enter.co/empresas/seguridad/ataque-a-interbank-con-ia-que-paso-y-que-devolvera/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T14:16:29Z",
-      "summary": "El ataque a Interbank no fue un mantenimiento programado. El banco peruano confirmó que el 20 de diciembre detectó una amenaza digital potenciada por inteligencia artificial y decidió apagar temporalmente sus canales. Durante dos días hubo clientes sin acceso normal a la aplicación, la web o los cajeros. Según la agencia EFE, los cajeros y […]"
-    },
-    {
       "title": "Que le roben tus datos a una empresa tiene un castigo ejemplar (sobre el papel): esto es lo que dice la ley",
       "url": "https://www.xataka.com/seguridad/que-le-roben-tus-datos-a-empresa-tiene-castigo-ejemplar-papel-esto-que-dice-ley",
       "source": "Xataka",
@@ -112,14 +200,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-25T13:30:00Z",
       "summary": "Un profesor de la Universidad Europea advierte que la apariencia profesional de una tienda en línea ya no garantiza que sea real. En Colombia, los delitos informáticos crecieron 35 % entre enero y octubre de 2026."
-    },
-    {
-      "title": "Nubank y ChatGPT ya se conectan: qué puede hacer la IA con tu cuenta",
-      "url": "https://www.enter.co/fintech/nubank-y-chatgpt-que-puede-hacer-la-ia-con-la-cuenta/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T13:07:59Z",
-      "summary": "La conexión entre Nubank y ChatGPT ya permite que algunos clientes en Brasil consulten su cuenta desde una conversación. El banco digital presentó la función el 14 de diciembre y también admite asistentes como Claude y Grok. El cambio es relevante porque otros bancos grandes bloquean a los agentes externos. Nubank, en cambio, les abre […]"
     },
     {
       "title": "Discord y Xbox están rehaciendo sus apps con el mismo lenguaje. En plena crisis de RAM, es una noticia fabulosa",
@@ -154,14 +234,6 @@
       "summary": "La Cámara de Representantes reportó 322.516 ataques cibernéticos en 6 horas de la plenaria del 17 de diciembre de 2026. Según la entidad, ninguno alteró la votación, pero no precisó su tipo ni origen."
     },
     {
-      "title": "SpaceX admite que frenó Starlink en Ucrania: supuestamente se estaban saltando las normas, pero Ucrania lo niega",
-      "url": "https://www.xataka.com/espacio/spacex-admite-que-freno-starlink-ucrania-supuestamente-se-estaban-saltando-normas-ucrania-niega",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-24T15:30:32Z",
-      "summary": "El 23 de diciembre, SpaceX reconoció que en octubre limitó la velocidad de Starlink en Ucrania, después de comprobar que estaban conectándose a su red con drones . Según la compañía de Elon Musk, el contrato con la Fuerza Aérea de Estados Unidos, que fue la que solicitó las conexiones para Ucrania, era para uso desde tierra y mar, no desde el aire. Por su lado, los funcionarios ucranianos han lamentado que esta decisión ha afectado a sus operaciones militares con Rusia, por lo que esto podría co"
-    },
-    {
       "title": "La CRC explica cómo desplegar redes de telecomunicaciones en áreas protegidas de Colombia con menor impacto",
       "url": "https://impactotic.co/micrositios-tic/impacto-eco/telecomunicaciones-en-areas-protegidas-colombia-guia-crc/",
       "source": "Impacto TIC",
@@ -179,44 +251,12 @@
       "stale": true
     },
     {
-      "title": "La DGT amplía los plazos de multas y trámites tras el ciberataque: \"hasta que los servicios se puedan restablecer de forma segura\"",
-      "url": "https://www.xataka.com/movilidad/prisa-para-pagar-multas-trafico-ciberataque-a-dgt-obliga-a-ampliar-todos-plazos",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-24T11:06:00Z",
-      "summary": "La Dirección General de Tráfico ha amanecido la mañana de nochebuena con un \"regalo\" para infractores en forma de notificación : se amplían los términos y los plazos de todos los procedimientos administrativos de la DGT acaecidos desde el 22 de diciembre, un día después de que el organismo comunicara que había sufrido un ciberataque . La medida seguirá vigente hasta que los servicios puedan restablecerse de forma segura. Vamos, que no tienes prisa ni para pagar tus multas pendientes, por poner u"
-    },
-    {
-      "title": "Entra en vigor la nueva norma en España: las empresas que reciben ayudas no pueden despedir a empleados por motivos económicos",
-      "url": "https://www.xataka.com/empresas-y-economia/esta-vigor-gobierno-ha-puesto-freno-a-despidos-motivos-economicos-empresas-que-reciben-ayudas-publicas",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-24T10:30:00Z",
-      "summary": "Aunque ningún momento es bueno para un despido, la Navidad es uno de los peores a nivel simbólico y psicológico. Los precios de la energía, que pesan en familias y empresas, siguen inusualmente altos por el conflicto en Oriente Medio. El Gobierno en funciones ha prorrogado hasta enero su apoyo a hogares y negocios y, con él, ha añadido un blindaje adicional para algunos empleos. Esa protección consiste en la prohibición de despedir por motivos económicos a empleados de empresas que reciban ayuda"
-    },
-    {
-      "title": "La opción de Amazon para enfriar dos centros de datos de Zaragoza en verano: echar mano de agua del Canal Imperial",
-      "url": "https://www.xataka.com/magnet/plan-amazon-para-enfriar-dos-centros-datos-zaragoza-verano-echar-mano-agua-canal-imperial",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-24T10:00:00Z",
-      "summary": "Los centros de datos de Amazon en Aragón son noticia. Y no por su generación de empleo, capacidad o impacto económico. La clave está en su uso de los recursos hídricos . Para ser más precisos, cuánta agua consumirá y (sobre todo) cuándo la consumirá. Con los embalses arrancando diciembre por debajo de la media del último lustro, iAgua ha revelado que Amazon planea enfriar dos centros de datos de Zaragoza echando mano del Canal Imperial durante los meses de verano. ¿Qué ha pasado? La noticia la h"
-    },
-    {
       "title": "Ley de Chips de IA: el Congreso de Estados Unidos aprueba 331-0 para frenarlos en China",
       "url": "https://impactotic.co/inteligencia-artificial/chips-de-ia-congreso-estados-unidos-ley-china/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-24T00:50:05Z",
       "summary": "En diciembre de 2026, el Congreso de Estados Unidos aprobó, con 331-0 en la Cámara, una ley que limita la venta a China de chips de IA y de equipos para fabricarlos. Pekín advirtió que responderá."
-    },
-    {
-      "title": "Los Redmi Note 18 llegarían como POCO M9 Pro y Redmi Note 17S Pro 5G",
-      "url": "https://www.enter.co/smartphones/los-redmi-note-18-llegarian-como-poco-m9-pro-y-redmi-note-17s-pro-5g/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-23T21:53:47Z",
-      "summary": "El mismo día de su lanzamiento en China, surgieron indicios de que los Redmi Note 18 podrían tener un destino comercial diferente fuera de ese país. Una nueva filtración apunta a que Xiaomi distribuiría parte de esta familia bajo otros nombres y con algunos cambios en sus especificaciones. Según la información difundida por PaperKing13 el […]"
     },
     {
       "title": "Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos",
