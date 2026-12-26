@@ -24,7 +24,7 @@ Revisa los archivos nuevos o cambiados (`git diff` y `git status`) en este orden
    - Paleta del proyecto (naranja `#FF6044` en llamadas a la acción, azul `#1E9BFF` solo en detalles).
    - Se ve bien en computador y en celular (por debajo de 1024px).
 5. **Documentación**
-   - `CLAUDE.md` describe el cambio y `AGENTS.md` quedó igual (ver la orden de sincronización en `CLAUDE.md`).
+   - `CLAUDE.md` describe el cambio.
    - Si se creó un CSS o JS propio, está en la lista `PROPIOS` de `scripts/versionar.py`.
 6. **Reporte final**
    - Primero los errores graves, luego las mejoras, cada uno con ruta del archivo y número de línea, en español sencillo.

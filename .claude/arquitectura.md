@@ -1,6 +1,6 @@
 # Arquitectura del sistema — Infinity Systems
 
-Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md` (y su copia `AGENTS.md`); si algo de aquí no coincide, manda `CLAUDE.md`.
+Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md`; si algo de aquí no coincide, manda `CLAUDE.md`.
 
 ## Qué es
 Sitio corporativo de una empresa colombiana de servicios tecnológicos (www.infinitysystems.tech), con cuentas de clientes, solicitudes de soporte, Panel Técnico para técnicos aliados (independientes, por ciudad) y administradores.
