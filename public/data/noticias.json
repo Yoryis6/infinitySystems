@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T17:39:49Z",
+  "updatedAt": "2026-12-27T18:03:36Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 15
     },
     {
       "name": "Impacto TIC",
@@ -24,7 +24,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 8
     },
     {
       "name": "Genbeta",
@@ -42,59 +42,179 @@
   ],
   "articles": [
     {
-      "title": "Coinbase confirma que un error en depósitos permitió sacar dinero de la empresa",
-      "url": "https://www.enter.co/fintech/error-de-coinbase-depositos-fondos-clientes/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-26T16:20:29Z",
-      "summary": "Un error de Coinbase en el procesamiento de depósitos permitió a un atacante llevarse dinero de la propia compañía. El exchange de criptomonedas lo confirmó el 25 de diciembre. La empresa asegura que los fondos de los clientes no resultaron afectados. Jeff Lunglhofer, director de seguridad de Coinbase, explicó en X que se trató de […]"
-    },
-    {
-      "title": "Familias y colegios tienen hasta enero para opinar sobre niños en internet",
-      "url": "https://www.enter.co/chips-bits/consulta-del-mintic-ninos-en-internet-plazo/",
+      "title": "La CRC vigilará cuánto paga de verdad cada hogar por internet fijo",
+      "url": "https://www.enter.co/chips-bits/la-crc-vigilara-cuanto-paga-de-verdad-cada-hogar-por-internet-fijo/",
       "source": "Enter.co",
       "category": "redes",
-      "publishedAt": "2026-12-26T15:35:49Z",
-      "summary": "La consulta del MinTIC sobre la protección de niñas, niños y adolescentes en internet recibirá aportes hasta el 20 de enero de 2027. El plazo inicial vencía este 26 de diciembre y el Ministerio de las TIC decidió ampliarlo. El objetivo es recoger ideas para una política pública de entornos digitales sanos y seguros. Pueden […]"
+      "publishedAt": "2026-12-27T18:02:49Z",
+      "summary": "La nueva resolución exige a los grandes operadores reportar descuentos, promociones y tarifas finales. No fija precios y todavía no tiene fecha de arranque."
     },
     {
-      "title": "Nube y hosting pagarán IVA del 5 % en Colombia desde 2028",
-      "url": "https://www.enter.co/chips-bits/iva-a-la-nube-colombia-2028/",
-      "source": "Enter.co",
+      "title": "Rusia cree haber encontrado un buen sitio para sus centros de datos: las minas de carbón del Ártico",
+      "url": "https://www.xataka.com/ingenieria-y-megaconstrucciones/rusia-cree-haber-encontrado-buen-sitio-para-sus-centros-datos-minas-carbon-artico",
+      "source": "Xataka",
       "category": "redes",
-      "publishedAt": "2026-12-26T15:05:22Z",
-      "summary": "El IVA a la nube en Colombia quedó fijado en 5 % a partir de 2028. Así lo establece la Ley 2646 de 2026, conocida como Ley de Rescate Económico, que el presidente Abelardo De La Espriella sancionó el 24 de diciembre. La tarifa cubre el suministro de páginas web, los servidores o hosting, la […]"
+      "publishedAt": "2026-12-27T18:00:32Z",
+      "summary": "Rusia quiere aprovechar sus minas de carbón para alojar centros de datos subterráneos, invitando a las tecnológicas estadounidenses a participar. Vladímir Putin defendió la idea durante su sesión anual de preguntas y respuestas televisada. Por ahora hay respaldo político y un programa en preparación, pero ni se sabe qué empresas estarían dispuestas a participar, ni presupuesto ni calendario de obras. Qué propone Rusia. Putin apoya un proyecto piloto en Vorkutá, una ciudad minera del Ártico, en m"
     },
     {
-      "title": "Los chats de Copilot sin migrar se quedarán atrás después del 31 de diciembre",
-      "url": "https://www.enter.co/chips-bits/chats-de-copilot-como-conservarlos/",
+      "title": "Google mete agentes de IA en Gmail y Docs: qué hacen y quién puede usarlos",
+      "url": "https://www.enter.co/especiales/dev/google-mete-agentes-de-ia-en-gmail-y-docs-que-hacen-y-quien-puede-usarlos/",
       "source": "Enter.co",
       "category": "desarrollo",
-      "publishedAt": "2026-12-26T14:50:07Z",
-      "summary": "Para conservar los chats de Copilot, las personas con cuenta personal deben iniciar sesión en la aplicación actualizada antes de que termine el 31 de diciembre de 2026. Ese paso también traslada otros contenidos compatibles. Lo que no se haya trasladado antes de esa fecha ya no podrá migrarse. El plazo aplica a quienes entran […]"
+      "publishedAt": "2026-12-27T15:19:44Z",
+      "summary": "Los agentes de Gemini en Google Workspace preparan correos, reuniones e informes con los datos de tu cuenta de trabajo y piden permiso antes de enviar. Llegan por etapas a planes de empresa."
     },
     {
-      "title": "España garantizará internet de 100 Mbps desde enero de 2027",
-      "url": "https://www.enter.co/chips-bits/internet-de-100-mbps-minimo-espana-2027/",
+      "title": "La app de YPF sale de las gasolineras: ya paga compras en comercios",
+      "url": "https://www.enter.co/fintech/pagos-con-qr-desde-app-ypf-comercios/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-27T14:15:59Z",
+      "summary": "Los pagos con QR desde App YPF ya se pueden hacer en comercios de toda Argentina, fuera de las estaciones de servicio de la petrolera. La compañía los habilitó el 22 de diciembre, después de que el Banco Central la autorizara a operar. La función usa el saldo disponible en la cuenta de la aplicación […]"
+    },
+    {
+      "title": "Atacan la mesa de ayuda que Ivanti ofrece a empresas y el servicio en la nube queda suspendido",
+      "url": "https://www.enter.co/empresas/seguridad/ataque-a-ivanti-itsm/",
       "source": "Enter.co",
       "category": "redes",
-      "publishedAt": "2026-12-26T14:48:30Z",
-      "summary": "El internet de 100 Mbps pasará a ser la velocidad mínima garantizada por el servicio universal en España a partir del 1 de enero de 2027. Hasta ahora el mínimo era de 10 Mbps. El cambio está en el Real Decreto 1026/2026, publicado en el BOE el 19 de noviembre. El reglamento fija además una […]"
+      "publishedAt": "2026-12-27T14:01:39Z",
+      "summary": "Ivanti vende a las empresas el sistema con el que sus áreas de tecnología atienden solicitudes de soporte. Lo suspendió en la nube tras un ataque y pide a esos equipos cambiar claves de acceso."
     },
     {
-      "title": "Red 5G de Claro: 45 municipios nuevos y cómo saber si ya tienes señal",
-      "url": "https://www.enter.co/colombia/red-5g-de-claro-nuevos-municipios/",
+      "title": "Los hospitales de Orlando Health siguen sin todos sus sistemas tras un ciberataque",
+      "url": "https://www.enter.co/empresas/seguridad/ciberataque-a-orlando-health/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-27T14:01:37Z",
+      "summary": "La red de hospitales de Florida, que también opera Baptist Health en Alabama, cree que el ataque está contenido. No está confirmado ni descartado un robo de datos de pacientes."
+    },
+    {
+      "title": "Falsos avisos de paquetería en México: cómo evitar el robo de datos bancarios",
+      "url": "https://www.enter.co/empresas/seguridad/falsos-avisos-de-paqueteria-mexico/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-27T14:00:29Z",
+      "summary": "Mensajes sobre entregas fallidas o cobros pendientes llevan a páginas falsas que buscan datos y dinero. Antes de tocar el enlace, hay que revisar el envío en el canal oficial."
+    },
+    {
+      "title": "León XIV pide que la persona sea la medida de la inteligencia artificial",
+      "url": "https://www.enter.co/especiales/dev/papa-leon-xiv-inteligencia-artificial-navidad/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-27T13:30:45Z",
+      "summary": "El papa León XIV llevó la inteligencia artificial a su mensaje de Navidad. En la misa de este 25 de diciembre, en la basílica de San Pedro, advirtió que los desafíos de esa tecnología y del progreso técnico son cada vez más complejos y urgentes. La inteligencia artificial, o IA, es el conjunto de sistemas […]"
+    },
+    {
+      "title": "La oleada de ciberataques deja como ganadora inesperada a una empresa con 120 años de historia: Xerox y sus impresoras",
+      "url": "https://www.xataka.com/empresas-y-economia/oleada-ciberataques-deja-como-ganadora-inesperada-a-empresa-120-anos-historia-xerox-sus-impresoras",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-27T13:30:29Z",
+      "summary": "\"Los negocios de verdad se hacen en papel\". Lo dijo Michael Scott en un episodio de The Office hace prácticamente 20 años y el tiempo le ha dado la razón: la veterana Xerox se ha disparado en bolsa subiendo más de un 110% en solo cinco días porque los inversores están volviendo la mirada a todo un clásico: los registros analógicos, esos que no se caen cuando fallan los servidores ante un ciberataque. Qué ha pasado . Este subidón de Xerox llega tras un año complicadísimo en el que acumulaba una c"
+    },
+    {
+      "title": "Arrancar iOS directamente en el hardware de un Android parecía imposible. La IA ha ayudado a cambiar eso",
+      "url": "https://www.xataka.com/moviles/arrancar-ios-directamente-hardware-android-parecia-imposible-ia-ha-ayudado-a-cambiar-eso",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-27T12:30:28Z",
+      "summary": "Conseguir que iOS funcione en un móvil Android ha sido desde siempre una frontera imposible de cruzar para la escena independiente . Aunque ambos sistemas operativos comparten la misma arquitectura de chips, ARM , la naturaleza cerrada de iOS (no solo el sistema, sino también los controladores y el bootloader) ha impedido cualquier intento. Pero eso está cambiando, y a la velocidad de la luz. En los últimos meses, el empujón que las herramientas de programación asistidas por IA ha acelerado expe"
+    },
+    {
+      "title": "Cristian Bodnar, cofundador de Prometheus: \"El mundo físico será el cuello de botella de la IA, necesitas construir para saber si funciona\"",
+      "url": "https://www.xataka.com/robotica-e-ia/cristian-bodnar-cofundador-prometheus-mundo-fisico-sera-cuello-botella-ia-necesitas-construir-para-saber-funciona",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-27T12:00:28Z",
+      "summary": "Más allá de los LLMs , de los asistentes de IA, de los agentes, está la realidad física. Y para entenderla se han creado los modelos de mundo. Son IAs orientadas a jugar según las reglas de las leyes físicas. Entienden la percepción de los objetos y cómo se forma el movimiento. Sus aplicaciones son variadas. Sirven para generar simulaciones y entornos virtuales, por ejemplo para el desarrollo de videojuegos. Pero sus usos más llamativos están en la robótica. Los modelos de mundo son lo más parec"
+    },
+    {
+      "title": "Las empresas deberían pedirnos menos datos",
+      "url": "https://www.xataka.com/opinion/empresas-deberian-pedirnos-datos",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-27T10:00:26Z",
+      "summary": "Esta semana mi jefa quiso cargar un coche eléctrico y le pidieron matrícula, marca y modelo. Me lo contó recordando un episodio que vivimos juntos en un hotel de Madrid en 2019: en la recepción me pusieron delante una hojita para autorizarles a usar mis datos y me negué a firmarla . Yo temía que me frieran a propaganda a cambio de nada. Ojalá el problema siguiera siendo ese. Hoy, cada dato que una empresa pide de más es un dato que le pueden robar . La imprudencia la comete ella, pero la pagamos"
+    },
+    {
+      "title": "Ya es oficial: WhatsApp está cambiando el cifrado de tus chats para blindarlos contra el ordenador cuántico",
+      "url": "https://www.xataka.com/aplicaciones/whatsapp-cambia-cifrado-sus-mensajes-para-amenaza-que-no-existe-ordenador-cuantico",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-27T08:00:00Z",
+      "summary": "En plena oleada de ciberataques y tras la advertencia de la NSA para migrar absolutamente todo hacia la criptografía poscuántica, Meta ha hecho los deberes con WhatsApp y ha anunciado que está desplegando la protección poscuántica híbrida en el cifrado de extremo a extremo de la app de mensajería por excelencia. De momento, ha empezado por los mensajes individuales en móvil y web. Por qué importa . Porque aunque a día de hoy aún no hay un ordenador cuántico capaz de atacar el cifrado actual, lo "
+    },
+    {
+      "title": "Chile discute una ley de IA sin permisos previos",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/chile-discute-una-ley-de-ia-sin-permisos-previos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:28:28Z",
+      "summary": "El Gobierno de Kast propone reemplazar el proyecto de ley de IA. No habría registro ni certificación obligatoria, pero sí reglas sobre datos de clientes, ciberseguridad y responsabilidad."
+    },
+    {
+      "title": "Argentina no regulará la IA por adelantado, pero sí hay reglas",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/argentina-no-regulara-la-ia-por-adelantado-pero-si-hay-reglas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:28:11Z",
+      "summary": "Milei descarta reglas preventivas y el Congreso aprobó incentivos para grandes centros de datos. Estas son las normas que sí aplican y los proyectos que podrían cambiar el negocio."
+    },
+    {
+      "title": "Altman pide una sola regla para la IA, pero los estados ya legislan",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/altman-pide-una-sola-regla-para-la-ia-pero-los-estados-ya-legislan/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:27:55Z",
+      "summary": "Hay tres fórmulas federales sobre la mesa, una Casa Blanca que prefiere aplicar las leyes actuales y estados que ya legislaron. El 3 de enero asumen las nuevas mayorías demócratas."
+    },
+    {
+      "title": "La ley de IA del Senado tropieza primero con la Constitución",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/la-ley-de-ia-del-senado-tropieza-primero-con-la-constitucion/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:27:31Z",
+      "summary": "La iniciativa prohíbe usos, obliga a certificar sistemas de alto riesgo y da derechos frente a decisiones automatizadas. Sus propios autores reconocen que antes hay que reformar el artículo 73."
+    },
+    {
+      "title": "Colombia: la ley de IA debe pasar su primer debate antes de junio",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/colombia-la-ley-de-ia-debe-pasar-su-primer-debate-antes-de-junio/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:27:14Z",
+      "summary": "El Proyecto de Ley 025 prohíbe algunos usos, da derechos a quien sea afectado por una decisión automatizada y fija multas. Todavía no se ha votado y su texto tiene cabos sueltos."
+    },
+    {
+      "title": "España se quedó sin ley de IA, pero no sin reglas",
+      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/espana-se-quedo-sin-ley-de-ia-pero-no-sin-reglas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T23:24:07Z",
+      "summary": "El proyecto caducó en octubre. El Reglamento europeo sigue corriendo, el próximo Gobierno decidirá las sanciones y quien funda una empresa ya puede saber qué le toca."
+    },
+    {
+      "title": "Cuba y Estados Unidos: la tensión que hoy se puede seguir en radares, satélites y redes",
+      "url": "https://www.enter.co/otros/cuba-y-estados-unidos-la-tension-que-hoy-se-puede-seguir-en-radares-satelites-y-redes/",
       "source": "Enter.co",
       "category": "redes",
-      "publishedAt": "2026-12-26T14:25:03Z",
-      "summary": "La red 5G de Claro llegará a 45 ciudades y municipios más de Colombia, con lo que la operadora cierra 2026 con presencia en más de 150 territorios. La compañía anunció la expansión el 22 de diciembre y abarca 20 departamentos. Entre las nuevas localidades están Copacabana y Dabeiba, en Antioquia; Girardot y Madrid, en […]"
+      "publishedAt": "2026-12-26T22:52:58Z",
+      "summary": "Washington evalúa opciones militares contra Cuba y no ha anunciado una decisión. Esto es lo que se sabe sobre drones, vuelos espía, antenas y actividad digital, y quién lo dice."
     },
     {
-      "title": "Mientras Aragón se llena de centros de datos, Barcelona los frena en seco: un año para pensar dónde le caben",
+      "title": "La IA figura en 82 rondas y la tecnología financiera lidera",
+      "url": "https://www.enter.co/startups/inversion-startups-ia-fintech-2026/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-26T18:51:36Z",
+      "summary": "La inteligencia artificial y el aprendizaje automático figuran en 82 de las 176 rondas de etapas iniciales registradas en la América Latina de habla hispana en 2026. La tecnología financiera lideró por monto entre las categorías del informe: captó US$ 225,6 millones, cerca de la mitad de los US$ 446,6 millones registrados en esa etapa. […]"
+    },
+    {
+      "title": "Ya es oficial: mientras Aragón se llena de centros de datos, Barcelona los frena un año para decidir dónde le caben",
       "url": "https://www.xataka.com/robotica-e-ia/aragon-se-llena-centros-datos-barcelona-frena-seco-ano-para-pensar-donde-le-caben",
       "source": "Xataka",
       "category": "redes",
-      "publishedAt": "2026-12-26T13:30:27Z",
+      "publishedAt": "2026-12-26T13:30:00Z",
       "summary": "Son una de las construcciones más polémicas y, a la vez, más prolíficas y en el estado español hay unos cuantos y otros tantos que están por llegar en los próximos meses. Pero ni están distribuidos de forma uniforme ni todas las comunidades autónomas tienen tan claro como Aragón que les interesan. Y quien dice comunidades, dice ciudades tan importantes como Barcelona. En la ciudad condal no habrá nuevas licencias para centros de datos en 2027 (salvo sorpresa). Sin centros de datos . Eso sí, es u"
     },
     {
@@ -106,116 +226,12 @@
       "summary": "Eva Ivars, consejera delegada de la cadena de ópticas Afflelou en España y Portugal, planteaba desde su cuenta de LinkedIn una pregunta sobre los agentes de IA. \"¿Por qué nadie está hablando de esto? Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\", escribió la directiva. \"Estamos viendo compañías obsesionadas con quitar personas de en medio para acabar pagando más dinero por ofrecer un peor servicio. En negocios donde escuchar y entender de verdad a quien tien"
     },
     {
-      "title": "La paradoja de la innovación europea, en un mapa: tiene ciencia pero faltan empresas",
-      "url": "https://www.xataka.com/empresas-y-economia/paradoja-innovacion-europea-mapa-tiene-ciencia-faltan-empresas",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-26T09:00:27Z",
-      "summary": "Europa tiene universidades prestigiosas y grandes hallazgos (pasados y presentes) que demuestran el buen hacer de su investigación. Ahora bien, la I+D+i es una cosa y otra muy distinta que esas innovaciones se acaben convirtiendo en empresas punteras. El informe Draghi de 2024 es una losa: casi el 30% de los unicornios made in Europa nacidos entre 2008 y 2021 movieron su actividad fuera del viejo continente (la mayoría, a EEUU) y solo un tercio de los inventos y patentes nacidos de universidades"
-    },
-    {
-      "title": "Microsoft lleva 15 años frenando los SSD: Windows 11 prepara su driver NVMe nativo con hasta un 65% más de velocidad",
-      "url": "https://www.xataka.com/aplicaciones/microsoft-lleva-15-anos-frenando-ssd-windows-11-prepara-su-driver-nvme-nativo-65-velocidad",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-26T08:43:03Z",
-      "summary": "Hace más o menos un año, Windows Server añadió la compatibilidad nativa con las operaciones de entrada y salida NVME. Eso es exactamente 14 años después de esta tecnología se lanzara. ¿El resultado? Se redujo el uso de CPU hasta un 47% y mejoró el rendimiento de lectura aleatoria hasta un 78%. De hecho, en ese momento algunos usuarios descubrieron cómo llevarlo a las versiones de Windows para uso doméstico, aunque Microsoft bloqueó ese truco del Registro. Pues bien, ya no va a hacer falta trucos"
-    },
-    {
-      "title": "Iberia e Ikea confirman la pesadilla en Navidad por los ciberataques: una maleta perdida o una reseña pueden acabar en fraude",
-      "url": "https://www.xataka.com/seguridad/iberia-e-ikea-confirman-pesadilla-navidad-ambos-ciberataques-dejan-expuestos-datos-clientes",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-26T07:33:00Z",
-      "summary": "Lo advirtió el CERT-EU y se está confirmando: los ciberataques no van a cesar en Navidad, más bien al contrario. En las últimas horas hemos conocido que Ikea ha sufrido un incidente de seguridad (aquí la novedad es el aviso a clientes en España, la brecha está confirmada desde el 17) relativo al sistema de reseñas de su proveedor Yotpo e Iberia ha avisado a algunos clientes de un acceso no autorizado a un repositorio alojado y gestionado por un tercero y que afecta a su sistema de equipaje perdi"
-    },
-    {
-      "title": "Casi todos los PC de los 90 tenían un botón \"Turbo\". Su función original era hacerlos más lentos",
-      "url": "https://www.xataka.com/historia-tecnologica/casi-todos-pc-90-tenian-boton-turbo-su-funcion-original-era-hacerlos-lentos",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-26T07:00:27Z",
-      "summary": "Si tienes más de 35 años, posiblemente recuerdes que la mayoría de los PC antiguos tenían un botón llamado ' Turbo '. Este adicional, situado generalmente en la parte frontal de la torre del ordenador, no era un detalle simplemente estético o un recurso de marketing, aunque sí tenía cierta porción de esto último. En la actualidad, salvo algunas excepciones por parte de Intel y sus CPU Alder Lake , el concepto de 'Turbo' ha desaparecido. No obstante, en este artículo nos gustaría remontarnos déca"
-    },
-    {
-      "title": "Bogotá tendrá en 2027 un torneo universitario de startups con cupo a Seúl",
-      "url": "https://www.enter.co/startups/competencia-de-startups-en-bogota-gssc-seul-2027/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-25T23:16:07Z",
-      "summary": "La primera competencia de startups en Bogotá de la Global Student Startup Competition (GSSC) se hará en 2027. Se llamará Colombia Championship y uno de los equipos universitarios ganará un cupo para competir en mayo en Seúl, Corea del Sur. Las aplicaciones están abiertas hasta el 5 de enero, según el afiche de la convocatoria. […]"
-    },
-    {
-      "title": "Las transferencias sin CLABE ya deben estar en las apps bancarias de México",
-      "url": "https://www.enter.co/fintech/transferencias-sin-clabe-en-mexico-como-funcionan/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T22:42:49Z",
-      "summary": "Las transferencias sin CLABE ya forman parte de las reglas para las apps bancarias de México. Desde el 14 de diciembre, los bancos deben permitir envíos desde el celular con el número telefónico o el de la tarjeta del destinatario. El cambio viene de las circulares que el Banco de México (Banxico) publicó en junio. […]"
-    },
-    {
-      "title": "OpenAI reanuda EIM-1 tras el fallo que llevó a sus agentes a una boda virtual",
-      "url": "https://www.enter.co/especiales/dev/openai-eim-1-vuelve-a-pruebas-con-controles/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T22:11:34Z",
-      "summary": "OpenAI EIM-1, el modelo experimental cuyos agentes organizaron una boda virtual, vuelve a usarse dentro de la compañía. OpenAI informó esta semana que lo hará bajo condiciones más restrictivas, después de revisar lo ocurrido. La novedad no es la anécdota de la boda, sino la explicación del fallo. Según la empresa, un empleado con acceso […]"
-    },
-    {
-      "title": "Cómo comprobar si PSN o Xbox están caídos y jugar sin internet en Navidad",
-      "url": "https://www.enter.co/cultura-digital/videojuegos/psn-o-xbox-caidos-como-comprobarlo-y-jugar-sin-internet/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-25T20:34:44Z",
-      "summary": "Ante la duda de si hay PSN o Xbox caídos, lo primero es mirar la página oficial de estado y no reinstalar nada. En Navidad muchas consolas nuevas se conectan a la vez y las redes de juego pueden saturarse. PlayStation informa en status.playstation.com, mientras que Xbox lo hace en la página Xbox Status de […]"
-    },
-    {
-      "title": "El hackeo a CSG todavía frena pagos de facturas en EE. UU. en Navidad",
-      "url": "https://www.enter.co/chips-bits/hackeo-a-csg-pagos-de-facturas-afectados-ee-uu/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-25T18:53:14Z",
-      "summary": "El hackeo a CSG sigue complicando pagos en Estados Unidos más de una semana después de las primeras fallas. La empresa, que procesa cobros para terceros, advirtió que la recuperación continuaría durante el fin de semana de Navidad. Los problemas empezaron el 16 de diciembre en CSG Forte, su plataforma de pagos. Al día siguiente, […]"
-    },
-    {
-      "title": "¿Qué es DevOps y por qué es clave en las empresas tecnológicas?",
-      "url": "https://www.enter.co/especiales/dev/que-es-devops-como-funciona/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-25T16:11:52Z",
-      "summary": "Entender qué es DevOps ayuda a comprender cómo las empresas tecnológicas pueden lanzar nuevas funciones sin interrumpir sus servicios digitales. Este modelo integra el desarrollo de software con las operaciones informáticas para reducir los tiempos de entrega, detectar errores y mejorar el funcionamiento de los productos tecnológicos. Su nombre surge de la combinación de Development […]"
-    },
-    {
-      "title": "Que le roben tus datos a una empresa tiene un castigo ejemplar (sobre el papel): esto es lo que dice la ley",
-      "url": "https://www.xataka.com/seguridad/que-le-roben-tus-datos-a-empresa-tiene-castigo-ejemplar-papel-esto-que-dice-ley",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-25T14:00:27Z",
-      "summary": "Acompañadme en esta triste historia. En marzo de 2021, un ransomware tumbó el SEPE . La Agencia Española de Protección de Datos investigó el caso y concluyó que el organismo \"no disponía de las medidas de seguridad razonables\" y que, además, había avisado tarde. El castigo fue un apercibimiento, es decir, un toque de atención por escrito. En 2024 le tocó a France Travail, que viene a ser el SEPE francés, y quedaron expuestos los datos de quienes se habían inscrito en los últimos 20 años. El pasa"
-    },
-    {
       "title": "Estafas en Navidad: Que el regalo no venga de una tienda falsa hecha con IA",
       "url": "https://impactotic.co/ciberseguridad/estafas-en-navidad-tiendas-falsas-ia/",
       "source": "Impacto TIC",
       "category": "ciberseguridad",
       "publishedAt": "2026-12-25T13:30:00Z",
       "summary": "Un profesor de la Universidad Europea advierte que la apariencia profesional de una tienda en línea ya no garantiza que sea real. En Colombia, los delitos informáticos crecieron 35 % entre enero y octubre de 2026."
-    },
-    {
-      "title": "Discord y Xbox están rehaciendo sus apps con el mismo lenguaje. En plena crisis de RAM, es una noticia fabulosa",
-      "url": "https://www.xataka.com/aplicaciones/discord-xbox-estan-rehaciendo-sus-apps-lenguaje-plena-crisis-ram-noticia-fabulosa",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T12:30:25Z",
-      "summary": "La app de Xbox para PC tarda, según Xbox, 10,7 segundos en llegar a la pantalla de inicio en una ROG Ally X20 . Con el rediseño de noviembre, la espera baja a 4,6 segundos y, con la versión que acaban de reescribir en Rust, a 1,7. Esta nueva versión llega apenas unos días después de que Discord desplegase una versión de su app rehecha desde cero con el mismo lenguaje de programación. Un lenguaje de cuyo nacimiento tiene culpa, en parte, un ascensor. Qué ha pasado . A principios de noviembre, Sta"
-    },
-    {
-      "title": "La IA ha entrado de lleno en los despachos de abogados: \"En hacer un burofax tardo cinco minutos y antes eran horas\"",
-      "url": "https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-25T10:00:27Z",
-      "summary": "Desde hace tiempo, los juristas que habitan el proceloso mundo de la IA lo venían avisando: el derecho es un área ideal para esta tecnología. Lo es la programación, lo son las matemáticas, que son disciplinas acotadas por reglas fijas. ¿Pero el derecho? En realidad, el ámbito jurídico tiene como materia prima un lenguaje muy estructurado y basado en reglas concretas. Y esto hace que sea uno de los ámbitos donde más ha crecido la IA. Según el Libro Blanco sobre IA y abogacía , publicado por del C"
     },
     {
       "title": "Tendencias de IA para 2027: Más del 40 % de los proyectos con agentes se cancelaría, según Gartner",
