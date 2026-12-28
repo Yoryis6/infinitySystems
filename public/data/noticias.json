@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:03:36Z",
+  "updatedAt": "2026-12-28T22:26:09Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 15
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
@@ -24,30 +24,213 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 8
+      "itemCount": 5
     },
     {
       "name": "Genbeta",
       "url": "https://feeds.weblogssl.com/genbeta",
-      "ok": false,
-      "itemCount": 0,
-      "error": "Feed contained no usable articles"
+      "ok": true,
+      "itemCount": 1
     },
     {
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 4
     }
   ],
   "articles": [
     {
-      "title": "La CRC vigilará cuánto paga de verdad cada hogar por internet fijo",
-      "url": "https://www.enter.co/chips-bits/la-crc-vigilara-cuanto-paga-de-verdad-cada-hogar-por-internet-fijo/",
+      "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
+      "url": "https://impactotic.co/opinion/agentes-de-ia-en-colombia-hoja-ruta-2027/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T21:38:54Z",
+      "summary": "Colombia cierra 2026 atrapada en una paradoja estructural que amenaza con hipotecar su competitividad en la próxima década. Por un lado, las cifras de adopción individual de herramientas tecnológicas parecen alentadoras: las mediciones globales de Microsoft sitúan al país en el segundo lugar de uso de Inteligencia Artificial generativa en América Latina, detrás de Costa […]"
+    },
+    {
+      "title": "vivo Y32 5G promete dos días de batería, pero no tiene fecha en Latinoamérica",
+      "url": "https://www.enter.co/smartphones/vivo-y32-5g-bateria-8000-mah-india/",
       "source": "Enter.co",
       "category": "redes",
-      "publishedAt": "2026-12-27T18:02:49Z",
-      "summary": "La nueva resolución exige a los grandes operadores reportar descuentos, promociones y tarifas finales. No fija precios y todavía no tiene fecha de arranque."
+      "publishedAt": "2026-12-28T20:29:56Z",
+      "summary": "vivo habla de hasta dos días con uso moderado, pero no anunció el equipo en la región. Qué vivo de batería grande se consigue ya."
+    },
+    {
+      "title": "OpenAI: los agentes de IA ya generan 76 % de los tokens en empresas, según ‘Enterprise Signals’",
+      "url": "https://impactotic.co/inteligencia-artificial/agentes-ia-empresas-openai/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T20:00:00Z",
+      "summary": "OpenAI informó el 15 de diciembre de 2026 que los productos con agentes de IA pasaron de 38 % a 76 % de los tokens de salida empresariales entre mayo y noviembre, según su estudio Enterprise Signals."
+    },
+    {
+      "title": "Chile debuta con pabellón propio en CES 2027 con 10 startups",
+      "url": "https://www.enter.co/startups/chile-ces-2027-pabellon-startups/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-28T19:46:54Z",
+      "summary": "Diez startups chilenas expondrán en Las Vegas. Cada una recibe 2 millones de pesos chilenos, pero paga sus pasajes y alojamiento."
+    },
+    {
+      "title": "¿Por qué cobrar una deuda cuesta tanto en Colombia? La inteligencia artificial podría cambiarlo",
+      "url": "https://www.enter.co/fintech/por-que-cobrar-una-deuda-cuesta-tanto-en-colombia-la-inteligencia-artificial-podria-cambiarlo/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T19:12:39Z",
+      "summary": "Cobrar una deuda de $1 millón puede terminar costándole el doble a una entidad financiera; el problema no siempre está en encontrar al deudor o conseguir que pague, sino en todo lo que implica llevar el caso ante un juzgado. Reunir documentos, preparar demandas, hacer notificaciones y revisar expedientes puede convertir una obligación pequeña en […]"
+    },
+    {
+      "title": "Juan, electricista con más de 25 años de experiencia: “La IA nos convertirá en los mejor pagados: ya se ganan más de 2.000 €”",
+      "url": "https://www.genbeta.com/protagonista/juan-electricista-25-anos-experiencia-ia-nos-convertira-mejor-pagados-se-ganan-2-000-eur",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T19:00:45Z",
+      "summary": "Juan Castro afirma que está recibiendo solicitudes de trabajo que superan sus posibilidades como electricista. Según afirma, ha trabajado en este sector durante 25 años y considera que será uno de los mejor pagados debido a la revolución que está generando la inteligencia artificial en el mercado laboral. En un vídeo colgado en su perfil realiza esta predicción. Para fundamentar esta afirmación, se basa en el consejero delegado de la empresa NVIDIA, Jensen Huang . Castro destaca que se refiere b"
+    },
+    {
+      "title": "CES 2027: las empresas latinoamericanas que van a Las Vegas",
+      "url": "https://www.enter.co/startups/empresas-latinoamericanas-ces-2027/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-28T18:54:34Z",
+      "summary": "SimpliRoute, SeQure Quantum, Solinftec, VTA+ y otras 15 empresas con origen o dirección en la región, con estand y lo que hace cada una."
+    },
+    {
+      "title": "Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware",
+      "url": "https://hipertextual.com/inteligencia-artificial/anthropic-desactiva-polemica-funcion-umber-finch-apps-escritorio-claude/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T17:03:19Z",
+      "summary": "Anthropic se ha visto envuelta en una nueva polémica tras revelarse que las apps de escritorio de Claude recopilaban datos de los ordenadores en los que estaba instalada. Un módulo oculto llamado Umber Finch realizaba cientos de consultas al sistema y generaba reportes con todo tipo de telemetría correspondiente a los equipos en cuestión. Si […] Seguir leyendo: Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware"
+    },
+    {
+      "title": "Satya Nadella, CEO de Microsoft, sobre la IA: \"A veces me sorprendo preguntándome si algo de todo esto hará realmente que la gente viva mejor\"",
+      "url": "https://www.xataka.com/empresas-y-economia/satya-nadella-ceo-microsoft-ia-a-veces-me-sorprendo-preguntandome-algo-todo-esto-hara-realmente-que-gente-viva-mejor",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T17:00:47Z",
+      "summary": "Satya Nadella, CEO de Microsoft, lleva unas semanas un tanto activo en redes y ha tenido tiempo para filosofar acerca de la IA. Hace tan solo unos días destacábamos sus palabras acerca de la proliferación de ciberataques por medio de IA , asegurando que “la barrera para lanzar ciberataques se ha desplomado”. El domingo, Nadella se puso más reflexivo, comparando a la IA con el Renacimiento, dejando hasta hueco para las dudas: \"A veces me sorprendo preguntándome si algo de todo esto hará realmente"
+    },
+    {
+      "title": "Fragmentación tecnológica: 48 % de empresas en Colombia usa 11 a 25 soluciones, según ManageEngine",
+      "url": "https://impactotic.co/comunicados/fragmentacion-tecnologica-empresas-colombia/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-28T17:00:00Z",
+      "summary": "El 48 % de las empresas encuestadas en Colombia usa entre 11 y 25 soluciones tecnológicas distintas, según un estudio de ManageEngine difundido el 23 de diciembre de 2026 con 200 encuestados en el país."
+    },
+    {
+      "title": "Apps que cierran en diciembre y enero: cómo descargar los datos antes de perderlos",
+      "url": "https://www.enter.co/chips-bits/apps-software/apps-que-cierran-en-diciembre-y-enero-guarde-sus-datos-antes/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T16:29:52Z",
+      "summary": "La app de Nest, el bloc de notas de Yahoo, Mem y otros servicios tienen fecha de cierre. Estos son los plazos y cómo descargar los datos."
+    },
+    {
+      "title": "Talento para centros de datos escasea, según el 53 % de los operadores encuestados por Uptime",
+      "url": "https://impactotic.co/tecnologia/infraestructura/vertiv-academy-bogota/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-28T15:20:58Z",
+      "summary": "Colombia tramita proyectos de centros de datos de decenas de megavatios, pero el estudio oficial de talento digital no mide cuántos técnicos se necesitan para operarlos. Vertiv abrió en Bogotá un centro de formación para sus clientes."
+    },
+    {
+      "title": "Filtración de Quest Diagnostics afecta a 2,45 millones de personas",
+      "url": "https://www.enter.co/empresas/seguridad/filtracion-de-quest-diagnostics/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-28T15:02:25Z",
+      "summary": "La empresa está enviando cartas a los pacientes afectados en Estados Unidos. Quienes la reciban pueden activar monitoreo de identidad gratuito y conviene que revisen sus cuentas."
+    },
+    {
+      "title": "Opinión | La tecnología ya no es una opción para las empresas",
+      "url": "https://www.enter.co/opinion-y-analisis/opinion-la-tecnologia-ya-no-es-una-opcion-para-las-empresas/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-28T13:15:30Z",
+      "summary": "Por: Ángela Julieta Mora, docente de la Escuela de Negocios y Desarrollo Internacional del Politécnico Grancolombiano. ¿En qué momento la tecnología dejó de ser un apoyo para los negocios y se convirtió en el lugar donde estos ocurren? Hablábamos de transformación digital como una meta deseable, una inversión para ser más eficientes y una ventaja […]"
+    },
+    {
+      "title": "WhatsApp en 2027: qué celulares podrán seguir usando la aplicación",
+      "url": "https://www.enter.co/chips-bits/apps-software/whatsapp-2027-celulares-compatibles/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T12:07:03Z",
+      "summary": "La ayuda oficial pide Android 6.0 o iOS 15.5 y no anuncia ningún corte el 1 de enero. Cómo revisar su versión y qué iPhone la alcanza."
+    },
+    {
+      "title": "Conectividad en Colombia: Qué cambió en 2026 en San Andrés, La Guajira, Puerto Carreño, Quibdó y Leticia",
+      "url": "https://impactotic.co/conectividad/conectividad-en-colombia-2026/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-28T12:00:00Z",
+      "summary": "La red llegó en 2026 a los extremos del país por mar, río, selva y desierto. La CRC y el Dane registran avances en Leticia y Quibdó, y una brecha de uso que la infraestructura sola no cierra."
+    },
+    {
+      "title": "Claude le cerró las cuentas y quiso saber por qué. Dentro de la app había un vigilante del que nadie avisó",
+      "url": "https://www.xataka.com/robotica-e-ia/programador-quiso-averiguar-que-claude-le-cerro-dos-cuentas-termino-descubriendo-como-anthropic-espiaba-a-sus-usuarios",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T09:30:00Z",
+      "summary": "Anthropic es uno de los laboratorios de IA más importantes del mundo y también de los más criticados; no en vano, se está ganando opiniones contrarias debido a sus últimos movimientos: desde el boicot de Claude a los investigadores a la prohibición de entrenar con su IA a otros modelos . No solo eso, una creciente ola de bloqueos en Claude ha enfurecido a una buena cantidad de usuarios. Como a un popular desarrollador chino conocido como WJZ-P . Cansado de que le cancelasen sus cuentas de pago, "
+    },
+    {
+      "title": "José María Lassalle sobre la IA: \"Es una mediocridad excelente\"",
+      "url": "https://www.xataka.com/inteligencia-artificial/jose-maria-lassalle-ia-mediocridad-excelente",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T09:26:26Z",
+      "summary": "Los estrenos de 'Vengadores: Doomsday' y la nueva serie de 'Harry Potter' han despertado en redes sociales una fiebre por crear narrativas alternativas a las presentadas por sus autores, con vídeos que resultan tan sorprendentes como simpáticos. La inteligencia artificial ha puesto al alcance de cualquiera la posibilidad de imaginar finales alternativos, escenas imposibles o continuaciones de historias que creíamos cerradas. Nos divierten y todos sabemos que son fruto de la IA. Pero ¿qué ocurre "
+    },
+    {
+      "title": "Vodafone confirma un ciberataque con acceso no autorizado a los datos de casi 25.000 clientes en el Reino Unido",
+      "url": "https://www.xataka.com/telecomunicaciones/vodafone-confirma-ciberataque-acceso-no-autorizado-a-datos-casi-25-000-clientes-reino-unido",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-28T06:36:00Z",
+      "summary": "Sigue la oleada de ciberataques: Vodafone ha confirmado que el pasado 22 de diciembre detectó un acceso no autorizado a \"información limitada\" de algunos clientes, como explicaba un portavoz de la teleco y recoge ITV News . Detalla que en ese momento desconectó inmediatamente los sistemas afectados y que avisó a aquellos clientes afectados. Asimismo, asegura que no ha detectado más actividad sospechosa, que ha avisado a las autoridades y reguladores y que \"seguiremos tomando medidas para protege"
+    },
+    {
+      "title": "IA y empleo en Argentina: el software se estancó y entrar como junior cuesta más",
+      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-argentina-el-software-se-estanco-y-entrar-como-junior-cuesta-mas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T02:34:49Z",
+      "summary": "La industria del software perdió 549 puestos en el primer semestre. Un estudio de CIPPEC prevé más cambios dentro de cada oficio que despidos."
+    },
+    {
+      "title": "IA y empleo en España: qué muestran los ERE, la EPA y las propias empresas",
+      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-espana-que-muestran-los-ere-la-epa-y-las-propias-empresas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T02:34:03Z",
+      "summary": "Casi nueve de cada diez empresas que usan IA no notan cambios en su plantilla, pero las grandes ya anticipan recortes en tareas rutinarias."
+    },
+    {
+      "title": "IA y empleo en México: qué dicen las empresas y qué puestos están más expuestos",
+      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-mexico-que-dicen-las-empresas-y-que-puestos-estan-mas-expuestos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T02:33:16Z",
+      "summary": "La mayoría de las grandes empresas que usan IA no ve un efecto significativo de esa tecnología en su plantilla. El riesgo se concentra en oficinas, donde suele empezar el empleo formal."
+    },
+    {
+      "title": "IA y empleo en Colombia: qué ha pasado ya y qué oficios están más expuestos",
+      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-colombia-que-ha-pasado-ya-y-que-oficios-estan-mas-expuestos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T02:32:55Z",
+      "summary": "Hay menos empleo en los centros de contacto y señales de menos vacantes en oficios expuestos, pero nadie ha medido cuántos puestos reemplazó la IA."
+    },
+    {
+      "title": "¿La IA ya reemplaza empleados? Los datos de Colombia, México, España y Argentina",
+      "url": "https://www.enter.co/especiales/dev/la-ia-ya-reemplaza-empleados-lo-que-muestran-los-datos-hasta-ahora/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T01:54:29Z",
+      "summary": "Hay recortes anunciados en nombre de la IA y menos contratación de jóvenes, pero el empleo medido todavía no muestra un reemplazo masivo."
     },
     {
       "title": "Rusia cree haber encontrado un buen sitio para sus centros de datos: las minas de carbón del Ártico",
@@ -56,174 +239,6 @@
       "category": "redes",
       "publishedAt": "2026-12-27T18:00:32Z",
       "summary": "Rusia quiere aprovechar sus minas de carbón para alojar centros de datos subterráneos, invitando a las tecnológicas estadounidenses a participar. Vladímir Putin defendió la idea durante su sesión anual de preguntas y respuestas televisada. Por ahora hay respaldo político y un programa en preparación, pero ni se sabe qué empresas estarían dispuestas a participar, ni presupuesto ni calendario de obras. Qué propone Rusia. Putin apoya un proyecto piloto en Vorkutá, una ciudad minera del Ártico, en m"
-    },
-    {
-      "title": "Google mete agentes de IA en Gmail y Docs: qué hacen y quién puede usarlos",
-      "url": "https://www.enter.co/especiales/dev/google-mete-agentes-de-ia-en-gmail-y-docs-que-hacen-y-quien-puede-usarlos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-27T15:19:44Z",
-      "summary": "Los agentes de Gemini en Google Workspace preparan correos, reuniones e informes con los datos de tu cuenta de trabajo y piden permiso antes de enviar. Llegan por etapas a planes de empresa."
-    },
-    {
-      "title": "La app de YPF sale de las gasolineras: ya paga compras en comercios",
-      "url": "https://www.enter.co/fintech/pagos-con-qr-desde-app-ypf-comercios/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-27T14:15:59Z",
-      "summary": "Los pagos con QR desde App YPF ya se pueden hacer en comercios de toda Argentina, fuera de las estaciones de servicio de la petrolera. La compañía los habilitó el 22 de diciembre, después de que el Banco Central la autorizara a operar. La función usa el saldo disponible en la cuenta de la aplicación […]"
-    },
-    {
-      "title": "Atacan la mesa de ayuda que Ivanti ofrece a empresas y el servicio en la nube queda suspendido",
-      "url": "https://www.enter.co/empresas/seguridad/ataque-a-ivanti-itsm/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-27T14:01:39Z",
-      "summary": "Ivanti vende a las empresas el sistema con el que sus áreas de tecnología atienden solicitudes de soporte. Lo suspendió en la nube tras un ataque y pide a esos equipos cambiar claves de acceso."
-    },
-    {
-      "title": "Los hospitales de Orlando Health siguen sin todos sus sistemas tras un ciberataque",
-      "url": "https://www.enter.co/empresas/seguridad/ciberataque-a-orlando-health/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-27T14:01:37Z",
-      "summary": "La red de hospitales de Florida, que también opera Baptist Health en Alabama, cree que el ataque está contenido. No está confirmado ni descartado un robo de datos de pacientes."
-    },
-    {
-      "title": "Falsos avisos de paquetería en México: cómo evitar el robo de datos bancarios",
-      "url": "https://www.enter.co/empresas/seguridad/falsos-avisos-de-paqueteria-mexico/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-27T14:00:29Z",
-      "summary": "Mensajes sobre entregas fallidas o cobros pendientes llevan a páginas falsas que buscan datos y dinero. Antes de tocar el enlace, hay que revisar el envío en el canal oficial."
-    },
-    {
-      "title": "León XIV pide que la persona sea la medida de la inteligencia artificial",
-      "url": "https://www.enter.co/especiales/dev/papa-leon-xiv-inteligencia-artificial-navidad/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-27T13:30:45Z",
-      "summary": "El papa León XIV llevó la inteligencia artificial a su mensaje de Navidad. En la misa de este 25 de diciembre, en la basílica de San Pedro, advirtió que los desafíos de esa tecnología y del progreso técnico son cada vez más complejos y urgentes. La inteligencia artificial, o IA, es el conjunto de sistemas […]"
-    },
-    {
-      "title": "La oleada de ciberataques deja como ganadora inesperada a una empresa con 120 años de historia: Xerox y sus impresoras",
-      "url": "https://www.xataka.com/empresas-y-economia/oleada-ciberataques-deja-como-ganadora-inesperada-a-empresa-120-anos-historia-xerox-sus-impresoras",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-27T13:30:29Z",
-      "summary": "\"Los negocios de verdad se hacen en papel\". Lo dijo Michael Scott en un episodio de The Office hace prácticamente 20 años y el tiempo le ha dado la razón: la veterana Xerox se ha disparado en bolsa subiendo más de un 110% en solo cinco días porque los inversores están volviendo la mirada a todo un clásico: los registros analógicos, esos que no se caen cuando fallan los servidores ante un ciberataque. Qué ha pasado . Este subidón de Xerox llega tras un año complicadísimo en el que acumulaba una c"
-    },
-    {
-      "title": "Arrancar iOS directamente en el hardware de un Android parecía imposible. La IA ha ayudado a cambiar eso",
-      "url": "https://www.xataka.com/moviles/arrancar-ios-directamente-hardware-android-parecia-imposible-ia-ha-ayudado-a-cambiar-eso",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-27T12:30:28Z",
-      "summary": "Conseguir que iOS funcione en un móvil Android ha sido desde siempre una frontera imposible de cruzar para la escena independiente . Aunque ambos sistemas operativos comparten la misma arquitectura de chips, ARM , la naturaleza cerrada de iOS (no solo el sistema, sino también los controladores y el bootloader) ha impedido cualquier intento. Pero eso está cambiando, y a la velocidad de la luz. En los últimos meses, el empujón que las herramientas de programación asistidas por IA ha acelerado expe"
-    },
-    {
-      "title": "Cristian Bodnar, cofundador de Prometheus: \"El mundo físico será el cuello de botella de la IA, necesitas construir para saber si funciona\"",
-      "url": "https://www.xataka.com/robotica-e-ia/cristian-bodnar-cofundador-prometheus-mundo-fisico-sera-cuello-botella-ia-necesitas-construir-para-saber-funciona",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-27T12:00:28Z",
-      "summary": "Más allá de los LLMs , de los asistentes de IA, de los agentes, está la realidad física. Y para entenderla se han creado los modelos de mundo. Son IAs orientadas a jugar según las reglas de las leyes físicas. Entienden la percepción de los objetos y cómo se forma el movimiento. Sus aplicaciones son variadas. Sirven para generar simulaciones y entornos virtuales, por ejemplo para el desarrollo de videojuegos. Pero sus usos más llamativos están en la robótica. Los modelos de mundo son lo más parec"
-    },
-    {
-      "title": "Las empresas deberían pedirnos menos datos",
-      "url": "https://www.xataka.com/opinion/empresas-deberian-pedirnos-datos",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-27T10:00:26Z",
-      "summary": "Esta semana mi jefa quiso cargar un coche eléctrico y le pidieron matrícula, marca y modelo. Me lo contó recordando un episodio que vivimos juntos en un hotel de Madrid en 2019: en la recepción me pusieron delante una hojita para autorizarles a usar mis datos y me negué a firmarla . Yo temía que me frieran a propaganda a cambio de nada. Ojalá el problema siguiera siendo ese. Hoy, cada dato que una empresa pide de más es un dato que le pueden robar . La imprudencia la comete ella, pero la pagamos"
-    },
-    {
-      "title": "Ya es oficial: WhatsApp está cambiando el cifrado de tus chats para blindarlos contra el ordenador cuántico",
-      "url": "https://www.xataka.com/aplicaciones/whatsapp-cambia-cifrado-sus-mensajes-para-amenaza-que-no-existe-ordenador-cuantico",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-27T08:00:00Z",
-      "summary": "En plena oleada de ciberataques y tras la advertencia de la NSA para migrar absolutamente todo hacia la criptografía poscuántica, Meta ha hecho los deberes con WhatsApp y ha anunciado que está desplegando la protección poscuántica híbrida en el cifrado de extremo a extremo de la app de mensajería por excelencia. De momento, ha empezado por los mensajes individuales en móvil y web. Por qué importa . Porque aunque a día de hoy aún no hay un ordenador cuántico capaz de atacar el cifrado actual, lo "
-    },
-    {
-      "title": "Chile discute una ley de IA sin permisos previos",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/chile-discute-una-ley-de-ia-sin-permisos-previos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:28:28Z",
-      "summary": "El Gobierno de Kast propone reemplazar el proyecto de ley de IA. No habría registro ni certificación obligatoria, pero sí reglas sobre datos de clientes, ciberseguridad y responsabilidad."
-    },
-    {
-      "title": "Argentina no regulará la IA por adelantado, pero sí hay reglas",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/argentina-no-regulara-la-ia-por-adelantado-pero-si-hay-reglas/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:28:11Z",
-      "summary": "Milei descarta reglas preventivas y el Congreso aprobó incentivos para grandes centros de datos. Estas son las normas que sí aplican y los proyectos que podrían cambiar el negocio."
-    },
-    {
-      "title": "Altman pide una sola regla para la IA, pero los estados ya legislan",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/altman-pide-una-sola-regla-para-la-ia-pero-los-estados-ya-legislan/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:27:55Z",
-      "summary": "Hay tres fórmulas federales sobre la mesa, una Casa Blanca que prefiere aplicar las leyes actuales y estados que ya legislaron. El 3 de enero asumen las nuevas mayorías demócratas."
-    },
-    {
-      "title": "La ley de IA del Senado tropieza primero con la Constitución",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/la-ley-de-ia-del-senado-tropieza-primero-con-la-constitucion/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:27:31Z",
-      "summary": "La iniciativa prohíbe usos, obliga a certificar sistemas de alto riesgo y da derechos frente a decisiones automatizadas. Sus propios autores reconocen que antes hay que reformar el artículo 73."
-    },
-    {
-      "title": "Colombia: la ley de IA debe pasar su primer debate antes de junio",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/colombia-la-ley-de-ia-debe-pasar-su-primer-debate-antes-de-junio/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:27:14Z",
-      "summary": "El Proyecto de Ley 025 prohíbe algunos usos, da derechos a quien sea afectado por una decisión automatizada y fija multas. Todavía no se ha votado y su texto tiene cabos sueltos."
-    },
-    {
-      "title": "España se quedó sin ley de IA, pero no sin reglas",
-      "url": "https://www.enter.co/especiales/dev/inteligencia-artificial/espana-se-quedo-sin-ley-de-ia-pero-no-sin-reglas/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T23:24:07Z",
-      "summary": "El proyecto caducó en octubre. El Reglamento europeo sigue corriendo, el próximo Gobierno decidirá las sanciones y quien funda una empresa ya puede saber qué le toca."
-    },
-    {
-      "title": "Cuba y Estados Unidos: la tensión que hoy se puede seguir en radares, satélites y redes",
-      "url": "https://www.enter.co/otros/cuba-y-estados-unidos-la-tension-que-hoy-se-puede-seguir-en-radares-satelites-y-redes/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-26T22:52:58Z",
-      "summary": "Washington evalúa opciones militares contra Cuba y no ha anunciado una decisión. Esto es lo que se sabe sobre drones, vuelos espía, antenas y actividad digital, y quién lo dice."
-    },
-    {
-      "title": "La IA figura en 82 rondas y la tecnología financiera lidera",
-      "url": "https://www.enter.co/startups/inversion-startups-ia-fintech-2026/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T18:51:36Z",
-      "summary": "La inteligencia artificial y el aprendizaje automático figuran en 82 de las 176 rondas de etapas iniciales registradas en la América Latina de habla hispana en 2026. La tecnología financiera lideró por monto entre las categorías del informe: captó US$ 225,6 millones, cerca de la mitad de los US$ 446,6 millones registrados en esa etapa. […]"
-    },
-    {
-      "title": "Ya es oficial: mientras Aragón se llena de centros de datos, Barcelona los frena un año para decidir dónde le caben",
-      "url": "https://www.xataka.com/robotica-e-ia/aragon-se-llena-centros-datos-barcelona-frena-seco-ano-para-pensar-donde-le-caben",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-26T13:30:00Z",
-      "summary": "Son una de las construcciones más polémicas y, a la vez, más prolíficas y en el estado español hay unos cuantos y otros tantos que están por llegar en los próximos meses. Pero ni están distribuidos de forma uniforme ni todas las comunidades autónomas tienen tan claro como Aragón que les interesan. Y quien dice comunidades, dice ciudades tan importantes como Barcelona. En la ciudad condal no habrá nuevas licencias para centros de datos en 2027 (salvo sorpresa). Sin centros de datos . Eso sí, es u"
-    },
-    {
-      "title": "Eva Ivars, CEO de Afflelou España: \"Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\"",
-      "url": "https://www.xataka.com/robotica-e-ia/eva-ivars-ceo-afflelou-espana-hoy-sale-caro-poner-agente-ia-al-telefono-que-contratar-a-persona",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-26T10:00:29Z",
-      "summary": "Eva Ivars, consejera delegada de la cadena de ópticas Afflelou en España y Portugal, planteaba desde su cuenta de LinkedIn una pregunta sobre los agentes de IA. \"¿Por qué nadie está hablando de esto? Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\", escribió la directiva. \"Estamos viendo compañías obsesionadas con quitar personas de en medio para acabar pagando más dinero por ofrecer un peor servicio. En negocios donde escuchar y entender de verdad a quien tien"
     },
     {
       "title": "Estafas en Navidad: Que el regalo no venga de una tienda falsa hecha con IA",
@@ -258,15 +273,6 @@
       "summary": "La CRC publicó una guía para proyectos de telecomunicaciones en áreas protegidas. No es obligatoria, pero reúne permisos que sí lo son y propone cómo intervenir menos los ecosistemas."
     },
     {
-      "title": "Carlos Piera, experto en gestión de equipos: “Hay empresas que ponen fruta en la oficina u organizan talleres sin saber el impacto en sus trabajadores”",
-      "url": "https://www.genbeta.com/protagonista/carlos-piera-experto-gestion-equipos-hay-empresas-que-ponen-fruta-oficina-u-organizan-talleres-saber-impacto-sus-trabajadores",
-      "source": "Genbeta",
-      "category": "consultoria",
-      "publishedAt": "2026-12-24T12:00:27Z",
-      "summary": "Iniciar acciones de bienestar en la empresa, como poner frutas en la oficina u organizar talleres de mindfulness , está al alcance del departamento de recursos humanos de una compañía. Pero para Carlos Piera Serra lo complicado viene ahora. ¿Y qué impacto tiene esta acción en sus trabajadores? ¿Ha cambiado algo en su día a día? Además de estas acciones, incluye la recogida de residuos plásticos en la playa como algo que puede ser positivo por sí mismo. Cuando este tipo de acciones se presentan a",
-      "stale": true
-    },
-    {
       "title": "Ley de Chips de IA: el Congreso de Estados Unidos aprueba 331-0 para frenarlos en China",
       "url": "https://impactotic.co/inteligencia-artificial/chips-de-ia-congreso-estados-unidos-ley-china/",
       "source": "Impacto TIC",
@@ -297,62 +303,6 @@
       "category": "soporte",
       "publishedAt": "2026-12-23T13:41:03Z",
       "summary": "A pesar de lo que indica su nombre, la Asus ROG Xbox Ally no es realmente una Xbox portátil sino un mini PC con Windows. Los rumores de que Microsoft prepara una versión handheld de su consola existen desde hace años, pero un fanático optó por dejar de esperar y tomar el asunto con sus […] Seguir leyendo: La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft"
-    },
-    {
-      "title": "Google, no te detengas en las escuelas: da a todos la opción de elegir sobre la IA en la búsqueda",
-      "url": "https://impactotic.co/gobierno/politicas-tic/ia-en-la-busqueda-google-control-usuarios/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-23T13:30:00Z",
-      "summary": "EFF pide a Google que permita a todas las personas desactivar la IA en la búsqueda, no solo a las escuelas. El 17 de diciembre de 2026, la organización planteó 4 requisitos tras el acuerdo de Google con la FTC."
-    },
-    {
-      "title": "Súper oferta: el MacBook Neo baja su precio por Navidad hasta su mínimo histórico",
-      "url": "https://hipertextual.com/ofertas-descuentos/macbook-neo-oferta/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-23T12:25:53Z",
-      "summary": "La llegada del MacBook Neo supuso toda una revolución. Un producto de Apple bien construido, que optimiza los componentes y con un precio muy bajo para lo que nos tiene acostumbrado Apple. Por eso no es de extrañar que desde el primer día, se convirtiese en un súper ventas. Aunque el precio de salida del […] Seguir leyendo: Súper oferta: el MacBook Neo baja su precio por Navidad hasta su mínimo histórico"
-    },
-    {
-      "title": "Satélite de la Nasa mide contaminación de un centro de datos de IA",
-      "url": "https://impactotic.co/micrositios-tic/impacto-eco/contaminacion-de-centros-de-datos-mit/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-23T11:06:00Z",
-      "summary": "Un estudio del MIT midió con un satélite de la Nasa que Colossus 2, centro de datos de SpaceXAI en Memphis, emitió 19 veces más óxidos de nitrógeno de lo previsto."
-    },
-    {
-      "title": "Startups de Medellín levantaron 340 millones de dólares",
-      "url": "https://impactotic.co/innovacion/startups-medellin-2026-ruta-n/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-22T23:43:17Z",
-      "summary": "Las startups de Medellín levantaron más de 340 millones de dólares en 2026, frente a 31 millones en 2024, según el balance que Ruta N."
-    },
-    {
-      "title": "Google reconoce que su IA está cambiando internet para mal",
-      "url": "https://hipertextual.com/inteligencia-artificial/google-ia-reduce-trafico-web/",
-      "source": "Hipertextual",
-      "category": "redes",
-      "publishedAt": "2026-12-22T21:50:00Z",
-      "summary": "Google reconoció que los buscadores con IA están perjudicando el tráfico de la web. El gigante tecnológico dijo que cada vez menos usuarios hacen clic en los enlaces originales cuando un buscador con IA les ofrece la respuesta. Las declaraciones ya generaron polémica y provocaron que Google diera marcha atrás y matizara sus afirmaciones. De […] Seguir leyendo: Google reconoce que su IA está cambiando internet para mal"
-    },
-    {
-      "title": "Cuando los chatbots se convierten en “motores de respuestas”, IA, geopolítica y verdad",
-      "url": "https://impactotic.co/innovacion/motores-de-respuestas-chatbots-balcanes-geopolitica/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-22T19:31:39Z",
-      "summary": "Un informe de ADS/Hibrid.info probó 100 preguntas políticas en ChatGPT, DeepSeek y Alice sobre los Balcanes Occidentales. Los chatbots como motores de respuestas acertaron en general, pero ninguno fue neutral (Global Voices, 20 de noviembre de 2026)."
-    },
-    {
-      "title": "La Inteligencia Artificial, personaje del año: entre la promesa del desarrollo y el abismo de la superinteligencia",
-      "url": "https://impactotic.co/opinion/superinteligencia-artificial-riesgos-caso-eim1-openai/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-21T23:11:50Z",
-      "summary": "La superinteligencia artificial centra el debate tras el reporte que OpenAI publicó el 20 de diciembre de 2026. Nicola Stornelli plantea 4 pilares para gobernar la IA desde América Latina."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
