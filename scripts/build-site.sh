@@ -16,7 +16,7 @@ fi
 rm -rf dist
 mkdir -p dist
 
-cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html testimonios.html panel.html mis-solicitudes.html 404.html dist/
+cp index.html nosotros.html soluciones.html noticias.html soporte.html politicas.html trabaja-con-nosotros.html testimonios.html arcavia.html panel.html mis-solicitudes.html 404.html dist/
 cp _headers _redirects robots.txt sitemap.xml dist/
 
 # Contacto para reportar fallas de seguridad (www.infinitysystems.tech/.well-known/security.txt).

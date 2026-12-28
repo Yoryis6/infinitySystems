@@ -21,6 +21,7 @@ PROPIOS = [
     "public/css/trabaja.css",
     "public/css/testimonios.css",
     "public/css/cliente.css",
+    "public/css/arcavia.css",
     "public/js/infinity.js",
     "public/js/interactions.js",
     "public/js/auth.js",

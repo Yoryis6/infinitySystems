@@ -288,7 +288,7 @@ LOGOS = [
      '<link rel="apple-touch-icon" href="public/img/apple-touch-icon-infinito.png">'),
     ('public/img/og-image.jpg', 'public/img/og-imagen.jpg'),
 ]
-SIN_LOGOS = {"404.html", "panel.html", "mis-solicitudes.html"}  # 404 no se toca; las propias ya lo traen
+SIN_LOGOS = {"404.html", "panel.html", "mis-solicitudes.html", "arcavia.html"}  # 404 no se toca; las propias ya lo traen
 
 
 def aplicar_logos(base: Path) -> int:

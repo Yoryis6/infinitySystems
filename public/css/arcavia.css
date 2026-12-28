@@ -1,0 +1,47 @@
+/* Página de Arcavia (arcavia.html). Mismos colores y letra del sitio. */
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2") format("woff2"); }
+:root { color-scheme: dark; --fondo: #000c10; --texto: #e6ecee; --suave: #a9b6bb; --linea: #22343b; --azul: #5cc4ff; --naranja: #ff5b3a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 16px/1.65 "IBM Plex Mono", ui-monospace, monospace; }
+a { color: var(--azul); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 16px; top: 16px; z-index: 5; padding: 10px 16px; background: var(--fondo); }
+.barra, main, footer { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; }
+.barra nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.barra nav a { padding: 10px 0; color: var(--texto); text-decoration: none; }
+.barra nav a:hover { text-decoration: underline; }
+.barra nav .boton { padding: 10px 24px; border-radius: 6px; background: var(--naranja); color: #000; font-weight: 500; }
+.portada { display: grid; grid-template-columns: 240px 1fr; align-items: center; gap: 48px; padding-block: 56px 64px; }
+.portada h1 { margin: 0; }
+.portada h1 img { width: 320px; }
+.portada p { max-width: 62ch; margin: 16px 0 0; }
+.portada .lema { margin-top: 24px; font-size: 24px; line-height: 1.35; }
+.portada .nota { color: var(--suave); }
+.borrador { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--naranja); border-radius: 6px; }
+.indice { position: sticky; top: 0; display: flex; gap: 4px 28px; padding-block: 8px; overflow-x: auto; background: var(--fondo); border-block: 1px solid var(--linea); }
+.indice a { flex: none; padding: 10px 0; text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+section { max-width: 76ch; padding-block: 56px 0; }
+h2 { margin: 0 0 20px; font-size: 30px; font-weight: 500; line-height: 1.25; }
+h3 { margin: 36px 0 8px; font-size: 18px; font-weight: 500; line-height: 1.4; }
+section p { margin: 0 0 14px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+strong { font-weight: 500; color: #fff; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 72px; padding-block: 28px; border-top: 1px solid var(--linea); color: var(--suave); }
+footer p { margin: 0; }
+footer a { display: inline-block; padding: 4px 0; margin-right: 20px; }
+@media (max-width: 720px) {
+  .portada { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 40px; }
+  .escudo { width: 130px; }
+  .portada h1 img { width: 240px; }
+  .portada .lema { font-size: 20px; }
+  .indice { position: static; flex-wrap: wrap; }
+  h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
