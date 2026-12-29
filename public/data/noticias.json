@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T00:13:41Z",
+  "updatedAt": "2026-12-29T19:56:46Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 11
     },
     {
       "name": "Impacto TIC",
@@ -24,7 +24,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 10
     },
     {
       "name": "Genbeta",
@@ -36,17 +36,193 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 3
     }
   ],
   "articles": [
     {
-      "title": "Apps falsas en celulares y fallas ya atacadas: qué revisar esta semana",
-      "url": "https://www.enter.co/empresas/seguridad/apps-falsas-en-celulares-y-fallas-ya-atacadas-que-revisar-esta-semana/",
+      "title": "ChatGPT ya prueba apps de iPhone sin Mac, pero no las instala",
+      "url": "https://www.enter.co/chips-bits/apps-software/chatgpt-codex-probar-apps-iphone-sin-mac/",
       "source": "Enter.co",
       "category": "desarrollo",
-      "publishedAt": "2026-12-28T23:46:39Z",
-      "summary": "Una plataforma falsa de inversión roba datos en Android y iPhone. También hay parches para fallas de sistemas de empresas y novedades sobre Blackboard."
+      "publishedAt": "2026-12-29T19:23:54Z",
+      "summary": "Codex muestra una vista previa de la app en el navegador, pero para instalarla todavía hace falta un Mac con Xcode. Qué planes la incluyen."
+    },
+    {
+      "title": "Kauel, la chilena que vigila oleoductos con IA, levanta US$ 28 millones",
+      "url": "https://www.enter.co/startups/kauel-levanta-28-millones-serie-b/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T19:06:51Z",
+      "summary": "La ronda serie B valora en US$ 350 millones a Kauel, que usa inteligencia artificial para detectar fallas en ductos y redes eléctricas."
+    },
+    {
+      "title": "Navidad accidentada en Google: roban código de Gemini 4 en un hackeo",
+      "url": "https://hipertextual.com/inteligencia-artificial/google-confirma-el-robo-de-codigo-de-gemini-4-hydrogen-y-carbon/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T16:53:29Z",
+      "summary": "Google informó que fue víctima de un hackeo durante las fechas navideñas que derivó en el robo de código perteneciente a dos de sus más recientes modelos de IA: Gemini 4 Hydrogen y Carbon. La compañía indicó que el ataque se produjo el 24 y 25 de diciembre mediante una vulnerabilidad vinculada con las credenciales […] Seguir leyendo: Navidad accidentada en Google: roban código de Gemini 4 en un hackeo"
+    },
+    {
+      "title": "OSPO (Open Source Program Office)",
+      "url": "https://impactotic.co/innovacion/transformacion-digital/open-source-program-office-ospo-japon/",
+      "source": "Impacto TIC",
+      "category": "soporte",
+      "publishedAt": "2026-12-29T16:51:57Z",
+      "summary": "La Agencia Digital de Japón creó en agosto de 2026 su Open Source Program Office (OSPO), la primera del Gobierno, para impulsar la autonomía y la eficiencia de los sistemas públicos con software de código abierto."
+    },
+    {
+      "title": "Google ha confirmado el robo de código de dos modelos de Gemini 4. Lo que no ha dicho es cuánto se han llevado",
+      "url": "https://www.xataka.com/seguridad/google-ha-confirmado-robo-codigo-dos-modelos-gemini-4-que-no-ha-dicho-cuanto-se-han-llevado",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T16:13:21Z",
+      "summary": "Google ha reconocido este martes que un atacante accedió a uno de sus entornos de pruebas en la nube y se llevó código de dos de sus modelos de IA: Gemini 4 Hydrogen y Gemini 4 Carbon . La intrusión se produjo el 24 y el 25 de diciembre, según la notificación que Alphabet, su matriz, ha remitido a la SEC , el regulador bursátil estadounidense. Qué ha pasado. Reuters califica el incidente como uno de los primeros robos de tecnología de IA que admite públicamente una gran compañía de Silicon Valle"
+    },
+    {
+      "title": "Google reporta copia de código de Gemini 4 en entorno de pruebas",
+      "url": "https://www.enter.co/empresas/seguridad/codigo-de-gemini-4-copiado-google/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T15:30:21Z",
+      "summary": "Alphabet informó la intrusión a la SEC como incidente de ciberseguridad material. Google no ve indicios de acceso a datos de usuarios."
+    },
+    {
+      "title": "La IA ya llegó a los ciberataques en América Latina",
+      "url": "https://www.enter.co/empresas/seguridad/ciberataques-america-latina-2026-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T14:57:58Z",
+      "summary": "Del ataque a Interbank a las brechas en 15 países: qué incidentes afectaron a América Latina en 2026 y en cuáles hay IA documentada."
+    },
+    {
+      "title": "Facebook pasó de ser la red social más querida a una de las empresas más odiadas. Anthropic está siguiendo sus pasos",
+      "url": "https://www.xataka.com/opinion/facebook-paso-ser-red-social-querida-a-empresas-odiadas-anthropic-esta-siguiendo-sus-pasos",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2026-12-29T14:30:47Z",
+      "summary": "Hay empresas que se ganan una reputación en sus comienzos y, con el paso de los años, terminan despertando opiniones contrarias a las del inicio. Porque no cumplieron las expectativas, terminaron abandonando a los usuarios o explotando en exceso su información personal. Meta, la antigua Facebook, es un buen ejemplo de esa deriva reputacional. Si al principio Facebook era la red social en la que todo el mundo quería estar , ahora provoca cierto rechazo por la gran cantidad de escándalos que ha id"
+    },
+    {
+      "title": "PlayStation y la IA: oponerse figura para Europa, no para Latinoamérica",
+      "url": "https://www.enter.co/cultura-digital/videojuegos/privacidad-playstation-datos-ia-latinoamerica/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T14:26:43Z",
+      "summary": "PlayStation permite usar datos de jugadores para entrenar IA. El apéndice europeo menciona cómo oponerse; el de Latinoamérica no."
+    },
+    {
+      "title": "Argentina pide explicaciones a Meta por bloquear otras IA en WhatsApp",
+      "url": "https://www.enter.co/chips-bits/apps-software/argentina-meta-whatsapp-asistentes-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T14:04:28Z",
+      "summary": "Meta tiene 15 días hábiles para responder, según La Nación. Brasil y el Reino Unido ya le ordenaron permitir a otros asistentes."
+    },
+    {
+      "title": "Colorado: quien atienda en español deberá explicar su IA en español",
+      "url": "https://www.enter.co/especiales/dev/colorado-ley-ia-avisos-en-espanol/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T13:58:37Z",
+      "summary": "La ley de IA de Colorado rige en enero, con reglas desde el 14 y una pausa anunciada en las sanciones. Quien atienda en español deberá avisar en español."
+    },
+    {
+      "title": "La app de Digi gana dos funciones para el router: reinicio a distancia y optimización de los canales Wi-Fi",
+      "url": "https://www.xataka.com/router/app-digi-gana-dos-funciones-para-router-reinicio-a-distancia-optimizacion-canales-wi-fi",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-29T13:58:00Z",
+      "summary": "Digi ha ampliado las posibilidades que abarca Mi DIGI , su app para gestionar la conexión y planes de sus clientes. Tal y como explican desde BandaAncha, ahora sus clientes podrán tanto reiniciar el router a distancia como optimizar los canales de la red Wi-Fi . Ambas opciones se incluyen en el repaso que ha publicado la operadora sobre las funciones añadidas a la plataforma durante 2026. Reiniciar el router desde la app no es una opción para volarte la cabeza, pero desde luego es útil para dete"
+    },
+    {
+      "title": "China discute su primera ley de IA: son 81 artículos",
+      "url": "https://www.enter.co/especiales/dev/china-ley-de-ia-borrador-81-articulos/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T13:56:13Z",
+      "summary": "Pekín empezó a debatir una ley general de IA. El texto completo aún no se conoce, y Brasil, Chile y Colombia siguen sin aprobar las suyas."
+    },
+    {
+      "title": "La nueva letra pequeña de PlayStation permite entrenar IA con tus datos. Y no incluye un botón para decir que no",
+      "url": "https://www.xataka.com/consolas-de-sobremesa/nueva-letra-pequena-playstation-permite-entrenar-ia-tus-datos-no-incluye-boton-para-decir-que-no",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T13:30:53Z",
+      "summary": "El 26 de diciembre, justo después de Navidad, muchos usuarios de PlayStation recibieron un correo anunciando una actualización pensada para unificar sus políticas de privacidad y aclarar cómo se usan los datos. El detalle que ha levantado ampollas está en el calendario : el mensaje indicaba que los cambios entraron en vigor el 29 de septiembre de 2026 y que no hace falta ninguna acción del usuario para que surtan efecto. Las capturas de Wayback Machine respaldan ese giro, y un análisis recogido "
+    },
+    {
+      "title": "Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado",
+      "url": "https://hipertextual.com/mobile/nothing-phone-4c-diseno-mas-simple-y-hardware-limitado/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-29T13:30:52Z",
+      "summary": "Nothing ha anunciado oficialmente el Phone (4c), su nuevo smartphone barato. El móvil saldrá a la venta en los primeros días de enero y llega con varias particularidades. A diferencia de modelos previos de la marca, llega con un diseño bastante más sobrio y sin las características típicas de sus predecesores. Por ejemplo, no tiene […] Seguir leyendo: Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado"
+    },
+    {
+      "title": "63 convocatorias para startups: cuánto dan y cuándo cierran",
+      "url": "https://www.enter.co/startups/convocatorias-para-startups-2027/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-29T13:23:17Z",
+      "summary": "Inversión, concursos y aceleradoras para fundadores de Latinoamérica, España y latinos en EE. UU., en un solo lugar y con la fuente de cada dato."
+    },
+    {
+      "title": "ChatGPT ya permite crear y probar apps de iPhone desde el propio móvil",
+      "url": "https://www.xataka.com/aplicaciones/chatgpt-permite-crear-probar-apps-iphone-propio-movil",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T12:46:56Z",
+      "summary": "OpenAI ha añadido a Codex Cloud , su agente de programación en la nube, una vista previa interactiva de aplicaciones para iPhone y iPad. Esto quiere decir que ahora el usuario puede describir en ChatGPT la app que tiene en mente y podrá probarla en el navegador, pedir cambios sobre la marcha, y todo desde el móvil. Eso sí, de momento es solo una forma de ver directamente el prototipo generado, no quiere decir que podamos publicar la aplicación directamente en la App Store ni que la podamos insta"
+    },
+    {
+      "title": "BBVA México: la nueva base de su app ya llegó a 150,000 clientes",
+      "url": "https://www.enter.co/chips-bits/apps-software/app-bbva-mexico-nueva-base-2027/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T12:16:14Z",
+      "summary": "El banco la desplegó para más de 150,000 clientes y dice que llegará al resto del país a principios de 2027. Argentina y Colombia siguen durante ese año."
+    },
+    {
+      "title": "Huawei busca su propia \"fórmula MacBook Neo\". El objetivo: sacar a HarmonyOS PC del nicho en China",
+      "url": "https://www.xataka.com/ordenadores/huawei-busca-su-propia-formula-macbook-neo-objetivo-sacar-a-harmonyos-pc-nicho-china",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-29T11:30:46Z",
+      "summary": "Huawei parece perseguir una fórmula que le ha funcionado muy bien a Apple : su propio MacBook Neo , y lo necesita para empujar su portfolio de portátiles, ahora renovado con HarmonyOS PC que comparte núcleo y funciones cruzadas con móviles, tablets y más dispositivos. Según apuntan en Weibo , la compañía china prepara un nuevo portátil más asequible inspirado en el equipo que los de Cupertino lanzaron en marzo: un formato ligero, colores llamativos y un chip de la casa pensado para contener el p"
+    },
+    {
+      "title": "Samsung ya tiene listo el primer panel QD-OLED de 1.100 Hz. El reto será encontrar un PC capaz de aprovecharlo",
+      "url": "https://www.xataka.com/perifericos/samsung-tiene-listo-primer-panel-qd-oled-1-100-hz-reto-sera-encontrar-pc-capaz-aprovecharlo",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-29T10:26:42Z",
+      "summary": "Estas últimas semanas, Samsung ya nos está dando algunas pistas de qué es lo que nos vamos a encontrar en su stand del CES 2027 el próximo mes de enero. La semana pasada nos adelantaron su próxima generación de paneles QD-OLED en televisores, prometiendo alcanzar picos de brillo de hasta 5.200 nits. En este artículo nos centramos en sus próximos monitores. Y es que Samsung Display llevará a la feria tecnológica de Las Vegas su nuevo panel QD-OLED de 27 pulgadas con una frecuencia de refresco de "
+    },
+    {
+      "title": "Claude analizó el ordenador de miles de usuarios sin avisar. Ahora Anthropic ha explicado por qué",
+      "url": "https://www.xataka.com/robotica-e-ia/anthropic-retira-vigilante-oculto-claude-admite-que-podia-acceder-a-datos-que-recogio",
+      "source": "Xataka",
+      "category": "soporte",
+      "publishedAt": "2026-12-29T09:30:00Z",
+      "summary": "Qué es lo que puede hacer una herramienta como Claude en nuestro ordenador? Literalmente, casi cualquier cosa: desde configurar los ajustes de red a desarrollar una app para nuestro teléfono. Como tiene acceso a todo el equipo , siempre que le hayamos dejado, es como ponernos en manos de la herramienta. Y de Anthropic: un desarrollador descubrió que la app para ordenadores analizaba datos de los equipos y los enviaba cifrados. Tras destaparse esta actividad en paralelo, la empresa ha dado más ex"
+    },
+    {
+      "title": "Madrid tiene un plan de 878 millones de euros para digitalizar su Administración: más IA, menos papeleo y un escudo contra ciberataques",
+      "url": "https://www.xataka.com/seguridad/madrid-tiene-plan-878-millones-euros-para-digitalizar-su-administracion-ia-papeleo-escudo-ciberataques",
+      "source": "Xataka",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-29T09:27:00Z",
+      "summary": "La Comunidad de Madrid ha presentado su Estrategia de Digitalización 2026-2028, un plan en el que pretende invertir un total de 877,8 millones de euros. En él se reúnen 54 medidas y 18 iniciativas, y sustituye al de 2023-2026, cuyos objetivos el Ejecutivo autonómico asegura haber cumplido al 100%. Por qué es importante. El plan marca en qué gastará Madrid su presupuesto tecnológico hasta 2028 y afecta a servicios de uso cotidiano, como la sanidad, la educación o la justicia. También llega en un "
+    },
+    {
+      "title": "StartCo 2027: las startups elegidas ahorran $700.000 antes del 31",
+      "url": "https://www.enter.co/startups/startco-2027-startups-precio-preinscripcion/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-29T06:39:25Z",
+      "summary": "La preinscripción es gratis y solo pagan las seleccionadas: $2 millones más IVA ahora o $2,7 millones después."
     },
     {
       "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
@@ -57,14 +233,6 @@
       "summary": "Colombia cierra 2026 atrapada en una paradoja estructural que amenaza con hipotecar su competitividad en la próxima década. Por un lado, las cifras de adopción individual de herramientas tecnológicas parecen alentadoras: las mediciones globales de Microsoft sitúan al país en el segundo lugar de uso de Inteligencia Artificial generativa en América Latina, detrás de Costa […]"
     },
     {
-      "title": "vivo Y32 5G promete dos días de batería, pero no tiene fecha en Latinoamérica",
-      "url": "https://www.enter.co/smartphones/vivo-y32-5g-bateria-8000-mah-india/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-28T20:29:56Z",
-      "summary": "vivo habla de hasta dos días con uso moderado, pero no anunció el equipo en la región. Qué vivo de batería grande se consigue ya."
-    },
-    {
       "title": "OpenAI: los agentes de IA ya generan 76 % de los tokens en empresas, según ‘Enterprise Signals’",
       "url": "https://impactotic.co/inteligencia-artificial/agentes-ia-empresas-openai/",
       "source": "Impacto TIC",
@@ -73,36 +241,12 @@
       "summary": "OpenAI informó el 15 de diciembre de 2026 que los productos con agentes de IA pasaron de 38 % a 76 % de los tokens de salida empresariales entre mayo y noviembre, según su estudio Enterprise Signals."
     },
     {
-      "title": "Chile debuta con pabellón propio en CES 2027 con 10 startups",
-      "url": "https://www.enter.co/startups/chile-ces-2027-pabellon-startups/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-28T19:46:54Z",
-      "summary": "Diez startups chilenas expondrán en Las Vegas. Cada una recibe 2 millones de pesos chilenos, pero paga sus pasajes y alojamiento."
-    },
-    {
-      "title": "¿Por qué cobrar una deuda cuesta tanto en Colombia? La inteligencia artificial podría cambiarlo",
-      "url": "https://www.enter.co/fintech/por-que-cobrar-una-deuda-cuesta-tanto-en-colombia-la-inteligencia-artificial-podria-cambiarlo/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T19:12:39Z",
-      "summary": "Patrocinado por Aestro Cobrar una deuda de $1 millón puede terminar costándole el doble a una entidad financiera; el problema no siempre está en encontrar al deudor o conseguir que pague, sino en todo lo que implica llevar el caso ante un juzgado. Reunir documentos, preparar demandas, hacer notificaciones y revisar expedientes puede convertir una […]"
-    },
-    {
       "title": "Juan, electricista con más de 25 años de experiencia: “La IA nos convertirá en los mejor pagados: ya se ganan más de 2.000 €”",
       "url": "https://www.genbeta.com/protagonista/juan-electricista-25-anos-experiencia-ia-nos-convertira-mejor-pagados-se-ganan-2-000-eur",
       "source": "Genbeta",
       "category": "desarrollo",
       "publishedAt": "2026-12-28T19:00:45Z",
       "summary": "Juan Castro afirma que está recibiendo solicitudes de trabajo que superan sus posibilidades como electricista. Según afirma, ha trabajado en este sector durante 25 años y considera que será uno de los mejor pagados debido a la revolución que está generando la inteligencia artificial en el mercado laboral. En un vídeo colgado en su perfil realiza esta predicción. Para fundamentar esta afirmación, se basa en el consejero delegado de la empresa NVIDIA, Jensen Huang . Castro destaca que se refiere b"
-    },
-    {
-      "title": "CES 2027: las empresas latinoamericanas que van a Las Vegas",
-      "url": "https://www.enter.co/startups/empresas-latinoamericanas-ces-2027/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-28T18:54:34Z",
-      "summary": "SimpliRoute, SeQure Quantum, Solinftec, VTA+ y otras 15 empresas con origen o dirección en la región, con estand y lo que hace cada una."
     },
     {
       "title": "Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware",
@@ -129,14 +273,6 @@
       "summary": "El 48 % de las empresas encuestadas en Colombia usa entre 11 y 25 soluciones tecnológicas distintas, según un estudio de ManageEngine difundido el 23 de diciembre de 2026 con 200 encuestados en el país."
     },
     {
-      "title": "Apps que cierran en diciembre y enero: cómo descargar los datos antes de perderlos",
-      "url": "https://www.enter.co/chips-bits/apps-software/apps-que-cierran-en-diciembre-y-enero-guarde-sus-datos-antes/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T16:29:52Z",
-      "summary": "La app de Nest, el bloc de notas de Yahoo, Mem y otros servicios tienen fecha de cierre. Estos son los plazos y cómo descargar los datos."
-    },
-    {
       "title": "Talento para centros de datos escasea, según el 53 % de los operadores encuestados por Uptime",
       "url": "https://impactotic.co/tecnologia/infraestructura/vertiv-academy-bogota/",
       "source": "Impacto TIC",
@@ -145,100 +281,12 @@
       "summary": "Colombia tramita proyectos de centros de datos de decenas de megavatios, pero el estudio oficial de talento digital no mide cuántos técnicos se necesitan para operarlos. Vertiv abrió en Bogotá un centro de formación para sus clientes."
     },
     {
-      "title": "Filtración de Quest Diagnostics afecta a 2,45 millones de personas",
-      "url": "https://www.enter.co/empresas/seguridad/filtracion-de-quest-diagnostics/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-28T15:02:25Z",
-      "summary": "La empresa está enviando cartas a los pacientes afectados en Estados Unidos. Quienes la reciban pueden activar monitoreo de identidad gratuito y conviene que revisen sus cuentas."
-    },
-    {
-      "title": "Opinión | La tecnología ya no es una opción para las empresas",
-      "url": "https://www.enter.co/opinion-y-analisis/opinion-la-tecnologia-ya-no-es-una-opcion-para-las-empresas/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-28T13:15:30Z",
-      "summary": "Por: Ángela Julieta Mora, docente de la Escuela de Negocios y Desarrollo Internacional del Politécnico Grancolombiano. ¿En qué momento la tecnología dejó de ser un apoyo para los negocios y se convirtió en el lugar donde estos ocurren? Hablábamos de transformación digital como una meta deseable, una inversión para ser más eficientes y una ventaja […]"
-    },
-    {
-      "title": "WhatsApp en 2027: qué celulares podrán seguir usando la aplicación",
-      "url": "https://www.enter.co/chips-bits/apps-software/whatsapp-2027-celulares-compatibles/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T12:07:03Z",
-      "summary": "La ayuda oficial pide Android 6.0 o iOS 15.5 y no anuncia ningún corte el 1 de enero. Cómo revisar su versión y qué iPhone la alcanza."
-    },
-    {
       "title": "Conectividad en Colombia: Qué cambió en 2026 en San Andrés, La Guajira, Puerto Carreño, Quibdó y Leticia",
       "url": "https://impactotic.co/conectividad/conectividad-en-colombia-2026/",
       "source": "Impacto TIC",
       "category": "redes",
       "publishedAt": "2026-12-28T12:00:00Z",
       "summary": "La red llegó en 2026 a los extremos del país por mar, río, selva y desierto. La CRC y el Dane registran avances en Leticia y Quibdó, y una brecha de uso que la infraestructura sola no cierra."
-    },
-    {
-      "title": "Claude le cerró las cuentas y quiso saber por qué. Dentro de la app había un vigilante del que nadie avisó",
-      "url": "https://www.xataka.com/robotica-e-ia/programador-quiso-averiguar-que-claude-le-cerro-dos-cuentas-termino-descubriendo-como-anthropic-espiaba-a-sus-usuarios",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T09:30:00Z",
-      "summary": "Anthropic es uno de los laboratorios de IA más importantes del mundo y también de los más criticados; no en vano, se está ganando opiniones contrarias debido a sus últimos movimientos: desde el boicot de Claude a los investigadores a la prohibición de entrenar con su IA a otros modelos . No solo eso, una creciente ola de bloqueos en Claude ha enfurecido a una buena cantidad de usuarios. Como a un popular desarrollador chino conocido como WJZ-P . Cansado de que le cancelasen sus cuentas de pago, "
-    },
-    {
-      "title": "José María Lassalle sobre la IA: \"Es una mediocridad excelente\"",
-      "url": "https://www.xataka.com/inteligencia-artificial/jose-maria-lassalle-ia-mediocridad-excelente",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T09:26:26Z",
-      "summary": "Los estrenos de 'Vengadores: Doomsday' y la nueva serie de 'Harry Potter' han despertado en redes sociales una fiebre por crear narrativas alternativas a las presentadas por sus autores, con vídeos que resultan tan sorprendentes como simpáticos. La inteligencia artificial ha puesto al alcance de cualquiera la posibilidad de imaginar finales alternativos, escenas imposibles o continuaciones de historias que creíamos cerradas. Nos divierten y todos sabemos que son fruto de la IA. Pero ¿qué ocurre "
-    },
-    {
-      "title": "Vodafone confirma un ciberataque con acceso no autorizado a los datos de casi 25.000 clientes en el Reino Unido",
-      "url": "https://www.xataka.com/telecomunicaciones/vodafone-confirma-ciberataque-acceso-no-autorizado-a-datos-casi-25-000-clientes-reino-unido",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-28T06:36:00Z",
-      "summary": "Sigue la oleada de ciberataques: Vodafone ha confirmado que el pasado 22 de diciembre detectó un acceso no autorizado a \"información limitada\" de algunos clientes, como explicaba un portavoz de la teleco y recoge ITV News . Detalla que en ese momento desconectó inmediatamente los sistemas afectados y que avisó a aquellos clientes afectados. Asimismo, asegura que no ha detectado más actividad sospechosa, que ha avisado a las autoridades y reguladores y que \"seguiremos tomando medidas para protege"
-    },
-    {
-      "title": "IA y empleo en Argentina: el software se estancó y entrar como junior cuesta más",
-      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-argentina-el-software-se-estanco-y-entrar-como-junior-cuesta-mas/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T02:34:49Z",
-      "summary": "La industria del software perdió 549 puestos en el primer semestre. Un estudio de CIPPEC prevé más cambios dentro de cada oficio que despidos."
-    },
-    {
-      "title": "IA y empleo en España: qué muestran los ERE, la EPA y las propias empresas",
-      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-espana-que-muestran-los-ere-la-epa-y-las-propias-empresas/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T02:34:03Z",
-      "summary": "Casi nueve de cada diez empresas que usan IA no notan cambios en su plantilla, pero las grandes ya anticipan recortes en tareas rutinarias."
-    },
-    {
-      "title": "IA y empleo en México: qué dicen las empresas y qué puestos están más expuestos",
-      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-mexico-que-dicen-las-empresas-y-que-puestos-estan-mas-expuestos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T02:33:16Z",
-      "summary": "La mayoría de las grandes empresas que usan IA no ve un efecto significativo de esa tecnología en su plantilla. El riesgo se concentra en oficinas, donde suele empezar el empleo formal."
-    },
-    {
-      "title": "IA y empleo en Colombia: qué ha pasado ya y qué oficios están más expuestos",
-      "url": "https://www.enter.co/especiales/dev/ia-y-empleo-en-colombia-que-ha-pasado-ya-y-que-oficios-estan-mas-expuestos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T02:32:55Z",
-      "summary": "Hay menos empleo en los centros de contacto y señales de menos vacantes en oficios expuestos, pero nadie ha medido cuántos puestos reemplazó la IA."
-    },
-    {
-      "title": "Rusia cree haber encontrado un buen sitio para sus centros de datos: las minas de carbón del Ártico",
-      "url": "https://www.xataka.com/ingenieria-y-megaconstrucciones/rusia-cree-haber-encontrado-buen-sitio-para-sus-centros-datos-minas-carbon-artico",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-27T18:00:32Z",
-      "summary": "Rusia quiere aprovechar sus minas de carbón para alojar centros de datos subterráneos, invitando a las tecnológicas estadounidenses a participar. Vladímir Putin defendió la idea durante su sesión anual de preguntas y respuestas televisada. Por ahora hay respaldo político y un programa en preparación, pero ni se sabe qué empresas estarían dispuestas a participar, ni presupuesto ni calendario de obras. Qué propone Rusia. Putin apoya un proyecto piloto en Vorkutá, una ciudad minera del Ártico, en m"
     },
     {
       "title": "Estafas en Navidad: Que el regalo no venga de una tienda falsa hecha con IA",
@@ -271,38 +319,6 @@
       "category": "redes",
       "publishedAt": "2026-12-24T14:43:13Z",
       "summary": "La CRC publicó una guía para proyectos de telecomunicaciones en áreas protegidas. No es obligatoria, pero reúne permisos que sí lo son y propone cómo intervenir menos los ecosistemas."
-    },
-    {
-      "title": "Ley de Chips de IA: el Congreso de Estados Unidos aprueba 331-0 para frenarlos en China",
-      "url": "https://impactotic.co/inteligencia-artificial/chips-de-ia-congreso-estados-unidos-ley-china/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-24T00:50:05Z",
-      "summary": "En diciembre de 2026, el Congreso de Estados Unidos aprobó, con 331-0 en la Cámara, una ley que limita la venta a China de chips de IA y de equipos para fabricarlos. Pekín advirtió que responderá."
-    },
-    {
-      "title": "Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos",
-      "url": "https://hipertextual.com/inteligencia-artificial/anthropic-fallos-seguridad-agentes-ia-informe-metr/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-23T18:59:00Z",
-      "summary": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control. Según el informe, los mecanismos de seguridad de la compañía no son suficientemente fiables para impedir que sus agentes de IA actúen sin supervisión humana. Por si esto fuera poco, Anthropic tiene un modelo más avanzado que […] Seguir leyendo: Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos"
-    },
-    {
-      "title": "¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos",
-      "url": "https://hipertextual.com/mobile/nothing-podria-lanzar-su-propio-portatil-y-movil-plegable/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-23T16:13:16Z",
-      "summary": "Nothing podría estar preparando una muy ambiciosa expansión de su catálogo de dispositivos. Un vídeo promocional de la compañía ha revelado los presuntos planes de la compañía para incursionar en nuevas categorías de productos, entre las cuales se incluirían un ordenador portátil y un smartphone plegable. En una campaña en redes sociales, Nothing compartió un […] Seguir leyendo: ¿Nothing rompe el mercado con un portátil y un plegable? La marca podría expandirse a nuevos productos"
-    },
-    {
-      "title": "La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft",
-      "url": "https://hipertextual.com/videojuegos/xbox-portatil-basada-series-s/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-23T13:41:03Z",
-      "summary": "A pesar de lo que indica su nombre, la Asus ROG Xbox Ally no es realmente una Xbox portátil sino un mini PC con Windows. Los rumores de que Microsoft prepara una versión handheld de su consola existen desde hace años, pero un fanático optó por dejar de esperar y tomar el asunto con sus […] Seguir leyendo: La Xbox portátil sí existe y corre ‘GTA 6’, pero no la hizo Microsoft"
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
