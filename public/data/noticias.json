@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T22:26:09Z",
+  "updatedAt": "2026-12-29T00:00:11Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -40,6 +40,14 @@
     }
   ],
   "articles": [
+    {
+      "title": "Apps falsas en celulares y fallas ya atacadas: qué revisar esta semana",
+      "url": "https://www.enter.co/empresas/seguridad/apps-falsas-en-celulares-y-fallas-ya-atacadas-que-revisar-esta-semana/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-28T23:46:39Z",
+      "summary": "Una plataforma falsa de inversión roba datos en Android y iPhone. También hay parches para fallas de sistemas de empresas y novedades sobre Blackboard."
+    },
     {
       "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
       "url": "https://impactotic.co/opinion/agentes-de-ia-en-colombia-hoja-ruta-2027/",
@@ -223,14 +231,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-28T02:32:55Z",
       "summary": "Hay menos empleo en los centros de contacto y señales de menos vacantes en oficios expuestos, pero nadie ha medido cuántos puestos reemplazó la IA."
-    },
-    {
-      "title": "¿La IA ya reemplaza empleados? Los datos de Colombia, México, España y Argentina",
-      "url": "https://www.enter.co/especiales/dev/la-ia-ya-reemplaza-empleados-lo-que-muestran-los-datos-hasta-ahora/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T01:54:29Z",
-      "summary": "Hay recortes anunciados en nombre de la IA y menos contratación de jóvenes, pero el empleo medido todavía no muestra un reemplazo masivo."
     },
     {
       "title": "Rusia cree haber encontrado un buen sitio para sus centros de datos: las minas de carbón del Ártico",
