@@ -22,6 +22,20 @@ img { max-width: 100%; height: auto; display: block; }
 .portada p { max-width: 62ch; margin: 16px 0 0; }
 .portada .lema { margin-top: 24px; font-size: 24px; line-height: 1.35; }
 .portada .nota { color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.acciones .boton, .plan .boton { display: inline-block; padding: 12px 24px; border: 1px solid var(--naranja); border-radius: 6px; background: var(--naranja); color: #000; font-weight: 500; text-decoration: none; }
+.acciones .boton.claro { background: transparent; color: var(--texto); border-color: var(--texto); }
+.acciones .boton:hover, .plan .boton:hover { text-decoration: underline; }
+.venta { max-width: none; padding-block: 0 64px; }
+.venta > p, .venta > ul { max-width: 76ch; }
+.planes { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: 24px; margin-block: 32px; }
+.plan { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--linea); border-radius: 8px; background: #04161c; }
+.plan h3 { margin: 0; }
+.plan .precio { margin: 12px 0; font-size: 32px; line-height: 1.2; }
+.plan .precio span { font-size: 16px; color: var(--suave); }
+.plan p { margin: 0 0 20px; }
+.plan .boton { margin-top: auto; }
+.huella { overflow-wrap: anywhere; color: var(--suave); }
 .borrador { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--naranja); border-radius: 6px; }
 .indice { position: sticky; top: 0; display: flex; gap: 4px 28px; padding-block: 8px; overflow-x: auto; background: var(--fondo); border-block: 1px solid var(--linea); }
 .indice a { flex: none; padding: 10px 0; text-decoration: none; }
@@ -40,6 +54,7 @@ footer a { display: inline-block; padding: 4px 0; margin-right: 20px; }
   .portada { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 40px; }
   .escudo { width: 130px; }
   .portada h1 img { width: 240px; }
+  .planes { grid-template-columns: 1fr; }
   .portada .lema { font-size: 20px; }
   .indice { position: static; flex-wrap: wrap; }
   h2 { font-size: 24px; }
