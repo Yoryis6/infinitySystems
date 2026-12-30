@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:18:56Z",
+  "updatedAt": "2026-12-30T19:29:38Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,19 +12,19 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 13
+      "itemCount": 9
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 12
+      "itemCount": 14
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 4
     },
     {
       "name": "Genbeta",
@@ -36,10 +36,170 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 6
     }
   ],
   "articles": [
+    {
+      "title": "Argentina y EE. UU. priorizan proveedores «confiables» en 5G",
+      "url": "https://www.enter.co/especiales/dev/argentina-eeuu-acuerdo-tecnologico-ia-5g-proveedores/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-30T18:52:17Z",
+      "summary": "El memorando del 14 de diciembre no es obligatorio ni trae fondos, pero habla de proveedores confiables en 5G e infraestructura crítica."
+    },
+    {
+      "title": "Más de 200 portátiles Asus sufren un fallo de seguridad grave que no será corregido: ¿está el tuyo en la lista?",
+      "url": "https://hipertextual.com/hardware/vulnerabilidad-touchpad-portatiles-asus/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-30T18:40:00Z",
+      "summary": "Asus ha detectado un fallo de seguridad grave que afecta a más de 200 modelos de su catálogo de portátiles. La vulnerabilidad se vincula con un bug que se ha encontrado en los drivers del touchpad, que ya no reciben mantenimiento. Desde la empresa están recomendando que los dueños de los ordenadores impactados se cambien […] Seguir leyendo: Más de 200 portátiles Asus sufren un fallo de seguridad grave que no será corregido: ¿está el tuyo en la lista?"
+    },
+    {
+      "title": "Memoria Viva, una IA comunitaria del Putumayo que empezó por escuchar",
+      "url": "https://impactotic.co/opinion/ia-comunitaria-mujeres-inga-putumayo/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T17:41:30Z",
+      "summary": "Llegamos con la idea de un chatbot y nos fuimos con preguntas más difíciles: quién decide, quién guarda la memoria y qué no debería digitalizarse nunca. Así ha sido el proceso de construir IA comunitaria con mujeres Inga del Putumayo."
+    },
+    {
+      "title": "27 empresas latinas: la IA suena más en llamadas que en comunicados",
+      "url": "https://www.enter.co/especiales/dev/empresas-latinoamerica-ia-tendencias-2026/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T17:24:56Z",
+      "summary": "En 27 compañías latinoamericanas, del primer al tercer trimestre de 2026, las que tocaron la IA en sus llamadas pasaron de 11 a 13; en sus comunicados de resultados, de 3 a 6."
+    },
+    {
+      "title": "Público y crítica se enfrentan: ¿Qué ocurre exactamente con ‘Avengers: Doomsday’ y la brecha en la puntuación de los expertos?",
+      "url": "https://hipertextual.com/cine-television/publico-y-critica-se-enfrentan-que-ocurre-exactamente-con-avengers-doomsday-y-la-brecha-en-la-puntuacion-de-los-expertos/",
+      "source": "Hipertextual",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-30T17:22:27Z",
+      "summary": "Si eres fanático de Marvel, ya lo sabes. Avengers: Doomsday se convirtió en un fenómeno difícil de explicar. Por un lado, es una de las grandes decepciones críticas del año, alcanzando un mediocre 39 % de aprobación en Rotten Tomatoes. En otras palabras, la mayoría de la prensa especializada no solo detestó la película, sino que […] Seguir leyendo: Público y crítica se enfrentan: ¿Qué ocurre exactamente con ‘Avengers: Doomsday’ y la brecha en la puntuación de los expertos?"
+    },
+    {
+      "title": "España ya compite por una de las grandes gigafactorías de IA de Europa. A un día antes del cierre tiene sede confirmada: Tarragona",
+      "url": "https://www.xataka.com/empresas-y-economia/espana-compite-grandes-gigafactorias-ia-europa-a-dia-antes-cierre-tiene-sede-confirmada-tarragona",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T15:13:48Z",
+      "summary": "España ya compite de manera oficial por una de las grandes gigafactorías de inteligencia artificial de la Unión Europea. El consorcio que impulsa el proyecto entregó su propuesta el martes 29 de diciembre, justo a un día del cierre, y la dio a conocer el miércoles. La sede elegida es Móra la Nova, Tarragona, la cual llevamos siguiendo desde mediados de 2025 . Qué ha cambiado. En junio, el plan repartía las instalaciones entre Móra la Nova y San Fernando de Henares (Madrid). Ahora la única sede c"
+    },
+    {
+      "title": "Dian reconoce el ciberataque que afecta certificados de origen",
+      "url": "https://impactotic.co/ciberseguridad/ataque-informatico-a-la-dian-certificados-origen/",
+      "source": "Impacto TIC",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-30T15:00:00Z",
+      "summary": "La Dian reconoció el 30 de diciembre de 2026 que un ciberataque afectó sus certificados de origen y habilitó trámites manuales. La entidad aún investiga si hubo información comprometida."
+    },
+    {
+      "title": "Musuk Nolte: la Inteligencia Artificial pone en duda las imágenes de la sequía en la Amazonía",
+      "url": "https://impactotic.co/innovacion/musuk-nolte-inteligencia-artificial-imagenes-amazonia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T14:53:05Z",
+      "summary": "El fotógrafo Musuk Nolte publicó el 23 de diciembre de 2026 en Dialogue Earth un ensayo sobre cómo la Inteligencia Artificial cuestiona la credibilidad de las imágenes ambientales, a partir de la sequía de 2024 en la Amazonía."
+    },
+    {
+      "title": "La CRC autoriza a Claro una prueba con satélites de órbita baja para mejorar la conectividad en la Amazonia",
+      "url": "https://impactotic.co/tecnologia/conectividad-en-la-amazonia-chorrera-satelites-orbita-baja/",
+      "source": "Impacto TIC",
+      "category": "redes",
+      "publishedAt": "2026-12-30T14:35:21Z",
+      "summary": "La conectividad en la Amazonia tendrá una prueba satelital en La Chorrera, mientras Leticia avanza en fibra y la ANE consulta cómo conectar celulares a satélites."
+    },
+    {
+      "title": "La ley de chips de IA que Trump no firmará alcanza a América Latina",
+      "url": "https://www.enter.co/especiales/dev/chips-ia-ley-trump-america-latina/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T14:26:50Z",
+      "summary": "Venezuela, Cuba, Nicaragua y Haití quedarán entre los países vigilados, y las filiales chinas en la región tampoco escaparán al control."
+    },
+    {
+      "title": "La IA acelera el desarrollo de software, pero no al mismo ritmo que sus lanzamientos",
+      "url": "https://www.enter.co/especiales/dev/futuro-desarrollo-software-inteligencia-artificial/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T14:06:42Z",
+      "summary": "La inteligencia artificial está modificando la manera en que se realiza el desarrollo de software. Aunque facilita la automatización de tareas técnicas, su capacidad para acelerar la escritura de código no se traduce necesariamente en una entrega más rápida de productos. La diferencia plantea nuevos desafíos para los programadores y su formación profesional. El documento […]"
+    },
+    {
+      "title": "Google quitará de los Pixel la IA que ayudaba a tomar mejores fotos",
+      "url": "https://www.enter.co/smartphones/google-retira-camera-coach-pixel-10-11/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T13:51:51Z",
+      "summary": "Camera Coach desaparece el 31 de enero en los Pixel 10 y 11. Google dice que se usaba poco; es otra función de IA que se va."
+    },
+    {
+      "title": "Bancos chinos revisan a mano pagos de empresas tras ciberataques",
+      "url": "https://www.enter.co/empresas/seguridad/bancos-chinos-revisan-pagos-empresas-ciberataques/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-30T13:41:59Z",
+      "summary": "Los grandes bancos piden a sus clientes empresariales revisar sus sistemas de pago. El papel de la inteligencia artificial en los ataques no está verificado."
+    },
+    {
+      "title": "Google DeepMind bloquea el uso de Gemini para romper la criptografía que protege Internet",
+      "url": "https://impactotic.co/ciberseguridad/google-deepmind-gemini-criptografia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T13:00:00Z",
+      "summary": "Google DeepMind anunció el 27 de diciembre de 2026 salvaguardas para impedir que Gemini se use para romper sistemas criptográficos de uso extendido, ante el riesgo de que la Inteligencia Artificial acelere esos ataques."
+    },
+    {
+      "title": "Una IA de Oxford estima el riesgo cardíaco que el calcio no muestra",
+      "url": "https://www.enter.co/especiales/dev/ia-oxford-inflamacion-corazon-riesgo-infarto/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T12:26:59Z",
+      "summary": "Mide la inflamación de las arterias en una tomografía de calcio. El estudio se hizo en pacientes con síntomas y todavía no sirve como tamizaje."
+    },
+    {
+      "title": "Alexandr Wang, jefe de IA de Meta: \"La IA va a ser, sin duda, mejor que los humanos creando empresas\"",
+      "url": "https://www.xataka.com/robotica-e-ia/alexandr-wang-jefe-ia-meta-ia-va-a-ser-duda-mejor-que-humanos-creando-empresas",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T11:07:25Z",
+      "summary": "Alexandr Wang, director de IA de Meta, dijo el pasado verano ante un grupo de fundadores de startups que la inteligencia artificial acabará siendo mejor que las personas creando empresas, en un tono pasado de rosca: “Somos unos auténticos idiotas. Los humanos somos tan estúpidos. La IA va a ser, sin duda, mejor que los humanos a la hora de crear empresas”, dijo Wang según The New York Times , que afirma haber obtenido y verificado una grabación de la charla, de unos 45 minutos. Wang sostiene que"
+    },
+    {
+      "title": "Samsung Galaxy Z Fold8 y Galaxy AI: no sólo el mejor hardware, también el más inteligente",
+      "url": "https://hipertextual.com/brands/samsung-galaxy-ai/",
+      "source": "Hipertextual",
+      "category": "soporte",
+      "publishedAt": "2026-12-30T10:50:08Z",
+      "summary": "De la Inteligencia Artificial se lleva hablando muchos años, pero no ha sido hasta que la hemos podido ver integrada en nuestro día a día, principalmente en nuestro teléfono, cuando hemos podido comprobar de primera mano todo lo que puede ofrecer. Y todavía mucho más si hablamos de teléfonos plegables: compactos cuando están cerrados pero […] Seguir leyendo: Samsung Galaxy Z Fold8 y Galaxy AI: no sólo el mejor hardware, también el más inteligente"
+    },
+    {
+      "title": "Cómo pedir el certificado de origen tras el ciberataque a la DIAN",
+      "url": "https://www.enter.co/empresas/seguridad/certificado-origen-dian-tramite-manual/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-30T10:26:01Z",
+      "summary": "Un ciberataque afectó el sistema de origen de la DIAN. Qué deben presentar exportadores e importadores durante la contingencia."
+    },
+    {
+      "title": "SpaceX ya tiene un plan para llevar internet a la Luna: se llama Lunarlink y ha pedido permiso para desplegar 605 satélites",
+      "url": "https://www.xataka.com/espacio/spacex-tiene-plan-para-llevar-internet-a-luna-se-llama-lunarlink-ha-pedido-permiso-para-desplegar-605-satelites",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-30T09:39:19Z",
+      "summary": "SpaceX quiere llevar a la Luna un sistema de comunicaciones por satélite inspirado en Starlink . La compañía de Elon Musk presentó el lunes una solicitud ante la Comisión Federal de Comunicaciones de Estados Unidos (FCC) para desplegar Lunarlink, una red de 605 satélites, según recoge Reuters. Por ahora es solo una petición, pues el proyecto necesita el visto bueno del regulador y de momento no se habla de fechas. Cómo funcionaría. La red se dividiría en dos grupos, con 288 satélites girando alr"
+    },
+    {
+      "title": "Broadcom presta a Oracle para comprar chips de OpenAI, según reporte",
+      "url": "https://www.enter.co/especiales/dev/oracle-broadcom-prestamo-chips-openai-jalapeno/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T09:16:49Z",
+      "summary": "Según The Information, el fabricante financiaría la compra de sus propios chips de IA. Las condiciones del crédito ya figuran en documentos oficiales."
+    },
     {
       "title": "De Bogotown a La Muñe: 5 proyectos colombianos creados con Inteligencia Artificial",
       "url": "https://impactotic.co/inteligencia-artificial/bogotown-proyectos-colombianos-inteligencia-artificial/",
@@ -57,44 +217,12 @@
       "summary": "El 23 de diciembre de 2026, un estudio de Cornell publicado en Nature estimó 128.193 citas inventadas con IA en 2025, tras auditar 111 millones de referencias de 2,5 millones de artículos en cuatro repositorios."
     },
     {
-      "title": "Starlink y Claro podrán probar tecnología satelital en Colombia",
-      "url": "https://www.enter.co/chips-bits/starlink-claro-pruebas-satelitales-colombia/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-29T20:49:24Z",
-      "summary": "Son pruebas en un espacio controlado. En La Chorrera los usuarios no tendrán que cambiar de celular; el anuncio no trae planes ni precios nuevos."
-    },
-    {
-      "title": "Putin podrá regular internet y datos en Rusia por decreto",
-      "url": "https://www.enter.co/chips-bits/rusia-putin-internet-datos-decretos/",
-      "source": "Enter.co",
-      "category": "redes",
-      "publishedAt": "2026-12-29T20:48:33Z",
-      "summary": "Los nuevos poderes van dentro de una ley sobre sociedades de inversión. No bloquean nada por sí solos: el alcance lo fijarán los decretos."
-    },
-    {
       "title": "Pronto podrás chatear con Gemini desde el móvil sin tener internet",
       "url": "https://hipertextual.com/inteligencia-artificial/pronto-podras-chatear-con-gemini-desde-el-movil-sin-tener-internet/",
       "source": "Hipertextual",
       "category": "desarrollo",
       "publishedAt": "2026-12-29T19:58:44Z",
       "summary": "Google prepara una función que te permitirá chatear con Gemini desde la app oficial incluso aunque te quedes sin internet. Esta característica todavía no se encuentra disponible para el común de los usuarios, aunque Android Authority la encontró en el código de la aplicación de Google para Android. Según reporta el citado medio, Google va […] Seguir leyendo: Pronto podrás chatear con Gemini desde el móvil sin tener internet"
-    },
-    {
-      "title": "ChatGPT ya prueba apps de iPhone sin Mac, pero no las instala",
-      "url": "https://www.enter.co/chips-bits/apps-software/chatgpt-codex-probar-apps-iphone-sin-mac/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T19:23:54Z",
-      "summary": "Codex muestra una vista previa de la app en el navegador, pero para instalarla todavía hace falta un Mac con Xcode. Qué planes la incluyen."
-    },
-    {
-      "title": "Kauel, la chilena que vigila oleoductos con IA, levanta US$ 28 millones",
-      "url": "https://www.enter.co/startups/kauel-levanta-28-millones-serie-b/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T19:06:51Z",
-      "summary": "La ronda serie B valora en US$ 350 millones a Kauel, que usa inteligencia artificial para detectar fallas en ductos y redes eléctricas."
     },
     {
       "title": "Se están usando deepfakes generados por IA de figuras de confianza para promocionar medicamentos no autorizados en Bangladesh",
@@ -129,148 +257,12 @@
       "summary": "Google ha reconocido este martes que un atacante accedió a uno de sus entornos de pruebas en la nube y se llevó código de dos de sus modelos de IA: Gemini 4 Hydrogen y Gemini 4 Carbon . La intrusión se produjo el 24 y el 25 de diciembre, según la notificación que Alphabet, su matriz, ha remitido a la SEC , el regulador bursátil estadounidense. Qué ha pasado. Reuters califica el incidente como uno de los primeros robos de tecnología de IA que admite públicamente una gran compañía de Silicon Valle"
     },
     {
-      "title": "Google reporta copia de código de Gemini 4 en entorno de pruebas",
-      "url": "https://www.enter.co/empresas/seguridad/codigo-de-gemini-4-copiado-google/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T15:30:21Z",
-      "summary": "Alphabet informó la intrusión a la SEC como incidente de ciberseguridad material. Google no ve indicios de acceso a datos de usuarios."
-    },
-    {
-      "title": "La IA ya llegó a los ciberataques en América Latina",
-      "url": "https://www.enter.co/empresas/seguridad/ciberataques-america-latina-2026-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T14:57:58Z",
-      "summary": "Del ataque a Interbank a las brechas en 15 países: qué incidentes afectaron a América Latina en 2026 y en cuáles hay IA documentada."
-    },
-    {
-      "title": "Facebook pasó de ser la red social más querida a una de las empresas más odiadas. Anthropic está siguiendo sus pasos",
-      "url": "https://www.xataka.com/opinion/facebook-paso-ser-red-social-querida-a-empresas-odiadas-anthropic-esta-siguiendo-sus-pasos",
-      "source": "Xataka",
-      "category": "consultoria",
-      "publishedAt": "2026-12-29T14:30:47Z",
-      "summary": "Hay empresas que se ganan una reputación en sus comienzos y, con el paso de los años, terminan despertando opiniones contrarias a las del inicio. Porque no cumplieron las expectativas, terminaron abandonando a los usuarios o explotando en exceso su información personal. Meta, la antigua Facebook, es un buen ejemplo de esa deriva reputacional. Si al principio Facebook era la red social en la que todo el mundo quería estar , ahora provoca cierto rechazo por la gran cantidad de escándalos que ha id"
-    },
-    {
-      "title": "PlayStation y la IA: oponerse figura para Europa, no para Latinoamérica",
-      "url": "https://www.enter.co/cultura-digital/videojuegos/privacidad-playstation-datos-ia-latinoamerica/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T14:26:43Z",
-      "summary": "PlayStation permite usar datos de jugadores para entrenar IA. El apéndice europeo menciona cómo oponerse; el de Latinoamérica no."
-    },
-    {
-      "title": "Argentina pide explicaciones a Meta por bloquear otras IA en WhatsApp",
-      "url": "https://www.enter.co/chips-bits/apps-software/argentina-meta-whatsapp-asistentes-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T14:04:28Z",
-      "summary": "Meta tiene 15 días hábiles para responder, según La Nación. Brasil y el Reino Unido ya le ordenaron permitir a otros asistentes."
-    },
-    {
-      "title": "Colorado: quien atienda en español deberá explicar su IA en español",
-      "url": "https://www.enter.co/especiales/dev/colorado-ley-ia-avisos-en-espanol/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T13:58:37Z",
-      "summary": "La ley de IA de Colorado rige en enero, con reglas desde el 14 y una pausa anunciada en las sanciones. Quien atienda en español deberá avisar en español."
-    },
-    {
-      "title": "La app de Digi gana dos funciones para el router: reinicio a distancia y optimización de los canales Wi-Fi",
-      "url": "https://www.xataka.com/router/app-digi-gana-dos-funciones-para-router-reinicio-a-distancia-optimizacion-canales-wi-fi",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-29T13:58:00Z",
-      "summary": "Digi ha ampliado las posibilidades que abarca Mi DIGI , su app para gestionar la conexión y planes de sus clientes. Tal y como explican desde BandaAncha, ahora sus clientes podrán tanto reiniciar el router a distancia como optimizar los canales de la red Wi-Fi . Ambas opciones se incluyen en el repaso que ha publicado la operadora sobre las funciones añadidas a la plataforma durante 2026. Reiniciar el router desde la app no es una opción para volarte la cabeza, pero desde luego es útil para dete"
-    },
-    {
-      "title": "China discute su primera ley de IA: son 81 artículos",
-      "url": "https://www.enter.co/especiales/dev/china-ley-de-ia-borrador-81-articulos/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T13:56:13Z",
-      "summary": "Pekín empezó a debatir una ley general de IA. El texto completo aún no se conoce, y Brasil, Chile y Colombia siguen sin aprobar las suyas."
-    },
-    {
-      "title": "La nueva letra pequeña de PlayStation permite entrenar IA con tus datos. Y no incluye un botón para decir que no",
-      "url": "https://www.xataka.com/consolas-de-sobremesa/nueva-letra-pequena-playstation-permite-entrenar-ia-tus-datos-no-incluye-boton-para-decir-que-no",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T13:30:53Z",
-      "summary": "El 26 de diciembre, justo después de Navidad, muchos usuarios de PlayStation recibieron un correo anunciando una actualización pensada para unificar sus políticas de privacidad y aclarar cómo se usan los datos. El detalle que ha levantado ampollas está en el calendario : el mensaje indicaba que los cambios entraron en vigor el 29 de septiembre de 2026 y que no hace falta ninguna acción del usuario para que surtan efecto. Las capturas de Wayback Machine respaldan ese giro, y un análisis recogido "
-    },
-    {
       "title": "Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado",
       "url": "https://hipertextual.com/mobile/nothing-phone-4c-diseno-mas-simple-y-hardware-limitado/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-12-29T13:30:52Z",
       "summary": "Nothing ha anunciado oficialmente el Phone (4c), su nuevo smartphone barato. El móvil saldrá a la venta en los primeros días de enero y llega con varias particularidades. A diferencia de modelos previos de la marca, llega con un diseño bastante más sobrio y sin las características típicas de sus predecesores. Por ejemplo, no tiene […] Seguir leyendo: Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado"
-    },
-    {
-      "title": "63 convocatorias para startups: cuánto dan y cuándo cierran",
-      "url": "https://www.enter.co/startups/convocatorias-para-startups-2027/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-29T13:23:17Z",
-      "summary": "Inversión, concursos y aceleradoras para fundadores de Latinoamérica, España y latinos en EE. UU., en un solo lugar y con la fuente de cada dato."
-    },
-    {
-      "title": "ChatGPT ya permite crear y probar apps de iPhone desde el propio móvil",
-      "url": "https://www.xataka.com/aplicaciones/chatgpt-permite-crear-probar-apps-iphone-propio-movil",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T12:46:56Z",
-      "summary": "OpenAI ha añadido a Codex Cloud , su agente de programación en la nube, una vista previa interactiva de aplicaciones para iPhone y iPad. Esto quiere decir que ahora el usuario puede describir en ChatGPT la app que tiene en mente y podrá probarla en el navegador, pedir cambios sobre la marcha, y todo desde el móvil. Eso sí, de momento es solo una forma de ver directamente el prototipo generado, no quiere decir que podamos publicar la aplicación directamente en la App Store ni que la podamos insta"
-    },
-    {
-      "title": "BBVA México: la nueva base de su app ya llegó a 150,000 clientes",
-      "url": "https://www.enter.co/chips-bits/apps-software/app-bbva-mexico-nueva-base-2027/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T12:16:14Z",
-      "summary": "El banco la desplegó para más de 150,000 clientes y dice que llegará al resto del país a principios de 2027. Argentina y Colombia siguen durante ese año."
-    },
-    {
-      "title": "Huawei busca su propia \"fórmula MacBook Neo\". El objetivo: sacar a HarmonyOS PC del nicho en China",
-      "url": "https://www.xataka.com/ordenadores/huawei-busca-su-propia-formula-macbook-neo-objetivo-sacar-a-harmonyos-pc-nicho-china",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-29T11:30:46Z",
-      "summary": "Huawei parece perseguir una fórmula que le ha funcionado muy bien a Apple : su propio MacBook Neo , y lo necesita para empujar su portfolio de portátiles, ahora renovado con HarmonyOS PC que comparte núcleo y funciones cruzadas con móviles, tablets y más dispositivos. Según apuntan en Weibo , la compañía china prepara un nuevo portátil más asequible inspirado en el equipo que los de Cupertino lanzaron en marzo: un formato ligero, colores llamativos y un chip de la casa pensado para contener el p"
-    },
-    {
-      "title": "Samsung ya tiene listo el primer panel QD-OLED de 1.100 Hz. El reto será encontrar un PC capaz de aprovecharlo",
-      "url": "https://www.xataka.com/perifericos/samsung-tiene-listo-primer-panel-qd-oled-1-100-hz-reto-sera-encontrar-pc-capaz-aprovecharlo",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-29T10:26:42Z",
-      "summary": "Estas últimas semanas, Samsung ya nos está dando algunas pistas de qué es lo que nos vamos a encontrar en su stand del CES 2027 el próximo mes de enero. La semana pasada nos adelantaron su próxima generación de paneles QD-OLED en televisores, prometiendo alcanzar picos de brillo de hasta 5.200 nits. En este artículo nos centramos en sus próximos monitores. Y es que Samsung Display llevará a la feria tecnológica de Las Vegas su nuevo panel QD-OLED de 27 pulgadas con una frecuencia de refresco de "
-    },
-    {
-      "title": "Claude analizó el ordenador de miles de usuarios sin avisar. Ahora Anthropic ha explicado por qué",
-      "url": "https://www.xataka.com/robotica-e-ia/anthropic-retira-vigilante-oculto-claude-admite-que-podia-acceder-a-datos-que-recogio",
-      "source": "Xataka",
-      "category": "soporte",
-      "publishedAt": "2026-12-29T09:30:00Z",
-      "summary": "Qué es lo que puede hacer una herramienta como Claude en nuestro ordenador? Literalmente, casi cualquier cosa: desde configurar los ajustes de red a desarrollar una app para nuestro teléfono. Como tiene acceso a todo el equipo , siempre que le hayamos dejado, es como ponernos en manos de la herramienta. Y de Anthropic: un desarrollador descubrió que la app para ordenadores analizaba datos de los equipos y los enviaba cifrados. Tras destaparse esta actividad en paralelo, la empresa ha dado más ex"
-    },
-    {
-      "title": "Madrid tiene un plan de 878 millones de euros para digitalizar su Administración: más IA, menos papeleo y un escudo contra ciberataques",
-      "url": "https://www.xataka.com/seguridad/madrid-tiene-plan-878-millones-euros-para-digitalizar-su-administracion-ia-papeleo-escudo-ciberataques",
-      "source": "Xataka",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-29T09:27:00Z",
-      "summary": "La Comunidad de Madrid ha presentado su Estrategia de Digitalización 2026-2028, un plan en el que pretende invertir un total de 877,8 millones de euros. En él se reúnen 54 medidas y 18 iniciativas, y sustituye al de 2023-2026, cuyos objetivos el Ejecutivo autonómico asegura haber cumplido al 100%. Por qué es importante. El plan marca en qué gastará Madrid su presupuesto tecnológico hasta 2028 y afecta a servicios de uso cotidiano, como la sanidad, la educación o la justicia. También llega en un "
-    },
-    {
-      "title": "StartCo 2027: las startups elegidas ahorran $700.000 antes del 31",
-      "url": "https://www.enter.co/startups/startco-2027-startups-precio-preinscripcion/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-29T06:39:25Z",
-      "summary": "La preinscripción es gratis y solo pagan las seleccionadas: $2 millones más IVA ahora o $2,7 millones después."
     },
     {
       "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
@@ -297,22 +289,6 @@
       "summary": "Juan Castro afirma que está recibiendo solicitudes de trabajo que superan sus posibilidades como electricista. Según afirma, ha trabajado en este sector durante 25 años y considera que será uno de los mejor pagados debido a la revolución que está generando la inteligencia artificial en el mercado laboral. En un vídeo colgado en su perfil realiza esta predicción. Para fundamentar esta afirmación, se basa en el consejero delegado de la empresa NVIDIA, Jensen Huang . Castro destaca que se refiere b"
     },
     {
-      "title": "Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware",
-      "url": "https://hipertextual.com/inteligencia-artificial/anthropic-desactiva-polemica-funcion-umber-finch-apps-escritorio-claude/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T17:03:19Z",
-      "summary": "Anthropic se ha visto envuelta en una nueva polémica tras revelarse que las apps de escritorio de Claude recopilaban datos de los ordenadores en los que estaba instalada. Un módulo oculto llamado Umber Finch realizaba cientos de consultas al sistema y generaba reportes con todo tipo de telemetría correspondiente a los equipos en cuestión. Si […] Seguir leyendo: Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware"
-    },
-    {
-      "title": "Satya Nadella, CEO de Microsoft, sobre la IA: \"A veces me sorprendo preguntándome si algo de todo esto hará realmente que la gente viva mejor\"",
-      "url": "https://www.xataka.com/empresas-y-economia/satya-nadella-ceo-microsoft-ia-a-veces-me-sorprendo-preguntandome-algo-todo-esto-hara-realmente-que-gente-viva-mejor",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T17:00:47Z",
-      "summary": "Satya Nadella, CEO de Microsoft, lleva unas semanas un tanto activo en redes y ha tenido tiempo para filosofar acerca de la IA. Hace tan solo unos días destacábamos sus palabras acerca de la proliferación de ciberataques por medio de IA , asegurando que “la barrera para lanzar ciberataques se ha desplomado”. El domingo, Nadella se puso más reflexivo, comparando a la IA con el Renacimiento, dejando hasta hueco para las dudas: \"A veces me sorprendo preguntándome si algo de todo esto hará realmente"
-    },
-    {
       "title": "Fragmentación tecnológica: 48 % de empresas en Colombia usa 11 a 25 soluciones, según ManageEngine",
       "url": "https://impactotic.co/comunicados/fragmentacion-tecnologica-empresas-colombia/",
       "source": "Impacto TIC",
@@ -335,30 +311,6 @@
       "category": "redes",
       "publishedAt": "2026-12-28T12:00:00Z",
       "summary": "La red llegó en 2026 a los extremos del país por mar, río, selva y desierto. La CRC y el Dane registran avances en Leticia y Quibdó, y una brecha de uso que la infraestructura sola no cierra."
-    },
-    {
-      "title": "Estafas en Navidad: Que el regalo no venga de una tienda falsa hecha con IA",
-      "url": "https://impactotic.co/ciberseguridad/estafas-en-navidad-tiendas-falsas-ia/",
-      "source": "Impacto TIC",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-25T13:30:00Z",
-      "summary": "Un profesor de la Universidad Europea advierte que la apariencia profesional de una tienda en línea ya no garantiza que sea real. En Colombia, los delitos informáticos crecieron 35 % entre enero y octubre de 2026."
-    },
-    {
-      "title": "Tendencias de IA para 2027: Más del 40 % de los proyectos con agentes se cancelaría, según Gartner",
-      "url": "https://impactotic.co/inteligencia-artificial/tendencias-ia-2027-agentes-gartner-idc/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-24T22:00:00Z",
-      "summary": "Gartner prevé que más del 40 % de los proyectos de IA agéntica se cancele antes de terminar 2027. Bluetab, del grupo IBM, identifica 5 prioridades para ese año, de los agentes al retorno."
-    },
-    {
-      "title": "Ciberataques a la Cámara: reportó 322.516 durante el debate de la Ley de Rescate",
-      "url": "https://impactotic.co/ciberseguridad/ciberataques-a-la-camara-representantes-plenaria/",
-      "source": "Impacto TIC",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-24T20:00:00Z",
-      "summary": "La Cámara de Representantes reportó 322.516 ataques cibernéticos en 6 horas de la plenaria del 17 de diciembre de 2026. Según la entidad, ninguno alteró la votación, pero no precisó su tipo ni origen."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
