@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:56:46Z",
+  "updatedAt": "2026-12-30T02:08:29Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,13 +12,13 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 11
+      "itemCount": 13
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 10
+      "itemCount": 12
     },
     {
       "name": "Xataka",
@@ -36,10 +36,50 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 3
+      "itemCount": 4
     }
   ],
   "articles": [
+    {
+      "title": "De Bogotown a La Muñe: 5 proyectos colombianos creados con Inteligencia Artificial",
+      "url": "https://impactotic.co/inteligencia-artificial/bogotown-proyectos-colombianos-inteligencia-artificial/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T22:17:20Z",
+      "summary": "Un videojuego que recrea Bogotá, un recorrido peatonal en 3D, una muñeca de IA inspirada en la cultura vallenata y 2 producciones audiovisuales muestran cómo creadores colombianos utilizan la Inteligencia Artificial para desarrollar proyectos digitales."
+    },
+    {
+      "title": "La IA distorsiona la literatura científica: más de 128 000 citas inventadas en un año",
+      "url": "https://impactotic.co/innovacion/citas-inventadas-ia-literatura-cientifica/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T21:00:00Z",
+      "summary": "El 23 de diciembre de 2026, un estudio de Cornell publicado en Nature estimó 128.193 citas inventadas con IA en 2025, tras auditar 111 millones de referencias de 2,5 millones de artículos en cuatro repositorios."
+    },
+    {
+      "title": "Starlink y Claro podrán probar tecnología satelital en Colombia",
+      "url": "https://www.enter.co/chips-bits/starlink-claro-pruebas-satelitales-colombia/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-29T20:49:24Z",
+      "summary": "Son pruebas en un espacio controlado. En La Chorrera los usuarios no tendrán que cambiar de celular; el anuncio no trae planes ni precios nuevos."
+    },
+    {
+      "title": "Putin podrá regular internet y datos en Rusia por decreto",
+      "url": "https://www.enter.co/chips-bits/rusia-putin-internet-datos-decretos/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2026-12-29T20:48:33Z",
+      "summary": "Los nuevos poderes van dentro de una ley sobre sociedades de inversión. No bloquean nada por sí solos: el alcance lo fijarán los decretos."
+    },
+    {
+      "title": "Pronto podrás chatear con Gemini desde el móvil sin tener internet",
+      "url": "https://hipertextual.com/inteligencia-artificial/pronto-podras-chatear-con-gemini-desde-el-movil-sin-tener-internet/",
+      "source": "Hipertextual",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T19:58:44Z",
+      "summary": "Google prepara una función que te permitirá chatear con Gemini desde la app oficial incluso aunque te quedes sin internet. Esta característica todavía no se encuentra disponible para el común de los usuarios, aunque Android Authority la encontró en el código de la aplicación de Google para Android. Según reporta el citado medio, Google va […] Seguir leyendo: Pronto podrás chatear con Gemini desde el móvil sin tener internet"
+    },
     {
       "title": "ChatGPT ya prueba apps de iPhone sin Mac, pero no las instala",
       "url": "https://www.enter.co/chips-bits/apps-software/chatgpt-codex-probar-apps-iphone-sin-mac/",
@@ -55,6 +95,14 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-29T19:06:51Z",
       "summary": "La ronda serie B valora en US$ 350 millones a Kauel, que usa inteligencia artificial para detectar fallas en ductos y redes eléctricas."
+    },
+    {
+      "title": "Se están usando deepfakes generados por IA de figuras de confianza para promocionar medicamentos no autorizados en Bangladesh",
+      "url": "https://impactotic.co/ciberseguridad/deepfakes-generados-por-ia-medicamentos-bangladesh/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-29T19:00:00Z",
+      "summary": "Deepfakes generados por IA de médicos y figuras religiosas promocionan medicinas no autorizadas en Bangladesh. La Policía arrestó al menos a 14 personas en 2026, pero las plataformas tardan en retirar los anuncios (Global Voices, 25 de diciembre de 2026)."
     },
     {
       "title": "Navidad accidentada en Google: roban código de Gemini 4 en un hackeo",
@@ -311,14 +359,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-24T20:00:00Z",
       "summary": "La Cámara de Representantes reportó 322.516 ataques cibernéticos en 6 horas de la plenaria del 17 de diciembre de 2026. Según la entidad, ninguno alteró la votación, pero no precisó su tipo ni origen."
-    },
-    {
-      "title": "La CRC explica cómo desplegar redes de telecomunicaciones en áreas protegidas de Colombia con menor impacto",
-      "url": "https://impactotic.co/micrositios-tic/impacto-eco/telecomunicaciones-en-areas-protegidas-colombia-guia-crc/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-24T14:43:13Z",
-      "summary": "La CRC publicó una guía para proyectos de telecomunicaciones en áreas protegidas. No es obligatoria, pero reúne permisos que sí lo son y propone cómo intervenir menos los ecosistemas."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
