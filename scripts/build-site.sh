@@ -35,7 +35,7 @@ if command -v python3 >/dev/null 2>&1; then
 fi
 
 # Páginas de Wix más livianas (ver scripts/optimizar/optimizar.mjs): quita de cada página el
-# CSS de Wix que no usa y comprime su HTML. Trabaja solo sobre dist/. Si no hay Node o falla
+# CSS de Wix que no usa. Trabaja solo sobre dist/. Si no hay Node o falla
 # la instalación, se publica igual, sin optimizar.
 if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
   if npm ci --prefix scripts/optimizar --no-audit --no-fund --silent; then

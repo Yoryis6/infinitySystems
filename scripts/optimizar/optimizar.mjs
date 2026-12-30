@@ -5,7 +5,8 @@
 //      las reglas que esa página no usa (PurgeCSS) y guarda el resultado con una huella
 //      nueva en el nombre. La huella es obligatoria: _headers guarda los wix-* un año
 //      («immutable»), así que un archivo recortado nunca puede reutilizar un nombre viejo.
-//   2. Comprime el HTML de esas páginas (espacios y comentarios; html-minifier-terser).
+//   2. El HTML no se comprime aquí: html-minifier-terser se quitó el 29/12/2026 porque tiene
+//      fallas de seguridad sin corrección y solo ahorraba 1 KB o menos por página ya comprimida.
 //
 // Si algo falla en una página, esa página queda como estaba y se avisa sin detener la
 // publicación. Uso: node scripts/optimizar/optimizar.mjs dist
@@ -15,7 +16,6 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { PurgeCSS } from "purgecss";
-import { minify } from "html-minifier-terser";
 
 const dist = process.argv[2] || "dist";
 
@@ -132,22 +132,6 @@ function gz(texto) {
   return gzipSync(Buffer.from(texto, "utf8"), { level: 9 }).length;
 }
 
-const OPCIONES_HTML = {
-  collapseWhitespace: true,
-  conservativeCollapse: true, // deja un espacio donde había varios: el texto se ve igual
-  removeComments: true,
-  caseSensitive: true, // etiquetas propias como <interact-element>
-  keepClosingSlash: true,
-  minifyCSS: false,
-  minifyJS: false,
-  removeAttributeQuotes: false,
-  removeOptionalTags: false,
-  removeRedundantAttributes: false,
-  removeEmptyAttributes: false,
-  sortAttributes: false,
-  sortClassName: false,
-};
-
 const enlaceWix = /href="(public\/css\/(wix-[^"?#]+\.css))"/g;
 
 const filas = [];
@@ -193,7 +177,6 @@ for (const pagina of PAGINAS) {
       cssGzDespues += gz(recortado);
     }
 
-    html = await minify(html, OPCIONES_HTML);
     writeFileSync(ruta, html);
 
     filas.push({
