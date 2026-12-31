@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:29:38Z",
+  "updatedAt": "2026-12-31T19:49:22Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,19 +12,19 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 9
+      "itemCount": 7
     },
     {
       "name": "Impacto TIC",
       "url": "https://impactotic.co/feed/",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 13
     },
     {
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 4
+      "itemCount": 5
     },
     {
       "name": "Genbeta",
@@ -36,17 +36,121 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 6
+      "itemCount": 5
     }
   ],
   "articles": [
     {
-      "title": "Argentina y EE. UU. priorizan proveedores «confiables» en 5G",
-      "url": "https://www.enter.co/especiales/dev/argentina-eeuu-acuerdo-tecnologico-ia-5g-proveedores/",
+      "title": "Bogotown, el juego gratis que recrea Bogotá en 3D en el navegador",
+      "url": "https://www.enter.co/cultura-digital/videojuegos/bogotown-juego-gratis-bogota-3d/",
       "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T19:38:48Z",
+      "summary": "Julián Núñez lo creó con ayuda de Claude. Se juega sin descargas, el código es abierto y el mapa usa datos públicos de la ciudad."
+    },
+    {
+      "title": "River AI publica un modelo de IA que cualquier empresa puede adaptar",
+      "url": "https://www.enter.co/especiales/dev/river-1-base-modelo-abierto-river-ai/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T19:14:46Z",
+      "summary": "River-1-Base se puede descargar y usar comercialmente, pero es para equipos técnicos, no para conversar ni para un computador de casa."
+    },
+    {
+      "title": "Gemini aún no chatea sin internet, pero otra app de Google sí responde",
+      "url": "https://www.enter.co/especiales/dev/gemini-sin-internet-que-se-puede-usar-hoy/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T16:52:36Z",
+      "summary": "La opción aparece en el código, sin anuncio ni fecha. Mientras tanto, otra app gratuita de Google ejecuta un modelo de IA en el celular."
+    },
+    {
+      "title": "La IA está cambiando el mapa energético de España: el norte tiene lo que Madrid necesita para alimentar sus centros de datos",
+      "url": "https://www.xataka.com/energia/ia-esta-cambiando-mapa-energetico-espana-norte-tiene-que-madrid-necesita-para-alimentar-sus-centros-datos",
+      "source": "Xataka",
       "category": "redes",
-      "publishedAt": "2026-12-30T18:52:17Z",
-      "summary": "El memorando del 14 de diciembre no es obligatorio ni trae fondos, pero habla de proveedores confiables en 5G e infraestructura crítica."
+      "publishedAt": "2026-12-31T16:00:49Z",
+      "summary": "España tiene terreno, recursos renovables, conexiones y el apetito de las grandes tecnológicas. Sin embargo, también tiene una paradoja: mientras Madrid y Aragón concentran buena parte del interés inversor, son las comunidades del norte como Galicia o Asturias las que mejor reúnen las condiciones para alimentar los centros de datos. Un análisis elaborado por la firma de análisis energético TESELA , recogido a su vez por Data Center Dynamics , pone de manifiesto que los lugares donde se concentra"
+    },
+    {
+      "title": "OpenAI dice haber demostrado la conjetura de Beal, otro problema matemático de un millón de dólares",
+      "url": "https://www.genbeta.com/ciencia-1/openai-dice-haber-demostrado-conjetura-beal-otro-problema-matematico-millon-dolares",
+      "source": "Genbeta",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T16:00:49Z",
+      "summary": "Un banquero norteamericano y apasionado por las matemáticas lleva desde hace más de tres décadas esperando que alguien logre demostrar el denominado problema de Beal . Y quien pueda conseguirlo puede ganarse un premio de un millón de dólares. Según la empresa OpenAI, ahora uno de sus modelos de inteligencia artificial (IA) ha encontrado dicha solución . Hasta el momento han publicado el manuscrito con la fecha del 14 de diciembre que contiene esta demostración del problema de Beal. La IA ha abie"
+    },
+    {
+      "title": "Juez niega reincorporar a 25 despedidos de Meta que culpan a la IA",
+      "url": "https://www.enter.co/especiales/dev/despidos-meta-ia-juez-no-reincorpora/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T15:02:30Z",
+      "summary": "William Orrick negó la medida provisional de 25 exempleados. El fondo del caso irá a arbitraje; Meta niega haber usado IA para elegir a los despedidos."
+    },
+    {
+      "title": "Líderes de Microsoft, Meta, OpenAI y Anthropic anticipan una Inteligencia Artificial en 2027 más poderosa y difícil de controlar",
+      "url": "https://impactotic.co/inteligencia-artificial/inteligencia-artificial-en-2027-lideres-tecnologia/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T14:12:25Z",
+      "summary": "La Inteligencia Artificial en 2027 será más capaz y difícil de controlar, según las más recientes declaraciones de algunos de los líderes globales de empresas de tecnología. Sus pronósticos chocan en un punto: quién debe ponerle límites."
+    },
+    {
+      "title": "Anthropic apoya atar el cómputo de la IA a metas de seguridad",
+      "url": "https://www.enter.co/especiales/dev/anthropic-amodei-computo-metas-seguridad-ia/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T13:56:16Z",
+      "summary": "Dario Amodei dice que la seguridad será la prioridad en 2027 y respalda atar el cómputo a metas claras. Las normas de California y Nueva York no lo hacen."
+    },
+    {
+      "title": "Mustafa Suleyman, CEO de Microsoft IA, tiene 15 predicciones para 2027: \"Estamos viviendo la llegada de una inteligencia alienígena\"",
+      "url": "https://www.xataka.com/robotica-e-ia/mustafa-suleyman-ceo-microsoft-ia-tiene-15-predicciones-para-2027-estamos-viviendo-llegada-inteligencia-alienigena",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T13:30:49Z",
+      "summary": "Así como Dario Amodei ya ha expresado que su mayor deseo y objetivo para la inteligencia artificial en 2027 es la seguridad, Mustafa Suleyman, el máximo responsable de Microsoft AI, ha publicado sus predicciones sobre la IA para 2027 , como al estilo de lo que suele hacer el cofundador de la compañía, Bill Gates. Su lista es una mezcla de entusiasmo y alarma, un poco como nos sentimos la mayoría de los mortales: avances médicos y científicos por un lado, graves incidentes por el otro. Las predic"
+    },
+    {
+      "title": "El código de Windows 3.1 aparece en internet 34 años después. Estaba escondido en un disco de IBM",
+      "url": "https://www.xataka.com/aplicaciones/codigo-windows-3-1-aparece-internet-34-anos-despues-estaba-escondido-disco-ibm",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T10:00:52Z",
+      "summary": "En abril de 1992, Microsoft lanzaba Windows 3.1 , un sistema operativo que evidentemente hoy, con Windows 11 como última versión, está obsoleto (aunque haya gente que haya sido capaz de meterle ChatGPT ) pero que en su momento fue clave por novedades como las fuentes TrueType o la ampliación de la aún esencial función de arrastrar y soltar. Pues bien, alguien acaba de encontrarse un CD de IBM fechado en julio de 1997 que contiene su código fuente y la copia está en Internet Archive , al alcance "
+    },
+    {
+      "title": "Ya es oficial: la NSA desvela qué cifrados de internet \"son los más vulnerables y deben mitigarse de inmediato",
+      "url": "https://www.xataka.com/seguridad/nsa-vuelve-a-carga-migracion-poscuantica-estos-algoritmos-que-quiere-jubilar-cuanto-antes",
+      "source": "Xataka",
+      "category": "redes",
+      "publishedAt": "2026-12-31T06:49:00Z",
+      "summary": "La NSA ha vuelto a hablar sobre la migración a la criptografía poscuántica y ha insistido en pisar en acelerador. El comunicado, firmado tanto por la Agencia de Seguridad Nacional estadounidense como por la CISA, el NIST y las oficinas del Director de Inteligencia Nacional y del Director Nacional de Ciberseguridad de Estados Unidos, detalla qué algoritmos criptográficos deben priorizarse en esa migración que pidió \"inmediatamente\" a principios de mes. Más de lo mismo, pero con más detalles y más"
+    },
+    {
+      "title": "Los ciberataques le quitan US$ 650 millones en ventas a Woolworths",
+      "url": "https://www.enter.co/empresas/seguridad/woolworths-ciberataques-ventas/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-31T02:11:48Z",
+      "summary": "La cadena australiana calcula el golpe entre el 8 y el 30 de diciembre y espera reabrir sus compras en línea antes de que termine enero."
+    },
+    {
+      "title": "IA agéntica: qué necesitan las empresas para generar valor",
+      "url": "https://impactotic.co/inteligencia-artificial/ia-agentica-empresas-generar-valor/",
+      "source": "Impacto TIC",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-30T22:02:00Z",
+      "summary": "La IA agéntica puede ejecutar tareas dentro de los procesos de una empresa. Javier Marbec, de Totvs, explica qué datos, controles e indicadores se necesitan para que genere valor."
+    },
+    {
+      "title": "California obliga a las grandes empresas a ofrecer atención humana",
+      "url": "https://www.enter.co/empresas/california-atencion-humana-chatbot-ab-1609/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-30T20:37:20Z",
+      "summary": "La ley AB 1609 da 15 minutos para conectar con un agente o fijar una cita, y multa a quien no cumpla. España pide tres minutos de media."
     },
     {
       "title": "Más de 200 portátiles Asus sufren un fallo de seguridad grave que no será corregido: ¿está el tuyo en la lista?",
@@ -63,14 +167,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-30T17:41:30Z",
       "summary": "Llegamos con la idea de un chatbot y nos fuimos con preguntas más difíciles: quién decide, quién guarda la memoria y qué no debería digitalizarse nunca. Así ha sido el proceso de construir IA comunitaria con mujeres Inga del Putumayo."
-    },
-    {
-      "title": "27 empresas latinas: la IA suena más en llamadas que en comunicados",
-      "url": "https://www.enter.co/especiales/dev/empresas-latinoamerica-ia-tendencias-2026/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T17:24:56Z",
-      "summary": "En 27 compañías latinoamericanas, del primer al tercer trimestre de 2026, las que tocaron la IA en sus llamadas pasaron de 11 a 13; en sus comunicados de resultados, de 3 a 6."
     },
     {
       "title": "Público y crítica se enfrentan: ¿Qué ocurre exactamente con ‘Avengers: Doomsday’ y la brecha en la puntuación de los expertos?",
@@ -113,38 +209,6 @@
       "summary": "La conectividad en la Amazonia tendrá una prueba satelital en La Chorrera, mientras Leticia avanza en fibra y la ANE consulta cómo conectar celulares a satélites."
     },
     {
-      "title": "La ley de chips de IA que Trump no firmará alcanza a América Latina",
-      "url": "https://www.enter.co/especiales/dev/chips-ia-ley-trump-america-latina/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T14:26:50Z",
-      "summary": "Venezuela, Cuba, Nicaragua y Haití quedarán entre los países vigilados, y las filiales chinas en la región tampoco escaparán al control."
-    },
-    {
-      "title": "La IA acelera el desarrollo de software, pero no al mismo ritmo que sus lanzamientos",
-      "url": "https://www.enter.co/especiales/dev/futuro-desarrollo-software-inteligencia-artificial/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T14:06:42Z",
-      "summary": "La inteligencia artificial está modificando la manera en que se realiza el desarrollo de software. Aunque facilita la automatización de tareas técnicas, su capacidad para acelerar la escritura de código no se traduce necesariamente en una entrega más rápida de productos. La diferencia plantea nuevos desafíos para los programadores y su formación profesional. El documento […]"
-    },
-    {
-      "title": "Google quitará de los Pixel la IA que ayudaba a tomar mejores fotos",
-      "url": "https://www.enter.co/smartphones/google-retira-camera-coach-pixel-10-11/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T13:51:51Z",
-      "summary": "Camera Coach desaparece el 31 de enero en los Pixel 10 y 11. Google dice que se usaba poco; es otra función de IA que se va."
-    },
-    {
-      "title": "Bancos chinos revisan a mano pagos de empresas tras ciberataques",
-      "url": "https://www.enter.co/empresas/seguridad/bancos-chinos-revisan-pagos-empresas-ciberataques/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-30T13:41:59Z",
-      "summary": "Los grandes bancos piden a sus clientes empresariales revisar sus sistemas de pago. El papel de la inteligencia artificial en los ataques no está verificado."
-    },
-    {
       "title": "Google DeepMind bloquea el uso de Gemini para romper la criptografía que protege Internet",
       "url": "https://impactotic.co/ciberseguridad/google-deepmind-gemini-criptografia/",
       "source": "Impacto TIC",
@@ -153,52 +217,12 @@
       "summary": "Google DeepMind anunció el 27 de diciembre de 2026 salvaguardas para impedir que Gemini se use para romper sistemas criptográficos de uso extendido, ante el riesgo de que la Inteligencia Artificial acelere esos ataques."
     },
     {
-      "title": "Una IA de Oxford estima el riesgo cardíaco que el calcio no muestra",
-      "url": "https://www.enter.co/especiales/dev/ia-oxford-inflamacion-corazon-riesgo-infarto/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T12:26:59Z",
-      "summary": "Mide la inflamación de las arterias en una tomografía de calcio. El estudio se hizo en pacientes con síntomas y todavía no sirve como tamizaje."
-    },
-    {
-      "title": "Alexandr Wang, jefe de IA de Meta: \"La IA va a ser, sin duda, mejor que los humanos creando empresas\"",
-      "url": "https://www.xataka.com/robotica-e-ia/alexandr-wang-jefe-ia-meta-ia-va-a-ser-duda-mejor-que-humanos-creando-empresas",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T11:07:25Z",
-      "summary": "Alexandr Wang, director de IA de Meta, dijo el pasado verano ante un grupo de fundadores de startups que la inteligencia artificial acabará siendo mejor que las personas creando empresas, en un tono pasado de rosca: “Somos unos auténticos idiotas. Los humanos somos tan estúpidos. La IA va a ser, sin duda, mejor que los humanos a la hora de crear empresas”, dijo Wang según The New York Times , que afirma haber obtenido y verificado una grabación de la charla, de unos 45 minutos. Wang sostiene que"
-    },
-    {
       "title": "Samsung Galaxy Z Fold8 y Galaxy AI: no sólo el mejor hardware, también el más inteligente",
       "url": "https://hipertextual.com/brands/samsung-galaxy-ai/",
       "source": "Hipertextual",
       "category": "soporte",
       "publishedAt": "2026-12-30T10:50:08Z",
       "summary": "De la Inteligencia Artificial se lleva hablando muchos años, pero no ha sido hasta que la hemos podido ver integrada en nuestro día a día, principalmente en nuestro teléfono, cuando hemos podido comprobar de primera mano todo lo que puede ofrecer. Y todavía mucho más si hablamos de teléfonos plegables: compactos cuando están cerrados pero […] Seguir leyendo: Samsung Galaxy Z Fold8 y Galaxy AI: no sólo el mejor hardware, también el más inteligente"
-    },
-    {
-      "title": "Cómo pedir el certificado de origen tras el ciberataque a la DIAN",
-      "url": "https://www.enter.co/empresas/seguridad/certificado-origen-dian-tramite-manual/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-30T10:26:01Z",
-      "summary": "Un ciberataque afectó el sistema de origen de la DIAN. Qué deben presentar exportadores e importadores durante la contingencia."
-    },
-    {
-      "title": "SpaceX ya tiene un plan para llevar internet a la Luna: se llama Lunarlink y ha pedido permiso para desplegar 605 satélites",
-      "url": "https://www.xataka.com/espacio/spacex-tiene-plan-para-llevar-internet-a-luna-se-llama-lunarlink-ha-pedido-permiso-para-desplegar-605-satelites",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-30T09:39:19Z",
-      "summary": "SpaceX quiere llevar a la Luna un sistema de comunicaciones por satélite inspirado en Starlink . La compañía de Elon Musk presentó el lunes una solicitud ante la Comisión Federal de Comunicaciones de Estados Unidos (FCC) para desplegar Lunarlink, una red de 605 satélites, según recoge Reuters. Por ahora es solo una petición, pues el proyecto necesita el visto bueno del regulador y de momento no se habla de fechas. Cómo funcionaría. La red se dividiría en dos grupos, con 288 satélites girando alr"
-    },
-    {
-      "title": "Broadcom presta a Oracle para comprar chips de OpenAI, según reporte",
-      "url": "https://www.enter.co/especiales/dev/oracle-broadcom-prestamo-chips-openai-jalapeno/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T09:16:49Z",
-      "summary": "Según The Information, el fabricante financiaría la compra de sus propios chips de IA. Las condiciones del crédito ya figuran en documentos oficiales."
     },
     {
       "title": "De Bogotown a La Muñe: 5 proyectos colombianos creados con Inteligencia Artificial",
@@ -249,22 +273,6 @@
       "summary": "La Agencia Digital de Japón creó en agosto de 2026 su Open Source Program Office (OSPO), la primera del Gobierno, para impulsar la autonomía y la eficiencia de los sistemas públicos con software de código abierto."
     },
     {
-      "title": "Google ha confirmado el robo de código de dos modelos de Gemini 4. Lo que no ha dicho es cuánto se han llevado",
-      "url": "https://www.xataka.com/seguridad/google-ha-confirmado-robo-codigo-dos-modelos-gemini-4-que-no-ha-dicho-cuanto-se-han-llevado",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T16:13:21Z",
-      "summary": "Google ha reconocido este martes que un atacante accedió a uno de sus entornos de pruebas en la nube y se llevó código de dos de sus modelos de IA: Gemini 4 Hydrogen y Gemini 4 Carbon . La intrusión se produjo el 24 y el 25 de diciembre, según la notificación que Alphabet, su matriz, ha remitido a la SEC , el regulador bursátil estadounidense. Qué ha pasado. Reuters califica el incidente como uno de los primeros robos de tecnología de IA que admite públicamente una gran compañía de Silicon Valle"
-    },
-    {
-      "title": "Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado",
-      "url": "https://hipertextual.com/mobile/nothing-phone-4c-diseno-mas-simple-y-hardware-limitado/",
-      "source": "Hipertextual",
-      "category": "soporte",
-      "publishedAt": "2026-12-29T13:30:52Z",
-      "summary": "Nothing ha anunciado oficialmente el Phone (4c), su nuevo smartphone barato. El móvil saldrá a la venta en los primeros días de enero y llega con varias particularidades. A diferencia de modelos previos de la marca, llega con un diseño bastante más sobrio y sin las características típicas de sus predecesores. Por ejemplo, no tiene […] Seguir leyendo: Nothing apuesta por la gama baja con el Phone (4c): diseño más simple y hardware limitado"
-    },
-    {
       "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
       "url": "https://impactotic.co/opinion/agentes-de-ia-en-colombia-hoja-ruta-2027/",
       "source": "Impacto TIC",
@@ -279,38 +287,6 @@
       "category": "desarrollo",
       "publishedAt": "2026-12-28T20:00:00Z",
       "summary": "OpenAI informó el 15 de diciembre de 2026 que los productos con agentes de IA pasaron de 38 % a 76 % de los tokens de salida empresariales entre mayo y noviembre, según su estudio Enterprise Signals."
-    },
-    {
-      "title": "Juan, electricista con más de 25 años de experiencia: “La IA nos convertirá en los mejor pagados: ya se ganan más de 2.000 €”",
-      "url": "https://www.genbeta.com/protagonista/juan-electricista-25-anos-experiencia-ia-nos-convertira-mejor-pagados-se-ganan-2-000-eur",
-      "source": "Genbeta",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T19:00:45Z",
-      "summary": "Juan Castro afirma que está recibiendo solicitudes de trabajo que superan sus posibilidades como electricista. Según afirma, ha trabajado en este sector durante 25 años y considera que será uno de los mejor pagados debido a la revolución que está generando la inteligencia artificial en el mercado laboral. En un vídeo colgado en su perfil realiza esta predicción. Para fundamentar esta afirmación, se basa en el consejero delegado de la empresa NVIDIA, Jensen Huang . Castro destaca que se refiere b"
-    },
-    {
-      "title": "Fragmentación tecnológica: 48 % de empresas en Colombia usa 11 a 25 soluciones, según ManageEngine",
-      "url": "https://impactotic.co/comunicados/fragmentacion-tecnologica-empresas-colombia/",
-      "source": "Impacto TIC",
-      "category": "consultoria",
-      "publishedAt": "2026-12-28T17:00:00Z",
-      "summary": "El 48 % de las empresas encuestadas en Colombia usa entre 11 y 25 soluciones tecnológicas distintas, según un estudio de ManageEngine difundido el 23 de diciembre de 2026 con 200 encuestados en el país."
-    },
-    {
-      "title": "Talento para centros de datos escasea, según el 53 % de los operadores encuestados por Uptime",
-      "url": "https://impactotic.co/tecnologia/infraestructura/vertiv-academy-bogota/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-28T15:20:58Z",
-      "summary": "Colombia tramita proyectos de centros de datos de decenas de megavatios, pero el estudio oficial de talento digital no mide cuántos técnicos se necesitan para operarlos. Vertiv abrió en Bogotá un centro de formación para sus clientes."
-    },
-    {
-      "title": "Conectividad en Colombia: Qué cambió en 2026 en San Andrés, La Guajira, Puerto Carreño, Quibdó y Leticia",
-      "url": "https://impactotic.co/conectividad/conectividad-en-colombia-2026/",
-      "source": "Impacto TIC",
-      "category": "redes",
-      "publishedAt": "2026-12-28T12:00:00Z",
-      "summary": "La red llegó en 2026 a los extremos del país por mar, río, selva y desierto. La CRC y el Dane registran avances en Leticia y Quibdó, y una brecha de uso que la infraestructura sola no cierra."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
