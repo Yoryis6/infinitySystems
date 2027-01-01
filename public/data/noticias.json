@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T19:49:22Z",
+  "updatedAt": "2027-01-01T19:50:38Z",
   "sourceStatus": [
     {
       "name": "WeLiveSecurity (ESET)",
@@ -12,7 +12,7 @@
       "name": "Enter.co",
       "url": "https://www.enter.co/feed/",
       "ok": true,
-      "itemCount": 7
+      "itemCount": 15
     },
     {
       "name": "Impacto TIC",
@@ -24,7 +24,7 @@
       "name": "Xataka",
       "url": "https://feeds.weblogssl.com/xataka2",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 6
     },
     {
       "name": "Genbeta",
@@ -36,10 +36,146 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/feed",
       "ok": true,
-      "itemCount": 5
+      "itemCount": 4
     }
   ],
   "articles": [
+    {
+      "title": "Jeffries, próximo jefe de la Cámara, pide pausar la IA avanzada",
+      "url": "https://www.enter.co/especiales/dev/pausa-a-la-ia-jeffries-modelos-avanzados/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T19:24:25Z",
+      "summary": "Hakeem Jeffries va más allá del plan que su partido presentó en diciembre, que pide revisar los modelos antes de lanzarlos. Una pausa necesitaría una ley."
+    },
+    {
+      "title": "Solo OpenAI y Anthropic detallan quién audita su IA",
+      "url": "https://www.enter.co/especiales/dev/auditores-externos-ia-openai-anthropic-acuerdo-casa-blanca/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T16:23:25Z",
+      "summary": "Las ocho firmantes del acuerdo de la Casa Blanca confirmaron que tendrían evaluador externo antes de 2027. En una prueba en Anthropic, solo el 2 % de 861 ataques simulados llegó a revisores humanos."
+    },
+    {
+      "title": "California ya exige a las redes mostrar si algo trae sello de IA",
+      "url": "https://www.enter.co/especiales/dev/california-redes-datos-origen-contenido-ia-ab-853/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T13:51:57Z",
+      "summary": "La obligación cubre plataformas con más de 2 millones de usuarios al mes. Un contenido hecho con IA que no traiga esos datos puede seguir circulando sin aviso de IA."
+    },
+    {
+      "title": "China propone que lo creado con IA sea del usuario, salvo pacto o ley",
+      "url": "https://www.enter.co/especiales/dev/china-proyecto-ley-inteligencia-artificial-usuarios/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T13:42:47Z",
+      "summary": "El proyecto también atribuye al usuario lo que decida su agente de IA, exige etiquetar contenidos y prevé multas de hasta 10 millones de yuanes."
+    },
+    {
+      "title": "Nueva York e Illinois dan 72 horas para avisar fallas graves de la IA",
+      "url": "https://www.enter.co/especiales/dev/ley-raise-nueva-york-illinois-ia-incidentes-72-horas/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T12:24:13Z",
+      "summary": "California da 15 días. Las leyes cubren incidentes muy graves, no los errores de cada día, y en Nueva York cualquier afectado puede reportar."
+    },
+    {
+      "title": "Una empresa ha diseñado un electrodoméstico con dos RTX 4090. La idea es aprovechar algo que solemos desperdiciar",
+      "url": "https://www.xataka.com/robotica-e-ia/empresa-ha-disenado-electrodomestico-dos-rtx-4090-idea-aprovechar-algo-que-solemos-desperdiciar",
+      "source": "Xataka",
+      "category": "consultoria",
+      "publishedAt": "2027-01-01T12:00:51Z",
+      "summary": "En casa convivimos con dispositivos que generan calor como consecuencia de su funcionamiento y con otros cuya razón de ser es precisamente producirlo. Un ordenador pertenece al primer grupo, mientras que un calentador eléctrico de agua pertenece al segundo. Hasta ahora, lo habitual ha sido que ambos funcionen de manera independiente, cada uno con sus propias necesidades energéticas. El auge de la inteligencia artificial y la creciente demanda de capacidad de procesamiento han abierto una oportun"
+    },
+    {
+      "title": "China ya tiene sobre la mesa su gran ley de IA: 81 artículos para controlar una tecnología estratégica",
+      "url": "https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T11:00:48Z",
+      "summary": "La inteligencia artificial es la gran tecnología de los últimos años sin lugar a dudas y, según a quién le preguntes, también el mayor peligro . Dicho esto, grandes personajes de la tecnología como Bill Gates ya han adelantado que su integración en nuestra vida va a ser turbulenta incluso en las mejores circunstancias y que no hay un plan para gestionarla. Así que la vieja Europa tiene la suya , en Estados Unidos ya se habla de legislarla (aunque hasta ahora han apostado por dejar hacer ) y Chin"
+    },
+    {
+      "title": "Las redes de transferencias de Argentina tendrán reglas comunes en abril",
+      "url": "https://www.enter.co/fintech/transferencias-argentina-redes-conectadas-6-de-abril-bcra/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2027-01-01T09:18:06Z",
+      "summary": "El Banco Central fijó reglas comunes para Coelsa, Link y Newpay, las redes por las que pasa la plata entre bancos y billeteras."
+    },
+    {
+      "title": "Google decide qué apps ves en Android Auto: este proyecto open source permite instalar y usar cualquiera",
+      "url": "https://www.xataka.com/aplicaciones/google-decide-que-apps-ves-android-auto-este-proyecto-open-source-permite-instalar-usar",
+      "source": "Xataka",
+      "category": "desarrollo",
+      "publishedAt": "2027-01-01T09:00:47Z",
+      "summary": "Aunque Google ha ido amplianco poco a poco el tipo de apps permitidas en el coche, como el vídeo o los juegos , el catálogo de Android Auto sigue bajo un estricto control. Fuera de las apps aprobadas, la pantalla que usamos para el GPS queda cerrada para la mayoría del software que llevamos en nuestro teléfono. Para sortear esa barrera ha ganado tracción «Android Auto Maker», una herramienta gratuita y Open Source cuyo planteamiento no es hackear Android Auto, sino aprovechar una función que Goo"
+    },
+    {
+      "title": "Cambiar de nube en la UE será sin cargo desde el 12 de enero",
+      "url": "https://www.enter.co/empresas/cambiar-de-nube-sin-cargos-12-de-enero-ue/",
+      "source": "Enter.co",
+      "category": "redes",
+      "publishedAt": "2027-01-01T05:19:47Z",
+      "summary": "En la Unión Europea, cambiar de proveedor ya no tendrá cargo por sacar los datos. Siguen las tarifas del servicio y algunas penalizaciones."
+    },
+    {
+      "title": "Un atacante copió datos de clientes de Zoho y hay riesgo de estafas",
+      "url": "https://www.enter.co/empresas/seguridad/zoho-copia-datos-de-clientes/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2027-01-01T01:17:47Z",
+      "summary": "Las contraseñas y los datos guardados en las aplicaciones de Zoho no resultaron afectados, según la empresa. La información copiada podría servir para estafas con facturas o renovaciones reales."
+    },
+    {
+      "title": "Ciberataque a la RFEF limita las licencias antes de los fichajes",
+      "url": "https://www.enter.co/empresas/seguridad/ciberataque-rfef-fenix-licencias-fichajes/",
+      "source": "Enter.co",
+      "category": "ciberseguridad",
+      "publishedAt": "2026-12-31T23:33:22Z",
+      "summary": "La federación española avisa que Fénix, su sistema de licencias, puede fallar varios días. El mercado de invierno abre el 1 de enero."
+    },
+    {
+      "title": "OpenAI admite que Codex enviaba código con la analítica apagada",
+      "url": "https://www.enter.co/empresas/seguridad/codex-enviaba-codigo-analitica-apagada/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T23:21:18Z",
+      "summary": "La aplicación mandaba cambios de código locales a OpenAI desde junio. La compañía desactivó la función y dice que no usó los datos."
+    },
+    {
+      "title": "La IA fue clave en tres de seis grandes avances matemáticos de 2026",
+      "url": "https://www.enter.co/cultura-digital/ciencia/problemas-matematicos-resueltos-2026/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T22:34:41Z",
+      "summary": "En 2026 la IA halló algo mejor que una cuadrícula y propuso una prueba para un enigma de 1859. Por otros hallazgos suyos, EE. UU. pide cambiar antes el cifrado web."
+    },
+    {
+      "title": "La CRC quiere un tope de $1,04 por cada SMS de bancos y empresas",
+      "url": "https://www.enter.co/empresas/crc-tope-sms-bancos-empresas/",
+      "source": "Enter.co",
+      "category": "consultoria",
+      "publishedAt": "2026-12-31T22:24:28Z",
+      "summary": "Es lo máximo que cobrarían los operadores por entregar alertas y códigos. En agosto, la CRC había planteado una banda que llegaba hasta $8,1."
+    },
+    {
+      "title": "Datos personales: Dar su número a una empresa no la autoriza a enviarle publicidad",
+      "url": "https://impactotic.co/ciberseguridad/datos-personales-publicidad-autorizacion/",
+      "source": "Impacto TIC",
+      "category": "consultoria",
+      "publishedAt": "2026-12-31T21:00:00Z",
+      "summary": "Aceptar el tratamiento de datos al contratar un servicio no equivale a aceptar publicidad. Las empresas deben poder demostrar qué autorizó cada usuario, y la persona puede retirar ese permiso cuando quiera."
+    },
+    {
+      "title": "Esclavizado en Camboya, acudió a ChatGPT; la trampa alcanza a latinos",
+      "url": "https://www.enter.co/especiales/dev/colombianos-trata-camboya-centros-estafa/",
+      "source": "Enter.co",
+      "category": "desarrollo",
+      "publishedAt": "2026-12-31T19:55:56Z",
+      "summary": "El hombre usó el chatbot para escribirle a la agencia AP y salió en enero. Colombia y Ecuador también han reportado víctimas en Camboya."
+    },
     {
       "title": "Bogotown, el juego gratis que recrea Bogotá en 3D en el navegador",
       "url": "https://www.enter.co/cultura-digital/videojuegos/bogotown-juego-gratis-bogota-3d/",
@@ -57,12 +193,12 @@
       "summary": "River-1-Base se puede descargar y usar comercialmente, pero es para equipos técnicos, no para conversar ni para un computador de casa."
     },
     {
-      "title": "Gemini aún no chatea sin internet, pero otra app de Google sí responde",
-      "url": "https://www.enter.co/especiales/dev/gemini-sin-internet-que-se-puede-usar-hoy/",
-      "source": "Enter.co",
+      "title": "Google confirma robo de código de 2 modelos Gemini tras un ciberataque",
+      "url": "https://impactotic.co/ciberseguridad/gemini-4-google-robo-codigo-ciberataque/",
+      "source": "Impacto TIC",
       "category": "desarrollo",
-      "publishedAt": "2026-12-31T16:52:36Z",
-      "summary": "La opción aparece en el código, sin anuncio ni fecha. Mientras tanto, otra app gratuita de Google ejecuta un modelo de IA en el celular."
+      "publishedAt": "2026-12-31T19:00:00Z",
+      "summary": "Google sufrió una intrusión en un entorno de pruebas de sus modelos Gemini. El atacante aprovechó una falla relacionada con la credencial de un empleado, y la empresa dice que no hubo acceso a datos de clientes ni de usuarios."
     },
     {
       "title": "La IA está cambiando el mapa energético de España: el norte tiene lo que Madrid necesita para alimentar sus centros de datos",
@@ -81,28 +217,12 @@
       "summary": "Un banquero norteamericano y apasionado por las matemáticas lleva desde hace más de tres décadas esperando que alguien logre demostrar el denominado problema de Beal . Y quien pueda conseguirlo puede ganarse un premio de un millón de dólares. Según la empresa OpenAI, ahora uno de sus modelos de inteligencia artificial (IA) ha encontrado dicha solución . Hasta el momento han publicado el manuscrito con la fecha del 14 de diciembre que contiene esta demostración del problema de Beal. La IA ha abie"
     },
     {
-      "title": "Juez niega reincorporar a 25 despedidos de Meta que culpan a la IA",
-      "url": "https://www.enter.co/especiales/dev/despidos-meta-ia-juez-no-reincorpora/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-31T15:02:30Z",
-      "summary": "William Orrick negó la medida provisional de 25 exempleados. El fondo del caso irá a arbitraje; Meta niega haber usado IA para elegir a los despedidos."
-    },
-    {
       "title": "Líderes de Microsoft, Meta, OpenAI y Anthropic anticipan una Inteligencia Artificial en 2027 más poderosa y difícil de controlar",
       "url": "https://impactotic.co/inteligencia-artificial/inteligencia-artificial-en-2027-lideres-tecnologia/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-31T14:12:25Z",
       "summary": "La Inteligencia Artificial en 2027 será más capaz y difícil de controlar, según las más recientes declaraciones de algunos de los líderes globales de empresas de tecnología. Sus pronósticos chocan en un punto: quién debe ponerle límites."
-    },
-    {
-      "title": "Anthropic apoya atar el cómputo de la IA a metas de seguridad",
-      "url": "https://www.enter.co/especiales/dev/anthropic-amodei-computo-metas-seguridad-ia/",
-      "source": "Enter.co",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-31T13:56:16Z",
-      "summary": "Dario Amodei dice que la seguridad será la prioridad en 2027 y respalda atar el cómputo a metas claras. Las normas de California y Nueva York no lo hacen."
     },
     {
       "title": "Mustafa Suleyman, CEO de Microsoft IA, tiene 15 predicciones para 2027: \"Estamos viviendo la llegada de una inteligencia alienígena\"",
@@ -121,36 +241,12 @@
       "summary": "En abril de 1992, Microsoft lanzaba Windows 3.1 , un sistema operativo que evidentemente hoy, con Windows 11 como última versión, está obsoleto (aunque haya gente que haya sido capaz de meterle ChatGPT ) pero que en su momento fue clave por novedades como las fuentes TrueType o la ampliación de la aún esencial función de arrastrar y soltar. Pues bien, alguien acaba de encontrarse un CD de IBM fechado en julio de 1997 que contiene su código fuente y la copia está en Internet Archive , al alcance "
     },
     {
-      "title": "Ya es oficial: la NSA desvela qué cifrados de internet \"son los más vulnerables y deben mitigarse de inmediato",
-      "url": "https://www.xataka.com/seguridad/nsa-vuelve-a-carga-migracion-poscuantica-estos-algoritmos-que-quiere-jubilar-cuanto-antes",
-      "source": "Xataka",
-      "category": "redes",
-      "publishedAt": "2026-12-31T06:49:00Z",
-      "summary": "La NSA ha vuelto a hablar sobre la migración a la criptografía poscuántica y ha insistido en pisar en acelerador. El comunicado, firmado tanto por la Agencia de Seguridad Nacional estadounidense como por la CISA, el NIST y las oficinas del Director de Inteligencia Nacional y del Director Nacional de Ciberseguridad de Estados Unidos, detalla qué algoritmos criptográficos deben priorizarse en esa migración que pidió \"inmediatamente\" a principios de mes. Más de lo mismo, pero con más detalles y más"
-    },
-    {
-      "title": "Los ciberataques le quitan US$ 650 millones en ventas a Woolworths",
-      "url": "https://www.enter.co/empresas/seguridad/woolworths-ciberataques-ventas/",
-      "source": "Enter.co",
-      "category": "ciberseguridad",
-      "publishedAt": "2026-12-31T02:11:48Z",
-      "summary": "La cadena australiana calcula el golpe entre el 8 y el 30 de diciembre y espera reabrir sus compras en línea antes de que termine enero."
-    },
-    {
       "title": "IA agéntica: qué necesitan las empresas para generar valor",
       "url": "https://impactotic.co/inteligencia-artificial/ia-agentica-empresas-generar-valor/",
       "source": "Impacto TIC",
       "category": "desarrollo",
       "publishedAt": "2026-12-30T22:02:00Z",
       "summary": "La IA agéntica puede ejecutar tareas dentro de los procesos de una empresa. Javier Marbec, de Totvs, explica qué datos, controles e indicadores se necesitan para que genere valor."
-    },
-    {
-      "title": "California obliga a las grandes empresas a ofrecer atención humana",
-      "url": "https://www.enter.co/empresas/california-atencion-humana-chatbot-ab-1609/",
-      "source": "Enter.co",
-      "category": "consultoria",
-      "publishedAt": "2026-12-30T20:37:20Z",
-      "summary": "La ley AB 1609 da 15 minutos para conectar con un agente o fijar una cita, y multa a quien no cumpla. España pide tres minutos de media."
     },
     {
       "title": "Más de 200 portátiles Asus sufren un fallo de seguridad grave que no será corregido: ¿está el tuyo en la lista?",
@@ -175,14 +271,6 @@
       "category": "ciberseguridad",
       "publishedAt": "2026-12-30T17:22:27Z",
       "summary": "Si eres fanático de Marvel, ya lo sabes. Avengers: Doomsday se convirtió en un fenómeno difícil de explicar. Por un lado, es una de las grandes decepciones críticas del año, alcanzando un mediocre 39 % de aprobación en Rotten Tomatoes. En otras palabras, la mayoría de la prensa especializada no solo detestó la película, sino que […] Seguir leyendo: Público y crítica se enfrentan: ¿Qué ocurre exactamente con ‘Avengers: Doomsday’ y la brecha en la puntuación de los expertos?"
-    },
-    {
-      "title": "España ya compite por una de las grandes gigafactorías de IA de Europa. A un día antes del cierre tiene sede confirmada: Tarragona",
-      "url": "https://www.xataka.com/empresas-y-economia/espana-compite-grandes-gigafactorias-ia-europa-a-dia-antes-cierre-tiene-sede-confirmada-tarragona",
-      "source": "Xataka",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-30T15:13:48Z",
-      "summary": "España ya compite de manera oficial por una de las grandes gigafactorías de inteligencia artificial de la Unión Europea. El consorcio que impulsa el proyecto entregó su propuesta el martes 29 de diciembre, justo a un día del cierre, y la dio a conocer el miércoles. La sede elegida es Móra la Nova, Tarragona, la cual llevamos siguiendo desde mediados de 2025 . Qué ha cambiado. En junio, el plan repartía las instalaciones entre Móra la Nova y San Fernando de Henares (Madrid). Ahora la única sede c"
     },
     {
       "title": "Dian reconoce el ciberataque que afecta certificados de origen",
@@ -257,36 +345,12 @@
       "summary": "Deepfakes generados por IA de médicos y figuras religiosas promocionan medicinas no autorizadas en Bangladesh. La Policía arrestó al menos a 14 personas en 2026, pero las plataformas tardan en retirar los anuncios (Global Voices, 25 de diciembre de 2026)."
     },
     {
-      "title": "Navidad accidentada en Google: roban código de Gemini 4 en un hackeo",
-      "url": "https://hipertextual.com/inteligencia-artificial/google-confirma-el-robo-de-codigo-de-gemini-4-hydrogen-y-carbon/",
-      "source": "Hipertextual",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-29T16:53:29Z",
-      "summary": "Google informó que fue víctima de un hackeo durante las fechas navideñas que derivó en el robo de código perteneciente a dos de sus más recientes modelos de IA: Gemini 4 Hydrogen y Carbon. La compañía indicó que el ataque se produjo el 24 y 25 de diciembre mediante una vulnerabilidad vinculada con las credenciales […] Seguir leyendo: Navidad accidentada en Google: roban código de Gemini 4 en un hackeo"
-    },
-    {
       "title": "OSPO (Open Source Program Office)",
       "url": "https://impactotic.co/innovacion/transformacion-digital/open-source-program-office-ospo-japon/",
       "source": "Impacto TIC",
       "category": "soporte",
       "publishedAt": "2026-12-29T16:51:57Z",
       "summary": "La Agencia Digital de Japón creó en agosto de 2026 su Open Source Program Office (OSPO), la primera del Gobierno, para impulsar la autonomía y la eficiencia de los sistemas públicos con software de código abierto."
-    },
-    {
-      "title": "Hacia un Pacto Digital con Dientes: Hoja de Ruta 2027 para las Telecomunicaciones, la Fiscalidad Tecnológica y el Gobierno de los Agentes de IA en Colombia",
-      "url": "https://impactotic.co/opinion/agentes-de-ia-en-colombia-hoja-ruta-2027/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T21:38:54Z",
-      "summary": "Colombia cierra 2026 atrapada en una paradoja estructural que amenaza con hipotecar su competitividad en la próxima década. Por un lado, las cifras de adopción individual de herramientas tecnológicas parecen alentadoras: las mediciones globales de Microsoft sitúan al país en el segundo lugar de uso de Inteligencia Artificial generativa en América Latina, detrás de Costa […]"
-    },
-    {
-      "title": "OpenAI: los agentes de IA ya generan 76 % de los tokens en empresas, según ‘Enterprise Signals’",
-      "url": "https://impactotic.co/inteligencia-artificial/agentes-ia-empresas-openai/",
-      "source": "Impacto TIC",
-      "category": "desarrollo",
-      "publishedAt": "2026-12-28T20:00:00Z",
-      "summary": "OpenAI informó el 15 de diciembre de 2026 que los productos con agentes de IA pasaron de 38 % a 76 % de los tokens de salida empresariales entre mayo y noviembre, según su estudio Enterprise Signals."
     },
     {
       "title": "¿Es seguro subir tu pasaporte o documento de identidad a internet?",
